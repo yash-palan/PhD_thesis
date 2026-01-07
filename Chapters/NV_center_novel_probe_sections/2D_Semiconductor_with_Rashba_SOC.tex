@@ -1,0 +1,893 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{2D Semiconductor with Rahba Spin-Orbit Coupling}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Before we try and analyze topological systems, we first consider the case of a 2D electron gas (2DEG) in a Semiconductor, and with Rashba Spin-Orbit Coupling (SOC) $\alpha$, in an external magnetic Field ($B$)
+\begin{align}
+    H = \frac{p^2}{2m} -\mu + \alpha (p_x \sigma_y - p_y \sigma_x) + B \hat{n}\cdot \va{\sigma}
+\end{align}
+where $m$ is the mass of the conduction electrons, $\mu$ is the Chemical potential, $\alpha$ is the Spin-Orbit Coupling constant, $B$ the external magnetic field, and $\va{\sigma} = \sigma_x \hat{x}+  \sigma_y \hat{y} +  \sigma_z \hat{z}$.
+Depending on the orientation of the magnetic field, we can get different results. We discuss results for two specific cases: out of plane field and in-plane field.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Out of plane magnetic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Hamiltonain: Eigenvalues and vectors}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For simplicity, we consider that the semiconductor lies in the XY plane and the magnetic field is along the negative Z axis.
+The Hamiltonian is then given by 
+\begin{align}
+    H = \frac{p^2}{2m} -\mu + \alpha (p_x \sigma_y - p_y \sigma_x) + \mu_b g B\sigma_z 
+\end{align}
+where $\mu_b$ is the Bohr magneton and $g$ is the Gyromagnetic ratio of the electron.
+The Hamiltonian commutes with the X and Y direction momentum operators ($p_x$,$p_y$)  
+\begin{equation}
+    \comm{H}{\hat{p}_x} = \comm{H}{\hat{p}_y} = 0. 
+\end{equation},
+allowing us to make the ansatz for the wavefunction as
+\begin{equation}
+    \Psi(\va{x}) = e^{i \va{k} \cdot \va{x} } \phi.    
+\end{equation}
+where $\phi$ is a $2\times 1$ matrix. The Schrodinger equation now gives us
+\begin{equation}
+    \left[\frac{k^2}{2m} -\mu+\alpha(k_x\sigma_y-k_y\sigma_x) +\mu_bB\sigma_zg/2\right]\phi = E\phi 
+\end{equation}
+Let $\phi_1$ and $\phi_2$ be eigenvectors of $\alpha(k_x\sigma_y-k_y\sigma_x) +\mu_bB\sigma_zg$. Defining $\gamma \equiv \mu_bBg/2$, the eigenvalue equation is given by 
+\begin{subequations}
+    \begin{equation}
+        \det{\alpha(k_x\sigma_y-k_y\sigma_x) +\mu_bB\sigma_zg-\lambda \mathbb{I}}=0
+    \end{equation}
+    \begin{equation}
+        \left|\begin{matrix}
+            -\lambda +\gamma && -\alpha(k_y+ik_x) \\ 
+            -\alpha(k_y-ik_x) && -\lambda -\gamma 
+        \end{matrix}\right| = 0
+    \end{equation}
+    which gives us that 
+    \begin{equation}
+        \lambda = \pm\sqrt{\gamma^2+\alpha^2k^2}
+    \end{equation}
+\end{subequations}
+where $k^2 = k^2_x+k^2_y$. Re-defining  $\lambda\equiv\sqrt{\gamma^2+\alpha^2k^2}$, the eigenvalues are $\pm\lambda$. We then obtain that 
+\begin{equation}
+        \phi_1(\va{k}) \equiv \phi_{+}(\va{k}) = \begin{bmatrix}
+                        -\frac{\alpha(k_y+ik_x)}{\lambda-\gamma} \\ 1
+                        \end{bmatrix}\:\: ; \:\:
+        \phi_2(\va{k}) \equiv \phi_{-}(\va{k}) = \begin{bmatrix}
+                        \frac{\alpha(k_y+ik_x)}{\lambda+\gamma} \\ 1
+                        \end{bmatrix}
+\end{equation}
+where $\phi_1$ has eigenvalue $\lambda$ and $\phi_2$ has eigenvalue $-\lambda$. The Energy spectrum is given by 
+\begin{equation}\label{eq:energy_spectrum}
+    E = \frac{k^2}{2m} -\mu \pm \lambda
+\end{equation}
+{\color{red}Also note that for us $g=2$ and $\mu_b=1$, so $\gamma = B$}.
+The normalised eigenvectors are then given as  of the eigenvectors 
+\begin{align}
+        &\phi_+(\va{k}) = N_+\begin{bmatrix}
+                        -\frac{\alpha(k_y+ik_x)}{\lambda-\gamma} \\ 1
+                        \end{bmatrix}\:\: ; \:\:
+        \phi_-(\va{k}) = N_-\begin{bmatrix}
+                        \frac{\alpha(k_y+ik_x)}{\lambda+\gamma} \\ 1
+                        \end{bmatrix}  \\ 
+        &\text{with} \quad N_+ = \frac{1}{\sqrt{1+\frac{k^2\alpha^2}{(\lambda-\gamma)^2}} } \:\: ;\:\: N_- = \frac{1}{\sqrt{1+\frac{k^2\alpha^2}{(\lambda+\gamma)^2}} }
+\end{align}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Expectation values of the Pauli matrices}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Density of states}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The next step is to compute the Density of States at a given energy $E$. We know that the total number of states until an energy $E$ (in 2D), is given by 
+% \begin{equation}
+%     N(k) = \frac{L^2}{(2\pi)^2}\int d^2k = \frac{L^2k^2}{4\pi}
+% \end{equation}
+% where $k = \sqrt{k^2_x+k^2_y}$ (since for our case, the energy spectrum depends only on $k$, so the surface $\epsilon(k)=E$ is depends only on the $k$), and the system has length and breadth L. So, we find that 
+% \begin{equation}
+%     g_+(E) = \dv{N(k)}{k}\times \dv{k}{E} \Theta(E)=\frac{L^2}{2\pi}\times\frac{\Theta(k^2/2m-\mu+\lambda)}{\frac{1}{m}+\frac{\alpha^2}{\lambda}}
+% \end{equation}
+% where $E=\frac{k^2}{2m}-\mu+\lambda$. Similarly, we obtain that 
+% \begin{equation}
+%     g_-(E) = \dv{N(k)}{k}\times \dv{k}{E} \Theta(E)=\frac{L^2}{2\pi}\times\frac{\Theta(k^2/2m-\mu-\lambda)}{\frac{1}{m}-\frac{\alpha^2}{\lambda}}
+% \end{equation}
+% For future reference, we define
+% \begin{equation}
+%     G_{\pm}(\va{k}) \equiv \Theta\left(\frac{k^2}{2m}-\mu\pm\lambda \right)
+% \end{equation}
+% where 
+% \begin{equation}
+%     \Theta(x) = \begin{cases}
+%                     1, \:\: x<0 \\
+%                     0, \:\: x>0
+%                 \end{cases}
+% \end{equation}
+% Also, the total number of particles is related to the chemical potential $\mu$ by the relation 
+% \begin{equation}
+%     N = \frac{L^2}{4\pi^2}\int d^2k (G_{+}(\va{k})-+ G_{-}(\va{k})) = \frac{L^2}{4\pi} (k^2_{F;+}\Theta(-k^2_{F;+})+k^2_{F;-}*\Theta(-k^2_{F;-})) 
+% \end{equation}
+% where $k_{F,\pm}$ denotes the Fermi wavevector with eigenvalue $\pm\lambda$.
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Computation of the Fermi wavevectors}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% We can find $k_F$ by solving the equation 
+% %
+% \begin{subequations}
+%     %
+%     %
+%     \begin{equation}
+%         \frac{k^2_F}{2m} \pm \lambda = \mu
+%     \end{equation}
+%     %
+%     %
+%     which can be then be solved to obtain the following result for $k_{F,\pm}$
+%     %
+%     %
+
+%     %
+%     %
+% \end{subequations}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Computation of the Magnetic moment of the system}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To compute the Pauli Susceptibility of the system, we need to compute the Magnetisation, and hence the magnetic moment $\va{\mu}_m = \frac{g\mu_b}{2}\va{S} = \frac{g\mu_b}{2}\va{\sigma}$ (as we have $\hbar = 1$), where $g$, $\mu_b$ is the gyro-magnetic ratio and the Bohr magneton respectively. The presence of an out-of-plane (Z direction) magnetic field implies that only the $Z$ component of the magnetic moment is non-zero,
+%%
+%%
+\begin{align}
+    \langle\va{\mu}_m \cdot\hat{k} \rangle &= \frac{L^2}{4\pi^2}\int d^2k \frac{g\mu_b}{2}\left[ \left\{ \Theta\left(\frac{k^2}{2m}-\mu+\lambda\right) \langle \sigma_{z;\phi_+}\rangle + \Theta\left(\frac{k^2}{2m}-\mu-\lambda\right) \langle \sigma_{z;\phi_-}\rangle\right\} \right] \\
+    \text{where} \quad \langle\sigma_{z;\phi_+} \rangle &=N^2_+\begin{bmatrix}-\frac{\alpha(k_y-ik_x)}{\lambda-\gamma} && 1 \end{bmatrix} 
+    \begin{bmatrix} 
+        1 && 0 \\ 0 && -1
+    \end{bmatrix}
+    \begin{bmatrix} 
+        -\frac{\alpha(k_y+ik_x)}{\lambda-\gamma} \\ 1
+    \end{bmatrix} = \frac{k^2\alpha^2-(\lambda-\gamma)^2}{k^2\alpha^2+(\lambda-\gamma)^2} \\
+    \langle\sigma_{z;\phi_-} \rangle &=N^2_-\begin{bmatrix}\frac{\alpha(k_y-ik_x)}{\lambda+\gamma} && 1 \end{bmatrix} 
+        \begin{bmatrix} 
+        1 && 0 \\ 0 && -1
+    \end{bmatrix}
+    \begin{bmatrix} 
+        \frac{\alpha(k_y+ik_x)}{\lambda+\gamma} \\ 1
+    \end{bmatrix} = \frac{k^2\alpha^2-(\lambda+\gamma)^2}{k^2\alpha^2+(\lambda+\gamma)^2}.
+\end{align}
+%%
+%%
+%%
+%%
+Choosing $g=2$ and $\mu_b = 1$, we get that Magnetization is simply given by $M = \frac{\langle\va{\mu}_m \rangle }{L^2}$. This choice also implies that $\gamma = B$. Hence, the task is now to compute the integrals 
+\begin{align}
+    I_2 &= \int d^2k\: \frac{k^2\alpha^2-(\lambda-\gamma)^2}{k^2\alpha^2+(\lambda-\gamma)^2} \Theta(k^2/2m-\mu+\lambda) =       2\pi\int^{k_{F;+}}_{0} kdk  \frac{k^2\alpha^2-(\lambda-\gamma)^2}{k^2\alpha^2+(\lambda-\gamma)^2} \\
+    {I'}_2 &= \int d^2k\: \frac{k^2\alpha^2-(\lambda+\gamma)^2}{k^2\alpha^2+(\lambda+\gamma)^2} \Theta(k^2/2m-\mu-\lambda) = 2\pi\int^{k_{F;-}}_{0} kdk  \frac{k^2\alpha^2-(\lambda+\gamma)^2}{k^2\alpha^2+(\lambda+\gamma)^2} 
+\end{align}
+where $k_{F;+}$ and $k_{F;-}$ are the Fermi wavevectors for the two bands and are given by
+\begin{equation}
+    k^2_{F;\pm} = 2m^2 \left\{\frac{\mu}{m} +\alpha^2 \mp \sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+ \frac{\gamma^2}{m^2}}\right\}
+\end{equation}
+%
+%
+\begin{subequations}
+    \begin{equation}
+        I_2 = 2\pi\int^{k_{F;+}}_{0} kdk  \frac{k^2\alpha^2-(\lambda-\gamma)^2}{k^2\alpha^2+(\lambda-\gamma)^2} = 2\pi\int^{k_{F;+}}_{0} kdk  \frac{-2\gamma^2+2\gamma \sqrt{\gamma^2+\alpha^2k^2}}{2k^2\alpha^2+2\gamma^2+-2\gamma\sqrt{\gamma^2+\alpha^2k^2}} 
+    \end{equation}
+    where we have used that $\lambda = \sqrt{\gamma^2+\alpha^2k^2}$. Substituting $x^2 = \alpha^2k^2+\gamma^2$ the integral simplifies to  
+    \begin{equation}
+         I_2 = \frac{2\pi}{\alpha^2}\int^{\sqrt{\gamma^2+\alpha^2k^2_{F;+}}}_{\gamma} xdx  \frac{-2\gamma^2+2x\gamma}{2x^2+-2\gamma x} = \frac{2\pi}{\alpha^2}\int^{\sqrt{\gamma^2+\alpha^2k^2_{F;+}}}_{\gamma} dx = \frac{2\pi\gamma}{\alpha^2} (\sqrt{\gamma^2+\alpha^2k^2_{F;+}} -\gamma) \Theta(-k_{F;+})
+    \end{equation}
+    % Making the substitution $x=\alpha^2x^2$ and writing $a=(\lambda-\gamma)^2$, we get 
+    % \begin{equation}
+    %     I_2 = \frac{\pi}{\alpha^2}\int^{\alpha^2k^2_{F;+}}_{0} dx \frac{x-a}{x+a} = \frac{\pi}{\alpha^2} \left[x-2a\log(x+a) \right]^{\alpha^2 k^2_{F;+}}_{0} = \frac{\pi}{\alpha^2} \left[\alpha^2 k^2_{F;+}-2(\lambda-\gamma)^2\log(1+\frac{\alpha^2 k^2_{F;+}}{(\lambda-\gamma)^2}) \right]  
+    % \end{equation}
+    To compute the integral $I'_2$, we notice that the transformation $\gamma \rightarrow -\gamma \implies I_2 \rightarrow {I'}_2$, giving us that
+    \begin{equation}
+        {I'}_2 = -\frac{2\pi\gamma}{\alpha^2} (\sqrt{\gamma^2+\alpha^2k^2_{F;-}} - \gamma )\Theta(-k_{F;-})
+    \end{equation}
+\end{subequations}
+The magnetisation per unit area($\va{M}$) can be easily written as 
+\begin{equation}\label{eq:perp_field_magnetization}
+    \va{M} =\frac{g\mu_b}{2} \frac{\gamma}{2\pi\alpha^2} \left[
+    (\sqrt{\gamma^2+\alpha^2k^2_{F;+}} - \gamma )\Theta(-k_{F;+}) -(\sqrt{\gamma^2+\alpha^2k^2_{F;-}} - \gamma )\Theta(-k_{F;-})\right] \hat{z}
+\end{equation}
+For the case when $\Theta(-k^2_{F;+})\neq0$, we get that 
+\begin{equation}\label{eq:perp_field_magnetization_case_1}
+    \va{M} = \frac{g\mu_b}{2} \frac{\gamma(\sqrt{B^2+k^2_{F;+}\alpha^2}-\sqrt{\gamma^2+k^2_{F;-}\alpha^2} )}{2\pi\alpha^2} \hat{z}
+\end{equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phase diagram}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/NV_center_novel_probe/Semiconductor_plus_rashba/out_of_plane_field/out_of_plane_figure_v3_trail_2.jpg}
+    \caption{(a) Variation of the magnetisation as a function of external magnetic field. (b) Shows the location of the phase transition in the 2D semiconductor with out of plane magnetic field field (c) Schematic of the phase diagram for the 2D semiconductor with out of plane magnetic field. }
+    \label{fig:semconductor_with_rashba_out of_plane_plots}
+\end{figure}
+
+
+The importance of computation of the magnetisation, and the Pauli susceptibility is that it provides information about the phase diagram of the system. At $B=\mu$ (and for $\mu\geq 0$), the higher energy band is no longer occupied, leading to Lifschitz phase transition in the system. This is captured by the change in slope in magnetisation, which leads to a discontinuity in the Pauli susceptibility. We now try to describe the complete phase diagram of the system as a function of the Chemical potential ($\mu$) and understand the behaviour of the Puali susceptibility at these phase transitions. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Positive Chemical potential ($\mu\geq 0$)}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+As described before, we expect there to be a discontinuity in the Pauli susceptibility for positive chemical potentials at the Lifschitz phase transition at $B= \mu$. We now try to understand the relation of this discontinuity to the Spin-Orbit energy. The Pauli susceptibility is related to the magnetisation by 
+\begin{align}
+    \chi_{p} = \mu_0 \dv{M}{B}.
+\end{align}
+Now, for the case when 
+\begin{align}
+    &\chi_p|_{B->\mu^{-}} = \mu_0 \left(\frac{g\mu_b}{2}\right)^2 \dv{B}\left. \left[\frac{B(\sqrt{B^2+\alpha^2k^2_{F,+}}-\sqrt{B^2+\alpha^2k^2_{F,-}})}{2\pi\alpha^2}\right]\right|_{B->\mu^{-}} \\
+    &=\mu_0 \left(\frac{g\mu_b}{2}\right)^2 \left[\frac{\sqrt{B^2+k^2_{F;+}\alpha^2}-\sqrt{B^2+k^2_{F;-}\alpha^2}}{2\pi\alpha^2}  +\frac{B}{2\pi\alpha^2} \left( \frac{B- \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;+}}} -\frac{B+ \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;-}} } \right ) \right]_{B\rightarrow \mu^{-}}   \\
+    &= -\mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{m}{\pi}
+\end{align}
+where we used the derivatives 
+\begin{align}
+    \dv{k^2_{F;+}}{B} &= \frac{-2B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}} \quad 
+    &\dv{(\sqrt{B^2+\alpha^2k^2_{F;+}})}{B} &=  \frac{B- \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;+}}} \\
+    \dv{k^2_{F;-}}{B} &= \frac{2B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}} \quad
+    &\dv{(\sqrt{B^2+\alpha^2k^2_{F;-}})}{B} &=  \frac{B+ \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;-}} }
+\end{align}
+and the limits $k^2_{F;+}+k^2_{F;-} \rightarrow 4m(\mu+m\alpha^2$, $\sqrt{B^2+k^2_{F;-}\alpha^2} \rightarrow \mu+2m\alpha^2$, $\sqrt{B^2+k^2_{F;+}\alpha^2} \rightarrow \mu$ when $B\rightarrow \mu$ . Perfoming a similar analysis for the limit $B\rightarrow \mu^{+}$, laeds us to the fact that $M = \frac{1}{2\pi } \times\frac{B}{\alpha^2} (
+    -(\sqrt{B^2+\alpha^2k^2_{F;-}} -B ))$, which 
+means that the Pauli susceptibility is given by 
+\begin{equation}
+    \chi_P =\mu_0 \left(\frac{g\mu_b}{2}\right)^2\left[-\frac{\sqrt{B^2+\alpha^2k^2_{F;-}}-B}{2\pi\alpha^2} - \frac{B}{2\pi\alpha^2}\left\{ \frac{B+ \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;-}} } - 1  \right\}\right]. 
+\end{equation}
+Taking the limit $B\rightarrow\mu^{+}$ provides us with the result
+\begin{equation}
+    \chi_P =-\mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{m}{2\pi}\frac{B+2m\alpha^2}{B+m\alpha^2}=-\mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{m}{2\pi} \frac{\mu+2m\alpha^2}{\mu+m\alpha^2}.
+\end{equation}
+The discontinuity is then clearly given by 
+\begin{equation}
+    |\Delta \chi_p| = \mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{m\mu}{2\pi(\mu+m\alpha^2)}.
+\end{equation}
+From a physical point of view, the effect of the spin-orbit coupling is rotate the spins in the XY direction in accordance to its momentum. A strong spin orbit coupling parameter does not allow for finite momentum spins to be completely polarised along the external magnetic field, leading to reduction in the experctation value of the $S_{z}$ operator and hence a reduced discontinuity in the Pauli susceptibility. 
+% The Spin-Oribit coupling weakens the discontinuity in the magnetisation. Physically sense since the SOC rotates the spins according to the momentum. A stronger SOC would imply a stronger rotation away from the polarised version in positive and negative Z directions, leading to lower values for the expectation value of the $S_{z}$ operator, which is exactly what we see in the computation of the Pauli susceptibility. 
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Location of discontinuity}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% A discontinuity in Pauli Susceptibility arises due to the phase transition from a random orientation of spins to a spin polarized state. This basically happens when one of the higher energy level (in this case the +ve one) is not occupied. This happens when $\mu\leq min(E_{+})$.
+% So, the point of discontinuity is $\mu = min(E_{+})$.
+% Remember that $E+{+} = \frac{k^2}{2m}+\sqrt{B^2+\alpha^2k^2}\geq0$. In fact, $min(E_{+})$ happens when $k = 0$, which means that $\mu=B$ is the point of the discontinuity.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Some important derivatives}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \begin{equation}
+%     \dv{k^2_{F;+}}{B} = \frac{-2B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}
+% \end{equation}
+
+% \begin{equation}
+%     \dv{k^2_{F;-}}{B} = \frac{2B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}
+% \end{equation}
+
+% % \begin{equation}
+% %     \dv{(\sqrt{B^2+\alpha^2k^2_{F;+}})}{B} =  \frac{B- \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;+}}} 
+% % \end{equation}
+% \begin{equation}
+%     \dv{(\sqrt{B^2+\alpha^2k^2_{F;+}})}{B} =  \frac{B- \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;+}}} 
+% \end{equation}
+
+% \begin{equation}
+%     \dv{(\sqrt{B^2+\alpha^2k^2_{F;-}})}{B} =  \frac{B+ \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;-}} }
+% \end{equation}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Pauli Susceptibility}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{equation}
+%      \chi_P= \mu_0 \dv{M}{B}
+% \end{equation}
+% So, we now set $\mu_0 = 1$. Then, we get that 
+% \begin{equation}
+%     \chi_P=  \dv{M}{B}.
+% \end{equation}
+% We now try to compute the Jump in the Pauli susceptibility. To do this, we compute $\chi_P$ when $\Theta(-k^2_{F;+})\neq0$ and when $\Theta(-k^2_{F;+})=0$.
+% \newline
+% \newline
+% Now, consider the case when $\Theta(-k^2_{F;+})\neq0$.
+% Then,
+% \begin{equation}
+%     M =  \frac{B(\sqrt{B^2+k^2_{F;+}\alpha^2}-\sqrt{B^2+k^2_{F;-}\alpha^2} )}{2\pi\alpha^2}
+% \end{equation}
+% So, we get that 
+% \begin{equation}
+%     \chi_P = \frac{\sqrt{B^2+k^2_{F;+}\alpha^2}-\sqrt{B^2+k^2_{F;-}\alpha^2}}{2\pi\alpha^2}  +\frac{B}{2\pi\alpha^2} \left( \frac{B- \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;+}}} -\frac{B+ \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;-}} } \right )
+% \end{equation}
+% In the limit $B\rightarrow\mu$, we get that 
+% \begin{subequations}
+%     \begin{equation}
+%         k^2_{F;+}+k^2_{F;-} \rightarrow 4m(\mu+m\alpha^2
+%     \end{equation}
+%     \begin{equation}
+%         \sqrt{B^2+k^2_{F;-}\alpha^2} \rightarrow \mu+2m\alpha^2
+%     \end{equation}
+%     \begin{equation}
+%        \sqrt{B^2+k^2_{F;+}\alpha^2} \rightarrow \mu . 
+%     \end{equation}
+% \end{subequations}
+% For this part of the computation, we will use $\mu$ and $B$ interchangeably.
+% On taking the limit and simplifying, we get that 
+% \begin{equation}
+%     \chi_P = \frac{-m}{\pi}.
+% \end{equation}
+% We now repeat the same for the case when $\Theta(k_{F;+})=0$. Then, we find that 
+% \begin{equation}
+%     M = \frac{1}{2\pi } \times\frac{\gamma}{\alpha^2} (
+%     -(\sqrt{\gamma^2+\alpha^2k^2_{F;-}} - \gamma ))
+% \end{equation}
+% So, we get that
+% \begin{equation}
+%     \chi_P = -\frac{\sqrt{B^2+\alpha^2k^2_{F;-}}-B}{2\pi\alpha^2} - \frac{B}{2\pi\alpha^2}\left[ \frac{B+ \frac{\alpha^2 B}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{B^2}{m^2}}}}{\sqrt{B^2+\alpha^2k^2_{F;-}} } - 1  \right]. 
+% \end{equation}
+% On taking the limit $B\rightarrow\mu$ and Simplifying, we get that
+% \begin{equation}
+%     \chi_P =\frac{-m}{2\pi}\times \frac{B+2m\alpha^2}{B+m\alpha^2}=\frac{-m}{2\pi}\times \frac{\mu+2m\alpha^2}{\mu+m\alpha^2}.
+% \end{equation}
+% Hence, the Jump is given by the equation
+% \begin{equation}
+%     \frac{m\mu}{2\pi(\mu+m\alpha^2)}.
+% \end{equation}
+
+% Hence, the Pauli Susceptibility can be written as
+% \begin{equation}
+%     \chi_P = \dv{M}{B} \mu_0 = \frac{\mu_0}{L^2}\dv{\langle\va{\mu}_m \rangle }{B} = -\frac{\mu_0\pi g}{NL^2\alpha^2}\dv{B}\left[ (\lambda-\gamma)^2\log(1+ \frac{\alpha^2k^2_{F;+}}{(\lambda-\gamma)^2}) + (\lambda+\gamma)^2\log(1+ \frac{\alpha^2k^2_{F;-}}{(\lambda+\gamma)^2}) \right] 
+% \end{equation}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Numerics}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% For the numerics, we have fixed the values of the constants as
+% \begin{subequations}
+%     \begin{equation}
+%         \alpha =1,  
+%     \end{equation}
+%     \begin{equation}
+%         \mu =1,
+%     \end{equation}
+%     \begin{equation}
+%         m=1,
+%     \end{equation}
+%     \begin{equation}
+%         \mu_0=1.
+%     \end{equation}
+% \end{subequations}
+% For the above values, we have shown the variation of the magnetization and the Pauli susceptibility in Figure
+%  \ref{fig:perp_field_graphs}. We can see from figure \ref{fig:Magnetisation_perp_field} that the numerical and analytical results (refer eq. \ref{eq:perp_field_magnetization}) match. Figure \ref{fig:perp_field_magnetization+error} shows the relative error in the numerical and the analytical result. This clearly depicts that the numerics is indeed correct. 
+%  The Pauli susceptibility for the same is shown in Figure \ref{fig:Pauli_Susceptibility_perp_field}
+% \begin{figure}
+%     \centering
+%     \hfill
+%     \begin{subfigure}[b]{0.99\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Perpendicular magnetic field numerical vs analytical.jpg}
+%          \caption{Variation of magnetization in Z direction with magnetic field}
+%          \label{fig:Magnetisation_perp_field}
+%      \end{subfigure}
+%      \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Perpendicular magnetic field relative error.jpg}
+%          \caption{Error in the numerical and analytical plot for magnetization}
+%          \label{fig:perp_field_magnetization+error}
+%      \end{subfigure}
+%     \hfill
+%      \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Perpendicular magnetic field pauli susceptibility.jpg}
+%          \caption{Variation of Pauli Susceptibility with magnetic field}
+%          \label{fig:Pauli_Susceptibility_perp_field}
+%      \end{subfigure}
+%     \caption{Variation of magnetisation and Pauli susceptibility for the case when the magnetic field is perpendicular to the plane.}
+%     \label{fig:perp_field_graphs}
+% \end{figure}
+% \par
+% {\color{red}The Height of the discontinuity for the scenario when $\alpha =0$ is indeed a constant over $\mu$ and takes the value $0.159155$ (assuming all other parameters are same as above). Notice that this is consistent with the analytical equation.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Negative chemical potential ($\mu<0$)}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we deal with the case when the chemical potential is negative ($\mu<0$). However, before we are able to proceed forward, we must note that unlike in the previous cases, the phase transition is governed by the lower energy $E_{-}$ band, with the $E_{+}$ band playing no role. The above necessitates obtaining the points of extrema, 
+\begin{align}
+    \pdv{E_{-}(k)}{k} &= 0 \\
+    \pdv{k} \left[ \frac{\hbar^2k^2}{2m} -\sqrt{\gamma^2 +\alpha^2\hbar^2k^2}  \right] &= 0 \\
+    \frac{\hbar^2 k}{m} + \frac{\hbar^2]alpha^2k}{(\gamma^2+\alpha^2k^2\hbar^2)^{3/2}} &= 0 \\
+    \Rightarrow \quad k=0 \quad \text{or} &\quad \frac{1}{m} + \frac{\alpha^2}{(\gamma^2+\hbar^2\alpha^2k^2)^{3/2}} = 0 \\
+    \Rightarrow \quad p = 0 \quad \text{or} \quad p = \pm \sqrt{ \frac{m^2\alpha^4-\gamma^2}{\alpha^2} }
+\end{align}
+For simplicity we define the momentum $p_{min} = \sqrt{ \frac{m^2\alpha^4-B^2}{\alpha^2} }$. It is easy to check that 
+\begin{align}
+    E_{-}(0) = -B \quad\text{and} \quad 
+    &E_{-}(\pm p_{min}) = -\left(\frac{m^2\alpha^4-B^2}{2m\alpha^2} \right).
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Case 1: $-\frac{m\alpha^2}{2}<\mu<0$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now consider the case when $\frac{m\alpha^2}{2}<\mu<0$. In this case, it is easy to notice that $E_{-}(0) = 0$ and $E_{-}(\pm p_{min})= -\frac{m\alpha^2}{2}$ for $\gamma = 0$ (i.e.\ $B=0$). Then, clearly, $E_{-}(\pm p_{min})<\mu<E_{-}(0)$. So the phase transition happens when $E_{-}(0;\gamma)=\mu$, i.e. $\gamma = -\mu$. 
+\newline
+\newline
+We now compute the Magnetisation for the cases when $\gamma<-\mu$ and $\gamma > -\mu$. For the case when $\gamma<-\mu$, we notice that 
+\begin{align}
+    M &= \left(\frac{g\mu_b}{2}\right)\frac{1}{4\pi^2} \int d^2 k\frac{k^2\alpha^2-(\lambda+\gamma)^2}{k^2\alpha^2+(\lambda+\gamma)^2} \\
+    &=\left(\frac{g\mu_b}{2}\right) \frac{1}{2\pi} \int^{k_{F;-}}_{k_{F;+}} k dk\frac{k^2\alpha^2-(\lambda+\gamma)^2}{k^2\alpha^2+(\lambda+\gamma)^2} \\
+    &= -\left(\frac{g\mu_b}{2}\right)\frac{1}{2\pi}\frac{\gamma}{\alpha^2} \left[\sqrt{\gamma^2+\alpha^2k^2}\right]^{k_{F;-}}_{k_{F;+}} \\
+    &=\left(\frac{g\mu_b}{2}\right) \frac{1}{2\pi}\frac{\gamma}{\alpha^2} \left[\sqrt{\gamma^2+\alpha^2k_{F;+}^2}-\sqrt{\gamma^2+\alpha^2k_{F;-}^2} \right],
+\end{align}
+while for the case when $\gamma >-\mu $, the Magnetisation is the same as calculated before, 
+\begin{align}
+    M = -\left(\frac{g\mu_b}{2}\right)\frac{1}{2\pi} \frac{\gamma}{\alpha^2} \left[\sqrt{\alpha^2k_{F;-}^2+\gamma^2}-\gamma\right].
+\end{align}
+The Pauli susceptibility for the case $\gamma<-\mu$ is them given by 
+\begin{align}
+    \chi_{p} &= \mu_0\left(\frac{g\mu_b}{2}\right)^2\left[\frac{\sqrt{\gamma^2+\alpha^2k^2_{F;+}\alpha^2}-\sqrt{\gamma^2+\alpha^2k^2_{F;-}\alpha^2}}{2\pi \alpha^2} \right. \\
+    &\left.-\frac{\gamma^2}{2\pi \alpha^2} \left\{ \frac{1-\frac{\alpha^2}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{\gamma^2}{m^2}}}}{\sqrt{\gamma^2+\alpha^2 k^2_{F;+}}}+\frac{\left(1+\frac{\alpha^2}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{\gamma^2}{m^2}}}\right)}{\sqrt{\gamma^2+\alpha^2 k^2_{F;-}}}  \right\} \right]
+\end{align}
+Now, we notice the fact that 
+\begin{align}
+    k^2_{F;-} &\rightarrow 4m(\mu+m\alpha^2) \\
+    k^2_{F;+} &\rightarrow 0 \\
+    \sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{\gamma^2}{m^2}} &\rightarrow \abs{\left(\frac{\mu}{m}+\alpha^2\right)} =\left(\frac{\mu}{m}+\alpha^2\right) \\
+    \sqrt{\alpha^2k^2_{F;-}+\gamma^2} &\rightarrow \abs{\mu+2m\alpha^2} = \mu+2m\alpha^2 \\
+    \sqrt{\alpha^2k^2_{F;+}+\gamma^2} &\rightarrow \abs{\mu} = -\mu
+\end{align}
+and hence we can get that 
+\begin{align}
+    \lim_{\gamma\rightarrow-\mu}\chi_p &= \mu_0\left(\frac{g\mu_b}{2}\right)^2 \left[\frac{-\mu -\mu-2m\alpha^2}{2\pi\alpha^2} + \frac{\mu^2}{2\pi\alpha^2 }\left\{ \frac{1- \frac{\alpha^2}{\frac{\mu}{m}+\alpha^2}}{-\mu} - \frac{1+ \frac{\alpha^2}{\frac{\mu}{m}+\alpha^2}}{\mu+2m\alpha^2}   \right\} \right] \\ 
+    &= \mu_0\left(\frac{g\mu_b}{2}\right)^2 \left[\frac{-\mu -\mu-2m\alpha^2}{2\pi\alpha^2} -\frac{\mu^2}{2\pi\alpha^2} \frac{2}{\mu +m\alpha^2}\right] \\
+    &= -\mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{2\mu^2+2\mu m\alpha^2 +m^2\alpha^4}{\pi \alpha^2 (m\alpha^2+\mu)}
+\end{align}
+However, for $\gamma>-\mu$, we have previously shown that 
+\begin{align}
+    \chi_{p} = -\mu_0\frac{\sqrt{\gamma^2+\alpha^2k^2_{F;-}}-\gamma}{2\pi\alpha^2} - \frac{\mu_0\gamma}{2\pi\alpha^2}\left[ \frac{\gamma+ \frac{\alpha^2 \gamma}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{\gamma^2}{m^2}}}}{\sqrt{\gamma^2+\alpha^2k^2_{F;-}} } - 1  \right]
+\end{align}
+and hence at the phase transition we have 
+\begin{align}
+    \lim_{\gamma\rightarrow -\mu}\chi_{p} = - \mu_0\left(\frac{g\mu_b}{2}\right)^2 \frac{(\mu+m\alpha^2)+\mu}{2\pi \alpha^2} +\left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0\mu}{2\pi\alpha^2} \left[ \frac{-\mu -\frac{\mu\alpha^2}{\mu/m+\alpha^2}}{\mu+2m\alpha^2}  - 1\right]
+\end{align}
+where we have used the fact that when $\gamma\rightarrow -\mu$,
+\begin{align}
+    k^2_{F;-} &\rightarrow 4m(\mu+m\alpha^2) \\
+    \sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{\gamma^2}{m^2}} &\rightarrow \left(\frac{\mu}{m}+\alpha^2\right)\\
+    \sqrt{\alpha^2k^2_{F;-}+\gamma^2} &\rightarrow \abs{\mu+2m\alpha^2}
+\end{align}
+Then, the Pauli susceptibility simplifies to 
+\begin{align}
+     \lim_{\gamma\rightarrow -\mu}\chi_{p} &= -\mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{\mu+m\alpha^2}{\pi\alpha^2}  + \left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0\mu}{2\pi\alpha^2} \left[\frac{-\mu}{\mu+m\alpha^2} -1 \right] \\
+     &= -\mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{\mu+m\alpha^2}{\pi\alpha^2}  -\left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0\mu}{2\pi\alpha^2} \frac{2\mu+m\alpha^2}{\mu+m\alpha^2}
+\end{align}
+This means that the discontinuity is given by 
+\begin{align}
+    \Delta \chi_{p} &= -\left(\frac{g\mu_b}{2}\right)^2\mu_0\frac{\mu+m\alpha^2}{\pi\alpha^2}  -\left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0\mu}{2\pi\alpha^2} \frac{2\mu+m\alpha^2}{\mu+m\alpha^2} + \mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{2\mu^2+2\mu m\alpha^2 +m^2\alpha^4}{\pi \alpha^2 (m\alpha^2+\mu)} \\
+    &= -\left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0m}{2\pi \left(1+\frac{m\alpha^2}{\mu}\right)}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Case 2: $-m\alpha^2<\mu<-\frac{m\alpha^2}{2}$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In this case, we have to be careful as there is now a competition between the $p=0$ and $p=p_{min}$ states in terms of which one is lower. Now notice that we are below the conduction band at $B=0$ (since the lowest value of the conduction band at $B=0$ is $E_{-}=-\frac{m\alpha^2}{2}$). So, we now expect to see 2 phase transitions. However, it is necessary to know which one occurs first while which one occurs second. To be able to find that, we need to know what one is the actually the global minimum. Now, notice that   
+\begin{align}
+    (m\alpha^2-\gamma^2) >0 \\
+    m^2\alpha^4+\gamma^2-2m\alpha^2\gamma > 0 \\
+    \gamma < \frac{m^2\alpha^4+\gamma^4}{2m\alpha^2} \\
+    -\gamma> -\frac{m^2\alpha^4+\gamma^4}{2m\alpha^2} \\
+    E_{-}(0) > E_{-}(\pm p_{min})
+\end{align}
+We claim that the condition $\gamma<m\alpha^2$ coincides with the condition that $-m\alpha^2<\mu<-\frac{m\alpha^2}{2}$. FOr now, let us assume that this is indeed the case, and look at the Phase transitions. Once we have the exact locations of the phase transitions, we can recheck if the above condition holds true. 
+\newline
+Also, note that the above is only true till $p_{min}$ is well defined which is $\gamma < m\alpha^2$. So, we can now note that the first phase transition happens when 
+\begin{align}
+    E_{-}(p_{min}) = \mu \\
+    \gamma=\sqrt{-2m\alpha^2\left( \mu +\frac{m\alpha^2}{2}\right)}
+\end{align}
+while the second transition happens when
+\begin{align}
+    \gamma = -\mu.
+\end{align}
+However, when we still need to check the limits on $\gamma$. TO do so, note that 
+\begin{align}
+    -m\alpha^2<\mu<-\frac{m\alpha^2}{2} \\
+    -m\alpha^2/2<\mu+m\alpha^2/2<0 \\
+    -2m\alpha^2 (\mu+m\alpha^2/2) <m^2\alpha^4 \\
+    0<\gamma^2 < m^2\alpha^4 \\
+    \gamma< m\alpha^2
+\end{align}
+for the first phase transition, while for the second, it is clealry evident that 
+\begin{align}
+    m\alpha^2/2<\gamma <m\alpha^2.
+\end{align}
+Hence, from the above two conditions, we can clearly see that our assumption that $E_{-}(\pm p_{min})$ is lower in energy than $E_{0}$ for the values of $\mu$ that we have chosen. 
+\newline 
+\newline 
+\par
+All that remains is to be able to find the discontinuity in the Pauli susceptibility for the two transitions. Let's look at the {\bf first transition} first. From the previous calculation, we know that 
+\begin{align}
+    \chi_{p} = \mu_0\frac{\sqrt{\gamma^2+\alpha^2k^2_{F;+}\alpha^2}-\sqrt{\gamma^2+\alpha^2k^2_{F;-}\alpha^2}}{2\pi \alpha^2} -\frac{\mu_0\gamma^2}{2\pi \alpha^2} \left[ \frac{1-\frac{\alpha^2}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{\gamma^2}{m^2}}}}{\sqrt{\gamma^2+\alpha^2 k^2_{F;+}}}-\frac{\left(1+\frac{\alpha^2}{\sqrt{\alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{\gamma^2}{m^2}}}\right)}{\sqrt{\gamma^2+\alpha^2 k^2_{F;-}}}  \right]
+\end{align}
+For the case that $\gamma \rightarrow \sqrt{-2m\alpha^2\left( \mu +\frac{m\alpha^2}{2}\right)}$, we get that 
+\begin{align}
+    \alpha^2\left(\frac{2\mu}{m}+\alpha^2\right)+\frac{\gamma^2}{m^2}= 0
+\end{align}
+and hence we have a Singularity in the Pauli susceptibility for the first phase transition. 
+\newline
+\newline
+The second transition is similar to the one seen in Case 1 and hence the result from there still holds true, i.e.
+\begin{align}
+    \Delta \chi_{p} &= \left(\frac{g\mu_b}{2}\right)^2\left[-\mu_0\frac{\mu+m\alpha^2}{\pi\alpha^2}  -\mu_0\frac{\mu}{2\pi\alpha^2} \frac{2\mu+m\alpha^2}{\mu+m\alpha^2} +\mu_0 \frac{2\mu^2+2\mu m\alpha^2 +m^2\alpha^4}{\pi \alpha^2 (m\alpha^2+\mu)}\right] \\
+    &= -\left(\frac{g\mu_b}{2}\right)^2\frac{m\mu_0}{2\pi \left(1+\frac{m\alpha^2}{\mu}\right)}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Case 3: $\mu<-m\alpha^2$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For this case we just have one minima which is at $p=0$. Hence, the phase transition happens when $\gamma = -\mu$ and the band looks almost parabolic. So, the Pauli susceptibility is now given by setting $k_{F;+}=0$. Then, since we have no elctrons in the gap, and hence no magnetisation, we get that the jump in the Pauli susceptibility is given by  
+\begin{align}
+    \Delta \chi_{p}&= \mu_0\left(\frac{g\mu_b}{2}\right)^2\frac{\mu +\mu  \left(-\left(\frac{-2 \mu -\frac{2 \alpha ^2 \mu }{\sqrt{\frac{\left(\mu +\alpha ^2 m\right)^2}{m^2}}}}{2 \sqrt{\mu ^2+2 m^2 \left(\alpha ^4+\alpha ^2 \sqrt{\frac{\left(\mu +\alpha ^2 m\right)^2}{m^2}}\right)+2 \alpha ^2 \mu  m}}-1\right)\right)+\sqrt{\mu ^2+2 m^2 \left(\alpha ^4+\alpha ^2 \sqrt{\frac{\left(\mu +\alpha ^2 m\right)^2}{m^2}}\right)+2 \alpha ^2 \mu  m}}{2 \pi  \alpha ^2} \\
+    &= \left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0m}{2\pi\left(1+\frac{m\alpha^2}{\mu}\right)}
+\end{align}
+The above analysis provides us with the necessary phase diagram as well as the appropriate relationship between the discontinuity in the Pauli Susceptibility at the phase transition and the SOC. This combined with the location of the discontinuity can also be used to extract Rashba SOC energy $m\alpha^2$, since the transition gives us the chemical potential $\mu$, making this a non-invasive technique to extract the SOC energy and parameter ($\alpha$). The complete phase diagram along with the variation of the Pauli susceptibility with respect to magnetic field is shown in figure \ref{fig:}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{In plane magnetic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Hamiltonain: Eigenvalues and vectors}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we analyze the case when the magnetic field lies in plane, specifically, when the magnetic field is along the negative X axis ($\va{B} = B\va{x}$). The Hamiltonian for this is 
+\begin{align}
+    H = \frac{p^2}{2m} -\mu + \alpha (p_x \sigma_y - p_y \sigma_x) + \mu_b g B\sigma_x. 
+\end{align}
+To get the eigenvalue and eigenvectors, as before, and take the ansatz $\Psi(\va{x}) = e^{i\va{k}\cdot\va{x}}\phi$, to give us the eigenvalue equation 
+\begin{equation}
+    \left[\frac{k^2}{2m}-\mu +\alpha(k_x\sigma_y -k_y\sigma_x) + \frac{\mu_b B g}{2}\sigma_x\right]\phi = E\phi.
+\end{equation}
+Defining, the eigenvectors of $\alpha(k_x\sigma_y -k_y\sigma_x) + \mu_b B g\sigma_x$ as $\phi_+$,$\phi_{-}$ and eigenvalues as $\lambda_{\pm}$, the eigenvalue equation is
+\begin{equation}
+    \left|\begin{matrix}
+        -\lambda && -\alpha(k_y+ik_x)+\frac{\mu_b B g}{2} \\  
+        -\alpha(k_y-ik_x)+\frac{\mu_b B g}{2} && -\lambda 
+    \end{matrix}\right|= 0
+\end{equation}
+which gives us that the eigenvalues are
+\begin{equation}
+    \lambda_{\pm} = \pm\sqrt{\alpha^2k^2_x+(\alpha k_y -E_z)^2} \quad \text{where} \quad E_z = \frac{g\mu_b B}{2}.
+\end{equation}
+The expression can be simplified to $\lambda_{\pm} = \pm \alpha |\va{k}'|$, under the coordinate shift ${k'}_x = k_x$ and ${k'}_y = k_y - \gamma/\alpha$. The energy is then simply
+\begin{align}
+    E = \frac{k^2}{2m} - \mu \pm \alpha|\va{k}'| = \frac{1}{2m}\left[ {k'}^2_x +\left({k'}_y+\frac{\gamma}{\alpha}\right)^2 \right] - \mu \pm \alpha|\va{k}'|,
+\end{align}
+where the eigenvectors are 
+\begin{align}
+    \phi_{\pm} = \frac{1}{N_{\pm}} \begin{bmatrix}
+        -({k'}_y+i{k'}_x) \\ 
+        \pm |\va{k}'|
+    \end{bmatrix} 
+    \quad \text{with the normalisation}\quad N_{\pm} = \sqrt{2}k'.
+\end{align} 
+The Spin expectation value can be computed easily as 
+\begin{align}
+    &\bra{\phi_{+}} \sigma_x\ket{\phi_{+}} = -\frac{k'_y}{k'} &         &\bra{\phi_{-}} \sigma_x\ket{\phi_{-}} = \frac{k'_y}{k'} \\
+    &\bra{\phi_{+}} \sigma_y\ket{\phi_{+}} = \frac{k'_x}{k'}  &         &\bra{\phi_{-}} \sigma_y\ket{\phi_{-}} = -\frac{k'_x}{k'}.
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Phase diagram}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/NV_center_novel_probe/Semiconductor_plus_rashba/In plane field/in_plane_figure_v2_trial_2.jpg}
+    \caption{(a) Variation of the magnetisation as a function of external magnetic field. (b) Shows the location of the phase transition in the 2D semiconductor with in plane magnetic field field (c) Schematic of the phase diagram for the 2D semiconductor with in plane magnetic field. }
+    \label{fig:semconductor_with_rashba_in_plane_plots}
+\end{figure}
+
+We are interested in the phase diagram of this 2D semiconducting system. We try to understand the same in terms of the parabolic bands created before turning on the Spin orbit coupling term. In the absence of SOC, a phase transition is induced when one of the parabolic bands crosses the chemical potential — a condition that remains unchanged even after turning on the SOC. 
+To understand this a little bit more, we consider the slice $k_X = 0$ and look at the energy eigenvalues
+\begin{align}
+    E_{\pm}(k_x = 0,k_y) = \frac{k^2_y}{2m} -\mu \pm \alpha \abs{k_y-\frac{E_z}{\alpha}}
+\end{align}
+which can be broken into the two parabolas $E'_{\pm} = \frac{k^2_y}{2m} -\mu \pm \alpha \left(k_y-\frac{E_z}{\alpha}\right)$. The phase transition occurs when $E'_{-}$ crosses the chemical potential i.e.\ $E'_{-}(0,m\alpha) = 0$ implying that   
+\begin{align}
+    E_{z;c} &= \mu + \frac{m\alpha^2}{2}. 
+\end{align}
+We denote the associated magnetic field by $B_c$.
+The exact nature of the phase transition is determined by the second derivative of the corresponding energy band. Hence, the first task is to find the energy band that contains the energy $E'_{-}(0,m\alpha)$. 
+A comparison of the energy $E'_{-}(0,m\alpha)$ with the minimum of the energy band $E_{+}$ shows that only for the regime $\mu\geq \frac{m\alpha^2}{2}$, $(0,m\alpha)$ is in the $E_{+}$ band. For the regime $0\leq\mu\leq \frac{m\alpha^2}{2}$, $\min(E_{+}) = \frac{B^2_c}{2m\alpha^2}-\mu = \frac{1}{2m\alpha^2} \left[\mu-\frac{m\alpha^2} {2}\right]^2 >0=E'_{-}(0,m\alpha)$, as seen from the equation \ref{eq:minimum_of_E_+_in_plane_case}. The above implies that the point $(0,m\alpha)\in E_{-} $ for the regime $0\leq\mu\leq \frac{m\alpha^2}{2}$. This change leads to a large difference in the way the phase transition reflects in the Pauli susceptibility. For the case $\mu\geq \frac{m\alpha^2}{2}$, $(0,m\alpha)$ is the global minimum and hence the Pauli susceptibility contains a discontinuity at the phase transition, while for $0\leq \mu \leq \frac{m\alpha^2}{2}$, $(0,m\alpha)$ is a saddle point and hence we the phase transition is reflected as a Van Hove singularity in the Pauli susceptibility. \\
+\par
+In the above, we have discussed the case for a positive chemical potential. However, $\mu$ can also be less than $0$. We now treat this particular case. Notice that for $\mu\leq 0$ and $B=0$, the chemical potential will never intersect the $E_{+}$ band, since $E_{+}|_{B=0} = 0$, while $\mu<0$. The phase transition is thus induced by the $E_{-}$ band. Before proceeding to do more calculations, we first need to be sure of the band bottom at $B=0$, so that we know when we are inside and outside the band in the absence of external magnetic fields. As done in appendix \ref{app:extrema_in_plane_negative_mu}, the extrema points for $E_{-}$ are given by 
+\begin{align}
+    \pdv{E_{-}}{k_x} &= k_x \left(\frac{1}{m}-\frac{\alpha ^2}{\sqrt{(E_z-\alpha  k_y)^2+\alpha ^2 k_x^2}}\right) =0 \:\: \text{ and } \:\:
+    \pdv{E_{-}}{k_y} =\frac{\alpha  (E_z-\alpha  k_y)}{\sqrt{(E_z-\alpha  k_y)^2+\alpha ^2 k_x^2}}+\frac{k_y}{m} =0 
+\end{align}
+The first condition implies that $k_x = 0$ or $\sqrt{(E_z-\alpha k_y)^2+\alpha^2k^2_x} =0 $. However, using the latter condition along with $\pdv{E_{-}}{k_y}=0 $ implies that $B=0$, which is not necessarily true, since we are trying to find the extremum points regardless of the external magnetic field. So, the only physical condition is $k_{x}=0$, which results in $k_{y} = \pm m\alpha^2$. The value of the energy $E_{-}$ for $B=0$ can be computed to be 
+\begin{align}
+    E_{-}|_{B=0,k_x=0,k_y = m\alpha^2}&= E_{-}|_{B=0,k_x=0,k_y = -m\alpha^2}  = -\mu-\frac{m\alpha^2}{\mu} \\
+    E_{-}|_{B=0,k_x=0,k_y = B/\alpha} &= 0.
+\end{align}
+When $E_{-}|_{B=0,k_x=0,k_y = m\alpha^2}<0$, i.e.\ $-\frac{m\alpha^2}{2}\leq\mu\leq 0$, the chemical potential lies in the band, while for $-\mu\leq\frac{m\alpha^2}{2}$ (i.e.\ $E_{-}|_{B=0,k_x=0,k_y = m\alpha^2}>0$) the chemical potential is not in the lower band. A consequence of this difference is that the phase transition in the latter case is due to the band entering (at $(0,-m\alpha)$) as compared to the former, where it occurs because the band leaves the chemical potential. \\
+The phase transitions occurs at $E_{-}(0,m\alpha) = 0$ for the former, as compared to $E_{-}(0,-m\alpha) = 0$ for the latter. For the first case, the critical magnetic field is simply $E_{z;c} = \frac{m\alpha^2}{2} + \mu = \abs{\mu + \frac{m\alpha^2}{2}}  $, while for the latter it is $B_{c} = -\mu - \frac{m\alpha^2}{2} = \abs{\mu+\frac{m\alpha^2}{2}} $. A complete derivation of the same is given in appendix \ref{app:extrema_in_plane_positive_mu}.
+So, in total the critical magnetic field for the phase transition is given by the equation 
+\begin{align}
+    E_{z;c} = \abs{\mu + \frac{m\alpha^2}{2}}.
+\end{align}
+To uncover the nature of phase transitions in the two regimes, we perform a similar analysis as done for the positive $\mu$ case. For the former scenario $-\frac{m\alpha^2}{2}\leq\mu$, the determinant of the Hessian is still given by 
+\begin{align}
+    \det{H[E_{-}]} &=  \frac{1-\frac{2 \alpha ^2 m}{\sqrt{\left(m \alpha ^2 -2 \mu \right)^2}}}{m^2} < 0 
+\end{align}
+and so the phase transition reflects as a Van Hove singularity in the Pauli susceptibility. Similarly, for $\mu< -\frac{m\alpha^2}{2}$, a similar analysis depicts that $(0,-m\alpha)$ is a point of global minima, and therefore the phase transition is reflected as a discontinuity. Explicit calculation of the same is shown in appendix \ref{app:nature_of_phase_ transition_in_plane_semiconductor}. Figure \ref{fig:semconductor_with_rashba_in_plane_plots} summarizes the discussion in this section. 
+\\
+\par 
+From a physical standpoint one may question the validity of the case $\mu<-\frac{m\alpha^2}{2}$, since in our model if would seem as there are no electrons in system. That is not the case, since we just model the conduction band and not the valence band of the system. The scenario when $\mu<-\frac{m\alpha^2}{2}$, physically corresponds to the case when the chemical potential lies in the band gap. This is what makes it important for us to address this scenario, keeping in mind that the above is the normal scenario for a lot of semi-conductors ( without doping/ gating).  
+
+% \begin{figure}[t]
+%     \centering
+%     \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{minima_for_m_alpha_greater_than_B.png}
+%          \caption{}
+%          \label{fig:minima_for_m_alpha_greater_than_B_part_3}
+%      \end{subfigure}
+%      \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{minima_for_m_alpha_less_than_B.png}
+%          \caption{}
+%          \label{fig:minima_for_m_alpha_less_than_B_part_3}
+%      \end{subfigure}
+%     \caption{Variation of $E_{+}$(red) and $E_{-}$(black) vs $k_y$ for $k_x=0$.}
+%     \label{fig:minima_graphs_part_3}
+% \end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Evaluating the Discontinuity}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To completely understand the phase diagram, it is also important to completely characterize the discontinuity. The only thing left about the discontinuity that we do not know is the height of the jump, which will be evaluated in this section. For simplicity, we first consider the case $\mu\geq\frac{m\alpha^2}{2}$. We deal with the case $\mu\leq -\frac{m\alpha^2}{2}$ later. \\
+However, before we start, it is important to realize what needs to be computed. For that we remember that the magnetization has the form 
+\begin{align}
+    M(B) = M_{-}(B) + \Theta(-(B-B_c)) M_{+}(B), 
+\end{align}
+where $\Theta(x)$ is the Heaviside step function. The discontinuity in the Pauli susceptibility $\chi_p = \dv{M}{B}$, can be simply evaluated as 
+\begin{align}
+    \Delta \chi_p = \mu_0\abs{M_{2}(B_c) + \left.\dv{M_2}{B}\right|_{B=B_c} }, \text{ along with the fact that } M_2(B_c) = 0.  
+\end{align}
+where $M_2(B_c)=0$ based on the physical intuition that the band corresponding to $M_2$ no longer contributes to the magnetisation at the phase boundary (since no electrons occupy the band). Hence, all that we need to find is the Pauli susceptibility near the phase boundary.
+%%%%%%%%
+%%%%%%%%
+% \begin{figure}[t]
+%     \centering
+%     \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+% \textbf{}         \includegraphics[width=\textwidth]{Location of discontinuity plot.jpg}
+%          \label{fig:location_of_discontinuity}
+%      \end{subfigure}
+%      \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Discontinuity_height_for_no_SOC.jpg}
+%          \label{fig:location_of_discontinuity}
+%      \end{subfigure}
+%     \caption{(a)Variation of the location of the discontinuity (in magnetic field $B$) as a function of chemical potential $\mu$. The values for $\alpha=1$ and $m=1$ which gives $\alpha^2 m/2=1/2$. (b) The variation of height for discontinuity when no spin orbit coupling exists (i.e\ $\alpha=0$).}
+%     \label{fig:no_name}
+% \end{figure}
+%%%%%%%%
+%%%%%%%%
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.45\textwidth]{Location of discontinuity plot.jpg}
+%     \caption{Variation of the location of the discontinuity (in magnetic field $B$) as a function of chemical potential $\mu$. The values for $\alpha=1$ and $m=1$ which gives $\alpha^2 m/2=1/2$.}
+%     \label{fig:location_of_discontinuity}
+% \end{figure}
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.45\textwidth]{Discontinuity_height_for_no_SOC.jpg}
+%     \caption{The variation of height for discontinuity when no spin orbit coupling exists (i.e\ $\alpha=0$).}
+%     \label{fig:location_of_discontinuity}
+% \end{figure}
+%%%%%%%%
+%%%%%%%%
+% \begin{figure}[t]
+%     \centering
+%     \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Part_2_Discontinuity_height_num_vs_ana_comp_plot.jpg}
+%          \label{fig:Part_2_height_of_discontinuity_num_vs_ana}
+%      \end{subfigure}
+%      \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Part_2_Discontinuity_height_rel_error_plot.jpg}
+%          \label{fig:Part_2_height_of_discontinuity_rel_error}
+%      \end{subfigure}
+%     \caption{(a)Comparison of the numerical and analytical values for the height of the discontinuity for the perpendicular B field case. (b) Computation of the relative error for the same.}
+%     \label{fig:Part_2_height_of_discontinuity}
+% \end{figure}
+%%%%%%%%
+%%%%%%%%
+% \begin{figure}
+%     \centering
+%     \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Part_3_Discontinuity_height_num_vs_ana_comp_plot.jpg}
+%          \caption{}
+%          \label{fig:Part_3_height_of_discontinuity_num_vs_ana}
+%      \end{subfigure}
+%      \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Part_3_Discontinuity_height_rel_error_plot.jpg}
+%          \caption{}
+%          \label{fig:Part_3_height_of_discontinuity_rel_error}
+%      \end{subfigure}
+     
+%      \hfill
+%     \begin{subfigure}[b]{0.95\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Discontinuity_height_num_vs_ana_comp_plot.jpg}
+%          \caption{}
+%          \label{fig:Discontinuity_height_num_vs_ana_comp_plot}
+%      \end{subfigure}
+%     \caption{(a)Comparison of the numerical and analytical values for the height of the discontinuity for the parallel field case. (b) Computation of the relative error for the same. (c) is a comparison between the behaviour of the height of the discontinuity between the parallel and perpendicular cases.}
+%     \label{fig:Part_3_height_of_discontinuity}
+% \end{figure}
+% %%%%%%%%
+% %%%%%%%%
+% \begin{figure}
+%     \centering
+%     \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Parallel magnetic field_pauli susceptibility_mu_1_m_1_alpha_2.jpg}
+%          \caption{}
+%          \label{fig:Parallel magnetic field_pauli susceptibility_mu_1_m_1_alpha_2}
+%      \end{subfigure}
+%      \hfill
+%     \begin{subfigure}[b]{0.49\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Parallel magnetic field_pauli susceptibility_mu_1_m_1_alpha_2_reduced_scale.jpg}
+%          \caption{}
+%          \label{fig:Parallel magnetic field_pauli susceptibility_mu_1_m_1_alpha_2_reduced_scale}
+%      \end{subfigure}
+%      \hfill
+%     \begin{subfigure}[b]{0.9\textwidth}
+%          \centering
+%          \includegraphics[width=\textwidth]{Variation of chi_p for various mu.jpg}
+%          \caption{}
+%          \label{fig:parallel_field_chi_P_vs_B_for_various_mu}
+%      \end{subfigure}
+%     \caption{Variation for Pauli susceptibility for the case when $\mu\leq\frac{m\alpha^2}{2}$. The value taken are $\alpha=2$,$m=1$ and $\mu=1$ (except in figure (c)).}
+%     \label{fig:singularity_in_paralle_B_field}
+% \end{figure}
+%%%%%%%%
+%%%%%%%%
+Since we are interested in the Pauli susceptibility at the transition magnetic field, we can do a perturbative analysis near the phase boundary by imposing the following conditions on $B$: 1) $\mu-B+\frac{m\alpha^2}{2}>0$, but {\color{red} 2)$\mu-B+\frac{m\alpha^2}{2}\ll \alpha^2m$ (not sure of this condition)}. Under the above conditions, we approximate $E_{+}$ as a harmonic potential around $(k_x,k_y)=(0,m\alpha)$ as 
+\begin{equation}
+    E_{+} = B-\frac{m\alpha^2}{2} + \frac{(\Delta k_x)^2}{2m^*} + \frac{(\Delta k_y)^2}{2m} - \mu,
+\end{equation}
+where the renormalised mass $m^*$ is defined as  
+\begin{equation}
+    \frac{1}{m^*}  = \frac{1}{m}+ \frac{\alpha^2}{B-\alpha^2m}
+\end{equation}
+ and $\Delta k_x = k_x $, $\Delta k_y = k_y -m\alpha $. Defining $m^*(\Delta k''_x)^2 = m(\Delta k_x)^2$ and $\Delta k''_y)=\Delta k_y$, the energy can be rewritten in terms of the bare electron mass $m$ as, 
+ \begin{equation}
+     E_{+} = B-\frac{m\alpha^2}{2} + \frac{(\Delta k''_x)^2}{2m} + \frac{(\Delta k''_y)^2}{2m} - \mu.
+ \end{equation}
+ The Fermi surface is the circle in 2D $\Delta k''$-space with radius 
+ \begin{equation}
+     R = \sqrt{2m\left(\mu+\frac{\alpha^2m}{2}-E_z\right)}.
+ \end{equation}
+ The magnetisation ($M_x$) is simply computed by 
+ \begin{align}
+     M_{+,x} &= \left(\frac{g\mu_b}{2}\right)\frac{1}{4\pi^2}\int d(k_x) d(k_y) \bra{\phi_+}\sigma_x \ket{\phi_+} = \frac{1}{4\pi^2}\int d(k_x) d(k_y) \left(-\frac{k'_y}{k'}\right) \\
+     &=-\left(\frac{g\mu_b}{2}\right)\frac{1}{4\pi^2}\int d(k_x) d(k_y) \frac{ k_y-E_z/\alpha  }{\sqrt{(k_y-E_z/\alpha)^2+k^2_x}} \\
+     &=-\left(\frac{g\mu_b}{2}\right)\frac{1}{4\pi^2}\int d(\Delta k_x) d(\Delta k_y) \frac{ \Delta k_y+m\alpha-E_z/\alpha  }{\sqrt{(\Delta k_y+m\alpha -E_z/\alpha)^2+\Delta k^2_x}}
+ \end{align}
+So, we just need to evaluate the integral,
+ \begin{equation}
+     I= \frac{-1}{4\pi^2}\int d(\Delta k_x)d(\Delta k_y) \frac{\Delta k_y - (E_z/\alpha -\alpha m)}{\sqrt{(\Delta k_y - (E_z/\alpha -\alpha m))^2+(\Delta k_x)^2}}.  
+ \end{equation}
+Rewriting the integral in the $\Delta k''_x$-$\Delta k''_y$ space, gives us
+ \begin{equation}
+     I =  \frac{-1}{4\pi^2}\int  \sqrt{\frac{m^*}{m}}\frac{ d(\Delta k''_x)d(\Delta k''_y)(\Delta k''_y - (E_z/\alpha -\alpha m))}{\sqrt{(\Delta k''_y - (E_z/\alpha -\alpha m))^2+(m^*/m)(\Delta k''_x)^2}}. 
+ \end{equation}
+We are interested in the first order dependence of $I$ with $B$ as $B^-\rightarrow \mu +\frac{m\alpha^2}{2}$. Taking this limit implies that we can choose $R \approx \sqrt{2m \delta}$ where $\delta$ is an arbitrarily small positive real number. Since we have the condition that $\mu> \frac{m\alpha^2}{2}$, we get that 
+\begin{align}
+    \abs{\Delta k''_{y} }=\abs{\Delta k''_{y}} < R = \sqrt{2m\delta} .
+\end{align}
+Since we can choose $\delta$ to be arbitrarily small, we choose it such that  
+$\delta \ll \min{[ \frac{1}{2m}(\frac{\mu}{\alpha}-\frac{m\alpha}{2})^2,\mu - \frac{m\alpha^2}{2}]}$.
+% $\delta \ll  \frac{1}{2m}(\frac{\mu}{\alpha}-\frac{m\alpha}{2})^2$.
+Hence, we get that $ E_z/\alpha- m\alpha = -\frac{1}{\alpha}(m\alpha^2 -\mu - m\alpha^2/2 +\delta) = \frac{1}{\alpha}(\mu - \frac{m\alpha^2}{2} -\delta) \approx \frac{1}{\alpha}\left(\mu - \frac{m\alpha^2}{2}  \right) $. The above gives us an important information about $\Delta k_x$ and $\Delta k_y$ 
+\begin{align}
+    \abs{\Delta k''_{x}},\abs{\Delta k''_{y}} &\leq R = \sqrt{2m\delta}\ll \sqrt{2m \frac{1}{2m}\left(\frac{\mu}{\alpha}-\frac{m\alpha}{2}\right)^2} = \frac{\mu}{\alpha}-\frac{m\alpha}{2} = \frac{E_z}{\alpha}-m\alpha \\
+    \abs{\Delta k''_{x}},\abs{\Delta k''_{y}} &\ll\frac{E_z}{\alpha} - m\alpha
+\end{align}
+The above inequality allows us to expand the denominator of the integral as a Taylor series in $\Delta k''_{x}$ and $\Delta k''_{y}$, when compared to $\frac{B}{\alpha} - m\alpha$. 
+Expanding the denominator, the integral becomes 
+\begin{equation}
+     I = \frac{-1}{4\pi^2} \sqrt{\frac{m^*}{m}}\int d(\Delta k''_x)d(\Delta k''_y) [\Delta k''_y - (E_z/\alpha -\alpha m)] \left[\frac{1}{a} + \frac{\Delta k''_y}{a^2} + \frac{(\Delta k''_y)^2}{a^3} - \frac{b(\Delta k''_x)^2}{2a^3}\right]
+\end{equation}
+where $a = E_z/\alpha - \alpha m$ and $b = \sqrt{m^*/m}$.
+Keeping terms quadratic terms, we get that 
+\begin{equation}
+     I = \frac{-\sqrt{b}}{4\pi^2} \int d(\Delta k''_x)d(\Delta k''_y) \Delta k''_y\left[\frac{1}{a} + \frac{\Delta k''_y}{a^2}+\frac{(\Delta k''_y)^2}{a^3}\right] - (E_z/\alpha -\alpha m)\left[\frac{1}{a} + \frac{\Delta k''_y}{a^2} + \frac{(\Delta k''_y)^2}{a^3} - \frac{b(\Delta k''_x)^2}{2a^3}\right]
+\end{equation}
+%%
+%%
+\begin{equation}
+     I = \frac{-\sqrt{b}}{4\pi^2} \int^{R}_{-R} \int^{+\sqrt{R^2-(\Delta k''_x)^2}}_{-\sqrt{R^2-(\Delta k''_x)^2}} d(\Delta k''_x)d(\Delta k''_y) \Delta k''_y\left[\frac{1}{a} + \frac{\Delta k''_y}{a^2}+\frac{(\Delta k''_y)^2}{a^3}\right] - \frac{E_z-m\alpha^2}{\alpha} \left[\frac{1}{a} + \frac{\Delta k''_y}{a^2} + \frac{(\Delta k''_y)^2}{a^3} - \frac{b(\Delta k''_x)^2}{2a^3}\right]
+\end{equation}
+which is just better rewritten as 
+\begin{equation}
+    I = \frac{-\sqrt{b}}{2\pi^2} \int^{R}_{-R} \int^{+\sqrt{R^2-(\Delta k''_x)^2}}_{0} d(\Delta k''_x)d(\Delta k''_y)\left[ \frac{b(\Delta k''_x)^2}{2a^2}-1\right] 
+\end{equation}
+\begin{equation}
+    I = \frac{-\sqrt{b}}{2\pi^2} \int^{R}_{-R} d(\Delta k''_x)\left[ \frac{b(\sqrt{R^2-(\Delta k''_x)^2}\Delta k''_x)^2}{2a^2}-\sqrt{R^2-(\Delta k''_x)^2}\right] =  \frac{-\sqrt{b}}{2\pi^2} \times\frac{\pi R^2}{16 a^2} (-8a^2+bR^2)
+\end{equation}
+In the limit $\mu \rightarrow B-\frac{m\alpha^2}{2}$, we note that $R\rightarrow 0$, hence, we can ignore the $R^4$ term.
+\begin{equation}
+    M_x = I = \frac{\sqrt{b}}{4\pi}\left(\frac{g\mu_b}{2}\right) 2m\left(\frac{g\mu_b}{2}\right) \left(\mu - E_z + \frac{\alpha^2m}{2}\right).
+\end{equation}
+The derivative is simply given by 
+\begin{equation}
+     \lim_{E_z\rightarrow\mu+\alpha^2m/2}\dv{M_x}{B}=  \left(\frac{g\mu_b}{2}\right)^2 \lim_{E_z\rightarrow\mu+\alpha^2m/2}\frac{-\sqrt{m^* m}}{2\pi}= -\left(\frac{g\mu_b}{2}\right)^2 \frac{1}{2\pi} \frac{m}{\sqrt{1+\frac{m\alpha^2}{\mu-m\alpha^2/2}}} .
+\end{equation}
+So, we can tell that the jump at the discontinuity characterized by  
+\begin{equation}
+    \abs{\Delta \chi_{p}} = \left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0}{2\pi} \frac{m}{\sqrt{1+\frac{m\alpha^2}{\mu-m\alpha^2/2}}} = \left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0m}{2\pi} \sqrt{\frac{\mu-m\alpha^2/2}{\mu+m\alpha^2/2}} = \left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0 m}{2\pi} \sqrt{\frac{\abs{\mu-m\alpha^2/2}}{\abs{\mu+m\alpha^2/2}}}
+\end{equation}
+A similar calculation need to be done for the regime $\mu<-\frac{m\alpha^2}{2}$ for the $E_{-}$ band. The explicit calculation is shown in appendix \ref{app:discontinuity_in_plane_negative_mu}. The jump of the discontinuity, even in this region, is the same as the one for $\mu\geq \frac{m\alpha^2}{2}$,
+\begin{align}
+    \abs{\Delta \chi_p} = \left(\frac{g\mu_b}{2}\right)^2\frac{\mu_0}{2\pi} \frac{m}{\sqrt{1-\frac{m\alpha^2}{-\mu+\frac{m\alpha^2}{2} }}} = \left(\frac{g\mu_b}{2}\right)^2 \frac{\mu_0 m}{2\pi} \sqrt{\frac{m\alpha^2/2-\mu}{-m\alpha^2/2-\mu}} =\left(\frac{g\mu_b}{2}\right)^2 \frac{\mu_0 m}{2\pi} \sqrt{\frac{\abs{\mu-m\alpha^2/2}}{\abs{\mu+m\alpha^2/2}}} 
+\end{align}
+which is exactly the same as the one for the regime $\mu>\frac{m\alpha^2}{2}$, except in the opposite direction.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{In situ measurement: NV based NMR}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The above calculations using a basic continuum band model with SOC clearly indicate the strength of NV based NMR as a in-situ method for experimentally measuring physical parameters like the electron effective mass, Rashba SOCs strength, and the Chemical potential. 
+\par
+For the out of plane magnetic field, the location of the phase transition in the $\chi_p$ vs $B$ plot provides us the information of the chemical potential for free. In addition, measurement of the height of the discontinuity for multiple values of chemical potential encodes information about the Rashba SOC energy $m\alpha^2$ as well as the effective mass $m$, and hence the SOC parameter $\alpha$. A similar setup can also be found for the In-plane case. This clearly indicates the strength of NV based NMR as a local in-situ measurement technique for condensed matter systems, with SOC.

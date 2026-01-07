@@ -1,0 +1,317 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{2D Supeconductivity with Rashba SOC calculations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Out of Plane magentic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Hamiltonian: Fourier transform}\label{app:2D_superconductor_hmiltonian_fourier_transform}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we show the extraction of the Bloch Hamiltonian for the 2D Superconductor in an external out of plane magnetic field. To do so, we consider the Fourier transform of the fermionic field $\Psi_{\alpha}(\va{x})$
+\begin{align}
+    \Psi_{\alpha}(\va{x}) = \int d^{2}k e^{i\va{k}\cdot \va{x}} c_{\alpha}(\va{k}).
+\end{align}
+Using the above we can rewrite the proximity coupling 
+\begin{align}
+        H_{S.C.} &= \int \frac{d^2k}{2\pi} [\Delta c_{-}(-\va{k})c_{+}(\va{k})+h.c.] \\
+        &= \frac{1}{2}\int \frac{d^2k}{2\pi} \Delta[ c_{-}(-\va{k})c_{+}(\va{k})- c_{-}(\va{k})c_{+}(-\va{k}) + c^{\dagger}_{+}(-\va{k})c^{\dagger}_{-}(\va{k}) - c^{\dagger}_{-}(\va{k})c^{\dagger}_{+}(-\va{k})  ]
+\end{align}
+Defining the Nambu spinor $\overline{\Psi}(\va{k}) =  \begin{bmatrix}
+        c_{+}(\va{k}) & 
+        c_{-}(\va{k}) & 
+        c^{\dagger}_{-}(-\va{k}) &
+        -c^{\dagger}_{+}(-\va{k})
+\end{bmatrix}^T$ simplifies $H_{S.C.}$ to 
+\begin{align}
+     H_{S.C.} = \frac{1}{2}\int \frac{d^2k}{2\pi} \overline{\Psi}^{\dagger}(\va{k}) \mathcal{H}_{S.C.} \overline{\Psi}(\va{k}) \text{ where } \mathcal{H}_{S.C.}=\begin{bmatrix}
+        0 && 0 && \Delta && 0\\ 
+        0 && 0 && 0 && \Delta \\ 
+        \Delta && 0 && 0 && 0\\
+        0 && \Delta && 0 && 0
+    \end{bmatrix} = \Delta \tau_x\otimes \mathcal{I}_{2\times2},
+\end{align}
+In a similar fashion, the remaining Bloch Hamiltonian can be computed to be 
+\begin{align}
+    \mathcal{H}_{K.E.}&= \text{diag}(\xi_k,\xi_k,-\xi_k,-\xi_k) = \xi_k\tau_z\otimes \mathcal{I}_{2\times 2} ,\text{ where }\xi_k= \frac{k^2}{2m}-\mu, \\
+     \mathcal{H}_{perp}&=  \begin{bmatrix}
+        E_z && 0 && 0 && 0\\ 
+        0 && -E_z && 0 && 0 \\ 
+        0 && 0 && E_z && 0\\
+        0 && 0 && 0 && -E_z
+    \end{bmatrix} = E_z\mathcal{I}_{2\times2} \otimes \sigma_z, \text{ where } E_z = \frac{g\mu_b B}{2} \\
+    \mathcal{H}_{S.O.C.}&=
+        \begin{bmatrix}
+        0 && (-ik_x-k_y)\alpha && 0 && 0\\ 
+        (ik_x-k_y)\alpha && 0 && 0 && 0 \\ 
+        0 && 0 && 0 && (ik_x+k_y)\alpha\\
+        0 && 0 && (-ik_x+k_y)\alpha && 0
+    \end{bmatrix} = \tau_z \otimes \alpha( k_x\sigma_y-k_y\sigma_x).
+\end{align}
+The complete Bloch Hamiltonian is then given by 
+\begin{equation}\label{eq:2D_superconductor_Bloch_hamiltonian}
+    \mathcal{H}= \xi_k\tau_z\otimes \mathcal{I}_{2\times 2} + E_z\mathcal{I}_{2\times2} \otimes \sigma_z + \tau_z \otimes \alpha( k_x\sigma_y-k_y\sigma_x) +\Delta \tau_x\otimes \mathcal{I}_{2\times2}.
+\end{equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Eigenvector calculation } \label{app:2d_supercondutor_eigenvector_computation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The Bloch Hamiltonian is given by   
+\begin{equation}
+    \mathcal{H} = \begin{bmatrix}
+        \xi_{\va{k}}+E_z && (-ik_x-k_y)\alpha && \Delta && 0\\ 
+        (ik_x-k_y)\alpha && \xi_{\va{k}}-E_z && 0 && \Delta \\ 
+        \Delta && 0 && -\xi_{\va{k}}+E_z && (ik_x+k_y)\alpha\\
+        0 && \Delta && (-ik_x+k_y)\alpha && -\xi_{\va{k}}-E_z
+    \end{bmatrix}.
+\end{equation}
+where $\xi_{\va{k}} = \frac{k^2}{2m}-\mu$ with $\mu$ being the Chemical potential of the system. The energy eigen values are easily obtained by computing $H^2$. The eigenvalue equation gives us the following equations for finding the eigenvectors 
+\begin{align}
+    (\xi_k +E_z) +(-ik_x-k_y)\alpha b + \Delta c &= Ea \\
+    (ik_x-k_y) \alpha a+(\xi_k-E_z)b +\Delta d &= Eb \\
+    \Delta a +(E_z-\xi_k) c +\alpha(ik_x+ky)d &=Ec \\
+    \Delta b +\alpha(-ik_x +k_y)c + (-\xi_k -E_z) d &= Ed
+\end{align}
+where the eigenvector is $\left[a \quad b\quad c \quad d\right]^T$. Due to the fact that there is freedom to choose one of the values, we set $d=1$ and then solve for $a,b$ and $c$. Consider the last three equations 
+\begin{align}
+    (ik_x-k_y) \alpha a+(\xi_k-E_z)b +\Delta &= Eb \\
+    \Delta a +(E_z-\xi_k) c +\alpha(ik_x+ky) &=Ec \\
+    \Delta b +\alpha(-ik_x +k_y)c + (-\xi_k -E_z)  &= E
+\end{align}
+Using the first two equations, we get that 
+\begin{align}
+    (E_z-\xi_k-E)(ik_x-k_y)\alpha  c + (E-\xi_k +E_z) \Delta b = \Delta^2 +\alpha^2k^2.
+\end{align}
+Substituting $b$ in term of $c$ in the final equation yields us the solution for $c$ as
+\begin{equation}\label{eq:eigenvector_c_val}
+    c = \frac{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2}{2\alpha(\xi_k-E_z)(ik_x-k_y)}.
+\end{equation}
+In a similar fashion, $b$ and $a$ are given by  
+\begin{align}
+    b &= \frac{(E+\xi_k)^2-E_z^2-\Delta^2-\alpha^2k^2}{2(\xi_k-E_z)\Delta} \label{eq:eigenvector_b_val} \\
+    a &= \frac{(E-E_z+\xi_k)}{\Delta} c-\frac{\alpha(ik_x+k_y)}{\Delta} \label{eq:eigenvector_a_val}
+\end{align}
+By varying the Energy eigenvalue $E$ appropriately, we get the corresponding eigenvectors. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{For the case when we have no SOC}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, we just look for the case when $\alpha = 0$ (since we have $\alpha$ in the denominator in calculation of $c$). For $\alpha=0$, we have that the Hamiltonian is given by 
+\begin{align}
+    H = \begin{bmatrix}
+        B+\xi_k & 0 & \Delta & 0\\
+        0 & -B +\xi_k & 0 & \Delta \\
+        \Delta & 0 & -\xi_k+B & 0 \\
+        0 & \Delta & 0 & -\xi_k-B
+    \end{bmatrix}.
+\end{align}
+The eigenvalues are then given by 
+\begin{align}
+    E_{1} &= -E_{z}-\sqrt{\Delta^2+\xi^2_k} \\
+    E_{2} &= -E_{z}+\sqrt{\Delta^2+\xi^2_k} \\
+    E_{3} &= E_{z}-\sqrt{\Delta^2+\xi^2_k} \\
+    E_{4} &= E_{z}+\sqrt{\Delta^2+\xi^2_k} 
+\end{align}
+Now to compute the eigenvectors, we get the following equations 
+\begin{align}
+    (E_{z}+\xi_k) a +\Delta c &= Ea \\
+    (-E_{z}+\xi_k) b +\Delta d &= Eb \\
+    \Delta a + (E_{z}-\xi_k) c &= Ec \\
+    \Delta b - (E_{z}+\xi_k) d &= Ed
+\end{align}
+The, we get that for $a$, we have 
+\begin{align}
+    \left[ \xi^2_{k}+\Delta^2 -(E-E_{z})^2 \right] a = 0
+\end{align}
+and 
+\begin{align}
+    \left[ \xi^2_{k}+\Delta^2 -(E+E_{z})^2 \right] b = 0.
+\end{align}
+So, we get that 
+\begin{align}
+    E_1 &= -E_{z}-\sqrt{\Delta^2+\xi^2_k} \quad  ;\quad \ket{\psi_1} = \begin{bmatrix}
+        0 & \xi_k-\sqrt{\Delta^2 +\xi^2_k} & 0 & \Delta 
+    \end{bmatrix} ^{T}\\
+    E_2 &= -E_{z}+\sqrt{\Delta^2+\xi^2_k} \quad  ;\quad \ket{\psi_2} = \begin{bmatrix}
+        0 & \xi_k+\sqrt{\Delta^2 +\xi^2_k} & 0 & \Delta 
+    \end{bmatrix} ^{T}\\
+    E_3 &= E_{z}-\sqrt{\Delta^2+\xi^2_k} \quad  ;\quad \ket{\psi_3} = \begin{bmatrix}
+       \Delta & 0 & -\xi_k-\sqrt{\Delta^2 +\xi^2_k} & 0 
+    \end{bmatrix} ^{T}\\
+    E_4 &= E_{z}+\sqrt{\Delta^2+\xi^2_k} \quad  ;\quad \ket{\psi_4} = \begin{bmatrix}
+        \Delta & 0 & \sqrt{\Delta^2 +\xi^2_k}-\xi_k & 0 
+    \end{bmatrix} ^{T}
+\end{align}
+Obviously, the eigenvectors are not normalised and need to be normalised. We can now see that 
+\begin{align}
+    \text{for }E_{1}, \langle \sigma_z \rangle = -1 \\
+    \text{for }E_{2}, \langle \sigma_z \rangle = -1 \\
+    \text{for }E_{3}, \langle \sigma_z \rangle = 1 \\
+    \text{for }E_{4}, \langle \sigma_z \rangle = 1
+\end{align}
+The magnetisation is then given by 
+\begin{align}
+    M &= \left(\frac{g\mu_b}{2}\right)\frac{1}{2\pi}\int^{\infty}_{0} kdk \left[ \langle \sigma_z \rangle_{1} + \Theta(E_{2}) \langle \sigma_z \rangle_2 + \Theta(E_{3})\langle \sigma_z \rangle_3\right]\\
+    &= \left(\frac{g\mu_b}{2}\right)\frac{1}{4\pi}\int^{\infty}_{0} dx \left[ \langle \sigma_z \rangle_{1} + \Theta(E_{2}) \langle \sigma_z \rangle_2 + \Theta(E_{3})\langle \sigma_z \rangle_3\right],
+\end{align}
+where $\Theta$ is the Step function
+\begin{align}
+    \Theta(x) = \begin{cases}
+        1,x\leq 0 \\
+        0,x> 0.
+    \end{cases}
+\end{align}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Magnetisation calculations}\label{app:2D_superconductivity_out_of_plane_magentisation_calucaltion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Similar to the computation of the Pauli susceptibility of a 2D semiconductor with Rashba SOC in an external magnetic field, all we need is to be able to compute the quantity 
+\begin{align}
+    \langle \mu_z \rangle = \frac{g \mu_b}{\hbar} \langle S_{z}\rangle = \frac{g\mu_b}{2} \langle\mathds{1}\otimes \sigma_z \rangle. 
+\end{align}  
+For the eigenvector $\ket{\psi} = \left[ a \quad b\quad c \quad 1 \right]^{T}$, a straightforward  algebraic calculation yield us with the expectation 
+\begin{align}
+    \expval{\mathds{1}\otimes \sigma_z}{\psi} \frac{|a|^2-|b|^2+|c|^2-1}{|a|^2+|b|^2+|c|^2+1}.
+\end{align}
+The definition of $a$ from equation \ref{eq:eigenvector_a_val},
+\begin{align}
+    |a|^2 &= (E-E_z+\xi_{k})^2\frac{|c|^2}{\Delta}+ \frac{\alpha^2}{\Delta^2} (k^2_x+k^2_y) - \frac{\alpha}{\Delta^2}(ik_x+k_y) (E-E_z+\xi_k) c^{*} - \frac{\alpha}{\Delta^2}(-ik_x+k_y) (E-E_z+\xi_k) c.
+\end{align}
+Using equation \ref{eq:eigenvector_c_val}, we observe that 
+\begin{align}
+    \alpha(ik_x-k_y)c = -\alpha(-ik_x+k_y)c &= \frac{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2}{2(\xi_k-E_z)} = \alpha(ik_x+k_y) c^{*}\quad \text{ and} \\
+    \frac{\alpha}{\Delta^2}(ik_x+k_y) (E-E_z+\xi_k) c^{*} &= \frac{1}{\Delta^2}(E-E_z+\xi_k)\frac{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2}{2(\xi_k-E_z)}, 
+\end{align}
+which reduces the expression for $|a|^2$ as 
+\begin{align}
+    |a|^2 
+    &=(E-E_z+\xi_{k})^2\frac{|c|^2}{\Delta^2}+ \frac{\alpha^2}{\Delta^2} (k^2_x+k^2_y)  +\frac{1}{\Delta^2}(E-E_z+\xi_k)\frac{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2}{(\xi_k-E_z)}. 
+\end{align}
+The above calculations imply that
+\begin{align}\label{eq:2D_out_of_plane_denominator}
+    |a|^2+|b|^2+|c|^2+1
+    &= \left\{(E-E_z+\xi_{k})^2 +\Delta^2 \right\}\frac{1}{\Delta^2}\frac{\left[(E+E_z)^2-\xi^2_k-\Delta^2-\alpha^2k^2\right]^2}{4\alpha^2k^2(\xi_k-E_z)^2} + \frac{\alpha^2k^2}{\Delta^2} \nonumber\\
+    &+\frac{1}{\Delta^2}(E-E_z+\xi_k)\frac{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2}{(\xi_k-E_z)}  + \frac{\left[(E+\xi_k)^2-E_z^2-\Delta^2-\alpha^2k^2\right]^2}{4(\xi_k-E_z)^2\Delta^2} +1 \\
+    |a|^2-|b|^2+|c|^2-1 &=\left\{(E-E_z+\xi_{k})^2 +\Delta^2 \right\}\frac{1}{\Delta^2}\frac{\left[(E+E_z)^2-\xi^2_k-\Delta^2-\alpha^2k^2\right]^2}{4\alpha^2k^2(\xi_k-E_z)^2} + \frac{\alpha^2k^2}{\Delta^2} \nonumber\\
+    &+\frac{1}{\Delta^2}(E-E_z+\xi_k)\frac{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2}{(\xi_k-E_z)}  - \frac{\left[(E+\xi_k)^2-E_z^2-\Delta^2-\alpha^2k^2\right]^2}{4(\xi_k-E_z)^2\Delta^2} - 1,
+\end{align}
+which means that the expectation value of the magnetic moment is simply computed as  
+\begin{align}\label{eq:2D_superconductor_out_of_plane_field_magnetic_moment}
+    \langle \mu_z \rangle(E) &= \frac{g\mu_b}{2}\left[ \frac{1}{4}\left\{(E-E_z+\xi_{k})^2 +\Delta^2 \right\}\left\{(E+E_z)^2-\xi^2_k-\Delta^2-\alpha^2k^2\right\}^2 + \alpha^4k^4(\xi_k-E_z)^2 \right. \nonumber\\
+    &\left. +\alpha^2k^2(\xi_k-B)(E-E_z+\xi_k)\left\{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2\right\} - \alpha^2k^2\Delta^2(\xi_k-E_z)^2 \right. \nonumber\\
+    &\left. - \frac{1}{4}\alpha^2k^2\left[(E+\xi_k)^2-E_z^2-\Delta^2-\alpha^2k^2\right]^2  \right] \nonumber\\
+    &\times \left[\frac{1}{4}\left\{(E-E_z+\xi_{k})^2 +\Delta^2 \right\}\left\{(E+E_z)^2-\xi^2_k-\Delta^2-\alpha^2k^2\right\}^2 + \alpha^4k^4(\xi_k-E_z)^2 \right. \nonumber \\
+    &\left. \alpha^2k^2(\xi_k-E_z)(E-E_z+\xi_k)\left\{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2\right\} + \alpha^2k^2\Delta^2(\xi_k-E_z)^2 \right. \nonumber\\
+    &\left.+\frac{1}{4}\alpha^2k^2 \left\{(E+\xi_k)^2-E_z^2-\Delta^2-\alpha^2k^2\right\}^2   \right]^{-1}
+\end{align}
+where we have multiplied the denominator and numerator by $\alpha^2k^2(\xi_k-E_z)^2\Delta^2$. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Computation of the Pauli susceptibility at $B = 0$}\label{app:computation_of_Pauli_susceptibility_for_B_0}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+This section of the appendix deals with the extraction of the Pauli susceptibility for the limit $B\rightarrow 0 $. 
+To extract the Pauli susceptibility, we just need to  compute the magnetisation and then expand around $B=0$ upto linear order. The coefficient of the linear term is the necessary Pauli susceptibility. The expectation value for the magnetic moment $\langle \mu_z \rangle$ has a numerator and denominator, so the first step is to expand the numerator and the denominator around $E_z=0$. We do this first for the energy eigenvalue $E= E_{-,-}$ and then for $E= E_{-,+}$. The first calculation yields the result
+\begin{align}
+    \text{numerator}_{-,-}=&-4\frac{g\mu_b}{2} E_z \left[\alpha ^2 k^2 \xi_k \left\{-\Delta ^2+\xi_k \left(\sqrt{\Delta ^2-2 \alpha k |\xi_k|+\alpha ^2 k^2+\xi_k^2}-2 \xi_k\right)+\alpha k |\xi_k|\right\} \right.\nonumber\\
+    &\left.+\left(\Delta ^2+\xi_k^2\right) \alpha k |\xi_k| \left(\xi_k-\sqrt{\Delta ^2-2 \alpha k |\xi_k|+\alpha ^2 k^2+\xi_k^2}\right)\right] \text{ and } \\
+    \text{denominator}_{-,-}&= 4 \alpha ^2 k^2 \xi_k \left[\Delta ^2 \xi_k-\xi_k^2 \sqrt{\Delta ^2-2 \alpha k |\xi_k|+\alpha ^2 k^2+\xi_k^2}+\alpha k |\xi_k| \sqrt{\Delta ^2-2 \alpha k |\xi_k|+\alpha ^2 k^2+\xi_k^2}\right.\nonumber \\
+    &\left. -2 \xi_k \alpha k |\xi_k|+\alpha ^2 k^2 \xi_k+\xi_k^3\right]-4 E_z \left[\alpha ^2 k^2 \xi_k \left(\xi_k \left(\sqrt{\Delta ^2-2 \alpha k |\xi_k|+\alpha ^2 k^2+\xi_k^2}-2 \xi_k\right)+\alpha k |\xi_k|\right) \right. \nonumber\\
+    &\left.+\left(\Delta ^2+\xi_k^2\right) \alpha k |\xi_k| \left(\xi_k-\sqrt{\Delta ^2-2 \alpha k |\xi_k|+\alpha ^2 k^2+\xi_k^2}\right)\right].
+\end{align}
+The above two results can be combined to provide an approximation for $\langle \mu_z \rangle $
+\begin{align}
+    \langle \mu_z \rangle_{-,-} &= \frac{E_z \sqrt{\Delta ^2-2 \alpha k |\xi_k|+\alpha ^2 k^2+\xi_k^2} \left(\alpha ^4 \left(-k^4\right) \xi_k^2+\left(\Delta ^2+\xi_k^2\right)^2 \alpha k |\xi_k|+\alpha ^2 k^2 \left(\Delta ^2 \left(\alpha k |\xi_k|+\xi_k^2\right)-\xi_k^2 \alpha k |\xi_k|+\xi_k^4\right)\right)}{\alpha ^2 k^2 \xi_k^2 \left(\Delta ^2+(\xi_k-\alpha  k)^2\right) \left(\Delta ^2+(\alpha  k+\xi_k)^2\right)} \\
+    &\times\frac{g\mu_b}{2}
+\end{align}
+We can simplify the expectation value by considering the two cases of $|\xi_k|>0$ ($k\geq \sqrt{2m\mu}$) and when $|\xi_k|<0$ ($0\leq k\leq \sqrt{2m\mu}$) leads to an expression of the following form
+\begin{align}
+     \langle \mu_z \rangle_{-,-} = \frac{g\mu_b}{2}\begin{cases}
+         \frac{E_z \left(\Delta ^2+\xi_k (\xi_k-\alpha  k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\xi_k-\alpha  k)^2}},\quad  k\geq \sqrt{2m\mu} \\
+         -\frac{E_z \left(\Delta ^2+\xi_k (\alpha  k+\xi_k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\alpha  k+\xi_k)^2}}, \quad 0\leq k\leq \sqrt{2m\mu}
+     \end{cases}.
+\end{align}
+Repeating the above exercise for $E=E_{-;+}$, we get that 
+\begin{align}
+    \langle \mu_z \rangle_{-,+} &= \frac{E_z \sqrt{\Delta ^2+2 \alpha k|\xi_k|+\alpha ^2 k^2+\xi_k^2} \left(\alpha ^4 \left(-k^4\right) \xi_k^2+\alpha ^2 k^2 \left(\Delta ^2 \left(\xi_k^2-\alpha k|\xi_k|\right)+\xi_k^2 \left(\alpha k|\xi_k|+\xi_k^2\right)\right)-\left(\Delta ^2+\xi_k^2\right)^2 \alpha k|\xi_k|\right)}{\alpha ^2 k^2 \xi_k^2 \left(\Delta ^2+(\xi_k-\alpha  k)^2\right) \left(\Delta ^2+(\alpha  k+\xi_k)^2\right)}\\
+    &\times \frac{g\mu_b}{2},
+\end{align}
+and hence we get that 
+\begin{align}
+    \langle \sigma_z \rangle_{-,+} = \frac{g\mu_b}{2}\begin{cases}
+         -\frac{E_z \left(\Delta ^2+\xi_k (\alpha  k+\xi_k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\alpha  k+\xi_k)^2}}, \quad k\geq \sqrt{2m\mu}  \\
+         \frac{E_z \left(\Delta ^2+\xi_k (\xi_k-\alpha  k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\xi_k-\alpha  k)^2}},\quad 0\leq k\leq \sqrt{2m\mu}
+     \end{cases}
+\end{align}
+The Pauli susceptibility is the given by 
+\begin{align}
+    \chi_p = \frac{1}{2}\frac{\mu_0}{4\pi^2} \left(\frac{g\mu_b}{2}\right)^2 \int^{\infty}_{0} dk \quad k   \begin{cases}
+        -\frac{ \left(\Delta ^2+\xi_k (\alpha  k+\xi_k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\alpha  k+\xi_k)^2}}+\frac{ \left(\Delta ^2+\xi_k (\xi_k-\alpha  k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\xi_k-\alpha  k)^2}},\quad  k\geq \sqrt{2m\mu} \\
+         \frac{ \left(\Delta ^2+\xi_k (\xi_k-\alpha  k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\xi_k-\alpha  k)^2}}-\frac{ \left(\Delta ^2+\xi_k (\alpha  k+\xi_k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\alpha  k+\xi_k)^2}},\quad 0\leq k\leq \sqrt{2m\mu}
+    \end{cases}.
+\end{align}
+Analyzing the case when $k\geq \sqrt{2m\mu}$, the expression for the indefinite integral can be simplified to 
+\begin{align}
+   I &= \int dk \quad k\left[
+        -\frac{ \left(\Delta ^2+\xi_k (\alpha  k+\xi_k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\alpha  k+\xi_k)^2}}+\frac{ \left(\Delta ^2+\xi_k (\xi_k-\alpha  k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\xi_k-\alpha  k)^2}}\right] \\
+    &=\int \Delta^2dx\frac{1}{\alpha \Delta^2 \frac{\xi_k}{\Delta} } \left[\frac{1 + \overline{\xi}_k(\overline{\xi}_k - \alpha x)}{\sqrt{1 + (\overline{\xi}_k - \alpha x)^2}} - \frac{1 + \overline{\xi}_k(\overline{\xi}_k + \alpha x)}{\sqrt{1 + (\overline{\xi}_k + \alpha x)^2}}\right] \\
+    &=\int dx\frac{1}{\alpha  \overline{\xi}_k } \left[\frac{1 + \overline{\xi}_k(\overline{\xi}_k - \alpha x)}{\sqrt{1 + (\overline{\xi}_k - \alpha x)^2}} - \frac{1 + \overline{\xi}_k(\overline{\xi}_k + \alpha x)}{\sqrt{1 + (\overline{\xi}_k + \alpha x)^2}}\right] 
+\end{align}
+The above integral is hard to compute, however, we can look at behavior for small values of Spin orbit coupling $\alpha$. Expanding the function inside the integral around $\alpha \sim 0$ produces
+\begin{align}
+        k*\left[-\frac{ \left(\Delta ^2+\xi_k (\alpha  k+\xi_k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\alpha  k+\xi_k)^2}}+\frac{ \left(\Delta ^2+\xi_k (\xi_k-\alpha  k)\right)}{\alpha  k \xi_k \sqrt{\Delta ^2+(\xi_k-\alpha  k)^2}}\right] = -\frac{2 \alpha ^2 \Delta ^2 k^3}{\left(\Delta ^2+\xi_k^2\right)^{5/2}}
+\end{align}
+The integral can be simply computed as 
+\begin{align}
+    \chi_p &= \frac{1}{2}\frac{\mu_0}{2\pi}\left(\frac{g\mu_b}{2}\right)^2\left[\left[\frac{8 \alpha ^2  \left(-k^6 \mu +6 k^4 \mu ^2 m-6 k^2 \mu  m^2 \left(\Delta ^2+2 \mu ^2\right)+4 m^3 \left(\Delta ^2+\mu ^2\right) \left(\Delta ^2+2 \mu ^2\right)\right)}{3 \Delta ^2 m \left(\frac{\left(k^2-2 \mu  m\right)^2+4 \Delta ^2 m^2}{m^2}\right)^{3/2}} \right]^{\infty}_{\sqrt{2m\mu}} \right.\nonumber\\
+    &\left.- \left[\frac{8 \alpha ^2  \left(-k^6 \mu +6 k^4 \mu ^2 m-6 k^2 \mu  m^2 \left(\Delta ^2+2 \mu ^2\right)+4 m^3 \left(\Delta ^2+\mu ^2\right) \left(\Delta ^2+2 \mu ^2\right)\right)}{3 \Delta ^2 m \left(\frac{\left(k^2-2 \mu  m\right)^2+4 \Delta ^2 m^2}{m^2}\right)^{3/2}} \right]^{\sqrt{2m\mu}}_{0} \right]\\
+    &= \frac{1}{2} \frac{\mu_0}{2\pi}\left(\frac{g\mu_b}{2}\right)^2\left[-\frac{8 \alpha ^2  \mu  m^2}{3 \Delta ^2} - \frac{4 \alpha ^2  m^2}{3 \sqrt{\Delta ^2}} -\frac{4 \alpha ^2 m^2}{3 \sqrt{\Delta ^2}} + \frac{4 \alpha ^2 m^2 \left(\Delta ^2+2 \mu ^2\right)}{3 \Delta ^2 \sqrt{\Delta ^2+\mu ^2}}\right] \\
+    &=\frac{2m\mu_0}{3\pi}\left(\frac{g\mu_b}{2}\right)^2 \frac{m\alpha^2}{\Delta} \left[-\frac{\mu}{\Delta} -1 +\frac{\Delta^2+2\mu^2}{2\Delta\sqrt{\Delta^2+\mu^2}}\right]
+\end{align}
+% {\color{blue}
+% \begin{align}
+% \boxed{
+%    \chi_p = \frac{1}{2\pi} \frac{4m^2\alpha^2}{\Delta} \left[-\frac{\mu}{\Delta} -2 +\frac{\Delta^2+2\mu^2}{\Delta\sqrt{\Delta^2+\mu^2}}\right]
+% }
+% \end{align}
+% }
+The final expression for small $\alpha$ clearly depicts that the Pauli susceptibility at $E_z=0$ provides a measure of the ratio of the spin orbit energy ($m\alpha^2$) to the superconducting gap $\Delta$, which is an important measure experimentally.  
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{In plane magnetic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{1D superconductivty with Rashba SOC}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Out of plane magnetic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{In plane magnetic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Just something here.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+

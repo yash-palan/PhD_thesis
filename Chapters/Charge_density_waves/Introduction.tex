@@ -1,0 +1,121 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Having introduced the Fr{\"o}hlich Hamiltonian, we can now discuss the effect of the same on the band structure of metals as well as the different phases that come out of this interaction. 
+\par
+To understand the effect of the electrons-phonon interaction term, one can look at first the effect of the same on the phonons. To do so, we can look at the equation of motion for the position operator $Q$ for the phonon \cite{},
+\begin{align}
+    \dv{Q}{t} &= \frac{i}{\hbar} \comm{H}{Q} \\
+    \dv[2]{Q}{t} &= -\frac{1}{\hbar^2}\comm{\comm{Q}{H}}{H} \\ 
+    \dv[2]{Q}{t}& = -\omega^2_q Q_{q} - g\left(\frac{2\omega_q}{M\hbar}\right)^{1/2} \rho_q \text{ where }\rho_{q} \equiv \sum_{k}c^{\dagger}_{k+q} c_{k} \text{ is the density operator.}
+\end{align}
+In the above calculation, it is assumed implicitly that $g_{q}$ is momentum independent. To solve the equation of motion, we refer back to Linear response theory that states that the induced density is related to an external potential by the response function ($\chi(q)$)
+\begin{align}
+    \rho_{q} = \chi(q,T) V(q).
+\end{align}
+The phonons create an effective potential 
+\begin{align}
+    V(q) = g\left(\frac{2\omega_q M }{\hbar}\right)^{1/2} Q_{q}.
+\end{align}
+Using the above two statements, we notice that the equation of motion for the phonons simplifies as 
+\begin{align}
+    \dv[2]{Q}{t} = -\left[\omega^2_q + g^2 \left(\frac{2\omega_q }{\hbar}\right)^{1/2} \chi(q,T)\right]Q.
+\end{align}
+So, the electron phonon interaction just renormalises the phonon oscillation frequency to 
+\begin{align}
+    \omega_{\rm{renom},q} = \sqrt{\omega^2_q + g^2 \left(\frac{2\omega_q }{\hbar}\right)^{1/2} \chi(q,T)}
+\end{align}
+The response function $\chi(q)$, is negative leading to a reduction in the phonon frequency, until at a certain temperature $\omega_{\rm{renom},2k_F}=0$. This temperature is called the critical Temperature ($T_C$), and this indicates a phase transition, due to a frozen lattice distortion. This distortion is what leads to the formation of the Charge density wave state.   
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{CDW ground state: Mean field theory}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To understand the CDW state, we first consider a mean field approach. We saw, by heuristic arguments, that below a certain temperature, the lattice distortion freezes with a wavelength $q=2k_F$, implying a macroscopic occupation of the $2k_F$ mode. Using this physical insight, we can consider a mean field approximation of the Fr{\"o}hlich Hamiltonian. Concretely, we define the Order parameter 
+\begin{align}
+    \Delta = g\left(\langle b_{2k_F}\rangle + \langle b^{\dagger}_{-2k_F} \rangle\right).
+\end{align}
+To notice the effect of the same on the lattice, we compute the expectation value of the lattice distortion 
+\begin{align}
+    \langle u(x) \rangle &= \frac{1}{\sqrt{N}}\sum_{k}\sqrt{\frac{\hbar}{2M\omega_q}} e^{i k x}\langle (b^{\dagger}_{-k} +b_{k})\rangle \\
+    &=\Delta_{u} \cos(2k_F x+\phi) \text{ where }\\
+    \Delta_u &= \left(\frac{2\hbar}{M\omega_{2k_F}N}\right)^{1/2}\frac{|\Delta|}{g}.
+\end{align}
+This simple calculation depicts that the lattice sites are displaced from their equilibrium position in a periodic fashion. This simplification allows us to write an effective electron Hamiltonian by considering only the $b_{2k_F}$ phonon modes, 
+\begin{align}
+    H_{\rm{eff}} &= \sum_{k} \epsilon_k c^{\dagger}_k c_k + \sum_{q} \omega_q \langle b^{\dagger}_{k} b_k \rangle + \sum_{k,q} g_q \left(\langle b^{\dagger}_{-q} \rangle +\langle b_{q}\rangle\right) c^{\dagger}_{k+q} c_{k}  \\
+    &= \sum_{k} \epsilon_{k} c^{\dagger}_{k} c_{k} +2g\sum_{k,q} \left[c^{\dagger}_{k+2k_F} c_{k} \langle b^{\dagger}_{-2k_F} \rangle + c^{\dagger}_{k-2k_F} c_{k} \langle b^{\dagger}_{2k_F} \rangle\right] + 2\hbar |\langle b_{2k_F} \rangle|^2 \omega_{2k_F} 
+\end{align}
+where we have expanded around $q=\pm 2k_F$ and assumed that $g_{q}= g$. We can get the low energy effective Hamiltonian by expanding the above Hamiltonian around $k=\pm k_F$. For a quadratic dispersion, we get that $\epsilon_{\pm k_F,k}=\pm \hbar v_{F} (k\mp k_{F})$. This breakdown allow us to define two fermionic modes 
+\begin{align}
+    c_{2,\delta k} &= a_{\delta k -k_{F}} \\
+    c_{1,\delta k} &= a_{\delta k +k_{F}}.
+\end{align}
+Rewriting the eletronic Hamiltonian in terms of the new fermionic operators, we obtain 
+\begin{align}\label{eq:CDW_effective_electron_hamiltonian}
+    H_{\rm{el}} &= \sum_{k} \underbrace{\hbar v_F k}_{\epsilon'_k}\left( c^{\dagger}_{1,k}c_{1,k}-c^{\dagger}_{2,k}c_{2,k} \right) + \sum_{k}\left(|\Delta|e^{i\phi} c^{\dagger}_{1,k} c_{2,k} + |\Delta|e^{-i\phi} c^{\dagger}_{2,k} c_{1,k} \right)
+\end{align}
+The effective electronic Hamiltonian is Gaussian, and can be solved easily using the Bogoliubov transformation 
+\begin{align}
+    \gamma_{1,k} &= U_{k}e^{i\phi/2}c_{1,k}- V_{k}e^{-i\phi/2} c_{2,k} \\
+    \gamma_{2,k} &= V_{k} e^{-i\phi/2}c_{1,k} + U_k e^{i\phi/2} c_{2,k}
+\end{align}
+where $U_k,V_k$ are determined by requiring that the coefficients of the off-diagonal terms $\gamma^{\dagger}_{1,k} \gamma_{2,k}$, $\gamma^{\dagger}_{2,k}\gamma_{1,k} $ vanish. Together with the unitarity of the Bogoliubov transformation, this condition yields the energy eigenvalues of the system,
+\begin{align}
+    E_{k,\pm} = \pm\sqrt{|\Delta|^2+ v^2_{k_F}k^2}
+\end{align}
+as well as the Bogoliubov coefficients,
+\begin{align}
+    U_{k} &= \frac{1}{2}\left(1+\frac{\epsilon'_k}{E_{k,+}}\right)\\
+    V_{k} &= \frac{1}{2}\left(1-\frac{\epsilon'_k}{E_{k,+}}\right).
+\end{align}
+The diagonalised Hamiltonian is
+\begin{align}
+    H_{\rm{el}} = \sum_{k}E_{k,+}\left( \gamma^{\dagger}_{k,1} \gamma_{k,1} + \gamma^{\dagger}_{k,2} \gamma_{k,2} \right) + \frac{\hbar \omega_{2k_F}|\Delta|^2}{2g^2}.
+\end{align}
+with the many body ground state wavefunction at $T=0$ being 
+\begin{align}
+    \ket{\phi_0} = \left(\prod_{k<|k_F|} \gamma^{\dagger}_{2,k} \gamma^{\dagger}_{1,k} \right) \ket{0}.
+\end{align}
+where $\ket{0}$ is the vacuum state. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Magnitude of the CDW gap}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Within the mean-field framework, the charge-density-wave (CDW) gap $\Delta$ has been introduced phenomenologically, without establishing its relationship to the coupling constant $g$. For this, we consider the total reduction in the electronic energy due to the CDW formation
+\begin{align}
+    E_{\rm{el}} &=  \sum_{k} v_{F}k-E_{k} \\
+    &=\int^{\epsilon_F}_{0} n(\epsilon_F) \left( \epsilon- \sqrt{\epsilon^2+|\Delta|^2} \right) d\epsilon \\
+    &= n(\epsilon_F) \left[ -\frac{|\Delta|^2}{2}-|\Delta|^2 \log\left(\frac{2\epsilon_F}{|\Delta|} \right)\right]
+\end{align}
+and compare this to the increase in the elastic energy
+\begin{align}
+    E_{\rm{latt}} = \frac{N}{2}M\omega^2_{2k_F}\langle u(x) \rangle^2 = \frac{n(\epsilon_F)\Delta^2}{\lambda} \text{ with the Dimensionless coupling } \lambda = \frac{2g^2 n(\epsilon_F)}{\omega_{2k_F}}. 
+\end{align}
+A simple minimization of the total energy $E_{tot} = E_{\rm{el}}+ E_{\rm{latt}}$ gives us the result for the CDW gap
+\begin{align}
+    \Delta = 2\epsilon_F\: e^{-1/\lambda}.
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Electronic density}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The lattice distortion necessarily induces a modulation of the electronic density ($\rho(x)$). The latter can be evaluated as
+\begin{align}
+   \rho(x) = \bra{\phi_0} \Psi^{\dagger}(x) \Psi(x)  \ket{\phi} 
+\end{align}
+where the position operator is expressed as
+\begin{align}
+    \Psi(x) = \sum_{k} a_{1,k} e^{ik_Fx}+a_{2,k}e^{-ik_Fx}
+\end{align}.
+A straightforward calculation then yields
+\begin{align}
+   \rho(x) = \rho_{0}\left[1 +\frac{\Delta}{\hbar v_Fk_F\lambda}\cos\left(2k_Fx+\phi\right) \right]
+\end{align}
+demonstrating the emergence of a density modulation with wavevector $q = 2k_F$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

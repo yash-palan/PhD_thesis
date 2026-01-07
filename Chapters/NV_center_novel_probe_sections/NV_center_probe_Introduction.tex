@@ -1,0 +1,30 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The Nitrogen-Vacancy (NV) center in diamond refers to a point defect in the diamond lattice introduced by the substitution of a Carbon ($C$) atom by a Nitrogen ($N$) atom, along with the associated vacancy. The tetrahedral struture alows for 4 possible configurations of the NV center \cite{}. The NV center in diamond is system that is used extensively for its quantum sensing properties \cite{}. As is done in the literature, we will now refer to the negatively charged NV center as NV center. The electronic structure of an NV is one as given in the figure \ref{}, where the NV spin forms a triplet state $\ket{0}\ket{\pm1}$ lying on the same state. Discussion of the details will be done in the forthcoming sections. However, what is essential is that the NV forms an effective 2 level system which is robust to decoherence effects and hence forms a very good system for quantum sensing applications. The task that we take upon here is to look at possible applications of the above for condensed matter systems. One such important application is the possibility to observe topological phase transitions as well non-invasive technique of characterisation of 2D materials, which is exactly what we will be looking into in this chapter. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{NV center: Structure and Sensing }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The exact electronic structure of the NV center is well studied and researched. However, for the sake of completion, we will provide a short introduction to the same. The NV center has an electronic structure as shown in figure \ref{}\cite{}, where both the ground state (GS) and the excited state (ES) consists of a Spin-1 (three level) system, with $\ket{0}$ being at lower energy than $\ket{\pm 1}$. The GS and ES have the same energy difference for all three levels. In addition, there exists a Non radiative channel (due to phonon interactions with the vacancy) \cite{}, which allows for direct non radiative decay into the GS $\ket{0}$ from ES $\ket{\pm 1}$ states. 
+\newline
+The most common way to use the NV is as a DC magnetometer. This is easily achieved by applying a microwave pulse (MW) to the NV leading to a shift in the population of the system. This shift in population is easily encoded in the loss in photoluminescence. Hence, one would expect to see two dips in the photoluminescence of the system (at $0\rightarrow 1$ and $0\rightarrow -1$), the difference of which gives us exactly twice Gyromanetic ratio $2\gamma B_{ext}$  of the external DC magnetic field ($B_{ext}$). 
+\newline
+Noticing the fact that the NV is an effective 2 level system which can be controlled using MW pulses opens us the possibility to controlling the NV using NMR type signals, just in the MW regime \cite{}. This is the basic idea behind NV based NMR, which expands the sensing capabilities of the NV center. In fact, the above allows detection of AC magnetic fields by a NV center \cite{Holzgrafe:Nanoscale_NMR_Spectroscopy_Using_Nanodiamond_Quantum_Sensors,Schwartz_2019:Blueprint_for_nanoscale_NMR}.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Knight Shift: Metals}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+One of the main ways of material characterization in condensed matter using NMR is by the Knight shift of a metal. The Knight shift of a metal refers to the change in the NMR resonance of a metal when compared to the NMR resonance of the same in an amorphous state. This change in frequency is attributed to the presence of conduction electrons, which generate extra magnetic fields, which in turn affect the nuclear resonance in a NMR measurement \cite{}. This effect was first noticed by Knight in ....\cite{}.
+\\
+From the previous section, it has been established that NV center can be used to do NMR. This enables the use of the NV center as a probe for NMR, allowing the observation of Knight shifts. Here we propose using this nanoscale Nv based NMR to characterize topological superconductors. However, to do this, we first need to understand how the electrons affect the Knight shift.
+\\
+For a s-wave Bloch state, the relationship between the change in the NMR resonance to the external magnetic field ($H$) is given by 
+\begin{equation}\label{eq:Korriga_relation}
+    \frac{\Delta H}{H_0} = \frac{8\pi}{3} \langle|u_{k}(0)|^2\rangle_{E_F} \chi_{P},
+\end{equation}
+where $u_{k}(0)$ is the Bloch wavefunction at the nucleus and $\chi_p$ is the Pauli susceptibility of the electrons. Hence, the essential quantity that we need to compute theoretically is the Pauli susceptibility of the electrons. 

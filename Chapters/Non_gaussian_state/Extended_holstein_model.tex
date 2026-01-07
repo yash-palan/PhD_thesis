@@ -1,0 +1,564 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Extended Holstein model}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now try to generalise the Real space model even more. In the previous model, we took into account the entanglement between the momentum of the phonons and the density of the electrons. However, we left out the entanglement between the position and the density. We now take into account this remaining entanglement and re-derive the rotated Hamiltonian and the equations for motion. As a reminder the Holstein Hubbard model has the form 
+\begin{align}
+    H_{Hol} =  \sum_{i,j}t_{i,j} c^{\dagger}_{i}c_{j} -\sum_{i}\mu c^{\dagger}_i c_i +\sum_{i,j}(\omega_b)_{i,j} b^{\dagger}_i b_j +\sum_{i,j} \gamma_{i,j} (b^{\dagger}_i+b_i)c^{\dagger}_j c_j .
+\end{align} 
+The Non-Gaussian transformation that we use to introduce entanglement in our state is the Lee-Low-pines transformation that is given by 
+\begin{align}
+    S_{LLP} = i\sum_{k,j} \lambda^{p}_{k,j} p_{k}c^{\dagger}_j c_j,\text{ where } \lambda^{p}_{k,j} \in \mathds{R}\: \:\forall \:\:k,j.  
+\end{align}
+The extension that we suggest here is to include entanglement between the phonon position and electronic density, to give the transformation 
+\begin{align}
+    S = i\sum_{k,j} (\lambda^{x}_{k,j} x_k+ \lambda^{p}_{k,j} p_k ) c^{\dagger}_{j}c_j \text{ where } \lambda^{x}_{k,j},\lambda^{p}_{k,j} \in \mathds{R}\: \:\forall \:\:k,j
+\end{align}
+since $S$ is Anti-Hermitian leading to $e^{S}$ being Unitary. The trail wavefunction $\ket{\Psi_{NGS}}$ is then given by 
+\begin{align}
+    \ket{\Psi_{NGS}} = U_S\ket{\Psi_{GS}} = e^{S}\ket{\Psi_{GS}},
+\end{align}
+with $\ket{\Psi_{GS}}$ depicting a Gaussian state. The Rotating frame Hamiltonian is then 
+\begin{align}
+    \tilde{H}_{rot} = e^{-S}He^{S}.
+\end{align}
+To obtain the rotating frame Hamiltonian we just need to find the effect of the Unitary transformation on the boson and fermionic creation and annihilation operators.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Hamiltonian transformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+As stated before, to get the Hamiltonian transformation, we need to be able to get the transformation of the bosonic and fermionic annihilation operators. This gives us that the transformation of the bosonic operator (ref equation \ref{eq:transformation_for_b} and equation \ref{eq:transformation_for_b_dagger})
+\begin{align}
+    \tilde{b}_{\alpha} &= b_{\alpha} + i\sum_{j} \left( \lambda^{x}_{\alpha,j}+i\lambda^{p}_{\alpha,k}\right)n_j \\
+    \tilde{b}^{\dagger}_{\alpha} &= b^{\dagger}_{\alpha} - i\sum_{j} \left( \lambda^{x}_{\alpha,j}-i\lambda^{p}_{\alpha,k}\right)n_j
+\end{align}
+while for the fermionic operators (ref equation \ref{eq:transformation_for_c}),
+\begin{align}
+    \tilde{c}_{\alpha} = e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha}  +\frac{i}{2} \sum_{j} \left[\lambda \sigma \lambda\right]_{j,\alpha} n_j } c_{\alpha}
+\end{align}
+{\color{red}Notice the presence of electronic dressing of the electrons themselves. This is extremely similar to Coulombic screening of the electrons, indicating that we can take into account Coulombic screening as well.  
+}
+Having obtained the transformation for the operators, we can now try to find the transformation of the individual terms in the Hamiltonian. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Calculations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Transformation for $b_k$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we look at the effect of the Non-gaussian transformation on the annihilation operator $b_k$, i.e. we need to compute 
+\begin{align}
+    \tilde{b}_k = e^{-S}b_k e^{S}.
+\end{align}
+As usual, we use the Baker-Campbell-Hausdorff (BCH) theorem 
+\begin{align}
+    e^{A} B e^{-A} = B +\comm{A}{B} + \frac{1}{2!} \comm{A}{\comm{A}{B}} + \frac{1}{3!} \comm{A}{\comm{A}{\comm{A}{B}}} +\ldots, 
+\end{align} 
+to get $\tilde{b}_k$. The first order commutator is then given by 
+\begin{align}
+    \comm{-S}{b_{\alpha}} &= -i\sum_{k,j} \left(\lambda^{x}_{k,j} \comm{b^{\dagger}_k+b_k}{b_{\alpha}} + i\lambda^{p}_{k,j} \comm{b^{\dagger}_k-b_k}{b_{\alpha}}\right) n_j \\
+    &= -i\sum_{k,j} \left( \lambda^x_{k,j} (-\delta_{k,\alpha})+ \lambda^p_{k,j} (-i\delta_{k,\alpha}) \right)n_j \\
+    &= i\sum_{j} \left(\lambda^x_{\alpha,j} +i \lambda^{p}_{\alpha,j}   \right)n_j
+\end{align}
+We notice that higher order commutators are $0$ since $\comm{n_i}{n_j}=0$. Hence, we get that
+
+\begin{tcolorbox}[center, width = \linewidth/2]
+    \begin{align}\label{eq:transformation_for_b}
+        \tilde{b}_{\alpha} = b_{\alpha} + i\sum_{j} \left( \lambda^{x}_{\alpha,j}+i\lambda^{p}_{\alpha,k}\right)n_j .
+    \end{align}
+\end{tcolorbox}
+The above clearly implies that 
+\begin{tcolorbox}[center, width = \linewidth/2]
+    \begin{align}\label{eq:transformation_for_b_dagger}
+        \tilde{b}^{\dagger}_{\alpha} = b^{\dagger}_{\alpha} - i\sum_{j} \left( \lambda^{x}_{\alpha,j}-i\lambda^{p}_{\alpha,k}\right)n_j .
+    \end{align}
+\end{tcolorbox}
+where we used the fact that $\lambda^{x}_{k,j}, \lambda^{p}_{k,j} \in \mathds{R}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Transformation for $c_k$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now look at the transformation for $c_k$ 
+\begin{align}
+    \tilde{c}_{\alpha} = e^{-S}c_{\alpha}e^{S}.
+\end{align}
+However, we realize that we cannot apply BCH directly since $\comm{x}{p}\neq 0$. So, we break the whole calculation in multiple parts. The first part is to break the exponential operator into its constituents by using another variation of the BCH equation
+\begin{align}
+    e^{A}e^{B} = e^{A+B+\frac{1}{2}\comm{A}{B}+\frac{1}{12}\comm{A}{\comm{A}{B}}+\frac{1}{12}\comm{B}{\comm{A}{B}}+\ldots}.
+\end{align}
+Let us first define 
+\begin{align}
+    X &= \sum_{k,j}\lambda^{x}_{k,j}x_kn_j \\
+    P &= \sum_{k,j}\lambda^{p}_{k,j}x_kn_j
+\end{align}
+which helps us simplify the Non-Gaussian transformation 
+\begin{align}
+    e^{S} = e^{iX+iP}.
+\end{align}
+From \eqref{eq:iX_iP_commutator} we get that 
+\begin{align}
+    \comm{iX}{iP} = i\sum_{k,i,j}\lambda^{p}_{k,i} \lambda^{x}_{k,j} n_{i}n_{j},
+\end{align}
+which leads to the fact that 
+\begin{align}
+    \comm{iX}{\comm{iP}{iX}} = \comm{iP}{\comm{iP}{iX}} = 0 \text{ since }\comm{n_i}{n_j} = 0.
+\end{align}
+For simplicity, we can define 
+\begin{align}
+    N = \sum_{k,i,j}\lambda^{p}_{k,i} \lambda^{x}_{k,j} n_{i}n_{j}.
+\end{align}
+This basically allows us to use the BCH identity and hence write 
+\begin{align}
+    e^{iP}e^{iX} &= e^{iX+iP + \frac{1}{2} \comm{iP}{iX}} \\
+    &= e^{iX+iP}e^{iN} \\
+    e^{iX+iP} &= e^{iP}e^{iX}e^{-iN/2}
+\end{align}
+where we have used the fact that $e^{A+B} = e^{A}e^{B}$ if $\comm{A}{B}=0$, in conjugation with $\comm{iX+iP}{iN}=0$ (since $\comm{n_i}{n_j}=0$ and the bosons commute with the fermions).
+The above also gives us that 
+\begin{align}
+    e^{-S} = \left(e^{S}\right)^\dagger = e^{iN/2}e^{-iX}e^{-iP}.
+\end{align}
+The transformation for the femrionic annihilation operator is then simply given by 
+\begin{align}
+    \tilde{c}_{\alpha} &= e^{iN/2} e^{-iX}e^{-iP} c_{\alpha} e^{iP}e^{iX}e^{-iN/2} 
+\end{align}
+Using the known result that 
+\begin{align}
+    e^{-iP} c_{\alpha}e^{iP} = e^{i\sum_{k}\lambda^{p}_{k}p_k}c_{\alpha} = e^{i\mathcal{P}_k}c_{\alpha}
+\end{align}
+where we have defined
+\begin{align}
+    \mathcal{P}_{\alpha} = \sum_{k}\lambda^{p}_{k,\alpha}p_k.
+\end{align}
+The above simply means that 
+\begin{align}
+    \tilde{c}_{\alpha} &= e^{iN/2}e^{-iX} e^{i\mathcal{P}_{\alpha}}c_{\alpha} e^{iX}e^{-iN/2}
+\end{align}
+We again need to find the commutator $\comm{e^{-iX}}{e^{i\mathcal{P}_{k}}}$. For that we need to compute 
+\begin{align}
+    \comm{-iX}{i\mathcal{P}_{\alpha}} &= \sum_{l,j}\sum_{k} \lambda^{x}_{l,j} \lambda^{x}_{k,\alpha} \comm{x_{l}n_j}{p_{k}} \\
+    &= \sum_{l,j}\sum_{k} \lambda^{x}_{l,j} \lambda^{x}_{k,\alpha} \comm{x_{l}n_j}{p_{k}} \\
+    &= \sum_{l,j}\sum_{k}\lambda^{x}_{l,j}\lambda^{p}_{k,\alpha} (i\delta_{l,k}) n_j \\
+    &=i \sum_{j,k} \lambda^{x}_{k,j}\lambda^{p}_{k,\alpha} n_j = i\mathcal{N}_{2,\alpha}
+\end{align}
+where we have defined
+\begin{align}
+    \mathcal{N}_{2,\alpha} = \sum_{j,k}\lambda^{x}_{k,j} \lambda^{p}_{k,\alpha}n_j.    
+\end{align}
+As before, $\comm{i\mathcal{P}_{\alpha}}{i\mathcal{N}_{2,\alpha}} = 0$ and $\comm{iX}{i\mathcal{N}_{2,\alpha}} = 0$, since $\comm{n_j}{n_i}=0$.
+The BCH gives us that 
+\begin{align}
+    e^{-iX}e^{i\mathcal{P}_{\alpha} } &= e^{-iX+i\mathcal{P}_\alpha +i\mathcal{N}_{2;\alpha}/2} = e^{-iX+i\mathcal{P}_\alpha }e^{i\mathcal{N}_{2;\alpha}/2}  \\
+    \implies e^{-iX+i\mathcal{P}_{\alpha}}&=e^{-iX}e^{i\mathcal{P}_{\alpha}}e^{-i\mathcal{N}_{2,\alpha}/2} \\
+    e^{i\mathcal{P}_{\alpha} }e^{iX} &= e^{-iX+i\mathcal{P}_\alpha -i\mathcal{N}_{2;\alpha}/2} = e^{-iX+i\mathcal{P}_\alpha}e^{ -i\mathcal{N}_{2;\alpha}/2} \\
+    \implies e^{i\mathcal{P}_{\alpha}}e^{iX} &=e^{-iX}e^{i\mathcal{P}_{\alpha}}e^{-i\mathcal{N}_{2,\alpha}} \\
+    \implies e^{i\mathcal{P}_{\alpha}}e^{iX}e^{i\mathcal{N}_{2,\alpha}} &=e^{-iX}e^{i\mathcal{P}_{\alpha}} \\
+    \implies e^{i\mathcal{N}_{2,\alpha}}e^{i\mathcal{P}_{\alpha}}  e^{-iX}  &=e^{-iX}e^{i\mathcal{P}_{\alpha}} \text{ since }\comm{\mathcal{N}_{2,\alpha}}{i\mathcal{P}_{\alpha}} = \comm{\mathcal{N}_{2,\alpha}}{iX} = 0 \nonumber\\
+    &\text{ and } e^{A}e^{B} = e^{A+B}=e^{B}e^{A} \text{ for }\comm{A}{B}=0
+\end{align}
+The above simply means that 
+\begin{align}
+    \tilde{c}_{\alpha} = e^{iN/2} e^{i\mathcal{N}_{2,\alpha}}e^{i\mathcal{P}_{\alpha}}  e^{-iX}c_{\alpha}e^{iX}e^{-iN/2}
+\end{align}
+As before, we use the fact that 
+\begin{align}
+    e^{-iX}c_{\alpha} e^{iX} = e^{i\sum_{k}\lambda^{x}_{k,\alpha}x_{k}}c_{\alpha} = e^{i\mathcal{X}_{\alpha}}c_{\alpha}
+\end{align}
+where we have defined 
+\begin{align}
+    \mathcal{X}_{\alpha} = \sum_{k}\lambda^{x}_{k,\alpha} x_{k}.
+\end{align}
+We finally come to the simple transformation that 
+\begin{align}
+    \tilde{c}_{\alpha} =e^{i\mathcal{N}_{2,\alpha}}e^{i\mathcal{P}_{\alpha}}  e^{i\mathcal{X}_{\alpha}} e^{iN/2}c_{\alpha}e^{-iN/2}
+\end{align}
+where we could commute $e^{iN/2}$ since $N$ commutes with $\mathcal{P}_{\alpha},\mathcal{X}_{\alpha},\mathcal{N}_{2,\alpha}$ (as $\comm{n_i}{n_j}=0$). In addition
+\begin{align}
+    e^{iN/2}c_{\alpha}e^{-iN/2} = e^{-iK_{\alpha}}c_{\alpha}
+\end{align}
+where 
+\begin{align}
+    K_{\alpha} = \frac{1}{2}\left[\sum_{k,j} (\lambda^{p}_{k,\alpha}\lambda^{x}_{k,j}+\lambda^{p}_{k,j}\lambda^{x}_{k,\alpha})n_{j} +\sum_{k}\lambda^{p}_{k,\alpha}\lambda^{x}_{k,\alpha} \right]
+\end{align}
+The transformation for $\tilde{c}_{\alpha}$ is simply given by
+\begin{align}
+    \tilde{c}_{\alpha} &= e^{i\mathcal{N}_{2,\alpha}} e^{i\mathcal{P}_{\alpha}} e^{i\mathcal{X}_{\alpha}} e^{-i\mathcal{K}_{\alpha}} c_{\alpha} 
+\end{align}
+Now, to get a single exponential, we need to be able to use the BCH, and hence we need the commutator 
+\begin{align}
+    \comm{i\mathcal{P}_{\alpha}}{i\mathcal{X}_{\alpha}} &= -\sum_{k,l} \lambda^{p}_{k,\alpha} \lambda^{x}_{l,\alpha} \comm{p_k}{x_{l}} \\
+    &= -\sum_{k,l} \lambda^{p}_{k,\alpha} \lambda^{x}_{l,\alpha} (-i\delta_{k,l}) \\
+    &= i\sum_{k} \lambda^{p}_{k,\alpha} \lambda^{x}_{k,\alpha}.
+\end{align}
+Then using the BCH, we get that 
+\begin{align}
+    e^{i\mathcal{P}_{\alpha}} e^{i\mathcal{X}_{\alpha}} &= e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha} + \frac{1}{2 }\comm{i\mathcal{P}_{\alpha}}{i\mathcal{X}_{\alpha}}} \\
+    &=e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha} + \frac{i}{2} \sum_{k} \lambda^{p}_{k,\alpha} \lambda^{x}_{k,\alpha} }
+\end{align}
+Now, we notice that since $ \comm{i\mathcal{P}_{\alpha}}{i\mathcal{N}_{2;\alpha}} = 0$,  $ \comm{i\mathcal{X}_{\alpha}}{i\mathcal{N}_{2;\alpha}} = 0$ and $ \comm{i\mathcal{K}_{\alpha}}{i\mathcal{N}_{2;\alpha}} = 0$, since $\comm{n_i}{n_j}=0$. The above allows us to use the simplified BCH as $e^{A}e^{B}=e^{A+B}$, to get that 
+\begin{align}
+    \tilde{c}_{\alpha} &= e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha} + \frac{i}{2} \sum_{k} \lambda^{p}_{k,\alpha} \lambda^{x}_{k,\alpha} -i\mathcal{K}_{\alpha} 
+    + i\mathcal{N}_{\alpha;2} }c_{\alpha} \\
+    &= e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha} + \cancel{\frac{i}{2} \sum_{k} \lambda^{p}_{k,\alpha} \lambda^{x}_{k,\alpha}} -\frac{i}{2}\left[\sum_{k,j} (\lambda^{p}_{k,\alpha}\lambda^{x}_{k,j}+\lambda^{p}_{k,j}\lambda^{x}_{k,\alpha})n_{j} +\cancel{\sum_{k}\lambda^{p}_{k,\alpha}\lambda^{x}_{k,\alpha}} \right] 
+    + i\sum_{j,k}\lambda^{x}_{k,j} \lambda^{p}_{k,\alpha}n_j }c_{\alpha} \\
+    &= e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha}  +\frac{i}{2}\left[\sum_{k,j} (\lambda^{p}_{k,\alpha}\lambda^{x}_{k,j}-\lambda^{p}_{k,j}\lambda^{x}_{k,\alpha})n_{j} \right] } c_{\alpha}\\
+    &=e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha}  +\frac{i}{2} \sum_{j} \left[\lambda \sigma \lambda\right]_{j,\alpha} n_j } c_{\alpha}
+\end{align}
+where 
+\begin{align}
+    \left[\lambda \sigma \lambda \right]_{j,\alpha} &= \left[\lambda^{x}_{j} \quad \lambda^{p}_{j}\right] \begin{bmatrix}
+        0 & \mathds{1} \\
+        -\mathds{1} & 0
+    \end{bmatrix}
+    \begin{bmatrix}
+        \lambda^{x}_{\alpha} \\
+        \lambda^{p}_{\alpha}
+    \end{bmatrix} \\
+    &= \begin{bmatrix}
+        -\lambda^{p}_{j} & \lambda^{x}_{j}
+    \end{bmatrix}
+    \begin{bmatrix}
+        \lambda^{x}_{\alpha} \\
+        \lambda^{p}_{\alpha}
+    \end{bmatrix} \\
+    &= \lambda^{x}_j \lambda^{p}_{\alpha} -\lambda^{x}_{\alpha} \lambda^{p}_{j}
+\end{align}
+and $\lambda^{i}_{j}= \left[ \lambda^{i}_{1,j} \quad \lambda^{i}_{2,j}  \ldots \lambda^{i}_{N,j}  \right]^{T}$, where $i=x,p$. So, the complete transformation is given by 
+\begin{tcolorbox}[center, width = \linewidth/2]
+    \begin{align}\label{eq:transformation_for_c}
+        \tilde{c}_{\alpha} = e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha}  +\frac{i}{2} \sum_{j} \left[\lambda \sigma \lambda\right]_{j,\alpha} n_j } c_{\alpha}
+    \end{align}
+\end{tcolorbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Transformation of the Hamiltonian}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now look at the complete transformation of the Hamiltonian. To do this, we look at the individual terms and see the effect of the transformation on each individual term. So, the Hamiltonian is given by 
+\begin{align}
+    H_{Hol} =  \underbrace{\sum_{i,j}t_{i,j} c^{\dagger}_{i}c_{j}}_{T_{1}} -\underbrace{\sum_{i}\mu c^{\dagger}_i c_i}_{T_2} +\underbrace{\sum_{i,j}\omega_{i,j} b^{\dagger}_i b_j}_{T_3} +\underbrace{\sum_{i,j} \gamma_{i,j} (b^{\dagger}_i+b_i)c^{\dagger}_j c_j}_{T_4} 
+\end{align}
+Now, let us look at the individual transformations.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Chemical potential}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, we look at the transformation for 
+\begin{align}
+    T_2 = \sum_{i} \mu c^{\dagger}_{i} c_{i}
+\end{align}
+So, the transformation is given by 
+\begin{align}
+    \tilde{T}_{2} &= e^{-S}T_2 e^{S}\\
+    &= \sum_{i}\mu \tilde{c}^{\dagger}_{i} \tilde{c}_{i} \\
+    &= \sum_{i} \mu c^{\dagger}_{i} e^{-i\mathcal{P}_{i} - i\mathcal{X}_{i} -\frac{i}{2}\sum_{j}\left[\lambda \sigma \lambda\right]_{j',i}n_{j'} } e^{i\mathcal{P}_{i} + i\mathcal{X}_{i}\frac{i}{2}\sum_{j}\left[\lambda \sigma \lambda\right]_{j',i}n_{j'} } c_{i} \\
+    &= \sum_{i} \mu c^{\dagger}_{i} c_{i}
+\end{align}
+\begin{tcolorbox}[center, width = 0.3\linewidth]
+    \begin{align}
+        \tilde{T}_{2} = \sum_{i} \mu c^{\dagger}_{i}c_{i}
+    \end{align}
+\end{tcolorbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Transformation of phonon Kinetic energy}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now look at the effect of the NG transformation on the phonon Kinetic energy term i.e.
+\begin{align}
+    e^{-S}T_{3}e^{S} &= \sum_{i,j}\omega_{i,j} e^{-S}b^{\dagger}_{i} e^{S} e^{-S} b_{j} e^{S}\\
+    &= \sum_{k,l} \omega_{k,l} \left[b^{\dagger}_{k}-i\sum_{j}\left(\lambda^{x}_{k,j}-i\lambda^{p}_{k,j} \right)n_j\right] \left[b_{l}+i\sum_{j}\left(\lambda^{x}_{l,j}+i\lambda^{p}_{l,j}\right)n_j\right] \\
+    &=\sum_{k,l} \omega_{k,l}b^{\dagger}_{k} b_{l} +i\sum_{k,l,j}\omega_{k,l}\left( \lambda^{x}_{l,j}+i\lambda^{p}_{l,j}\right)b^{\dagger}_{k}n_j -i\sum_{k,l,j}\omega_{k,l}\left(\lambda^{x}_{k,j}-i\lambda^{p}_{k,j}\right)b_{l}n_j \nonumber \\
+    &+ \sum_{k,l}\sum_{i,j}\omega_{k,l} (\lambda^{x}_{k,i}-i\lambda^{p}_{k,i}) (\lambda^{x}_{l,j}+i\lambda^{p}_{l,j})n_{i} n_j  \\
+    &=\sum_{k,l} \omega_{k,l}b^{\dagger}_{k} b_{l} 
+    +\sum_{k,l,j}\omega_{k,l} \lambda^{x}_{l,j}
+    +i\sum_{k,l,j}\omega_{k,l}\left( \lambda^{x}_{l,j}+i\lambda^{p}_{l,j}\right)b^{\dagger}_{k}n_j -i\sum_{k,l,j}\omega_{k,l}\left(\lambda^{x}_{k,j}-i\lambda^{p}_{k,j}\right)b_{l}n_j \nonumber \\
+    &+ \sum_{k,l}\sum_{i,j}\omega_{k,l} (\lambda^{x}_{k,i}-i\lambda^{p}_{k,i}) (\lambda^{x}_{l,j}+i\lambda^{p}_{l,j})n_{i} n_j 
+\end{align}
+We can now look at the terms
+\begin{align}
+    &i\sum_{k,j,l} (\lambda^{x}_{l,j} +i\lambda^{p}_{l,j}) b^{\dagger}_{k}n_j \omega_{k,l} -i\sum_{k,l,j}(\lambda^{x}_{k,j}+ i\lambda^{p}_{k,j})b_{l}n_j \omega_{k,l} \\
+    &=i\sum_{k,l,j} \left\{\lambda^{x}_{l,j} \left( b^{\dagger}_{k} \omega_{k,l}-b_{k}\omega_{l,k} \right) +i\lambda^{p}_{l,j}\left( b^{\dagger}_{k} \omega_{k,l} + b_{k} \omega_{l,k} \right) \right\} n_j \\
+    &= \frac{i}{2} \sum_{k,l,j} \left[ \lambda^{x}_{l,j} \left\{ x_{k} (\omega_{k,l}-\omega_{l,k}) -ip_k(\omega_{k,l}+\omega_{l,k}) \right\} +i\lambda^{x}_{l,j}\left\{ x_{k} (\omega_{k,l}+\omega_{l,k}) -ip_k(\omega_{k,l} -\omega_{l,k}) \right\}  \right] 
+\end{align}
+Now, since the Hamiltonian is Hermitian, we also have that $T_3$ is hermitian, and so 
+\begin{align}
+    \omega^{\dagger} = \omega.
+\end{align}
+For the case when $\omega_{i,j}\in \mathds{R}$, we get that 
+\begin{align}
+    \omega_{i,j} = \omega_{j,i}.
+\end{align}
+This simplifies the follows as 
+\begin{align}
+    &i\sum_{k,j,l} (\lambda^{x}_{l,j} +i\lambda^{p}_{l,j}) b^{\dagger}_{k}n_j \omega_{k,l} -i\sum_{k,l,j}(\lambda^{x}_{k,j}+ i\lambda^{p}_{k,j})b_{l}n_j \omega_{k,l} \\
+    &= \sum_{k,l,j}\omega_{k,l}\lambda^{x}_{l,j}p_k n_j - \sum_{k,l,j} \omega_{k,l}\lambda^{p}_{l,j} x_{k} n_j.
+\end{align}
+The complete final transformation is then given by 
+\begin{align}
+    \tilde{T}_3 &= e^{-S}T_{3}e^{S} \\
+    &= \sum_{k,l}\omega_{k,l} b^{\dagger}_{k}b_{l} +\sum_{k,l,j}\omega_{k,l}\lambda^{x}_{l,j}p_k n_j - \sum_{k,l,j} \omega_{k,l}\lambda^{p}_{l,j} x_{k} n_j +\sum_{k,l}\sum_{i,j} \left(\lambda^{x}_{k,i}-i\lambda^{p}_{k,i}\right) \omega_{k,l} \left(\lambda^{x}_{l,j}+i\lambda^{p}_{l,j}\right) n_{i}n_{j}.
+\end{align}
+So, the complete transformation for $T_{3}$ is given by 
+\begin{tcolorbox}[center, width= 0.65\linewidth]
+    \begin{align}\label{eq:transformation_for_T_3}
+        \tilde{T}_3 &=\sum_{k,l}\omega_{k,l} b^{\dagger}_{k}b_{l} +\sum_{k,l,j}\omega_{k,l}\lambda^{x}_{l,j}p_k n_j - \sum_{k,l,j} \omega_{k,l}\lambda^{p}_{l,j} x_{k} n_j \nonumber\\
+        &+\sum_{k,l}\sum_{i,j} \left(\lambda^{x}_{k,i}-i\lambda^{p}_{k,i}\right) \omega_{k,l} \left(\lambda^{x}_{l,j}+i\lambda^{p}_{l,j}\right) n_{i}n_{j}.
+    \end{align}
+\end{tcolorbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{electron-phonon interaction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now let us look at the transformation of the electron-phonon interaction,
+\begin{align}
+    \tilde{T}_{4} = e^{-S}T_{4}e^{S}.
+\end{align}
+As before, we note that 
+\begin{align}
+    \tilde{T}_4 &= \sum_{k,j}\gamma_{k,j} e^{-S} x_{k}e^{S} e^{-S}n_j e^{S} \\
+    &= \sum_{k,j}\gamma_{k,j} \left[\left\{ b^{\dagger}_{k}-i\sum_{i}(\lambda^{x}_{k,i}-i\lambda^{p}_{k,i})n_i \right\} \left\{ b_{k}+ i\sum_{i}\left(\lambda^{x}_{k,i} +i\lambda^{p}_{k,i}\right)n_i\right\}  \right] n_j \\
+    &= \sum_{j,k} \gamma_{k,j} x_{k}n_j -\sum_{i,j,k} 2 \gamma_{k,j} \lambda^{p}_{k,i} n_in_j
+\end{align}
+The transformation is then
+\begin{tcolorbox}[center, width = 0.52\linewidth]
+    \begin{align}
+        \tilde{T}_4&= \sum_{j,k} \gamma_{k,j} x_{k}n_j -\sum_{i,j,k} 2 \gamma_{k,j} \lambda^{p}_{k,i} n_in_j
+    \end{align}
+\end{tcolorbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Transformation of electron electron tunnelling}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now look at the effect of the NG transformation on the electron electron tunneling term i.e.
+\begin{align}
+    \tilde{T}_{1}=e^{-S}T_{1}e^{S} &= \sum_{i,j}J_{i,j} e^{-S}c^{\dagger}_{i} e^{S} e^{-S} c_{j} e^{S}\\
+    &= \sum_{i,j} J_{i,j} c^{\dagger}_{i} e^{-i\mathcal{P}_{i}-i\mathcal{X}_{i}  -\frac{i}{2} \sum_{j'} \left[\lambda \sigma \lambda\right]_{j',i} n_j }      e^{i\mathcal{P}_{j}+i\mathcal{X}_{j}  +\frac{i}{2} \sum_{j'} \left[\lambda \sigma \lambda\right]_{j',j} n_j } c_{j} \\
+    &=\sum_{i,j}J_{i,j} c^{\dagger}_{i} e^{-i\mathcal{P}_{i}-i\mathcal{X}_{i}} e^{i\mathcal{P}_{j}+i\mathcal{X}_{j}}e^{-\frac{i}{2}\sum_{j'}\left[\lambda \sigma \lambda \right]_{j',i}} e^{\frac{i}{2}\sum_{j'}\left[\lambda \sigma \lambda \right]_{j',j}}c_{j} 
+\end{align}
+Remember that 
+\begin{align}
+    \mathcal{P}_{\alpha} = \sum_{k}\lambda^{p}_{k,\alpha} p_{k} \\
+    \mathcal{X}_{\alpha} = \sum_{k}\lambda^{x}_{k,\alpha} x_{k}
+\end{align}
+and hence $c^{\dagger}_{i}$ commutes with the above two operators. It was also because of the above reason that we were able to break up the exponential in the first place. So, we just need to be able to commute
+\begin{align}
+    c^{\dagger}_{i} e^{\frac{i}{2}\sum_{j'} \left(\left[\lambda^T \sigma \lambda\right]_{j',j}- \left[\lambda^T \sigma \lambda\right]_{j',i}\right) n_{j'}}.
+\end{align}
+To commute the two, we can use the BCH on 
+\begin{align}
+    e^{-A} c^{\dagger}_{i}e^{A} \text{ where } A = \frac{i}{2}\sum_{j'} \left(\left[\lambda^T \sigma \lambda\right]_{j',j}- \left[\lambda^T \sigma \lambda\right]_{j',i}\right) n_{j'}.
+\end{align}
+To get the transformation, let us just compute
+\begin{align}
+    \comm{-A}{c^{\dagger}_{\alpha}} &= -\frac{i}{2}\sum_{j'}  \left(\left[\lambda^T \sigma \lambda\right]_{j',j}- \left[\lambda^T \sigma \lambda\right]_{j',i}\right) \comm{n_{j'}}{c^{\dagger}_{\alpha}} \\
+    &=  -\frac{i}{2}\sum_{j'}  \left(\left[\lambda^T \sigma \lambda\right]_{j',j}- \left[\lambda^T \sigma \lambda\right]_{j',i}\right) (\delta_{\alpha, j' }) c^{\dagger}_{j'} \\
+    &= -\frac{i}{2} \left( \left[\lambda^{T}\sigma \lambda\right]_{\alpha, j} -\left[\lambda^{T}\sigma \lambda\right]_{\alpha, i} \right) c^{\dagger}_{\alpha}
+\end{align}
+Hence, we can see that 
+\begin{align}
+    [\underbrace{A,[A,\ldots ,[A}_{n \text{ times}},c^{\dagger}_{j}]]] = \left[-\frac{i}{2} \left( \left[\lambda^{T}\sigma \lambda\right]_{\alpha, j} -\left[\lambda^{T}\sigma \lambda\right]_{\alpha, i} \right) \right]^{n} c^{\dagger}_{\alpha}.
+\end{align}
+Then we see that 
+\begin{align}
+    e^{-A}c^{\dagger}_{\alpha}e^{A} &= e^{-\frac{i}{2} \left( \left[\lambda^{T}\sigma \lambda\right]_{\alpha, j} -\left[\lambda^{T}\sigma \lambda\right]_{\alpha, i} \right)} c^{\dagger}_{\alpha} \\
+    c^{\dagger}_{\alpha} e^{A}&= e^{A} e^{-\frac{i}{2} \left( \left[\lambda^{T}\sigma \lambda\right]_{\alpha, j} -\left[\lambda^{T}\sigma \lambda\right]_{\alpha, i} \right)} c^{\dagger}_{\alpha}  
+\end{align}
+Then, we can see that 
+\begin{align}
+    \tilde{T}_{1} &= \sum_{i,j} J_{i,j} e^{-i\mathcal{P}_{i}-i\mathcal{X}_{i}} e^{i\mathcal{P}_{j}+i\mathcal{X}_{j}} e^{A} e^{-\frac{i}{2} \left( \left[\lambda^{T}\sigma \lambda\right]_{i, j} -\left[\lambda^{T}\sigma \lambda\right]_{i, i} \right)} c^{\dagger}_{i}c_{j}
+\end{align}
+Now, we just need to find that 
+\begin{align}
+    \comm{-i\mathcal{P}_{\alpha}-i\mathcal{X}_{\alpha}}{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha}} &= i\sum_{k}\left(\lambda^{p}_{k,j}\lambda^{x}_{k,i} -\lambda^{P}_{k,i}\lambda^{x}_{k,j}\right)
+\end{align}
+This means that 
+\begin{align}
+    \tilde{T}_{1} &= \sum_{i,j} J_{i,j} e^{-i\mathcal{P}_{i}-i\mathcal{X}_{i} + i\mathcal{P}_{j}+i\mathcal{X}_{j}+\frac{i}{2}\sum_{k} \left(\lambda^{p}_{k,j}\lambda^{x}_{k,i}-\lambda^{p}_{k,i}\lambda^{x}_{k,j}\right) } e^{\frac{i}{2}\sum_{j'}\left(\left[\lambda^{T}\sigma\lambda\right]_{j',j}- \left[\lambda^{T}\sigma\lambda\right]_{j',i} \right)n_{j'}} e^{-\frac{i}{2} \left( \left[\lambda^{T}\sigma \lambda\right]_{i, j} -\left[\lambda^{T}\sigma \lambda\right]_{i, i} \right)} c^{\dagger}_{i}c_{j}
+\end{align}
+Remember that 
+\begin{align}
+   -\frac{i}{2} \left[\lambda^{T}\sigma \lambda\right]_{i, j}&= -\frac{i}{2}\sum_{k}(\lambda^{x}_{k,i}\lambda^{p}_{k,j}-\lambda^{x}_{k,i}\lambda^{p}_{k,j}) \\
+   -\frac{i}{2} \left[\lambda^{T}\sigma \lambda\right]_{i, i}&= -\frac{i}{2} \sum_{k}\lambda^{x}_{k,i}\lambda^{p}_{k,i}-\lambda^{x}_{k,i}\lambda^{p}_{k,i} = 0
+\end{align}
+Then, we see that 
+\begin{tcolorbox}
+    \begin{align}
+        \tilde{T}_{1} = \sum_{i,j}J_{i,j} e^{i\sum_{k}(\lambda^{p}_{k,j}-\lambda^{p}_{k,i})p_{k} + (\lambda^{x}_{k,j}-\lambda^{x}_{k,i})x_{k}} e^{\frac{i}{2}\sum_{j'}\left(\left[\lambda^{T}\sigma\lambda\right]_{j',j}- \left[\lambda^{T}\sigma\lambda\right]_{j',i} \right)n_{j'}}c^{\dagger}_{i}c_{j}
+    \end{align}    
+\end{tcolorbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Complete transformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We can now look at the complete transformation of the Hamiltonian
+\begin{align}
+    \tilde{H}_{\rm{rot}} &= \sum_{i,j}J_{i,j} e^{i\sum_{k}(\lambda^{p}_{k,j}-\lambda^{p}_{k,i})p_{k} + (\lambda^{x}_{k,j}-\lambda^{x}_{k,i})x_{k}} e^{\frac{i}{2}\sum_{j'}\left(\left[\lambda^{T}\sigma\lambda\right]_{j',j}- \left[\lambda^{T}\sigma\lambda\right]_{j',i} \right)n_{j'}}c^{\dagger}_{i}c_{j} -\sum_{i} \mu c^{\dagger}_{i}c_{i} \nonumber\\
+    &+\sum_{k,l}\omega_{k,l} b^{\dagger}_{k}b_{l} +\sum_{k,l,j}\omega_{k,l}\lambda^{x}_{l,j}p_k n_j - \sum_{k,l,j} \omega_{k,l}\lambda^{p}_{l,j} x_{k} n_j +\sum_{k,l}\sum_{i,j} \left(\lambda^{x}_{k,i}-i\lambda^{p}_{k,i}\right) \omega_{k,l} \left(\lambda^{x}_{l,j}+i\lambda^{p}_{l,j}\right) n_{i}n_{j} \nonumber\\
+    &+\sum_{j,k} \gamma_{k,j} x_{k}n_j -\sum_{i,j,k} 2 \gamma_{k,j} \lambda^{p}_{k,i} n_in_j
+\end{align}
+Notice that the hardest term to evaluate in the above expression is the expectation value of the phonon dressed electron tunneling, $\langle e^{\sum_i \alpha_i n_i} c^{\dagger}_{\alpha} c_{\beta} \rangle \sim \text{Pffaffian}$, which is a hard quantity to evaluate and differentiate. In principle, using modern day techniques, even this can be theoretically performed, whcih is also what we discuss in a later section. However, for the sake of the current discussion, we restrict ourself to a move restricted class of the same ansatz, namely one where 
+\begin{align}
+    \lambda^{x,p}_{k;j,\sigma} = \delta_{k,j}\alpha^{x,p}_{\sigma},   
+\end{align}
+where $\sigma$ is the spin index, $k,j$ are real space indices. \\
+\begin{tcolorbox}[title = Physical reasoning for the same]
+To understand the physical insight behind the above ansatz, one just needs to notice the fact that the original Holstein Hamiltonian just has onsite interactions. It is highly unlikely that such a local interaction of the electrons and phonons leads to a renormalisation that is non-local (i.e.\ not onsite). This structure of the Hamiltonian is what motivates the above ansatz.     
+\end{tcolorbox}
+Another point to mention is that for Imaginary time evolution, one can just restrict to the ansatz $\lambda^{x} = 0$. The above relaxed ansatz is for the case of Real time evolution, since making the ansatz $\lambda^{x} = 0$ for Real time evolution leads to breakdown of energy conservation (this should be an issue for the d wave SC paper by Yao Wang).\\
+We now look at the Real time equations of motion under the ansatz.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Real time dynamics: Equation of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The task is now to be able to obtain the real time equations of motion for the above set transformed Hamiltonian under the ansatz
+\begin{align}
+    \lambda^{x,p}_{k;j,\sigma} = \delta_{k,j}\alpha^{x,p}_{\sigma}, 
+\end{align}
+which basically leads to the condition that 
+\begin{align}\label{eq:Condition_to_satisfy}
+    \lambda^{T}\sigma \lambda = 0.
+\end{align}
+The above condition is the main condition that must be satisfied in during the evolution. However, before proceeding, let us look at the simplification the above condition leads to in the Hamiltonian. For this let us consider the term
+\begin{align}
+    \sum_{k,l}\sum_{i,j} \left(\lambda^{x}_{k,i}-i\lambda^{p}_{k,i}\right) \omega_{k,l}\left(\lambda^{x}_{k,i}+i\lambda^{p}_{k,i}\right) n_{i} n_{j} &= \sum_{k,l}\sum_{i,j}\left( \lambda^{x}_{k,i} \omega_{k,l} \lambda^{x}_{l,j} + \lambda^{p}_{k,i} \omega_{k,l}\lambda^{p}_{k,i} + i \lambda^{x}_{k,i}\omega_{k,l} \lambda^{p}_{l,j} -i\lambda^{p}_{k,i} \omega_{k,l} \lambda^{x}_{l,j} \right) n_in_j \\
+\end{align}
+Now, notice that 
+\begin{align}
+    \sum_{k,l} \sum_{i,j} (i \lambda^{x}_{k,i}\omega_{k,l} \lambda^{p}_{l,j} -i\lambda^{p}_{k,i} \omega_{k,l} \lambda^{x}_{l,j})n_in_j &= i\sum_{k,l} \lambda^{x}_{k,i} \omega_{k,l}\lambda^{p}_{l,j} n_in_j - i\sum_{i,j,k,l} \lambda^{p}_{k,i} \omega_{l,k}\lambda^{x}_{l,j} n_jn_i \\
+    &= i \sum_{i,j,k,l} (\lambda^{x}_{k,i} \lambda^{p}_{l,j} - \lambda^{p}_{k,i} \lambda^{x}_{l,j} ) \omega_{k,l} n_in_j  
+\end{align}
+where we used the fact that $\omega^{T} = \omega$ and $\comm{n_i}{n_j}=0$. Taking into account the ansatz,
+\begin{align}
+    \sum_{k,l} \sum_{i,j} (i \lambda^{x}_{k,i}\omega_{k,l} \lambda^{p}_{l,j} -i\lambda^{p}_{k,i} \omega_{k,l} \lambda^{x}_{l,j})n_in_j 
+    &= i \sum_{i,j,k,l} (\lambda^{x}_{k} \delta_{k,i} \lambda^{p}_{l,j} - \lambda^{p}_{k,i} \lambda^{x}_{l,j} ) \omega_{k,l} n_in_j  
+\end{align} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proof of some statements}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{tcolorbox}[title = Density-density commutator,breakable]
+    {\bf{Claim:}}\begin{align} \label{eq:density_density_commutator}
+        \comm{n_i}{n_j} = 0
+    \end{align} 
+    {\bf{Proof:}}
+    One way to show the above is to consider Wick's theorem
+    \begin{align}
+        c^{\dagger}_i c_i c^{\dagger}_j c_j &= :c^{\dagger}_i c_i c^{\dagger}_j c_j: 
+        -\wick{
+         \c2 c_i \c2 c^{\dagger}_j :c^{\dagger}_i c_j:
+        }
+        +\wick{
+        \c1 c^{\dagger}_i \c1 c_i  :c^{\dagger}_j c_j:
+        }
+        + \wick{
+        :c^{\dagger}_i c_i: \c1 c^{\dagger}_j \c1 c_j
+        }
+        +\wick{
+        \c2c^{\dagger}_i   \c2 c_j :c_i  c^{\dagger}_j:
+        }
+        \nonumber \\
+        &+ \wick{
+           \c1 c^{\dagger}_i \c1 c_i \c2 c^{\dagger}_j \c2 c_j
+        }
+        + \wick{
+           \c1 c^{\dagger}_i \c1 c_j \c2 c_i \c2 c^{\dagger}_j 
+        } \\
+        &= -c^{\dagger}_i c^{\dagger}_j c_i  c_j 
+        - \delta_{i,j} c^{\dagger}_i c_j,
+    \end{align}
+    using the fact that 
+    \begin{align}
+        \wick{
+        \c1 c^{\dagger}_i \c1 c_{j} 
+        } &= 0 \text{ and }\\
+        \wick{
+        \c1 c_i \c1 c^{\dagger}_{j} 
+        } &= \delta_{i,j}.
+    \end{align}
+    Similarly we see that 
+    \begin{align}
+    c^{\dagger}_j  c_j c^{\dagger}_i c_i &= -c^{\dagger}_i c^{\dagger}_j c_i  c_j 
+        - \delta_{i,j} c^{\dagger}_j c_i
+    \end{align}
+    Then we get that 
+    \begin{align}
+        \comm{n_i}{n_j} &= c^{\dagger}_i c_i c^{\dagger}_j c_j- c^{\dagger}_j c_j c^{\dagger}_i c_i \\
+        &=-c^{\dagger}_i c^{\dagger}_j c_i  c_j 
+        - \delta_{i,j} c^{\dagger}_i c_j + c^{\dagger}_i c^{\dagger}_j c_i  c_j 
+        + \delta_{i,j} c^{\dagger}_j c_i \\
+        &= - \delta_{i,j} c^{\dagger}_i c_j + \delta_{i,j} c^{\dagger}_j c_i \\
+        &= - \delta_{i,j} c^{\dagger}_i c_i + \delta_{i,j} c^{\dagger}_i c_i \\
+        &=0
+    \end{align}
+    Another way to check this is to notice that the set $\{\ket{\va{n}}\}$ is a complete basis for the Hilbert space and hence all we need to know is the action of the operators on the basis. Also, the above set is a set of eigenstates of the density operator. Hence, it is clearly evident that the action of the commutator on the basis states is $0$ for all basis states.
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title = Commutator of $X$ and $P$,breakable]
+    {\bf{Claim:}}\begin{align} \label{eq:iX_iP_commutator}
+        \comm{iP}{iX} = i\sum_{k,i,j}\lambda^{p}_{k,i}\lambda^{x}_{k,j} n_i n_j
+    \end{align} 
+    {\bf{Proof:}}
+    \begin{align}
+        \comm{iP}{iX} &= -\sum_{k,k',i,j}\lambda^{p}_{k,i}\lambda^{x}_{k',j} n_in_j\comm{p_k}{x_{k'}} \text{ where we use the fact that } \comm{n_i}{n_j} = 0  \\
+        &= i\sum_{k,k',i,j} \lambda^{p}_{k,i}\lambda^{x}_{k',j}\delta_{k,k'}n_in_j
+        \text{ where we used the property } \comm{p_k}{x_{k'}} = -i\delta_{k,k'} \\
+        &=i\sum_{k,i,j} \lambda^{p}_{k,i} \lambda^{x}_{k,j} n_i n_j
+    \end{align}
+\end{tcolorbox}
+
+\begin{tcolorbox}[title = Position operator effect on fermionic annihilation operator,breakable]
+    {\bf Claim: }
+    \begin{align}
+        e^{-iP}c_{\alpha}e^{iP} = e^{i\sum_{k}\lambda^{p}_{k,\alpha}p_{k}}c_{\alpha}
+    \end{align}
+    {\bf Proof:}
+    This is simply proven by using the BCH formula as done in the previous scenarios. To use the BCH, we just need to compute 
+    \begin{align}
+        \comm{iP}{c_{\alpha}} &= i\sum_{k,j} \lambda^{p}_{k,j} \comm{n_j}{c_{\alpha}}
+    \end{align}
+    Using the fact that 
+    \begin{align}
+        c_{\alpha}n_{j} &= \delta_{j,\alpha}c_{j} - c^{\dagger}_{j} c_{\alpha}c_{j} \\ 
+        &= \delta_{j,\alpha}c_{j} + n_j c_{\alpha}\\
+        \comm{n_j}{c_{\alpha}} &= -\delta_{j,\alpha}c_{j}= -\delta_{j,\alpha} c_{\alpha}
+    \end{align}
+    we get 
+    \begin{align}
+        \comm{-iP}{c_{\alpha}} &= -i\sum_{k,j} \lambda^{p}_{k,j} p_k(-\delta_{j,\alpha}) c_{\alpha} \\
+        &= i\sum_{k}\lambda^{p}_{k,\alpha} p_k c_{\alpha}
+    \end{align}
+    Similarly 
+    \begin{align}
+        \comm{-iP}{\comm{-iP}{c_{\alpha}}} &=  \left(i\sum_{k}\lambda^{p}_{k,\alpha}p_k\right)
+        \left(-i\sum_{k',j'}\lambda^{p}_{k',j'} p_{k'} \comm{n_{j'}}{c_{\alpha}} \right)\\
+        &= \left(\sum_{k}i\lambda^{p}_{k,\alpha}p_{k} \right)^2c_{\alpha}
+    \end{align}
+    Hence, by induction, we see that 
+    \begin{align}
+        \underbrace{[-iP,[\ldots,[-iP}_{n \text{ times}},{c_{\alpha}}] = \left(i\sum_{k}\lambda^{p}_{k,\alpha}p_{k} \right)^nc_{\alpha}
+    \end{align}
+    Then we get that 
+    \begin{align}
+        e^{-iP} c_{\alpha} e^{iP} &= \sum^{\infty}_{n=0} \left(i\lambda^{p}_{k,\alpha}p_k\right)^{n} c_{\alpha} \\
+        &= e^{i\sum_{k}\lambda^{p}_{k,\alpha}p_k}c_{\alpha}
+    \end{align}
+\end{tcolorbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

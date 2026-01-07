@@ -1,0 +1,138 @@
+%\documentclass[8pt,a4paper,oneside,draft]{report}
+ \documentclass[12pt,a4paper,oneside]{report}
+% \documentclass[ sor, jor, amsmath,amssymb, reprint]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage{physics}
+\usepackage{fullpage}
+\usepackage{cancel}
+% \usepackage[draft]{graphicx}
+\usepackage{graphicx}
+\graphicspath{ {figures/} }
+%\graphicspath{D:\University of Frankfurt\PhD work\work\PhD thesis\ }
+\usepackage{import}
+\usepackage{amsmath,mathtools}
+\usepackage[printonlyused,withpage]{acronym}
+\usepackage[acronym]{glossaries}
+\usepackage{dsfont}
+\usepackage[sep=5pt, offset=1.5em]{simpler-wick}
+\usepackage[autostyle]{csquotes}
+
+\usepackage{tabularx}
+\usepackage{soul}
+\usepackage{color}
+\usepackage{esint}
+\usepackage{appendix}
+\usepackage{xcolor}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{makeidx}
+% \usepackage{lipsum}
+\usepackage{tikz}
+\usepackage[compat=1.1.0]{tikz-feynman}
+% \tikzset{
+%   fermion/.style={
+%     thick,
+%     postaction={decorate},
+%     decoration={markings, mark=at position 0.5 with {\arrow{>}}}
+%   },
+%   photon/.style={decorate, decoration={snake}},
+% }
+
+\usepackage{titlesec}
+% \usepackage[mark=***]{sectionbreak}
+\usepackage[most]{tcolorbox}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{multicol}
+
+\setcounter{secnumdepth}{4}
+\titleformat{\paragraph}
+{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\usepackage[backend=biber,
+    style=phys,
+    sorting=none
+    ]{biblatex}
+\addbibresource{D:/University of Frankfurt/PhD work/work/PhD thesis/references.bib}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}
+
+\allowdisplaybreaks
+
+\makeindex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\fref}[1]{figure \ref{#1}}
+\newcommand{\eref}[1]{equation \ref{#1}}
+\newcommand{\aref}[1]{Appendix \ref{#1}}
+
+%% Commands for partial derivative
+\newcommand{\pardv}[2]{\partial_{#1}{\left(#2\right)}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{remark}{Remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Making glossary for Acronyms
+%\makeglossaries
+
+\newacronym{de}{DE}{Differential equation}
+\newacronym{ite}{ITE}{Imaginary Time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{PhD thesis}
+\author{Yash Palan}
+\date{January 2025}
+
+\begin{document}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tableofcontents
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \import{Chapters/}{Introduction}
+% \clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \import{Chapters/}{Charge_density_wave}
+% \clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  \import{Chapters/}{NV_center_novel_probe}
+% \clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\import{Chapters/}{Non_Gaussian_state}
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\import{Chapters/}{appendix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\printglossary[type=\acronymtype]
+
+%\printglossary
+
+\printbibliography
+\end{document}

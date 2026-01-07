@@ -1,0 +1,528 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+% \chapter{Proofs of statements}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{tcolorbox}[breakable]
+% \begin{lemma} 
+%         $U_{GS}$ is unitary
+% \end{lemma}
+% \begin{proof}
+%      Consider 
+%     \begin{align}
+%         U^{\dagger}_{GS}U_{GS} &=\exp{-\frac{i}{4}\va{A}^{\text{T}} \xi^{\dagger}_{m}\va{A}}\exp{\frac{i}{4}\va{R}^{\text{T}}\xi^{\dagger}_{b} \va{R}} \exp{-\frac{i}{2}\va{\Delta}_{R}^{\text{T}}\sigma^{\dagger} \va{R}} \\ 
+%         &\times \exp{\frac{i}{2}\va{R}^{\text{T}}\sigma \va{\Delta}_{R}}\exp{-\frac{i}{4}\va{R}^{\text{T}}\xi_{b} \va{R}}\exp{\frac{i}{4}\va{A}^{\text{T}} \xi_{m}\va{A}} 
+%     \end{align}
+%     Now, let us first consider the fermionic part of the operator. 
+%     % Since, $\xi_{m}$ is purely imaginary, 
+%     % \begin{equation}
+%     %     \xi_{m} = i\xi'_{m}
+%     % \end{equation}
+%     % where $(\xi'_{m})^{\text{T}}=-\xi'_{m}$ and $\xi'_{m}$ is purely real.
+%     Since $\xi_m$ is hermitian, 
+%     \begin{align}
+%         (i\va{A}^{\text{T}}\xi_{m}\va{A})^{\dagger} &= -i A^{\text{T}}\xi_{m}A
+%     \end{align}
+%     So, the fermionic terms simply become, 
+%     \begin{align}
+%         \exp{\frac{i}{4}\va{A}^{\text{T}}\xi_{m}\va{A} } \exp{\left(\frac{i}{4}\va{A}^{\text{T}}\xi_{m}\va{A}\right)^{\dagger} } &= \exp{\frac{i}{4}\va{A}^{\text{T}}\xi_{m}\va{A} } \exp{-\frac{i}{4} \va{A}^{\text{T}}\xi_{m}\va{A} }  \\
+%         &=\exp{\frac{i}{4}\va{A}^{\text{T}}\xi_{m}\va{A}-\frac{i}{4} \va{A}^{\text{T}}\xi_{m}\va{A} } \\
+%         &=\mathds{1}
+%     \end{align}
+%     We now take into account the bosonic part. Now, first consider the term
+%     \begin{align}
+%         -\frac{i}{2} \va{\Delta}^{\text{T}}_R\sigma^{\dagger}\va{R} &= -\frac{i}{2} \va{\Delta}^{\text{T}}_R (-\sigma^{\dagger})\va{R}  \\
+%         &=\frac{i}{2} \va{\Delta}^{\text{T}}_R \sigma^{\dagger}\va{R}
+%     \end{align}
+%     where we have used the fact that 
+%     \begin{align}
+%         \sigma^{\dagger} &= -\sigma \\
+%         \va{\Delta}^{\dagger}_{R} &= \va{\Delta}^{\text{T}}_{R}
+%     \end{align}
+%     In addition, we also see that 
+%     \begin{align}
+%         \va{\Delta}^{\text{T}}_{R} \sigma \va{R} &= \sum_{i,j} (\va{\Delta}^{\text{T}}_R)_{i} \sigma_{i,j} R_{j} \\
+%         &= \sum^{N_b}_{i=1} (\va{\Delta}^{\text{T}}_R)_{i} \sigma_{i,i+N_b} R_{i+N_b} +\sum^{N_b}_{i=1} (\va{\Delta}^{\text{T}}_R)_{i+N_b} \sigma_{i+N_b,i} R_{i} \\
+%         &= \sum^{N_b}_{i=1} (\va{\Delta}^{\text{T}}_R)_{i} p_i -\sum^{N_b}_{i=1} (\va{\Delta}^{\text{T}}_R)_{i+N_b} \sigma_{i+N_b,i} x_i
+%     \end{align}
+%     Similarly, we find that 
+%     \begin{align}
+%         \va{R}^{\text{T}}\sigma \va{\Delta}_{R} &= \sum^{N_b}_{i=1} x_i (\va{\Delta}_{R})_{i+N_b} -p_i (\va{\Delta}_{R})_{i} = -\va{\Delta}^{\text{T}}_{R} \sigma \va{R}
+%     \end{align}
+%     Hence, we get that 
+%     \begin{equation}
+%         \comm{\va{R}^{\text{T}}\sigma \va{\Delta}_{R}}{\va{\Delta}^{\text{T}}_{R} \sigma \va{R}}=0
+%     \end{equation}
+%     which now implies that 
+%     \begin{align}
+%         \exp{\frac{i}{2}\va{R}^{\text{T}}\sigma  \va{\Delta}_R} \exp{-\frac{i}{2} \va{\Delta}^{\text{T}}_R\sigma^{\dagger}\va{R}} &=  \exp{\frac{i}{2}\va{R}^{\text{T}}\sigma  \va{\Delta}_R} \exp{\frac{i}{2} \va{\Delta}^{\text{T}}_R \sigma^{\dagger}\va{R}} \nonumber \\
+%         &= \exp{\frac{i}{2}\va{R}^{\text{T}}\sigma  \va{\Delta}_R} \exp{-\frac{i}{2}\va{R}^{\text{T}}\sigma \va{\Delta}_{R}} \nonumber \\
+%         &=\mathds{1}
+%     \end{align}
+%     Now, finally, we consider 
+%     \begin{align}
+%         \exp{-\frac{i}{4} \va{R}^{\text{T}}\xi_b \va{R}}  \exp{\frac{i}{4}\va{R}^{\text{T}}\xi^{\dagger}_{b}\va{R}} 
+%     \end{align}
+%     Remember that 
+%     \begin{align}
+%         \xi^{*}_{b} = \xi_{b}
+%     \end{align}
+%     (as $\xi_b$ is real). Also since $\xi_{b}$ is symmetric, 
+%     \begin{align}
+%         (\xi^{*}_{b})^{\text{T}} &= (\xi^{\text{T}}_{b})^{*} \\
+%         (\xi^{\text{T}}_{b}) &= (\xi^{\text{T}}_{b})^{*} \\ 
+%         (\xi_{b}) &= \xi^{\dagger}_{b} \:\:(\xi_{b} \text{ is a symmetric matrix.})
+%     \end{align}
+%     Hence, 
+%     \begin{align}
+%         \exp{-\frac{i}{4} \va{R}^{\text{T}}\xi_b \va{R}}  \exp{\frac{i}{4}\va{R}^{\text{T}}\xi_{b}\va{R}} = \mathds{1} 
+%     \end{align}   
+% \end{proof}
+% \end{tcolorbox}
+% %%%%%
+% %%%%%
+% Similarly, we can show that 
+% \begin{align}
+%     U_{GS}U^{\dagger}_{GS} =\mathds{1}
+% \end{align}
+
+
+% \begin{tcolorbox}[breakable]
+%     \begin{lemma} 
+%     The transformation of the Quadrature operator under a Gaussian operator is given by
+%             \begin{align} \label{eq:Bosonic_transformation_under_}
+%                 U^{\dagger}_{GS} R_{i} U_{GS} = (\Delta_{R})_i + (S_b R)_{i}.
+%             \end{align}
+%     \end{lemma}
+%     \begin{proof}
+%     To compute $U^{\dagger}_{GS} R_{i} U_{GS}$, we use the BCH formula. We see that 
+%          \begin{alignat}{2}
+%             U^{\dagger}_{GS} R_{i} U_{GS} &=  e^{-\frac{i}{4}A^{T}\xi_{m} A } e^{\frac{i}{4}R^{T}\xi_{b}R } e^{-\frac{i}{2}R^{T}\sigma\Delta_R} e^{-i\theta}\quad R_i  \quad
+%                e^{i\theta}e^{\frac{i}{2}R^{T}\sigma\Delta_R}e^{-\frac{i}{4}R^{T}\xi_{b}R } e^{\frac{i}{4}A^{T}\xi_{m} A } \\
+%                &= e^{\frac{i}{4}R^{T}\xi_{b}R } e^{-\frac{i}{2}R^{T}\sigma\Delta_R} \quad R_i  \quad
+%                e^{\frac{i}{2}R^{T}\sigma\Delta_R}e^{-\frac{i}{4}R^{T}\xi_{b}R } \\
+%              \omit\rlap{\text{since the bosons ($R_i$) and the fermions ($A_i$) commute}.} \nonumber \\
+%          \end{alignat}
+%          Now we need to just compute 
+%          \begin{align}
+%              e^{-\frac{i}{2}R^{T}\sigma\Delta_R} \quad R_i  \quad
+%                e^{\frac{i}{2}R^{T}\sigma\Delta_R}
+%          \end{align}
+%          Using the BCH formula 
+%          \begin{align}
+%              e^{A}Be^{-A} = B + \comm{A}{B} + \frac{1}{2!} \comm{A}{\comm{A}{B}} + \ldots,
+%          \end{align}
+%          we can see that 
+%          \begin{align}
+%              \comm{-\frac{i}{2}R^{T}\sigma\Delta_R}{R_{i}} &= -\frac{i}{2} \sum_{i',j'} (\Delta_{R})_{j'} \sigma_{i',j'}  \comm{R_{i'}}{R_{i}} \\
+%              &= -\frac{i}{2} \sum_{i',j'} (\Delta_{R})_{j'} \sigma_{i',j'}  2i\sigma_{i',i} \\
+%              &= \sum_{i',j'} (\Delta_{R})_{j'} \sigma_{i',j'}\sigma_{i',i} \\
+%              &= (\sigma^{T} \sigma \Delta_{R}  )_{i} \\
+%              &= (\Delta_R)_{i}
+%          \end{align}
+%         while all other higher order commutators are $0$.
+%         Hence, we have that 
+%         \begin{align}
+%              e^{-\frac{i}{2}R^{T}\sigma\Delta_R} \quad R_i  \quad
+%                e^{\frac{i}{2}R^{T}\sigma\Delta_R} = (\Delta_R)_{i} + R_{i}
+%         \end{align}
+%         Now, we compute 
+%         \begin{align}
+%             e^{\frac{i}{4}R^{T}\xi_{b}R } e^{-\frac{i}{2}R^{T}\sigma\Delta_R} \quad R_i  \quad
+%                e^{\frac{i}{2}R^{T}\sigma\Delta_R} e^{-\frac{i}{4}R^{T}\xi_{b}R } &= e^{\frac{i}{4}R^{T}\xi_{b}R } \left[(\Delta_R)_{i} + R_{i} \right]e^{-\frac{i}{4}R^{T}\xi_{b}R } \\
+%                &= (\Delta_R)_{i} + e^{\frac{i}{4}R^{T}\xi_{b}R } R_{i} e^{-\frac{i}{4}R^{T}\xi_{b}R }
+%         \end{align}
+%         Again using BCH formula, we see that 
+%         \begin{align}
+%             \comm{\frac{i}{4}R^{T}\xi_{b}R }{R_{i}} &= \frac{i}{4}\sum_{i',j'}  (\xi_b)_{i',j'} \comm{R_{i'}R_{j'}}{R_{i}} \\
+%             &= \frac{i}{4} \sum_{i',j'} (\xi_b)_{i',j'} R_{i'} 4i\sigma_{j',i} \\
+%             &= -\sum_{i',j'} (\xi_b)_{i',j'}  \sigma_{j',i} R_{i'} \\
+%             &= \sum_{i',j'} (\xi_b)_{i',j'}  \sigma_{i,j'} R_{i'} \\
+%             &= \sum_{i',j'} (\xi_b)_{j',i'}  \sigma_{i,j'} R_{i'} \quad \quad (\xi_{i,j}=\xi_{j,i}) \\
+%             &= \sum_{i',j'} (\sigma \xi_b )_{i,i'}   R_{i'} 
+%         \end{align}
+%         Similarly,
+%         \begin{align}
+%             \comm{\frac{i}{4}R^{T}\xi_{b}R}{\comm{\frac{i}{4}R^{T}\xi_{b}R }{R_{i}}} =  \sum_{i',j'} ( (\sigma \xi_b)^2 )_{i,i'}   R_{i'}
+%         \end{align}
+%         So, we get that 
+%         \begin{align}
+%             e^{\frac{i}{4}R^{T}\xi_{b}R }  R_{i}e^{-\frac{i}{4}R^{T}\xi_{b}R } &=  \left(\left[\sum_{n}\frac{1}{n!} (\sigma \xi_{b})^n\right] R \right)_{i} \\
+%             &= \left(e^{\sigma \xi_{b}} R \right)_{i} \\
+%             &= \left(S_{b} R \right)_{i}
+%         \end{align}
+%         where $S_{b} = e^{\sigma \xi_{b}}$. Hence, 
+%         \begin{align}
+%             e^{\frac{i}{4}R^{T}\xi_{b}R } e^{-\frac{i}{2}R^{T}\sigma\Delta_R} \quad R_i  \quad
+%                e^{\frac{i}{2}R^{T}\sigma\Delta_R} e^{-\frac{i}{4}R^{T}\xi_{b}R } &= e^{\frac{i}{4}R^{T}\xi_{b}R } \left[(\Delta_R)_{i} + R_{i} \right]e^{-\frac{i}{4}R^{T}\xi_{b}R } \\
+%                &= (\Delta_R)_{i} + e^{\frac{i}{4}R^{T}\xi_{b}R } R_{i} e^{-\frac{i}{4}R^{T}\xi_{b}R } \\
+%                &= (\Delta_{R})_{i} + (S_{b}R)_{i}
+%         \end{align}
+%         QED
+%     \end{proof}
+
+% \end{tcolorbox}
+% Similarly, we can see that 
+% \begin{tcolorbox}[breakable]
+%     \begin{lemma} 
+%     The transformation of the Quadrature operator under a Gaussian operator is given by
+%             \begin{align} \label{eq:Bosonic_transformation_under_}
+%                 U^{\dagger}_{GS} A_{i} U_{GS} = (U_m R)_{i}.
+%             \end{align}
+%     \end{lemma}
+%     where $U_m = e^{i\xi_{m}}$.
+%     \begin{proof}
+%     To compute $U^{\dagger}_{GS} R_{i} U_{GS}$, we use the BCH formula. We see that 
+%         \begin{alignat}{2}
+%             U^{\dagger}_{GS} A_{i} U_{GS} &=  e^{-\frac{i}{4}A^{T}\xi_{m} A } e^{\frac{i}{4}R^{T}\xi_{b}R } e^{-\frac{i}{2}R^{T}\sigma\Delta_R} e^{-i\theta}\quad A_i  \quad
+%                e^{i\theta}e^{\frac{i}{2}R^{T}\sigma\Delta_R}e^{-\frac{i}{4}R^{T}\xi_{b}R } e^{\frac{i}{4}A^{T}\xi_{m} A } \\
+%                &= e^{-\frac{i}{4}A^{T}\xi_{m} A } \quad A_i  \quad
+%                e^{\frac{i}{4}A^{T}\xi_{m} A } \\
+%              \omit\rlap{\text{since the bosons ($R_i$) and the fermions ($A_i$) commute}.} \nonumber
+%         \end{alignat}
+%         Using the BCH formula 
+%         \begin{align}
+%              e^{A}Be^{-A} = B + \comm{A}{B} + \frac{1}{2!} \comm{A}{\comm{A}{B}} + \ldots,
+%         \end{align}
+%         we can see that 
+%         \begin{align}
+%              \comm{-\frac{i}{4}A^{T}\xi_{m} A}{A_{i}} &= -\frac{i}{2} \sum_{i',j'} (\xi_m)_{i',j'}  \comm{A_{i'}A_{j'}}{A_{i}} \\
+%              &= -\frac{i}{4} \sum_{i',j'} (\xi_m)_{i',j'} \left( 2 A_{i'}\delta_{i,j'} -2\delta_{i,i'}A_{j'} \right) \\
+%              &= -\frac{i}{4} \sum_{i',j'} (\xi_m)_{i',j'} 2 A_{i'}\delta_{i,j'} +\frac{i}{4} \sum_{i',j'} (\xi_m)_{i',j'}2\delta_{i,i'}A_{j'} \\
+%              &=-\frac{i}{4} \sum_{i'} (\xi_m)_{i',i} 2 A_{i'} +\frac{i}{4} \sum_{j'} (\xi_m)_{i,j'}2\delta_{i,i'}A_{j'} \\
+%              &= -\frac{i}{4} \sum_{i'} (\xi_m)_{i',i} 2 A_{i'} +\frac{i}{4} \sum_{j'} (\xi_m)_{i,j'}2\delta_{i,i'}A_{j'} \\
+%              &= i(\xi_{m}A)_{i}
+%         \end{align}
+%         Similarly,
+%         \begin{align}
+%             \comm{-\frac{i}{4}A^{T}\xi_{m} A}{\comm{-\frac{i}{4}A^{T}\xi_{m} A}{A_{i}}} &= ((i\xi_{m})^2A)_i
+%         \end{align}
+%         and so on. Hence, we get that 
+%         \begin{align} 
+%             U^{\dagger}_{GS} A_{i} U_{GS} &= \sum_{n} \frac{1}{n!} ((i\xi_{m})^n A)_i \\
+%             &= \left[\left(\sum_{n} \frac{1}{n!}(i\xi_{m})^n \right) A\right]_i \\
+%             &=\left[ e^{i\xi_{m}} A\right]_i \\
+%             &=\left[ U_m A\right]_i \label{eq:Gaussian_transformation_for_fermions}
+%        \end{align}
+%        where we have defined $U_m = e^{i\xi_m}$. 
+%        \newline
+%         QED
+%     \end{proof}
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[breakable]
+%     \begin{lemma} 
+%     The matrix $S_b = e^{\sigma \xi_b}$ is a Symplectic matrix, when $\xi_b$. 
+%     \end{lemma}
+%     where $U_m = e^{i\xi_{m}}$.
+%     \begin{proof}
+%         Now, one way to show that $S_b$ is symplectic is to simply show that $S^{-1}_b = -\sigma S^{T}_b\sigma$. Now, we use the fact that 
+%         \begin{align}
+%             e^{X} = \sum_{n} \frac{x^n}{n!}
+%         \end{align}
+%         to get that 
+%         \begin{align}
+%             (S_{b})^{T} &= \left(\sum_{n} \frac{(\sigma \xi_{b})^n}{n!}\right)^{T} \\
+%             &= \left(\sum_{n} \frac{(\xi^{T}_{b}\sigma^{T} )^n}{n!}\right) \\
+%             &= \left(\sum_{n} \frac{(-\xi_{b}\sigma )^n}{n!}\right) \quad (\text{as } \xi_{b} \text{ is symmetric} )
+%         \end{align}
+%         Then we have that 
+%         \begin{align}
+%             -\sigma (S_{b})^{T} \sigma &= -\left(\sum_{n} \sigma\frac{(-\xi_{b}\sigma )^n}{n!}\sigma\right) 
+%         \end{align}
+%         Hence, we need to evaluate 
+%         \begin{align}
+%             -\sigma (-\xi_b \sigma)^n \sigma &= -(-1)^n\sigma \underbrace{\xi_b \sigma \xi_b \sigma \ldots \xi_b\sigma}_{n \text{ times}} \sigma \\ 
+%             &= -(-1)^n \underbrace{\sigma \xi_b \sigma \xi_b \sigma \ldots \sigma \xi_b}_{n \text{ times}}\sigma \sigma \\
+%             &= -(-1)^n \underbrace{\sigma \xi_b \sigma \xi_b \sigma \ldots \sigma \xi_b}_{n \text{ times}}\times -1 \\
+%             &=(-1)^n \underbrace{\sigma \xi_b \sigma \xi_b \sigma \ldots \sigma \xi_b}_{n \text{ times}} \\
+%             &= (-\sigma\xi_b)^n
+%         \end{align}
+%         So, we now have that 
+%         \begin{align}
+%             -\sigma (S_{b})^{T} \sigma &= -\left(\sum_{n} \sigma\frac{(-\xi_{b}\sigma )^n}{n!}\sigma\right) \\
+%             &= \sum_{n} \frac{(-\sigma\xi_b)^n}{n!} \\
+%             &= e^{-\sigma \xi_b} \\
+%             &= S^{-1}_{b}\\
+%         \implies S_b \sigma S^{T}_{b} &= \sigma
+%         \end{align}
+%         which proves that $S_b$ is symplectic.
+%     \end{proof}
+% \end{tcolorbox}
+
+
+% \begin{tcolorbox}[breakable]
+%     \begin{lemma} 
+%         The relationship of the Bosonic Covariant Matrix to $\xi_b$ is given by 
+%         \begin{align}
+%             \Gamma_b = S_b S^T_b    
+%         \end{align}
+        
+%     \end{lemma}
+%     \begin{proof}
+%         To be able to prove this, we use the fact that 
+%         \begin{align}
+%             (\Gamma_b)_{i,j} &= \frac{1}{2} \bra{\Psi} \acomm{\delta R_i}{\delta R_j} \ket{\Psi} = \frac{1}{2} \bra{0} U^{\dagger}_{GS} \acomm{\delta R_i}{\delta R_j} U_{GS} \ket{0} \nonumber \\
+%             &=\frac{1}{2}  \bra{0}\left[ U^{\dagger}_{GS} \delta R_{i} U_{GS} U^{\dagger}_{GS}\delta R_j U_{GS} + U^{\dagger}_{GS} \delta R_{j} U_{GS} U^{\dagger}_{GS} \delta R_i U_{GS} \right]\ket{0} \nonumber\\
+%             &= \frac{1}{2} \left[ \bra{0} (S_b R_i) (S_b R_j) \ket{0} + \bra{0} (S_b R_j) (S_b R_i) \ket{0} \right]
+%         \end{align}
+%         Using the property that 
+%         \begin{align}
+%             \bra{0} R_i R_j \ket{0} = \delta_{i,j} + i\sigma_{i,j},
+%         \end{align}
+%         we get that 
+%         \begin{align}
+%            (\Gamma_b)_{i,j} &=\frac{1}{2} \left[\sum_{i',j'} (S_{b})_{i,i'}  (S_{b})_{j,j'} \bra{0} R_{i'} R_{j'} \ket{0} + \sum_{i',j'} (S_{b})_{i,i'}  (S_{b})_{j,j'} \bra{0} R_{j'} R_{i'} \ket{0}  \right] \nonumber\\
+%             &= \frac{1}{2} \left[\sum_{i',j'} (S_{b})_{i,i'}  (S_{b})_{j,j'} (\delta_{i',j'} + i\sigma_{i',j'}) + \sum_{i',j'} (S_{b})_{i,i'}  (S_{b})_{j,j'} (\delta_{j',i'} + i\sigma_{j',i'})  \right] \nonumber\\
+%             &= \frac{1}{2} \left[\sum_{i',j'} (S_{b})_{i,i'}  (S_{b})_{j,j'} (\delta_{i',j'} + i\sigma_{i',j'}) + \sum_{i',j'} (S_{b})_{i,i'}  (S_{b})_{j,j'} (\delta_{j',i'} + i\sigma_{j',i'})  \right] \nonumber\\
+%             &= \frac{1}{2} \left[ 2\sum_{i'} (S_{b})_{i,i'} (S_b)_{j,i'} + \sum_{i',j'} (S_{b})_{i,i'} \sigma_{i',j'} (S_b)_{j,j'} - \sum_{i',j'} (S_{b})_{i,i'} \sigma_{i',j'} (S_b)_{j,j'} \right] \nonumber\\
+%             &=  (S_{b} S^{T}_b)_{i,j} \nonumber\\
+%             \implies \Gamma_b &= S_{b} S^{T}_b
+%         \end{align}
+%     \end{proof}
+% \end{tcolorbox}
+
+
+% \begin{tcolorbox}[breakable]
+%     \begin{lemma} 
+%         The relationship of the Majorana Covariant Matrix $\left(\Gamma_m \right)$ to $\xi_m$ is given by 
+%         \begin{align}
+%             \Gamma_m = -U_m \sigma U^{T}_m     
+%         \end{align}
+        
+%     \end{lemma}
+    
+%     \begin{proof}
+%         As done before, we again use the fact that 
+%         \begin{align}
+%             \bra{0} A_{i}A_{j} \ket{0} = \delta_{i,j} +i\sigma_{i,j} 
+%         \end{align}
+%         to get that 
+%         \begin{align}
+%             (\Gamma_m)_{i,j} &= \frac{i}{2} \sum_{i',j'} \left[\sum_{i',j'} (U_m)_{i,i'} (U_m)_{j,j'} (\delta_{i',j'} + i\sigma_{i',j'}) - \sum_{i',j'} (U_m)_{i,i'}  (U_m)_{j,j'} (\delta_{j',i'} + i\sigma_{j',i'})  \right] \nonumber\\
+%             &= \frac{i}{2} \left[ (U_{m} U^{T}_{m})_{i,j} - (U^{T}_{m} U_{m} )_{i,j} + i (U_m\sigma U^T_m)_{i,j} - (U_m\sigma U^T_m)_{j,i}   \right] \nonumber \\
+%             &= \frac{i}{2} \left[i (U_m\sigma U^T_m)_{i,j} - (U_m\sigma U^T_m)_{j,i} \right] \nonumber\\
+%             &= (-U_m\sigma U^{T}_m)_{i,j} 
+%         \end{align}
+%         Using the above, we also can easily see that 
+%         \begin{align}
+%             \Gamma^2_m = -\mathds{1}
+%         \end{align}
+%     \end{proof}
+% \end{tcolorbox}
+
+% {\bf Properties of Gaussian Covariance matrix $\Gamma_b$ }
+% \begin{enumerate}
+%     \item The Matrix $\Gamma_b$ is {\bf Real}.
+%         \begin{proof}
+%             To prove that $\Gamma_b$ is real, we consider 
+%             \begin{align}
+%                 {(\Gamma_b)}^{*}_{i,j} &= \frac{1}{2}\left( \bra{\Psi} \delta R_{i} \delta R_{j}+ \delta R_{j} \delta R_{i}\ket{\Psi}  \right)^* \\
+%                 &= \frac{1}{2} \left[\bra{\Psi} \delta R_{i} \delta R_{j}\ket{\Psi}^*+ \bra{\Psi}\delta R_{j} \delta R_{i}\ket{\Psi}  \right]^*\\
+%                 &=\frac{1}{2} \left[\bra{\Psi} \delta R_{j} \delta R_{i}\ket{\Psi} + \bra{\Psi}\delta R_{i} \delta R_{j}\ket{\Psi} \right] \\
+%                 &= \frac{1}{2}\bra{\Psi}\acomm{\delta R_{i}}{\delta R_{j}}  \ket{\Psi}  \\
+%                 &= (\Gamma_b)_{i,j}
+%             \end{align}
+%             QED
+%         \end{proof}
+
+%     \item $\Gamma_{b}$ is {\bf Symmetric} 
+%         \begin{proof}
+%             \begin{align}
+%                 (\Gamma_b)_{j,i} &= \frac{1}{2} \bra{\Psi} \acomm{\delta R_j}{\delta R_{i}} \ket{\Psi} \\
+%                 &= \frac{1}{2} \bra{\Psi} \acomm{\delta R_i}{\delta R_{j}} \ket{\Psi} \\
+%                 &= (\Gamma_b)_{i,j} \\
+%                 \implies \Gamma^{T}_b &= \Gamma_{b}
+%             \end{align}
+%         QED
+%         \end{proof}
+%     \item Transformation of the quadrature operators:
+%     From the Unitary Gaussian $U_{GS} = e^{i\theta}e^{\frac{i}{2}R^{T}\sigma\Delta_R}e^{-\frac{i}{4}R^{T}\xi_{b}R } e^{\frac{i}{4}A^{T}\xi_{m} A }$, we can look at the transformation of the Quadrature operators $U^{\dagger}_{GS} R_{i} U_{GS}$. Then we can shows that 
+%     \begin{align}
+%         U^{\dagger}_{GS} R_{i} U_{GS} = (\Delta_R)_{i} + (S_bR)_i
+%     \end{align}
+%     where $S_b = e^{\sigma \xi_{b}}$ is a Symplectic matrix \ref{eq:} i.e.\ 
+%     \begin{align}
+%         S_{b} \sigma S^{T}_{b} = \sigma
+%     \end{align}
+%     \item Relation to $\xi_b$: The relationship between $\xi_b$ and $\Gamma_b$ is given by 
+%     \begin{align}
+%         \Gamma_b = S_b S^{T}_b
+%     \end{align}
+%     for {\bf Pure states}. 
+% \end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Non Gaussian states appendix }
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Non Gaussian variational parameter: Equation of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Here derive the eqaution of motion for the Non-gaussian varational parameter starting from \eref{eq:non_gaussian_eqn_of_motion_start}. Using the facts that 
+\begin{align}
+    \wick{ \c1{(U_f C)}_{m'+N_f} \c1{(U_f C)}_{m'} } &= \bra{0} {(U_f C)}_{m'+N_f} {(U_f C)}_{m'} \ket{0} \\
+    :{(U_f C)}_{m'+N_f} {(U_f C)}_{m'}: &= {(U_f C)}_{m'+N_f} {(U_f C)}_{m'} -\langle {(U_f C)}_{m'+N_f} {(U_f C)}_{m'} \rangle \\
+    &= U^{\dagger}_{\rm{GS}}c^{\dagger}_{m'} c_{m'} U_{\rm{GS}} -\langle c^{\dagger}_{m'} c_{m'} \rangle_{\rm{GS}},
+\end{align}
+the expectation values  
+\begin{align}
+    &\bra{0} {(:{(U_f C)}_{m+N_f} {(U_f C)}_{m}:)}^{\dagger}  :{(U_f C)}_{m'+N_f} {(U_f C)}_{m'}: \ket{0}  \\
+    &= \bra{0}\left[U^{\dagger}_{\rm{GS}}c^{\dagger}_{m} c_{m} U_{\rm{GS}} -\langle c^{\dagger}_{m} c_{m} \rangle_{\rm{GS}}\right]^{\dagger} \left[U^{\dagger}_{\rm{GS}}c^{\dagger}_{m'} c_{m'} U_{\rm{GS}} -\langle c^{\dagger}_{m'} c_{m'} \rangle_{\rm{GS}}\right] \ket{0} \\
+    &= \langle n_m n_{m'} \rangle_{\rm{GS}} - \langle n_{m} \rangle_{\rm{GS}} \langle n_{m'} \rangle_{\rm{GS}}
+\end{align}
+and $\bra{0} b_{l} {(S_{b}R)}_{l'}\ket{0} = {(S_{b})}_{l',l} + i {(S_{b})}_{l',l+N_f}$. These results help us compute the projection 
+\begin{align}
+    \bra{D_{l,m}}\delta O \ket{0} &= \sum_{l',n',\sigma'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (i\pardv{\tau}{\lambda_{l',m'\sigma'}}) \langle n_{m,\sigma} n_{m',\sigma'} \rangle_{c}
+\end{align}
+Clearly, from the above we see that we somewhat have been able to extract the time derivative of the variational parameter. Now to compute the RHS of the equation of motion for the variation parameter, we notice that the first term in $\delta \tilde{H}_{cubic}$ is similar to $\delta O_{cubic}$, i.e.\ 
+\begin{align}
+    \delta H^{\rm{cubic}}_{\rm{rot}} = \sum_{l,m,n} {(S_b R)}_l (\delta\tilde{g}_{l,m} \delta_{m,n} - i\tilde{t}_{m,n} {(\alpha_{m,n})}_{l}) :{(U_f C)}_{m+N_f} {(U_f C)}_{n} : 
+\end{align}
+For simplicity in future computations, we define
+\begin{align}
+    \delta {H}^{cubic,1}_{\rm{rot}} &= \sum_{l,m} {(S_b R)}_l \delta \tilde{\gamma}_{l,m} :{(U_f C)}_{m+N_f} {(U_f C)}_{m}: \\
+    \delta {H}^{cubic,2}_{\rm{rot}} &= -i\sum_{l,m,n} {(S_b R)}_l \tilde{t}_{m,n} {(\alpha_{m,n})}_{l}: {(U_f C)}_{m+N_f} {(U_f C)}_{n}:.
+\end{align}
+The projection on $\delta {H}^{cubic,1}_{\rm{rot}}$ is thus
+\begin{align}
+    \bra{D_{l,m}} \delta {H}^{cubic,1}_{\rm{rot}}  \ket{0} = \sum_{l',n'}[{(S_{b})}_{l',l} + i {(S_{b})}_{l',l+N_f} ]\delta\tilde{\gamma}_{l',m'} \langle n_{m} n_{m'} \rangle_{c}. 
+\end{align}
+This now leaves us with the second term 
+\begin{align}
+    \bra{D_{l,m}} \delta {H}^{cubic,2}_{\rm{rot}}\ket{0} &= -i\sum_{l,m,n} {(S_b R)}_l \tilde{t}_{m,n} {(\alpha_{m,n})}_{l}\bra{D_{l,m}}: {(U_f C)}_{m+N_f} {(U_f C)}_{n}:\ket{0}.
+\end{align}
+Applying the same logic as before, we can see that 
+\begin{align}
+    &\bra{0} {(:{(U_f C)}_{m+N_f} {(U_f C)}_{m}:)}^{\dagger}  :{(U_f C)}_{m'+N_f} {(U_f C)}_{n}: \ket{0} \\
+    &= \bra{0}\left[U^{\dagger}_{\rm{GS}}c^{\dagger}_{m} c_{m} U_{\rm{GS}} -\langle c^{\dagger}_{m} c_{m} \rangle_{\rm{GS}}\right]^{\dagger} \left[U^{\dagger}_{\rm{GS}}c^{\dagger}_{m'} c_{n} U_{\rm{GS}} -\langle c^{\dagger}_{m'} c_{n} \rangle_{\rm{GS}}\right] \ket{0} \\
+    &= \langle n_m c^{\dagger}_{m'}c_{n} \rangle_{\rm{GS}} - \langle n_{m} \rangle_{\rm{GS}} \langle c^{\dagger}_{m'}c_{n} \rangle_{\rm{GS}}
+\end{align}
+Simple commutator algebra results in 
+\begin{align}
+    &\langle n_{m} c^{\dagger}_{m'} c_{n'}  \rangle_{GS} =\frac{1}{2}\left \langle \acomm{n_m}{c^{\dagger}_{m'}c_{n'}} \right\rangle_{GS}+\frac{1}{2} \left( \delta_{m,m'}\langle c^{\dagger}_{m}c_{n'} \rangle_{GS}  -\delta_{m,n'} \langle c^{\dagger}_{m'}c_{m} \rangle_{GS}  \right).  
+\end{align}
+The above breakdown allows us to rewrite
+\begin{align}
+   \bra{D_{l,m}} \tilde{H}_{cubic,2} \ket{0} &= -i\left\{ \frac{1}{2} \sum_{l',m',n'} \left\langle \acomm{n_{m}}{c^{\dagger}_{m'}c_{n'}} \right\rangle_c \tilde{t}_{m',n'}{(\alpha_{m',n'})}_{l'} [ {(S_{b}R)}_{l',l} + i{(S_{b}R)}_{l',l+N_f}] \right.  \nonumber \\
+   & \left.+\sum_{m',l'} {(\alpha_{m,m'})}_{l'} \left[ (S_{b}R)_{l',l} + i(S_{b}R)_{l',l+N_f}\right] \Re{\langle c^{\dagger}_{m}c_{m'}\rangle \tilde{t}_{m,m'} } \right\}
+\end{align}
+where we have used the properties ${(\alpha_{m',m})}_{l} = -{(\alpha_{m,m'})}_{l}$, $\tilde{t}_{n,m} = \tilde{t}^{*}_{m,n}$, and $\left\langle \acomm{n_{m}}{c^{\dagger}_{m'}c_{n'}} \right\rangle_c = \left\langle \acomm{n_{m}}{c^{\dagger}_{m'}c_{n'}} \right\rangle_{\rm{GS}} -2\langle n_{m} \rangle_{\rm{GS}} \langle c^{\dagger}_{m'}c_{n} \rangle_{\rm{GS}}  $.
+So, the equation of motion for the variational parameter is given by 
+\begin{align}\label{eq:non_gaussian_intermediate_eqn_1}
+    &-\sum_{l',m'}[{(S_{b})}_{l'+N_b,l} + i (S_{b})_{l'+N_b,l+N_b}] (i\pardv{\tau}{\lambda_{l',m'}}) \langle n_{m} n_{m'} \rangle_{c} =\sum_{l',m'}[{(S_{b})}_{l',l} + i{(S_{b})}_{l',l+N_b} ]\delta\tilde{\gamma}_{l',m'} \langle n_{m} n_{m'} \rangle_{c} \nonumber\\
+    &-i\left\{ \frac{1}{2} \sum_{l',m',n'} \left\langle \acomm{n_{m}}{c^{\dagger}_{m'}c_{n'}} \right\rangle_c  \tilde{t}_{m',n'} {(\alpha_{m',n'})}_{l'}  [ {(S_{b}R)}_{l',l} + i{(S_{b}R)}_{l',l+N_b}] \right.  \nonumber \\
+   & \left.+\sum^{2N_b}_{l'=1}\sum^{N_f}_{m'=1} {(\alpha_{m,m'})}_{l'} \left[ {(S_{b}R)}_{l',l} + i{(S_{b}R)}_{l',l+N_b}\right] \Re{\langle c^{\dagger}_{m}c_{m'}\rangle \tilde{t}_{m,m'} } \right\} 
+\end{align}
+Equating the real and imaginary parts of the above equation gives us the following set of equations
+\begin{align}
+    (S^{T}_{b}\overline{\lambda}^{n,\sigma})_{l} &= -(S^{T}_{b}\overline{g}^{n,\sigma})_{l+N_f} +(S^{T}_{b}\overline{w}^{n,\sigma})_{l} -\frac{1}{2} (S^{T}_{b}\overline{\xi}^{n,\sigma})_{l+N_f} \\
+    (S^{T}_{b}\overline{\lambda}^{n,\sigma})_{l+N_f} &= (S^{T}_{b}\overline{g}^{n,\sigma})_{l} + (S^{T}_{b}\overline{w}^{n,\sigma})_{l+N_f} + \frac{1}{2} (S^{T}_{b}\overline{\xi}^{n,\sigma})_{l} 
+\end{align}
+where we have defined the quantities,
+\begin{align}
+    \tilde{\lambda}_{l,n} &= \begin{cases}
+        0\:\:, \:\: 1\leq l'<N_f \\
+         \lambda_{l-N_f,n}\:\:, \:\: 1< l\leq 2N_f
+    \end{cases} \\
+    \overline{\lambda}^{n}_{l} &= \sum_{n'} \pardv{\tau}{\tilde{\lambda}_{l,n'}} \langle n_{n}n_{n'} \rangle \\
+    \overline{g}^{n}_{l} &= \sum_{m'} \delta\tilde{\gamma}_{l,m'} \langle n_{n} n_{m'} \rangle_{c} \\
+    \overline{w}^{n}_{l} &= \sum_{m'} {(\alpha_{n.m'})}_{l} \Re[\langle c^{\dagger}_{n} c_{m'}\rangle_{GS} \tilde{t}_{m,m'} ] \\
+    \overline{W}^{n}_{l} &= \sum_{m',n'} \overline{t}_{m',n'} {(\alpha_{m',n'})}_{l}  \left\langle \acomm{n_{n}}{c^{\dagger}_{m'}c_{n'}} \right\rangle_c = i\overline{\xi}^{n}_{l}
+\end{align}
+where we can make the final statement since $\overline{W}^{n}_{l}$ is purely imaginary.
+The above can be written in matrix format as 
+\begin{align}
+    S^{T}_b \overline{\lambda}^{n,\sigma} &= -\sigma S^{T}_{b} \overline{g}^{n,\sigma} + S^{T}_{b} \overline{w}^{n,\sigma} -\frac{1}{2} \sigma S^{T}_b \overline{\xi}^{n,\sigma} \\
+    \sigma \overline{\lambda}^{n,\sigma} &= -\frac{i}{2}\Gamma_b \overline{W}^{n,\sigma}+\Gamma_b \overline{g}^{n,\sigma} + \sigma\overline{w}^{n,\sigma} 
+\end{align}
+where we use the facts that $(S^{T}_{b})^{-1} \sigma S^{T}_{b} = \sigma \Gamma_b $, and $\Gamma_b = S_{b}S^{T}_{b}$. 
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Real time evolution: Equations of motion}\label{app:Real_time_equations_of_motion}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Gaussian equations of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Here we show how one can derive the real time eqautions of motion from the imgainary time ones. Remember that the Schr{\"o}dinger's equation can be written as 
+\begin{align}
+    U_{L}\ket{0} &= -iU^{\dagger}_{GS} H U_{\rm{GS}} \ket{0} \equiv \ket{\Psi_{R}}.
+\end{align}
+In a fashion similar to the ITE, one can Taylor expand the vectors $\ket{\Psi_{R}}$ and $\ket{\Psi_{L}}$ upto second order, and then equate the orthogonal vectors. This leads to the updated equations
+\begin{align}
+    R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0} &= -iR^{T}S^{T}_{b} h_{\Delta} \ket{0}\\
+    \left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b}) S_{b}R:\right]\ket{0} &= -i(:R^{T}S^{T}_{b}h_{b}S_{b}R:) \ket{0} \\
+    \left[: A^{T}U^{T}_{m} (\pardv{\tau}{U_{m}}+iO_{m}) U_{m}A:\right]\ket{0} &= :A^{T}U^{T}_{m}h_{m}U_{m}A: \ket{0} 
+\end{align}
+% Rewriting the above as follows
+% \begin{align}
+%     R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta}+ih_{\Delta} \right) \ket{0} &= 0 \\
+%     \left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b}+ih_{b}) S_{b}R:\right]\ket{0} &= 0 \\
+%     \left[: A^{T}U^{T}_{m} (\pardv{\tau}{U_{m}}+iO_{m}-h_m) U_{m}A:\right]\ket{0} &=0.
+% \end{align}
+Defining 
+\begin{align}
+    \tilde{O}_{\Delta} &= O_{\Delta}+ih_{\Delta} = ih^{t}_{\Delta} \\
+    \tilde{O}_{b} &= O_{b}+ih_{b} = ih^{t}_{b}\\
+    \tilde{O}_{m} &= O_{m}+ih_{m} =ih^{t}_{m},
+\end{align}
+we can rewrite the equations of motion as 
+\begin{align}
+    R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + \tilde{O}_{\Delta} \right) \ket{0} &= 0 \\
+    \left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+\tilde{O}_{b}) S_{b}R:\right]\ket{0} &= 0 \\
+    \left[: A^{T}U^{T}_{m} (\pardv{\tau}{U_{m}}+i\tilde{O}_{m}) U_{m}A:\right]\ket{0} &=0.
+\end{align}
+Using the ITE equations of motion, we now obtain the Real time equations of motion as 
+\begin{subequations}
+    \begin{align}\label{eq:Real_time_equations_of_motion}
+        \partial_{t}\Delta_{R} &= \sigma h^{t}_{\Delta} \\
+        \partial_{t}\Gamma_b &= \sigma h^{t}_{b} \Gamma_b - \Gamma_b h^{t}_{b }\sigma \\
+        \partial_{t}\Gamma_m  &=  \comm{h^{t}_{m}}{\Gamma_m}.
+    \end{align}    
+\end{subequations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Non-gaussian transformation EOM(\texorpdfstring{$\lambda^{p}_{k,j}$}{lambda p k j})}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Similar to the ITE, we also need an equation of motion for the Non-Guassian variational parameter $\lambda^{p}_{k,j}$. The expression for this case changes as
+\begin{align}
+    \delta O \ket{0} = -i\delta H_{\rm{rot}}\ket{0}.
+\end{align}
+where the expressions for $\delta O$ and $\delta H$ do not change. As before, taking the inner product with $\ket{D_{l,n}}$, the real time equation of motion is 
+\begin{align}
+    \bra{D_{l,n}}\delta O \ket{0} &= -i\bra{D_{l,n}}\delta \tilde {H}^{\rm{cubic}}_{\rm{rot}} \ket{0}.
+\end{align}  
+Just to re
+\begin{align}
+    \bra{D_{l,m}}\delta O \ket{0} &= \sum_{l',n'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (i\pardv{\tau}{\lambda_{l',m'}}) \langle n_{m} n_{m'} \rangle_{c} \\
+    &= \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (i\overline{\lambda}^{n}_{l'}) 
+\end{align}
+% \begin{align}
+%     \bra{D_{l,m}} \delta {H}^{cubic,1}_{\rm{rot}}  \ket{0} &= \sum_{l'} \overline{\gamma}^{m}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] \\
+%    \bra{D_{l,m}} \tilde{H}_{cubic,2} \ket{0} &= -i\left\{ \frac{1}{2}\sum_{l'} W^{n}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] + \sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] \right\}
+% \end{align}
+\begin{align}
+    -i\bra{D_{l,m}} \delta {H}^{cubic}_{\rm{rot}}  \ket{0} &= -\left\{ \frac{1}{2}\sum_{l'} W^{n}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] + \sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] \right\} \\
+    &-i\sum_{l'} \overline{\gamma}^{m}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right]
+\end{align}
+\begin{align}
+    \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (\overline{\lambda}^{m}_{l'}+\overline{\gamma}^{m}_{l'}+\frac{1}{2} \xi^{m}_{l}) =  i\sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] 
+\end{align}
+Redefining 
+\begin{align}
+    \overline{\eta}^{m}_{l} = \overline{\lambda}^{m}_{l'}+\overline{\gamma}^{m}_{l'}+\frac{1}{2} \xi^{m}_{l}
+\end{align}
+we get that 
+\begin{align}
+    \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] i\overline{\eta}^{m}_{l} =  \sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] 
+\end{align}
+The above equation is similar to \eref{eq:non_gaussian_intermediate_eqn_1}, with the following transformations $\overline{\lambda} \rightarrow \overline{\eta}$, $\overline{g}\rightarrow \overline{w}$, and $\overline{w},\overline{W}\rightarrow 0$. This then gives us that the equation of motion is 
+\begin{align}
+    \sigma \overline{\eta}^{n} &= \Gamma_b \overline{w}^{n} \\
+    \sigma \overline{\lambda}^{n} &= -\sigma \overline{\gamma}^{n} +\frac{i}{2} \sigma W^{l} +\Gamma_b \overline{w}^{n} 
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,528 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Holstein model}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Having now describes the numerical methods that will be used, we move towards describing the model that will be studied, namel the Holstein model. The Holstein model, is a real space model proposed by Holstein, which is inspired from the Fr{\"o}hlich model to explain electron-phonon interactions. The Hamiltonian for this model, in real space, is  
+\begin{align}
+    \mathcal{H}_{\rm{Hol}} = \sum_{\langle i,j \rangle,\sigma}t c^{\dagger}_{i,\sigma}c_{j,\sigma} -\sum_{i}\mu c^{\dagger}_i c_i + \sum_{i} \omega b^{\dagger}_{i}b_i + \sum_{i,\sigma} g (b^{\dagger}_{i}+ b_{i})c^{\dagger}_{i,\sigma} c_{i,\sigma}, 
+\end{align}
+where the index $i,j$ runs over the atom sites and $\sigma$ is the spin index. This is similar in structure to the Fr{\"o}hlich model, with the difference that it assumes that the electron-phonon coupling is a contant at all sites, and that the phonon energy is a constant with site. \\
+The Holstein model has been studied extensively and is a prototypical example of a model for electron-phonon systems~\cite{}, namely Cuperates, and more~\cite{}. Also, it is well known that this model hosts both CDW and Superconducting states, making it the perfect model to analyze. The most common way to solve for the ground state for this Hamiltonian is to use the Lang-Firsov transformation~\cite{} 
+\begin{align}
+    U_{S} = e^{i \sum_{k} \lambda p_{k} c^{\dagger}_{k}c_{k}  }, \text{ where } \lambda = \frac{g}{\omega}. 
+\end{align}  
+The above transformation is called the complete Lang-Firsov transformation and is a simple way to analytically obtain the ground state of the system. However, this does not always capture the true ground state. To capture the true ground state, an extension of the same is used~\cite{}
+\begin{align}
+    U_{S} = e^{i \sum_{k,j} \lambda_{k,j} p_{k} c^{\dagger}_{j}c_{j}  }.
+\end{align}
+This now gives us the Non-Gaussian parameters $\lambda_{k,j}$, for which we need to solve in the Imaginary time evolution, along with the Guassian state varaiational parameters.  
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Imaginary time equations of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Having finalized the model, we still need to derive the equation of motion for the wavefunction ans{\"a}tz. That is exactly what will be done in this section.
+% The task is now to be able to apply the generic technique mentioned before to actually get the equation of motion. 
+Reiterating, The wavefunction ans{\"a}tz is 
+\begin{align}
+    \ket{\psi_{\rm{NGS}}} &= U_{S}U_{\rm{GS}}\ket{0} \text{ where } \\
+    U_{S} &= e^{i \sum_{k,j} \lambda^{p}_{k,j} p_{k} c^{\dagger}_{j}c_{j} } 
+\end{align}
+and $U_{\rm{GS}}$ is the a gaussian state. We focus on the  derivation of the equations of motion for the Imaginary time evolution (ITE); the real time equations are obtained analogously. The equation is 
+\begin{align}
+    \partial_{\tau}\ket{\psi_{\rm{NGS}}} &= -\left(H-\bra{\psi_{\rm{NGS}}} H \ket{\psi_{\rm{NGS}}}  \right) \ket{\psi_{\rm{NGS}}} \\
+    U^{-1}_{S}\partial_{\tau}\ket{\psi_{\rm{NGS}}} &= -U^{-1}_{S} H U_{S} \ket{\psi_{\rm{GS}}} + \bra{\psi_{\rm{GS}}} U^{-1}_{S} H U_{S} \ket{\psi_{\rm{GS}}} \ket{\psi_{\rm{GS}}} \\
+    U^{-1}_{S}\partial_{\tau}\ket{\psi_{\rm{NGS}}} &= -\left(H_{\rm{rot}} - \langle H_{\rm{rot}}\rangle_{\rm{GS}}\right)\ket{\psi_{\rm{GS}}}, \text{ where }
+    H_{\rm{rot}}= U^{-1}_{S} H U_{S}. 
+\end{align} 
+So, we notice that the effect of the non-gaussian transformation is to make a unitary rotation of the Hamiltonian and then effectively solve the rotatated Hamiltonian ($H_{\rm{rot}}$) under the Gaussian transformation. The information about the Non-Gaussain transformation is encoded in the term $U^{-1}_{S}\partial_{\tau}\ket{\psi_{\rm{NGS}}}$. Simple algebra show us that 
+% \begin{align}
+%     U^{-1}_{S}\partial_{\tau}\ket{\psi_{\rm{NGS}}}
+% \end{align}
+\begin{align}
+    U^{-1}_S\partial_{\tau}\ket{\psi_{NGS}} &=  U_{\rm{GS}} U_L\ket{0} \text{ where } \\
+    U_{L} &= U^{-1}_{GS} u_L U_{GS} + U^{-1}_{GS} O U_{GS}, \\
+    u_L &=\left(\partial_{\tau}{U_{GS}}\right) U^{-1}_{GS} \text{ and } \\
+    O &= U^{-1}_S \partial_{\tau}{U_{S}}
+\end{align}
+Using the result given in paper \cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems},we get that
+\begin{align}
+    U^{-1}_{GS} u_L U_{GS} &=  U^{-1}_{GS}\pardv{\tau}{U_{GS}} \\
+    &= -\phi_{0} +\frac{i}{2} R^{T}S^{T}_{b} \sigma \pardv{\tau}{\Delta_R} + \frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R +\frac{1}{4}A^{T} U^{T}_{m} \pardv{\tau}{U_m} A \\
+    \phi_{0} &= -\frac{i}{4}\Delta^T_R\sigma \partial_{\tau}\Delta_R - \partial_{\tau} \theta
+\end{align}
+% \begin{align}
+%     U_L = -\phi_{0} +\frac{i}{2} R^{T}S^{T}_{b} \sigma \pardv{\tau}{\Delta_R} + \frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R +\frac{1}{4}A^{T} U^{T}_{m} \pardv{\tau}{U_m} A + U^{-1}_{GS} O U_{GS} .
+% \end{align}
+Using the above result and Wick's theorem, we can simplify the form of $U_L$ as  
+\begin{align}
+    U_L &= \Tilde{\phi} +\frac{i}{2} R^{T}S^{T}_{b} \sigma \pardv{\tau}{\Delta_R} +\frac{1}{4}:R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R: + \frac{i}{4}:A^{T} U^{T}_{m} \pardv{\tau}{U_m} A: \nonumber \\
+    &+ U^{\dagger}_{\rm{GS}} O U_{\rm{GS}} -\langle O\rangle_{GS} \\
+    \text{ with } \Tilde{\phi} &= -\phi_0 +\frac{i}{4}\Tr{S^{T}_{b}\sigma \pardv{\tau}{S_b}\alpha^{T}} + \frac{i}{4}\Tr{U^{T}_{m} \pardv{\tau}{U_m}\alpha^{T}} + \langle O \rangle_{\rm{GS}}.
+\end{align}
+We remember that we have defined the terms
+\begin{align}
+    U_{\rm{GS}} &= e^{i\theta} \exp{\frac{i}{2}\va{R}^{\text{T}}\sigma \va{\Delta}_{R}}\exp{-\frac{i}{4}\va{R}^{\text{T}}\xi_{b} \va{R}}\exp{\frac{i}{4}\va{A}^{\text{T}} \xi_{m}\va{A}} \\
+    S_b &= e^{\sigma \xi_b} \\
+    U_m &= e^{i\xi_m}.
+\end{align}
+For any arbitrary operator $\Sigma$, we can write the opearator Taylor expansion
+\begin{align}\label{eq:operator_taylor_expansion}
+    U^{\dagger}_{GS} \Sigma U_{GS} = \langle\Sigma \rangle + \frac{1}{2} R^{T}S^{T}_{b}\Sigma_{\Delta} + \frac{1}{4} :R^{T}S^{T}_{b}\Sigma_{b}S_{b}R:+ \frac{i}{4} :A^{T}U^{T}_{m}\Sigma_{m}U_{m}A: + \delta\Sigma
+\end{align}
+where  $\Sigma_{\Delta} = \frac{\delta\langle\Sigma\rangle}{\delta\Delta}$,$\Sigma_b = \frac{\delta\langle\Sigma\rangle}{\delta\Gamma_b}$ and $\Sigma_m = \frac{\delta\langle\Sigma\rangle}{\delta\Gamma_m}$. Using the above theorem for the operator $O$, we get that 
+\begin{align}
+    U_L &= \Tilde{\phi} +\frac{i}{2} R^{T}S^{T}_{b} \sigma \pardv{\tau}{\Delta_R} +\frac{1}{4}:R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R: + \frac{i}{4}:A^{T} U^{T}_{m} \pardv{\tau}{U_m} A: \nonumber \\
+    &+ \frac{1}{2} R^{T}S^{T}_{b}O_{\Delta} + \frac{1}{4} :R^{T}S^{T}_{b}O_{b}S_{b}R:+ \frac{i}{4} :A^{T}U^{T}_{m}O_{m}U_{m}A: + \delta O 
+\end{align}
+To summarize, what has been done now is that we have broken each operator in a format that extraction of the tangent vectors is made easier. Having said this, we now want to extract the appropriate tangent vectors. The ITE equation of motion is then simply 
+\begin{align}
+    U_{L}\ket{0} &= -U^{\dagger}_{GS} (H_{\rm{rot}}- \langle H_{\rm{rot}} \rangle_{\rm{GS}}) U_{\rm{GS}} \ket{0} \equiv \ket{\Psi_{R}}.
+\end{align}
+The way we were able to break the time derivative into appropriate sub-spaces (we will see clearly how), we try to do so for the action of the Hamiltonian as well. This is again obvious using \eref{eq:operator_taylor_expansion}
+\begin{align}
+    \ket{\Psi_{R}} &= -\left[\frac{1}{2} R^{T}S^{T}_{b}h_{\Delta} + \frac{1}{4} :R^{T}S^{T}_{b}h_{b}S_{b}R:+ \frac{i}{4} :A^{T}U^{T}_{m}h_{m}U_{m}A: + \delta H_{\rm{rot}} \right] \ket{0}, \text{ resulting in }\\
+    U_{L}\ket{0} &= -\left[\frac{1}{2} R^{T}S^{T}_{b}h_{\Delta} + \frac{1}{4} :R^{T}S^{T}_{b}h_{b}S_{b}R:+ \frac{i}{4} :A^{T}U^{T}_{m}h_{m}U_{m}A: + \delta H_{\rm{rot}} \right] \ket{0}.
+\end{align}
+It is easy to notice that the action of the operator $U_L$ on $\ket{0}$ can be broken based on the total number of excitattions. So, we define the vectors 
+\begin{subequations}
+    \begin{align} 
+        \ket{L_0} &= \Tilde{\phi}\ket{0} \label{eq:constant_term_tangent_vector} \\
+        \ket{L_1} &= \frac{1}{2}R^{T}S^{T}_b (O_{\Delta} + i\sigma \pardv{\tau}{\Delta_R})\ket{0} \label{eq:Linear_term_tangent_vector}\\
+        \ket{L_2} &= \left[\frac{1}{4}:R^{T}S^{T}_b (O_b S_b+i\sigma\pardv{\tau}{S_b})R: + \frac{1}{4}:A^{T}U^{T}_m (iO_m U_m+\pardv{\tau}{U_m})A:\right]\ket{0} \label{eq:quadratic_term_tangent_vector},
+    \end{align}\label{eq:orthogonal_vectors_in_Tangent_space_tangent_vector}
+\end{subequations}
+where we $\ket{L_i}$ is a vector with $i$ excitations/particles, counting both bosonic and fermionic. This is how the above expression breaks the whole system into appropriate subspaces with the appropriate tangent space. The same can also be seen in $\ket{\Psi_{R}}$. To get the approprite subspaces, we act the operators $\bra{0}$, $\bra{0}b_{i}$, $\bra{0}b_{i}b_{j}$, $\bra{0} c_i c_j$ to extract the equations of motion for $\theta$,$\Delta_R$, $\Gamma_b$ and $\Gamma_m$ respectively. As done for the Tangent vectors, we can also decompose the action of $U_R$ on the vacuum state into orthogonal vectors as 
+\begin{align}
+    U_R\ket{0} = \sum^{2}_{i=0} \ket{\tilde{L}_i}
+\end{align}
+with the orthogonal vectors $\tilde{L}_i$ being defined as 
+\begin{subequations}
+    \begin{align}
+        \ket{\tilde{L}_0} &= 0 \\ 
+        \ket{\tilde{L}_1} &= \frac{1}{2}R^{T}S^{T}_{b} h_{\Delta}\ket{0} \\
+        \ket{\tilde{L}_2} &= \frac{1}{4}:R^{T}S^{T}_{b} h_{b} S_{b} R : + \frac{i}{4}:A^{T}U^{T}_{m} h_{m} U_{m} A :\ket{0}
+    \end{align}    
+\end{subequations}
+The orthogonality of the vectors $\ket{L_{i}}$ and $\ket{\tilde{L}_i}$ leads us to the following equations of motion 
+\begin{align}
+    R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0} &= -R^{T}S^{T}_{b} h_{\Delta} \ket{0} \label{eq:bosonic_averages_eqn_of_motion}\\
+    \left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b}) S_{b}R:\right]\ket{0} &= -(:R^{T}S^{T}_{b}h_{b}S_{b}R:) \ket{0} \label{eq:bosonic_corerlation_matrix_eqn_of_motion}\\
+    \left[: A^{T}U^{T}_{m} (\pardv{\tau}{U_{m}}+iO_{m}) U_{m}A:\right]\ket{0} &= -i:A^{T}U^{T}_{m}h_{m}U_{m}A: \ket{0} \label{eq:fermionic_corerlation_matrix_eqn_of_motion}
+\end{align}
+where we have fixed the guage by selecting $\theta=0$, since all that $\theta$ do is introduce an overall phase to the wavefunction. 
+% \begin{align}
+%     &\left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b})S_b) S_{b}R: +: A^{T}U^{T}_{m} (\pardv{\tau}{U_{m}}+iO_{m})U_m) U_{m}A:\right]\ket{0} \nonumber \\
+%     &= -(:R^{T}S^{T}_{b}h_{b}S_{b}R:+i:A^{T}U^{T}_{m}h_{m}U_{m}A:) \ket{0}
+% \end{align}
+
+% Comparing the bosonic and Fermionic parts, we get that
+% \begin{align}
+%     \left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b})S_b) S_{b}R:\right]\ket{0} &= -(:R^{T}S^{T}_{b}h_{b}S_{b}R:) \ket{0} \label{eq:bosonic_corerlation_matrix_eqn_of_motion}\\
+%     \left[: A^{T}U^{T}_{m} (\pardv{\tau}{U_{m}}+iO_{m})U_m) U_{m}A:\right]\ket{0} &= -i:A^{T}U^{T}_{m}h_{m}U_{m}A: \ket{0} \label{eq:fermionic_corerlation_matrix_eqn_of_motion}
+% \end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Bosonic Averages (\texorpdfstring{$\Delta_R$}{Delta_R})}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We first look at the derivation of the equation of motion for $\Delta_R$. Using the definition of the bosonic creation operator, \eref{eq:bosonic_averages_eqn_of_motion} can be simplifies as
+\begin{align}
+      R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0}&= (b^{\dagger},ib^{\dagger}) S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0} \text{ with }\\
+      b^{\dagger} &= \begin{bmatrix}
+        b^{\dagger}_{1} & b^{\dagger}_{2} & \ldots & b^{\dagger}_{N_f}. 
+    \end{bmatrix}
+\end{align}
+Using symplecticity of the matrix $S_b$ and the property $(b^{\dagger},ib^{\dagger}) \sigma = -i (b^{\dagger},ib^{\dagger})$, we can rewrite we can simplify the above equation as 
+\begin{align}
+    R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0}&= (b^{\dagger},ib^{\dagger}) S^{-1}_{b} \left( \pardv{\tau}{\Delta_R} + i\sigma O_{\Delta} \right) \ket{0} \\
+    -R^{T}S^{T}_{b}h_{\Delta}\ket{0} &= -(b^{\dagger},ib^{\dagger})S^{T}_{b} h_{\Delta} \ket{0} \nonumber \\
+    &= -i(b^{\dagger},ib^{\dagger})S^{-1}_{b} \sigma h_{\Delta} \ket{0}.
+\end{align}
+Taking the inner product with the vector $\bra{0}b_{j}$, \eref{eq:bosonic_averages_eqn_of_motion} is
+\begin{align}
+    &{\left(S^{-1}_{b} \pardv{\tau}{\Delta_R}\right)}_{j} + i {\left(S^{-1}_{b} \sigma O_{\Delta} \right)}_j + i{\left(S^{-1}_{b} \pardv{\tau}{\Delta_R}\right)}_{j+N_f} - {\left(S^{-1}_{b} \sigma O_{\Delta} \right)}_{j+N_f} \nonumber \\ 
+    &= {(S^{T}_{b}h_{\Delta})}_{j} + i{(S^{T}_{b}h_{\Delta})}_{j+N_f}
+\end{align}
+We can simplify the expression more by seperating the Imaginary and real parts. For the Lang-Frisov transformation, $O$ has the following form 
+\begin{align}
+    O = i\left[ \sum_{i,j} {(\pardv{\tau}{\overline{\omega}})}_{i,j}R_{i}n^{f}_{j} + \sum_{i,j}\frac{1}{2} \pardv{\tau}{\omega^{f}} \right]
+\end{align}
+with $\overline{\omega}$ being a real matrix. The implication is that $\langle O \rangle_{GS}$ is purely imaginary as the expectation values. The partial derivatives $\fdv{O}{\Delta_R}$,$\fdv{O}{\Gamma_b}$,$\fdv{O}{\Gamma_m}$ are thus all purely imaginary. On the other hand, the hermitianity of the rotataed Hamiltonian $H_{\rm{rot}}$ leads to the expectation value $\langle \overline{H}\rangle_{\rm{GS}}$ to be real, implying that $h_{\Delta}$, $h_{m}$ and $h_{b}$ are all real. Now, equating the real parts and imaginary parts, we get 
+\begin{align}
+    {\left[S^{-1}_{b}\left(\pardv{\tau}{\Delta_{R}}+ i\sigma O_{\Delta}\right)\right]}_i &= -{\left(S^{T}_{b}h_{\Delta}\right)}_{i} \:\: ,\:\: 1\leq i \leq N_F, \\
+    \text{ and }{\left[S^{-1}_{b}\left(\pardv{\tau}{\Delta_{R}}+ i\sigma O_{\Delta}\right)\right]}_{i-N_b} &= -{\left(S^{T}_{b}h_{\Delta}\right)}_{i-N_b} \:\: ,\:\: N_f< i \leq 2N_F \\
+    \implies \left[S^{-1}_{b}\left(\pardv{\tau}{\Delta_{R}}+ i\sigma O_{\Delta}\right)\right] &= -\left(S^{T}_{b}h_{\Delta}\right) 
+\end{align}
+The equation of motion for the bosonic averages is thus
+\begin{align}\label{eq:equation_of_motion_for_bosonic_averages}
+    \pardv{\tau}{\Delta_{R}} = -\Gamma_{b}h_{\Delta} -i\sigma O_{\Delta}.
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Bosonic correlation matrix (\texorpdfstring{$\Gamma_b$}{Gamma b})}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% For the Bosonic correlation matrix, the equation of motion is given by \eqref{eq:bosonic_corerlation_matrix_eqn_of_motion} 
+% \begin{align}
+%     \left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b})S_b) S_{b}R:\right]\ket{0} &= -(:R^{T}S^{T}_{b}h_{b}S_{b}R:) \ket{0}. 
+% \end{align}
+% As done before, dues to the normal ordering, only the Creation operators survive. Hence,
+Analogously to before, the normal ordering implies that only the creation operators survive in \eref{eq:bosonic_corerlation_matrix_eqn_of_motion}, resulting in \begin{align}
+    \begin{bmatrix}
+        b^{\dagger} & ib^{\dagger}
+    \end{bmatrix}S^{T}_{b} (i\sigma\pardv{\tau}{S_{b}}+O_b S_{b}) \begin{bmatrix}
+        b^{\dagger} \\ ib^{\dagger}
+    \end{bmatrix} \ket{0} 
+    = -\begin{bmatrix}
+        b^{\dagger} & ib^{\dagger}
+    \end{bmatrix}S^{T}_{b}h_b S_{b} \begin{bmatrix}
+        b^{\dagger} \\ ib^{\dagger}
+    \end{bmatrix} \ket{0}
+\end{align}
+where the normal ordering can be removed due to the commutation realtion of bosonic creation operators ($\comm{b_{i}}{b_{j}}=0$).
+%  Now, let us look at the RHS of the above equation i.e.\ 
+% \begin{align}
+%     -\begin{bmatrix}
+%         b^{\dagger} & ib^{\dagger}
+%     \end{bmatrix}S^{T}_{b}h_b S_{b} \begin{bmatrix}
+%         b^{\dagger} \\ ib^{\dagger}
+%     \end{bmatrix} \ket{0} &= -\sum^{N_f}_{i,j=1} b^{\dagger}_i \left(S^{T}_{b}h_b S_{b} \right)_{i,j} b^{\dagger}_{j} + ib^{\dagger}_i \left(S^{T}_{b}h_b S_{b} \right)_{i+N_f,j} b^{\dagger}_{j} 
+%     \nonumber\\
+%     &+ b^{\dagger}_i \left(S^{T}_{b}h_b S_{b} \right)_{i,j+N_F} ib^{\dagger}_{j}
+%     + (ib^{\dagger}_i) \left(S^{T}_{b}h_b S_{b} \right)_{i+N_f,j+N_f} (ib^{\dagger}_{j})\\
+%     &=-\sum^{N_f}_{i,j=1} \left\{ \left(S^T_{b}h_bS_b\right)_{i,j} - \left(S^T_{b}h_bS_b\right)_{i+N_f,j+N_f} +i\left(S^T_{b}h_bS_b\right)_{i,j+N_f} \right. \nonumber \\
+%     &\left. +i\left(S^T_{b}h_bS_b\right)_{i+N_f,j}  \right\} b^{\dagger}_{i}b^{\dagger}_{j}\ket{0}.
+% \end{align}
+% Similarly,
+% \begin{align}
+%     \begin{bmatrix}
+%         b^{\dagger} & ib^{\dagger}
+%     \end{bmatrix}S^{T}_{b} (i\sigma\pardv{\tau}{S_{b}}+O_bS_{b}) \begin{bmatrix}
+%         b^{\dagger} \\ ib^{\dagger}
+%     \end{bmatrix} \ket{0} &=\left[\sum^{N_f}_{i,j=1} b^{\dagger}_{i} \left\{S^{T}_{b}\left( i\sigma\pardv{\tau}{S_{b}}+O_{b}S_{b}\right) \right\}_{i,j}b^{\dagger}_{j} \right. \nonumber \\
+%     &\left. +(ib^{\dagger}_{i}) \left\{S^{T}_{b}\left( i\sigma\pardv{\tau}{S_{b}}+O_{b}S_{b}\right) \right\}_{i+N_f,j}b^{\dagger}_{j} \right.\nonumber\\
+%     &\left.+b^{\dagger}_{i} \left\{S^{T}_{b}\left( i\sigma\pardv{\tau}{S_{b}}+O_{b}S_{b}\right) \right\}_{i,j+N_f}(ib^{\dagger}_{j}) \right.\nonumber\\
+%     &\left.+(ib^{\dagger}_{i}) \left\{S^{T}_{b}\left( i\sigma\pardv{\tau}{S_{b}}+O_{b}S_{b}\right) \right\}_{i+N_f,j+N_f}(ib^{\dagger}_{j}) \right]\ket{0}
+% \end{align}
+Equating the real and imaginary parts, the bosonic equation of motion is  
+\begin{subequations}\label{eq:bosonic_covariance_S_b_eqn_complete}
+    \begin{align}
+        &{\{S^{T}_{b} (\sigma \pardv{\tau}{S_{b}} -iO_b S_b )\}}_{i,j} - {\{S^{T}_{b} (\sigma \pardv{\tau}{S_{b}} -iO_b S_b )\}}_{i+N_f,j+N_f} \nonumber\\
+        &=-\{ {(S^{T}_{b}h_b S_{b})}_{i,j+N_f}+{(S^{T}_{b}h_b S_{b})}_{i+N_f,j} \} \\
+        &\left[{\{S^{T}_{b} (\sigma \pardv{\tau}{S_{b}} - iO_b S_b )\}}_{i+N_f,j} + {\{S^{T}_{b} (\sigma \pardv{\tau}{S_{b}} - iO_b S_b )\}}_{i,j+N_f}\right] \nonumber\\
+        &= -\{ {(S^{T}_{b}h_b S_{b})}_{i,j}-{(S^{T}_{b}h_b S_{b})}_{i+N_f,j+N_f} \}.
+    \end{align}    
+\end{subequations}
+
+% To be able to solve this more easily, we consider the following:\newline
+% Let,
+% \begin{align}
+%     S^{T}_{b}h_bS_{b} &= \begin{bmatrix}
+%         & A &\vline & B &\\
+%         \hline  
+%         & C &\vline & D &
+%     \end{bmatrix} \\
+%     S^{T}_{b}h_bS_{b}\sigma &= \begin{bmatrix}
+%         & A &\vline & B &\\
+%         \hline  
+%         & C &\vline & D &
+%     \end{bmatrix} \begin{bmatrix}
+%         0 & \mathds{1} \\
+%         -\mathds{1} & 0
+%     \end{bmatrix} = \begin{bmatrix}
+%         & -B &\vline & A &\\
+%         \hline  
+%         & -D &\vline & C &
+%     \end{bmatrix} \\
+%     \sigma S^{T}_{b}h_bS_{b} &= \begin{bmatrix}
+%         0 & \mathds{1} \\
+%         -\mathds{1} & 0
+%     \end{bmatrix}\begin{bmatrix}
+%         & A &\vline & B &\\
+%         \hline  
+%         & C &\vline & D &
+%     \end{bmatrix}  = \begin{bmatrix}
+%         & C &\vline & D &\\
+%         \hline  
+%         & -A &\vline & -B &
+%     \end{bmatrix} \\
+%     \sigma S^{T}_{b}h_bS_{b}-S^{T}_{b}h_bS_{b}\sigma  &= \begin{bmatrix}
+%         & C+B &\vline & D-A &\\
+%         \hline  
+%         & D-A &\vline & -(C+B) &
+%     \end{bmatrix}  \\
+%     \frac{1}{2}\left(S^{T}_{b}h_bS_{b}\sigma-\sigma S^{T}_{b}h_bS_{b} \right) &= \frac{1}{2}\begin{bmatrix}
+%         & -(C+B) &\vline & A-D &\\
+%         \hline  
+%         & A-D &\vline & (C+B) &
+%     \end{bmatrix}
+% \end{align}
+The gauge freedom of $\xi_b$ in the definition of $U_{\rm{GS}}$ also implies that $S_b$ is not gauge fixed. However, $\Gamma_b$ is unique for a chosen gauge (i.e. $\xi_b$), which also fixes the equation of motion for $\Gamma_b$.  Thus, we may choose an ansatz for $S_b$ and use it to derive the equation of motion for $\Gamma_b$. Thus we choose $S_b$ such that the following equations hold
+\begin{align}
+    {\left[ S^{T}_{b}(\sigma\pardv{\tau}{S_{b}}-iO_b S_b) \right]}_{i,j} &= -\frac{1}{2}\{{(S^{T}_b h_b S_b)}_{i,j+N_f}+{(S^{T}_{b}h_b S_{b})}_{i+N_F,j}\} \\
+    {\left[ S^{T}_{b}(\sigma\pardv{\tau}{S_{b}}-iO_b S_b) \right]}_{i+N_F,j+N_F} &= \frac{1}{2}\{{(S^{T}_b h_b S_b)}_{i,j+N_f}+{(S^{T}_{b} h_b S_{b})}_{i+N_F,j}\}\\
+    {\left[ S^{T}_{b}(\sigma\pardv{\tau}{S_{b}}-iO_b S_b) \right]}_{i+N_F,j} &= \frac{1}{2}\{{(S^{T}_b h_b S_b)}_{i,j}-{(S^{T}_{b}h_b S_{b})}_{i+N_F,j+N_f}\}\\
+    {\left[ S^{T}_{b}(\sigma\pardv{\tau}{S_{b}}-iO_b S_b) \right]}_{i,j+N_F} &= \frac{1}{2}\{ {(S^{T}_b h_b S_b)}_{i,j}+{(S^{T}_{b}h_b S_{b})}_{i+N_F,j+N_f}\}
+\end{align}
+Clearly, the above choice satisfies the equations satisfy the matrix \eref{eq:bosonic_covariance_S_b_eqn_complete}. Algebriac manipulation results in the following equation of motion for $S_b$ 
+\begin{align}
+    \pardv{\tau}{S_b} &= -i\sigma O_b S_b -\frac{1}{2} \sigma h_b S_b\sigma - \Gamma_b h_b S_b.
+\end{align}
+To get the equation of motion for $\Gamma_b$, we use the definition,
+\begin{align}
+    \pardv{\tau}{\Gamma_b}
+    &= \pardv{\tau}{S_b} S^{T}_{b} + S_{b}\pardv{\tau}{S^{T}_b}.
+\end{align}
+Using the symplectic condition, it is easy to show that  
+\begin{align}
+    \pardv{\tau}{S^{T}_{b}} = \sigma S^{-1}_{b} \pardv{\tau}{S_{b}} \sigma S^{T}_{b},
+\end{align}
+which along with the former expression, and some algebriac manipulation results in 
+% \begin{align}
+%     \pardv{\tau}{\Gamma_b} &= -i\sigma O_b\Gamma_b-\sigma h_b\sigma-\Gamma_b h_b\Gamma_b+i\Gamma_b O_b\sigma
+% \end{align}
+\begin{align}
+    \pardv{\tau}{\Gamma_b} = -i\sigma O_b\Gamma_b-\sigma h_b\sigma-\Gamma_b h_b\Gamma_b+i\Gamma_b O_b\sigma
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Majorana correlation matrix (\texorpdfstring{$\Gamma_m$}{Gamma m})}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% From before, the equation of motion for the Fermionic part of the Gaussian state, we get that 
+% \begin{align}
+%     :A^{T}U^{T}_m\left(\pardv{\tau}{U_m}+iO_mU_m\right)A :\ket{0} = -i :A^{T}U^{T}_mh_mU_m A:\ket{0}
+% \end{align} 
+Analogous to the bosonic case, the equation of motion for the majorana modes \eref{eq:fermionic_corerlation_matrix_eqn_of_motion} can be simplified
+\begin{align}
+    \begin{bmatrix}
+        c^{\dagger} & ic^{\dagger}
+    \end{bmatrix} U^{T}_m \left\{\pardv{\tau}{U_m}+iO_m U_m\right\} 
+    \begin{bmatrix}
+        c^{\dagger} \\
+        ic^{\dagger}
+    \end{bmatrix} \ket{0} =
+    -i\begin{bmatrix}
+        c^{\dagger} & ic^{\dagger}
+    \end{bmatrix} U^{T}_m h_m U_m 
+    \begin{bmatrix}
+        c^{\dagger} \\
+        ic^{\dagger}
+    \end{bmatrix} \ket{0}
+\end{align}
+where $c^{\dagger} = (c^{\dagger}_1,c^{\dagger}_2,\ldots,c^{\dagger}_{N_f})$, to finally obtain, 
+\begin{align}
+    &\sum_{i,j} \left[ {\left\{U^{T}_m \left( \pardv{\tau}{U_m} + i O_m U_m\right)\right\}}_{i,j}- {\left\{U^{T}_m \left( \pardv{\tau}{U_m} + i O_m U_m\right)\right\}}_{i+N_f,j+N_f} \right] \\
+    &= \sum_{i,j} \left\{{(U^{T}_m h_m U_m)}_{i+N_f,j} + {(U^{T}_m h_m U_m)}_{i,j+N_f}\right\}\\
+    \text{ and }&\sum_{i,j} \left[ {\left\{U^{T}_m \left( \pardv{\tau}{U_m} + i O_m U_m\right)\right\}}_{i+N_f,j} + {\left\{U^{T}_m \left( \pardv{\tau}{U_m} + i O_m U_m\right)\right\}}_{i,j+N_f} \right] \nonumber \\
+    &= \sum_{i,j} \left\{{(U^{T}_m h_m U_m)}_{i,j} - {(U^{T}_m h_m U_m)}_{i+N_f,j+N_f}\right\}
+\end{align}
+As before, we can choose a guage for $U_m$ such that the following expression holds true
+\begin{align}
+    U^{T} \left( \pardv{\tau}{U_m}+i O_m U_m \right) = \frac{1}{2} \left( \sigma U^{T}_m h_m U_m- U^{T}_m h_m U_m \sigma\right).
+\end{align}
+From subsection \ref{subsec:unique_way_of_defn}, we remember that $U_m$ is an orthogonal matrix, and its relationship to $\Gamma_m$ is given by   
+\begin{align}
+    \Gamma_m &= -U_m \sigma U^{T}_{m}.
+\end{align}
+Using the above two facts and some simple algebra, the majorana covariance matrix equation of motion is
+\begin{align}
+    \pardv{\tau}{\Gamma_m} = -h_m -\Gamma_m h_m \Gamma_m + i \comm{\Gamma_m}{O_m}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Functional derivatives: Holstein model}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To get the complete equations of motion for the Holstein model, the functional derivatives of the rotating frame Hamiltonian and Non gaussian transformation still need to be evaluated. Using some basic operator algebra it is easy to show that 
+\begin{align}
+    O &= U^{-1}_{S}\pardv{\tau}{U_S} =  i\sum_{k,j} \pardv{\tau}{\lambda_{k,j}} p_{k} c^{\dagger}_{j}c_{j} \\
+    \langle O \rangle &=i  \sum_{k,j} \pardv{\tau}{\lambda_{k,j}} (\Delta_{p})_{k} \frac{1+(\Gamma_m)_{j,j+N_f}}{2}.
+\end{align}
+and the derivatives are 
+\begin{align}
+    (O_{\Delta})_{l} &= i\sum_{j} (1+(\Gamma_{m})_{j,j+N_f}) \pardv{\tau}{\lambda_{l,j} } \\
+    \quad(O_{b}) &= 4\fdv{\langle O \rangle}{\Gamma_{b}} = 0\\
+    O_m &= \begin{bmatrix}
+        0_{N_f \times N_f} & o_m \\
+        -o_m & 0_{N_f \times N_f} 
+    \end{bmatrix}\\
+    \text{ where } (O_{m})_{i,j} &= 4\fdv{\langle O \rangle}{(\Gamma_{m})_{i,j}} = i\sum_{k'} (\Delta_{R})_{k'} (\pardv{\tau}{\lambda_{k',i}} \delta_{i+N_f,j} -\pardv{\tau}{\lambda_{k',j}} \delta_{j+N_f,i} ).
+\end{align}
+Similarly, using the BCH formula and basic operator algebra the rotated Hamiltonian is,
+\begin{align}
+    H_{\rm{rot}} &= \sum^{N_f}_{i,j=1} \tilde{t}_{i,j} c^{\dagger}_{i}c_{j} -\sum^{N_f}_{j=1}\mu c^{\dagger}_{j}c_{j} + \sum^{N_b}_{k,j=1} {\left(\omega_{b}\right)}_{k,l} b^{\dagger}_{k} b_{l} +\sum_{k,i} \delta \gamma_{k,i} x_{k}n_{i} +\sum^{N_f}_{i,j=1} \frac{V^{e}_{i,j}}{2}n_{i}n_{j} 
+\end{align}
+where 
+\begin{align}
+    \delta \gamma_{k,i} &= \gamma_{k,i} - {\left[\omega_b \lambda\right]}_{k,i} \in \mathds{R} \equiv \text{Effective $e^{-}$-ph interaction}\\
+    V^{e}_{i,j} &= 2 {[\lambda^{T} \omega_b \lambda]}_{i,j} -2 {[g^{T}\lambda]}_{i,j} - 2 {[g^{T}\lambda]}_{j,i} \in \mathds{R} &\equiv \text{Effective $e^{-}$-$e^{-}$ interaction} \\
+    \alpha_{i,j} &= \begin{cases}
+        0 \:\: ;\:\: 1\leq k\leq N_b \\
+        \lambda_{k,i}-\lambda_{k,j} \:\: ;\:\: N_b < k\leq 2N_b
+    \end{cases} \in \mathds{R} \\
+    \tilde{t}_{i,j} &= t_{i,j}\exp[-i\alpha^{T}_{i,j}\cdot\va{R}],
+\end{align}
+${\left[\lambda^{T}\omega_b \lambda \right]}_{i,j} = \sum^{N_b}_{k,l=1} \lambda_{k,i} \omega_{k,l}\lambda_{l,j}$, ${\left[g^{T} \lambda \right]}_{i,j} = \sum^{N_b}_{k=1} g_{k,i} \lambda_{k,j}$, $\left[ \omega_b \lambda \right]_{k,j} = \sum^{N_b}_{l=1} {\left(\omega_{b}\right)}_{k,l}\lambda_{l,j}$ and $n_{i} = c^{\dagger}_{i}c_{i} $. 
+% From the above Hamiltonian we can easily understand the physical meaning of each term 
+% \begin{enumerate}
+%     \item Electron hopping strength ($\langle t_{i,j}\rangle$) 
+%     \item Chemical potential of the electron at each site ($\mu_i$). 
+%     Could be interesting to look at a gradient in the chemical potential, as that might allow interesting transition properties between phases,
+%     \item Phonon Self energy ($\omega_k$)
+%     \item Reduced electron phonon coupling ($\delta \gamma_{k,j}$) 
+%     \item Effective Electron electron interaction ($V^{e}_{i,j}$)
+% \end{enumerate}
+The energy functional is then simply given by 
+\begin{align}
+    E &= \sum^{N_f}_{i,j=1} \langle \tilde{t}_{i,j} \rangle_{GS} \langle c^{\dagger}_{i} c_{j} \rangle_{GS} - \sum^{N_f}_{i=1} \tilde{\mu}_{i} \langle n_{i} \rangle_{GS} + \frac{1}{4}\Delta^{T}_{R}\omega_{B}\Delta_{R}+ \frac{1}{4} \Tr[{\omega_B\Gamma_b}] + \sum_{k,j} \delta{\gamma}_{k,i} (\Delta_{R})_k \langle n_i\rangle \nonumber \\
+    &+ \sum^{N_f}_{i,j=1}\frac{V^{e}_{i,j}}{2} \left[\langle n_{i} \rangle_{GS} \langle n_{j} \rangle_{GS} + \langle c^{\dagger}_{i}c^{\dagger}_{j} \rangle_{GS} \langle c_{j}c_{i} \rangle_{GS} -  \langle c^{\dagger}_{i}c_{j} \rangle_{GS} \langle c^{\dagger}_{j} c_{i} \rangle_{GS}  \right] -\sum^{N_b}_{k=1} \frac{\omega_k}{2}
+\end{align}
+with $ \langle\tilde{t}_{i,j}\rangle = t_{i,j} e^{i\Delta^{T}_{R}\alpha_{i,j}} e^{-\frac{1}{2} \alpha^{T}_{i,j}\Gamma_{b}\alpha_{i,j}}$ and the chemical potential $\tilde{\mu}_{i} = \mu_i-\frac{V^{e}_{i,i}}{2}$.
+The above expression makes computation of the energy dervatives easy. The energy derivatives are thus
+\begin{align}
+    h_{\Delta} &= -2i\sum_{i,j}  \langle \tilde{t}_{i,j} \rangle \alpha_{i,j} \langle c^{\dagger}_{i} c_{j} \rangle + 2\sum_{i} \delta \tilde{\gamma}_{i} \langle c^{\dagger}_{i}c_i \rangle +\frac{1}{2} \Delta^{T}( \omega^{T}_B + \omega_B ) \\
+    {(h_{b})}_{k,l} &= -2\sum_{i,j} \langle \tilde{t}_{i,j} \rangle (\alpha_{i,j})_k (\alpha_{i,j})_l \langle c^{\dagger}_{i} c_{j} \rangle + \frac{1}{2} (\overline{\omega}+ \overline{\omega}^{T}) \\
+    h_m &= \frac{1}{2}
+        \begin{bmatrix}
+            -i(\epsilon - \epsilon^{T}) & (\epsilon +\epsilon^{T}) \\
+            -(\epsilon +\epsilon^{T}) & -i(\epsilon - \epsilon^{T})
+        \end{bmatrix} 
+        +\frac{1}{2} \begin{bmatrix}
+        -i(\Delta +\Delta^{\dagger}) &  (\Delta^{\dagger}-\Delta) \\
+        (\Delta^{\dagger}-\Delta ) & i(\Delta^{\dagger}+\Delta)
+        \end{bmatrix}.
+\end{align}
+where 
+\begin{align}
+    \delta \tilde{\gamma}_{i} &= \begin{bmatrix}
+        \delta \tilde{\gamma}_{1,i}, \ldots, \delta \tilde{\gamma}_{2N_{b},i} 
+    \end{bmatrix}^{T} \:\: \text{and}\\
+    \delta \tilde{\gamma}_{k,i} &= \begin{cases}
+        \delta\gamma_{k,i} ;\:\: 1\leq k\leq N_b \\
+        0 ;\:\: N_b< k \leq 2N_b
+    \end{cases}    \\
+    \epsilon_{i,j} &= \langle \tilde{t}_{i,j} \rangle_{GS} -\tilde{\mu}_{i} \delta_{i,j}  - \frac{V^{e}_{i,j}+V^{e}_{j,i}}{2}  \\
+    \overline{\mu}_{i} &= \underbrace{\tilde{\mu}_{i}}_{\text{On site Chemical potential}} - \underbrace{\sum_{k} \delta \tilde{\gamma}_{k,i} \left(\Delta_R\right)_{k}}_{\text{Phonon contribution}} +\underbrace{\sum^{N_f}_{i'=1}\frac{V^{e}_{i,i'}+V^{e}_{i',i}}{2} \langle n_{i'} \rangle_{GS}}_{\text{On site $e^-$ repulsion (Hatree type term)}} \\
+    \Delta_{i,} &= V^{e}_{i,j} \langle c_{j}c_{i} \rangle 
+\end{align}
+This coupled with the general expressions derived in the previous subsections give us a complete set of eqautions for imaginary time evolution for the determination of the guassian state variational parameters.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Non-gaussian transformation (\texorpdfstring{$\lambda^{p}_{k,j}$}{lambda p k j})}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+However, we still need an equation of motion for the Non-Guassian variational parameter $\lambda^{p}_{k,j}$. From the derivation, we do remmeber that we ignored the terms of the form $\delta O$ and $\delta H$, which contain the non-gaussian variational parameter. The expression then, is simply given by 
+\begin{align}
+    \delta O \ket{0} = -\delta H_{\rm{rot}}\ket{0}
+\end{align}
+It is easy to see that the highest order term in the Taylor expansion of $O$ is cubic, implying that
+\begin{align}
+    \delta O = \sum_{l,m,}{(S_b R)}_{l+N_f} (i \pardv{\tau}{\lambda_{l,n}} ):{(U_{f}C)}_{m+N_f} {(U_f C)}_{m} :,
+\end{align}
+where $U_f =sdasds U_m$. Hence, we need to restrict $\delta H_{\rm{rot}}\ket{0}$ to the cubic subspace. The only term in $H_{\rm{rot}}$ which has cubic terms is the tunneling hamiltonian. Also, we rememeber that 
+\begin{align}
+    \sum_{i,j} U^{\dagger}_{\rm{GS}} \tilde{t}_{i,j} c^{\dagger}_{i} c_{j} U_{\rm{GS}} &= \sum_{i,j} U^{\dagger}_{\rm{GS}} U_{\rm{GS}} \tilde{t}_{i,j} U^{\dagger}_{\rm{GS}} c^{\dagger}_{i} c_{j} U_{\rm{GS}}
+\end{align}
+Emplying the Taylor expansion for $\tilde{t}_{i,j}$ and $U^{\dagger}_{\rm{GS}} c^{\dagger}_{i} c_{j} U_{\rm{GS}}$ individually, we notice that 
+\begin{align}
+    U^{\dagger}_{\rm{GS}} \tilde{t}_{i,j}U_{\rm{GS}} &=  \langle \tilde{t}_{i,j} \rangle_{\rm{GS}} + \sum_{k}(S_{b}R)_k \pdv{\langle  \tilde{t}_{i,j}\rangle}{{(\Delta_{R})}_k} \\
+    U^{\dagger}_{\rm{GS}} c^{\dagger}_{i} c_{j} U_{\rm{GS}} &= \langle c^{\dagger}_{i} c_{j}\rangle_{\rm{GS}} + \frac{i}{4} :A^{T}U^{T}_{m}\pdv{\langle c^{\dagger}_{i} c_{j}\rangle_{\rm{GS}}}{\Gamma_m} U_m A:. 
+\end{align}
+The cubic term is then simply 
+\begin{align}
+    \delta H^{\rm{cubic}}_{\rm{rot}} = \sum_{k} \pdv{\langle  \tilde{t}_{i,j}\rangle}{(\Delta_{R})_k} (S_{b}R)_k \frac{i}{4} :A^{T}U^{T}_{m}\pdv{\langle c^{\dagger}_{i} c_{j}\rangle_{\rm{GS}}}{\Gamma_m} U_m A:.
+\end{align}
+Using the relation $A = W_m C$ where $W_m$ is defined in \eref{eq:connection_between_A_and_C}, we can rewrite the same in terms of $c^{\dagger}_i,c_i$ as  
+\begin{align}
+    \delta H^{\rm{cubic}}_{\rm{rot}} = \sum_{l,m,n} {(S_b R)}_l (\delta\tilde{\gamma}_{l,m} \delta_{m,n} - i\tilde{t}_{m,n} {(\alpha_{m,n})}_{l}) :{(U_f C)}_{m+N_f} {(U_f C)}_{n} : 
+\end{align}
+Taking the inner product with the vector $\ket{D_{l,n}} = b^{\dagger}_{l} :(U_f C)_{m+N_f} (U_f C)_m :$, we can isolate the cubic terms. Under this case condition, it is easy to notice that $\bra{D_{l,n}} \delta H_{\rm{rot}}\ket{0} = \bra{D_{l,n}} \delta H^{\rm{cubic}}_{\rm{rot}}\ket{0} $. The equation of motion simplifies as 
+\begin{align}\label{eq:non_gaussian_eqn_of_motion_start}
+    \bra{D_{l,n}}\delta O \ket{0} &= -\bra{D_{l,n}}\delta \tilde {H}^{\rm{cubic}}_{\rm{rot}} \ket{0}.
+\end{align}  
+The final result of the above calculation gives us the equation of motion for $\lambda^{p}_{k,j}$ as 
+% \begin{align}
+%     \overline{\lambda}^{n,\sigma} = -\frac{1}{2} \sigma \Gamma_b\overline{\xi}^{n,\sigma} + \overline{w}^{n,\sigma}-\sigma \Gamma_b \overline{g}^{n,\sigma} 
+% \end{align}
+
+\begin{equation}\label{eq:ITE_eqn_of_motion_lambda}
+    \sigma\overline{\lambda}^{n} = -\frac{i}{2}  \Gamma_b\overline{W}^{n} + \sigma \overline{w}^{n}+ \Gamma_b \overline{\gamma}^{n}
+\end{equation}
+where we have defined the quantities,
+\begin{align}
+    \tilde{\lambda}_{l',m'} &= \begin{cases}
+        0\:\:, \:\: 1\leq l'<N_f \\
+         \lambda_{l'-N_f,m'}\:\:, \:\: N_f< l'\leq 2N_f
+    \end{cases} \\
+    \overline{\lambda}^{n}_{l} &= \sum_{n'} \pardv{\tau}{\tilde{\lambda}_{l,n'}} \langle n_{n}n_{n'} \rangle \\
+    \overline{\gamma}^{n}_{l} &= \sum_{m'} \delta\tilde{\gamma}_{l,m'} \langle n_{m} n_{m'} \rangle_{c} \\
+    \overline{w}^{m}_{l'} &= \sum_{m'} {\left(\alpha_{m,m'}\right)}_{l'} \Re[\langle c^{\dagger}_{m} c_{m'}\rangle_{GS} \tilde{t}_{m,m'} ] \\
+    \overline{W}^{n}_{l'} &= \sum_{m',n,'} \overline{t}_{m',n'} {\left(\alpha_{m',n'}\right)}_{l'} \left\langle \acomm{n_{n}}{c^{\dagger}_{m'}c_{n'}} \right\rangle_c \\
+    \text{ and }\sigma\overline{\lambda}^{n} &= \begin{bmatrix}
+        \overline{\lambda}^{n}_{l+N_f} & 0 
+    \end{bmatrix}^{T}.
+\end{align}
+Note that $\langle A B\rangle_{c}= \langle A B\rangle_{\rm{GS}} - \langle A\rangle_{\rm{GS}}\langle B\rangle_{\rm{GS}}$, physically refers to connected diagrams. Expanding \eref{eq:ITE_eqn_of_motion_lambda}, we get the equation of motion for the Non-Gaussian variables as 
+\begin{align}
+    &\sum_{n'}\partial_{\tau}\left(\lambda_{l,n'}\langle n_{n}n_{n'} \rangle \right) = -\frac{i}{2} \sum_{k}\sum_{m',n'}{(\Gamma_b)}_{l,k} \tilde{t}_{m',n'}{(\alpha_{m',n'})}_{k} \left\langle \acomm{n_{n}}{c^{\dagger}_{m'}c_{n'}}  \right\rangle \nonumber\\
+    &+ \sum_{k} \sigma_{l,k} \sum_{m'} {(\alpha_{n,m'})}_{k} \Re{\tilde{t}_{n,m'} \langle c^{\dagger}_{n} c_{m'} \rangle_{\rm{GS}} } + \sum^{2N_b}_{k=1}\sum^{N_f}_{m'=1}{(\Gamma_b)}_{l,k}  \delta \tilde{\gamma}_{k,m'} \langle n_{n} n_{m'}\rangle ; 1\leq n\leq N_f
+\end{align}
+keeping in mind that equality holds true
+\begin{align}
+    &-\frac{i}{2} \sum_{k,m',n'}{(\Gamma_b)}_{l,k} \tilde{t}_{m',n'}{(\alpha_{m',n'})}_{k} \left\langle \acomm{n_{n+N_f}}{c^{\dagger}_{m'}c_{n'}}  \right\rangle + \sum_{k,m'} \sigma_{l,k}  {(\alpha_{n,m'})}_{k} \Re{\tilde{t}_{n+N_f,m'} \langle c^{\dagger}_{n} c_{m'} \rangle_{\rm{GS}} }\nonumber\\
+    &+ \sum^{2N_b}_{k=1}\sum^{N_f}_{m'=1}{(\Gamma_b)}_{l,k}  \delta \tilde{\gamma}_{k,m'} \langle n_{n+N_f} n_{m'}\rangle = 0 , \text{ where } 1\leq n\leq N_f.
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Real time equations of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Similar to the imaginary time equations of motion, we also need to be able to simulate the dynamics of the system. To be able to simulate the dynamics, we also need the real time equation of motion for the system. This can be derived in a fashion analogous to the the ITE. The final equations of motion are given for the Gaussian parameters are given by \eref{eq:Real_time_equations_of_motion}
+\begin{subequations}
+    \begin{align}
+        \partial_{t}\Delta_{R} &= \sigma h^{t}_{\Delta} \\
+        \partial_{t}\Gamma_b &= \sigma h^{t}_{b} \Gamma_b - \Gamma_b h^{t}_{b }\sigma \\
+        \partial_{t}\Gamma_m  &=  \comm{h^{t}_{m}}{\Gamma_m}. 
+    \end{align}    
+\end{subequations}
+The equation of motion for the Non-Gaussian parameter. For the Holstein model, this is simply
+\begin{align}
+    \sigma \overline{\lambda}^{n} &= -\sigma \overline{\gamma}^{n} +\frac{i}{2} \sigma W^{l} +\Gamma_b \overline{w}^{n} 
+\end{align}
+A short derivation of both of these equations of motion is provided in \aref{app:Real_time_equations_of_motion}.
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Holstein Model: Ground state analysis}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}
+    \centering
+    \includegraphics[\textwidth]{}
+\end{figure}
+
+
+Having now described the equations of motion for the ITE and the RTE, we can now look at the results for the ground state of the Holstein model. The strength of this variational technique lies in the domain where the electron-phonon correlation is strong. Another time scale for convergence is the phonon time motion time scales, which is determined by the phonon energy $\omega$. This being large is essential to get a smaller time of convergence. Keeping these two points in mind, we choose (as done in~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}) the physical parameters $t = -J_0$, $\omega = 10J_0 $, $\gamma = 5J_0$, $J_0 = 1$. To get the phase diagram, we vary the chemical potential $\mu$ and explore the orders in the ground state. From previous papers \cite{}, we know that the two states that we need to look for are the CDW and the SC states. The corresponding order 
+parameters are 
+{\color{red}
+\begin{align}
+    \Delta_{k} &= \frac{2}{N} \sum_{p} \lambda_{k-p}(\omega_0 \lambda_{k-p}-2g)\langle c_{-p,\downarrow}c_{p,\uparrow} \rangle_{\rm{GS}} \equiv \text{ SC order parameter} \\
+    \rho_{s} &= \frac{1}{N}\sum_{k} \langle c^{\dagger}_{k-\pi,\sigma} c_{k,\sigma} \rangle_{\rm{GS}}. 
+\end{align}
+Note: need to change the above equations which we use for the actual calcualtions in the real space model.}
+The phase diagram for the same is shown in \fref{fig:}. Here also show the average electron density $n_{\sigma}$ in the same plot. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Holstein Model: Real time dynamics}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

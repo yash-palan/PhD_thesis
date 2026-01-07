@@ -1,0 +1,1085 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Multi band CDWs: Hamiltonian}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The mean field approximation, however is insufficient in describing the CDW ground state. To go beyond mean field approximation, we use the Green's function technique. To do so, we first need to be able to describe the bare Green's function, which necessitates some manipulations of the Fr{\"o}hlich Hamiltonian. 
+\par 
+For our model before, we assumed that only one phonon band interacted with the electronic density to form the CDW ground state. This need not necessarily be always true since most materials have many phonon bands, which could participate in the CDW formations. The multi phonon band extension of the Fr{\"o}hlich Hamiltonian \cite{Rice:Conductivity_from_Charge_or_Spin_Density_Waves} is  
+\begin{equation}\label{eq:Frohlich_Hamiltonian}
+    H_{\rm{F}} = \sum_k \epsilon_k c^{\dagger}_k c_k + \sum_{q,n} \omega_n(q) b^{\dagger}_n(q) b_n(q) + \sum_{n,k,q}\frac{g_n}{\sqrt{N}}   (b_n(q)+b^{\dagger}_n(-q)) c^{\dagger}_{k+q} c_k
+\end{equation}
+where $n$ is the phonon band index, $q$ is the momentum of the phonon and $k$ is the electronic momentum. Analogously to the mean-field case, in order to expand the Hamiltonian $H_{\rm{F}}$, around the wavevector $Q=2k_F$, we introduce a new set of fermionic annihilation operators
+\begin{align}
+    c_{\pm,k} &= c_{k\pm k_F},
+\end{align}
+and expand the electronic dispersion around the fermi level 
+\begin{align}
+    E_{i}(k) &= (-1)^{i-1} \epsilon_{k} \text{ where } i=1,2 \\
+    \epsilon_k &= v_{F}k.
+\end{align}
+Anticipating simplifications, we define the bosonic quadrature operators to describe the amplitude and phase quantized modes of the CDW
+\begin{align}\label{eq:relation_of_phis}
+    \begin{bmatrix}
+        \phi_{n;1}(q) \\ \phi_{n;2}(q) 
+    \end{bmatrix}
+    &= \frac{1}{\sqrt{2}}
+    \begin{bmatrix}
+        1 & 1 \\ i & -i 
+    \end{bmatrix}
+        \begin{bmatrix}
+        \phi_n(q+Q) \\ \phi_n(q-Q) 
+    \end{bmatrix}, \text{ where }\\
+    \phi_{n}(q) &=  b_{n}(q) +  b^{\dagger}_{n}(-q),
+\end{align} 
+These modes will turn out to be the fundamental quasiparticle modes for the CDW ground state. We can also define a effective bosonic operators
+\begin{align}
+    \phi_{n;i}(q) &= b_{n;i}(q) + b^{\dagger}_{n;i}(-q)     \\
+    \implies \begin{bmatrix}
+        b_{n;1}(q) \\ b_{n;2}(q) 
+    \end{bmatrix}
+    &= \frac{1}{\sqrt{2}}
+    \begin{bmatrix}
+        1 & 1 \\ i & -i 
+    \end{bmatrix}
+        \begin{bmatrix}
+        b_n(q+Q) \\ b_n(q-Q) 
+    \end{bmatrix} \text{ where } Q = 2 k_F
+\end{align}
+and 
+\begin{equation}
+    \phi_{n;i}(q) =  b_{n;i}(q) +  b^{\dagger}_{n;i}(-q).
+\end{equation}
+The Hamiltonian can now be written simply as 
+\begin{subequations}
+    \begin{equation}
+        \sum_k \epsilon_k c^{\dagger}_k c_k  \rightarrow  \sum_k v_F k_F C^{\dagger}_k \sigma_3 C_k \text{ where } C^{\dagger}_k = [c_{+}(k)\;\; c_{-}(k)] \text{ is a Nambu spinor,}
+    \end{equation}
+    \begin{equation}
+        \sum_{q,n} \omega_n(q) b^{\dagger}_n(q) b_n(q) \rightarrow \sum_{q,n,i} \omega_n^2(Q) b^{\dagger}_{n;i}(q) b_{n;i}(q) 
+    \end{equation}
+    where approximate the phonon dispersion to be flat ($\omega_{n}(q)=\Omega_n = \omega_{n}(Q)$) around the $Q=2k_F$. The electron phonon coupling term is rewritten as  
+    \begin{equation}
+        \sum_{n,k,q}\frac{g_n}{\sqrt{N}} (b_q+b^{\dagger}_{-q}) c^{\dagger}_{k+q} c_k \rightarrow \sum^{2}_{n,p,q\neq 0, i=1} \frac{g_n}{\sqrt{2N}} \phi_{n;i}(q) C^{\dagger}(p+q) \sigma_i C(p) + \sum^{2}_{n,p, i=1} \frac{g_n}{\sqrt{2N}}\phi_{n;i}(0) C^{\dagger}(p) \sigma_i C(p)
+    \end{equation}
+    with $\sigma_i$ being the Pauli matrices (in the order X,Y,Z). 
+\end{subequations}
+In addition, we remember that the $q=2k_F$ wavevector is macroscopically occupied in the CDW ground state i.e.\ $ \langle b_{n}(q) \rangle \neq 0 $. Similarly to the first case, we can define the CDW gap $\Delta$ as 
+\begin{align}\label{eq:CDW_gap_defn}
+    \Delta = \sum_{n}\frac{g_n}{\sqrt{N}} \left\langle \phi_{n}(2k_F) \right\rangle  \in \mathds{C}.
+\end{align}
+For the sake of simplicity, we choose $\Delta \in \mathds{R}$, which implies that $\langle \phi_{n,2}(0)\rangle =0$. This choice of the gap parameter simplifies the Hamoltonian as \begin{equation}\label{eq:Hamiltonian_in_nambu_formalism}
+    H = \sum_k C^{\dagger}_k [v_F k \sigma_3 + \Delta \sigma_1] C_k + \sum_{n,q,i} \Omega_n^2 b^{\dagger}_{n;i}(q) b_{n;i}(q) + \sum^{2}_{n,k,q\neq 0, i=1} \frac{g_n}{\sqrt{2N}} \phi_{n;i}(q) C_{k+q}^{\dagger} \sigma_i C_k,
+\end{equation}
+where the gap can be rewritten as 
+\begin{align}\label{eq:restructured_gap_eqn}
+ \Delta = \sum_{n}\frac{g_n \langle \phi_{n,1}(0) \rangle}{\sqrt{2N}}.   
+\end{align} 
+The total Hamiltonian can now be split into the non-interacting and interacting parts 
+\begin{align} \label{eq:low_energy_CDW_hamiltonian_around_2k_F}
+    H &= H_{0}+H_{\rm{int}} \text{ , where }\\
+    H_0 &= \sum_k C^{\dagger}_k [v_F k \sigma_3 + \Delta \sigma_1] C_k + \sum_{n,q,i} \Omega_n^2 b^{\dagger}_{n;i}(q) b_{n;i}(q)  \\
+    H_{\rm{int}} &= \sum^{2}_{n,k,q\neq 0, i=1} \frac{g_n}{\sqrt{2N}} \phi_{n;i}(q) C_{k+q}^{\dagger} \sigma_i C_k
+\end{align}
+We note at this stage that the ability to choose $\Delta$ freely implies that we have 2 degrees of freedom, which physically refer to a CDW which is non-commensurate with underlying lattice, i.e.\ $k_{F}\neq \pi/na$, where $a$ is the lattice constant and $n \in \mathds{Z}$. The is important physically as this related to the dynamical properties of the CDW. \\
+In addition, we just mention in passing that the transformation
+\begin{align}
+    c_{1,k} &\rightarrow c_{2,k} \\
+    c_{2,k} &\rightarrow c_{1,k} \\
+    v_{F} k &\rightarrow -v_{F}k 
+\end{align}
+is a symmetry of the Hamiltonian.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Green's functions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Electronic Green's function}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The Hamiltonian ( equation \ref{eq:Hamiltonian_in_nambu_formalism}) is an effective multi-band Hamiltonian for the electronic system, where the new bands are given by the low energy dispersion around the Fermi wave-vector ($\pm k_F$). For the non interacting Hamiltonian $g_n = 0$, we can define the Matsubara Green's function \cite{Mahan:Many_particle_physics}
+
+The Hamiltonian in eq. \ref{eq:Hamiltonian_in_nambu_formalism} provides an effective multi-band description of the electronic system, where the new bands correspond to the low-energy dispersion near the Fermi wave-vectors $\pm k_F$. 
+To study the behavior of electrons in this system, it is convenient to use the Matsubara Green’s function formalism \cite{Mahan:Many_particle_physics}, as it allows us to systematically describe the propagation of particles and incorporate interactions. In the non-interacting case ($g_n = 0$), the Green’s function is readily defined, providing a starting point for analyzing the system. We can then extend this approach to the full interacting Hamiltonian to capture how interactions modify the low-energy excitations.
+\par
+The most common way to describe interacting systems is by perturbation theory, and specifically using the Green's function, also called the propagator \cite{Mahan:Many_particle_physics}
+\begin{align}
+    G_{\lambda,\lambda'}(t,t') = -\bra{0} T_{t}\left[ c_{\lambda}(t) c^{\dagger}_{\lambda'}(t') \right]\ket{0}
+\end{align}
+where $T_{t}$ is the Time ordering operator for real time, and $\ket{0}$ is the ground state for the non-interacting system. For a time independent Hamiltonian, the Green's function generally depends on the time difference rather than the actual time values. This allows us to define the Green's function in the energy space as
+\begin{align}
+    G_{\lambda,\lambda'}(\epsilon) = -\int^{\infty}_{-\infty} e^{i\epsilon t} \bra{0} T_{t}\left[ c_{\lambda}(t) c^{\dagger}_{\lambda'}(0) \right] \ket{0} dt
+\end{align}
+The formalism extends straightforwardly to finite temperature: performing a Wick rotation to imaginary ( Matsubara) time/frequency, $\varepsilon \to i\nu_n$ 
+\begin{align}
+    &G_{i,j}(k,i\nu_n) = -\int^{\beta}_{0} d\tau \: e^{i\nu_n\tau} \bra{0} T_{\tau}\left[c_{i,k}(\tau) c_{j,k}(0) \right]\ket{0} \\
+    &\text{where }\nu_n = (2n+1) \frac{\pi}{\beta} \text{ are the Matsubara frequency, }\\
+    \beta &= \frac{1}{k_b T},
+\end{align}
+$k_b$ is the Boltzmann constant, $T$ is the temperature and $T_{\tau}$ is the Time ordering operator. Under this formalism, the non-interacting Green's function for our effective 2 band electronic system is simply \cite{Rice:Excitonic_insulator} 
+
+\begin{equation}\label{eq:bare_electron_greens_function}
+    G^{-1}(k,i\nu_n) = 
+    \begin{bmatrix}
+        i\nu_n-v_Fk & \Delta \\ \Delta & i\nu_n+v_Fk 
+    \end{bmatrix} =
+    \begin{bmatrix}
+        i\nu_n-\epsilon_{k+Q/2} & \Delta \\ \Delta & i\nu_n-\epsilon_{k-Q/2} 
+    \end{bmatrix}
+\end{equation}
+where we now have Gorkov functions $\mathcal{F}(k,i\nu_n)$, $\mathcal{F}^{\dagger}(k,i\nu_n)$, defined in real time as  
+\begin{align}
+    \mathcal{F}(k,t)= G_{+,-}(k,i\nu_n) &= -\bra{0}T_{\tau} c^{\dagger}_{1,k}(t) c_{2,k}(0)\ket{0} \text{ and }\\
+    \mathcal{F}^{\dagger}(k,t)= G_{-,+}(k,i\nu_n) &= -\bra{0}T_{\tau} c^{\dagger}_{2,k}(t)c_{1,k}(0) \ket{0},
+\end{align}
+which store information about the off diagonal order. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phonon Green's function: Bare Green's function}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%
+%%%%%
+\begin{figure}
+	\centering
+	\begin{tikzpicture}
+		% Define nodes at fixed positions
+		% \node (a) at (0,0) [above] {$E=mc^2$};
+		\node (t1) at (0,1) {};
+		\node (t1) at (2,1) {};
+		\node (i1) at (0,0) [ label=below:$i$] {};
+		% \node (i2) at (0,2) {\(e^-\)};
+		\node (f1) at (4,0) [ label=below:$j$] {};
+		\node (v1) at (5.5,0) {$\equiv G_{i,j}(k,i\nu_n)$};
+		
+		\node (i2) at (0,-2) [label=above:$m$, label=below:$i$] {};
+		% \node (i2) at (0,2) {\(e^-\)};
+		\node (f2) at (4,-2) [label=above:$m$, label=below:$i$] {};
+		\node (v2) at (5.5,-2) {$\equiv D^{0;m,n}_{i,j}(k,i\nu_n)$};
+		
+		\node (i3) at (0,-4) [label=above:$m$, label=below:$i$] {};
+		\node (a) at (2,-4) [label=above:{$m,i$}, label=below:{$-i$}] {};
+		\node (f31) at (4,-3) [label=below:$k$] {};
+		\node (f32) at (4,-5) [label=below:$j$] {};
+		\node (v3) at (6.5,-4) { $\equiv\text{e}^-$-ph coupling vertex};
+		
+		
+		% Draw edges manually
+		\draw (i1) -- (f1);
+		\draw[decorate, decoration={snake, amplitude=2pt, segment length=8pt}]  (i2) -- (f2);
+		\draw[decorate, decoration={snake, amplitude=2pt, segment length=8pt}] (i3) -- (a);
+		\draw  (a) -- (f31);
+		\draw  (a) -- (f32);
+		\fill (2,-4) circle (2pt);
+	\end{tikzpicture}
+	\caption{Feynman diagrams for the Hamiltonian eq. \ref{eq:Hamiltonian_in_nambu_formalism}}
+	\label{fig:feynman-vertex-for-hamiltonian}
+\end{figure}
+%%%%%
+%%%%%
+
+Analogously to the electron system, we can define a Green's function for the phononic subsystem, as 
+% \begin{align}
+%     D(q,t) = -i\bra{0} T_t\phi_{q}(t)\phi_{-q}(0)   \ket{0}
+% \end{align}
+\begin{equation}
+    D^{m,n}_{i,j}(q,t) = -i\bra{0} T_{t}[\phi_{n}(q+jQ,t)\phi_{m}(-q-iQ,0)] \ket{0}= -i\bra{0} T_{t}[\phi_{n;j}(q,t)\phi_{m;i}(-q,0)] \ket{0}
+\end{equation}
+with $i,j \epsilon \{+,-\}$ and $m,n$ being the phonon band indices. One can simply show that the bare phonon propogator for each band is
+\begin{align}
+    D^{0;m,n}_{i,j}(q,i\omega_n) = -\frac{2\Omega_n}{\Omega^2_n+\omega^2}\delta_{m,n}\delta_{i,j}.
+\end{align}
+Physically the above makes sense as well. The lack of interaction prevents scattering of one phonon band into another, accounting for the $\delta_{m,n}$, while the second is due to the fact that the phonons do not scatter inbetween fermionic bands. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phonon Green's function: Renormalised}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We are interested in the phonon propagator for the interacting system. This gives us information about the effect of phonon fluctuation on the system as well as provides us with a method to extract information about the ground state of the CDW. The interaction Hamiltonian $H_{\rm{int}}$ introduces a 3 point vertex between the electrons and phonons, as shown in fig. \ref{fig:feynman-vertex-for-hamiltonian}. Using these legos, we can now look at the complete phonon propagator and look at the renomalisation of the phonon energies in the ground state. The Dyson equation for this is shown diagrammatically in figure \ref{fig:feynman-diagram-multi-mode-case}.
+
+
+%%%%%
+%%%%%
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Charge_density_waves/feynman_diagram_for_multi_phonon_case.jpg}
+    \caption{Feynman diagram for the Multi band phonon case. The labels $i,j\epsilon \{+,-\}$ while $m,n,n'$ run over the phonon bands. The $\delta_{m,n}$ is the standard Kronecker delta function.}
+    \label{fig:feynman-diagram-multi-mode-case}
+\end{figure}
+%%%%%
+%%%%%
+The same is written in equation form as the following,
+\begin{equation}
+    D^{m,n}_{i,j}(q,i\omega_n) = D^{n}_{0}(q,i\omega_n) \delta_{i,j}\delta_{m,n} - \frac{2a}{2\pi\beta} \int dk \sum_{i\nu_n} \sum_{n',l} D^{m}_0 (q,i\omega_n) g_m G_{i,l}(k+q,i\nu_n+i\omega_n) g_{n'}G_{-l,-i}(k,i\nu_n) D^{n',n}_{k,j}(q,i\omega_n).
+\end{equation}
+Our task is now to solve the above Dyson equation. For simplicity, instead of dealing with $D^{m,n}_{i,j}(q,i\omega_n)$, we define 
+\begin{equation}
+    D_{i,j}(q,i\omega_n) = \sum_{n,m} \frac{g_m g_n}{g^2} D^{m,n}_{i,j}
+\end{equation}
+where $g=\sum_{n}g_n$, we can see that 
+\begin{equation}
+    D_{i,j} = D_{0} \delta_{i,j} - \frac{2a g^2}{2\pi\beta} \int dk \sum_{i\nu_n,l} D_{0}(q,i\omega_n)  G_{i,l}(k+q,i\nu_n+i\omega_n) G_{-l,-i}(k,i\nu_n) D_{l,j}(q,i\omega_n)
+\end{equation}
+where we define the bare phonon propagator
+\begin{align}
+    D_{0}(q,i\omega_n) = -\sum_{m}\frac{g^2_n}{g^2} \frac{2\Omega_{m}}{\Omega^2_m+\omega^2_n}.
+\end{align}
+We can explicitly write each mode as 
+\begin{subequations}
+    \begin{align}
+        D_{+,+}(q,i\omega_n) =  D_{0}(q,i\omega_n)\left[1- \frac{2a g^2}{2\pi\beta} \int dk \sum_{i\nu_n} \{G_{+,+}(k+q,i\nu_n+i\omega_n) G_{-,-}(k,i\nu_n) D_{+,+}(q,i\omega_n)  \right.\nonumber\\
+        \left.+G_{+,-}(k+q,i\nu_n+i\omega_n) G_{+,-}(k,i\nu_n) D_{-,+}(q,i\omega_n)\} \right]
+    \end{align}
+    \begin{align}
+        D_{-,+}(q,i\omega_n) =  -\frac{2a g^2}{2\pi\beta} \int dk \sum_{i\nu_n} D_{0}(q,i\omega_n)  [G_{-,+}(k+q,i\nu_n+i\omega_n) G_{-,+}(k,i\nu_n) D_{+,-}(q,i\omega_n)  \nonumber\\ 
+        +G_{-,-}(k+q,i\nu_n+i\omega_n) G_{+,+}(k,i\nu_n) D_{-,+}(q,i\omega_n)]       
+    \end{align}
+    % \begin{align}
+    %     D_{-,+}(q,i\omega_n) =  -\frac{2a g^2}{2\pi\beta} \int dk \sum_{i\nu_n} D_{0}(q,i\omega_n)  [G_{+,+}(k+q,i\nu_n+i\omega_n) G_{-,-}(k,i\nu_n) D_{+,-}(q,i\omega_n) + \\ G_{+,-}(k+q,i\nu_n+i\omega_n) G_{+,-}(k,i\nu_n) D_{-,-}(q,i\omega_n)]       
+    % \end{align}
+    % \begin{align}
+    %     D_{-,-}(q,i\omega_n) =  D_{0}(q,i\omega_n)\left[1- \frac{2a g^2}{2\pi\beta} \int dk \sum_{i\nu_n} \{G_{-,-}(k+q,i\nu_n+i\omega_n) G_{+,+}(k,i\nu_n) D_{+,+}(q,i\omega_n)  \right.\nonumber\\
+    %     \left.+G_{-,+}(k+q,i\nu_n+i\omega_n) G_{-,+}(k,i\nu_n) D_{-,+}(q,i\omega_n)\} \right]
+    % \end{align}
+\end{subequations}
+% {\bf Assumption - By symmetry of the two $+$ and $-$ bands (since there is no interaction which favours one over the other), we can claim that $D_{+,+}=D_{-,-}$ and $D_{-,+}=D_{+,-}$}
+We define the propagators for new modes as 
+\begin{align}
+    A_{+}(q,i\omega_n) &= D_{+,+}(q,i\omega_n) + D_{-,+}(q,i\omega_n) \equiv \text{ Amplitude mode propagator} \\
+    A_{-}(q,i\omega_n) &= D_{+,+}(q,i\omega_n) - D_{-,+}(q,i\omega_n) \equiv \text{ Phase mode propagator}.
+\end{align}
+We can then arrive at the closed form equation for the two as \cite{Rice:Conductivity_from_Charge_or_Spin_Density_Waves},
+\begin{equation}
+    A_{\pm} (q,i\omega_n) = \frac{D_0(q,i\omega_n)}{1+\frac{2ag^2D_0}{2\pi\beta}\int dk \sum_{i\nu_n} [G_{+,+}(k+q,i\nu_n+i\omega_n)G_{-,-}(k,i\nu_n)\pm G_{+,-}(k+q,i\nu_n+i\omega_n)G_{-,+}(k,i\nu_n)]}
+\end{equation}
+Before we proceed it is essential to also analyze the propagators 
+At this stage one may question if the description of the system provided by the newly defined propagators is truly complete. This is indeed the case because of the observation 
+\begin{align}
+    A_{\pm}(-q,-i\omega_n) &= D_{-,-}(q,i\omega_n) + D_{+,-}(q,i\omega_n) \\
+    A_{\pm}(-q,-i\omega_n) &= D_{-,-}(q,i\omega_n) - D_{+,-}(q,i\omega_n).
+\end{align}
+A mathematical proof of the above statement has been provided in Appendix \ref{app:completeness_of_amplitude_and_phase_mode_propagators}.
+% It is interesting to note that this equation is the same as for the SPM. The only difference in the above is the fact that $g$ is defined as a sum of the $g_n$, which is where we see an aspect of the multiple phonons. 
+% \newline
+% The interesting aspect is the fact that we do not observe the effect of multiple phonons on the correlator at all (in terms of the structure of equation).
+% \newline
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Gap equation}\label{sec:self_consistency_eq}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Another important physical quantity is essential to describe the CDW is the CDW gap ($\Delta$). Physically, the way to obtain the gap equation is to link the CDW order parameter to the electronic density, which we can then compute in the Green's function formalism. To make this link, we use the Variational theorem which states that the ground state is the state with minimizes the energy expectation value $\langle H_F \rangle = \mathcal{E}_F$. This minimisation simply implies that, upto mean field decomposition,
+\begin{equation}
+    \fdv{\mathcal{E}}{\langle \phi_{n,1}(q=2k_F) \rangle} = 0.
+\end{equation}
+for the Hamiltonian 
+\begin{equation}
+	\mathcal{E}_F = \sum_k \epsilon_k \langle c^{\dagger}_k c_k \rangle + \sum_{n,q} \langle b^{\dagger}_n(q)  b_n(q) \rangle + \frac{1}{\sqrt{N}}\sum_{k,n,q} g_n \langle \phi_n(q) \rangle \langle c^{\dagger}_{k+q} c_k \rangle.
+\end{equation}
+Since we are interested only in the functional derivative w.r.t to the $\phi_{n,1}(q=0)$, we can ignore the covariance contribution to the energy functional and simply use the factorisation $\langle b^{\dagger}_k b_k \rangle = \langle b^{\dagger}_k\rangle \langle b_k \rangle $ to obtain
+\begin{align}
+	\fdv{\sum_{n',q'} \langle b^{\dagger}_n(q)  b_n(q) \rangle }{\langle \phi_n(q) \rangle} &= \frac{\langle \phi_n(-q) \rangle \omega_n(-q)}{2}\\
+	\langle b^{\dagger}_n(q)  b_n(q) \rangle &= \frac{1}{2}\left(\langle \phi_n(q)\rangle \langle \phi_n(-q)\rangle+ \alpha_n(q)\rangle \langle \alpha_n(-q)\rangle \right) + \text{ Covariance matrix term}.
+\end{align}
+
+%\begin{equation}
+%    \fdv{\mathcal{E}}{\langle \phi_{n}(q) \rangle} = 0 
+%\end{equation}
+%where $\phi_n(q) = b_{n}(q)+b^{\dagger}_n(-q)$.
+%Under the {\bf Mean-field approximation}, we can assume that ,
+%
+%
+%Rewriting the energy functional in terms of the quadrature operators $\phi_n(q)$ and $\alpha_n(q) = i\left[b^{\dagger}_n(q)-b_n(-q)\right]$, we see 
+%
+%where we use the fact that 
+Simple functional differentiation gives us that 
+\begin{equation}
+    \fdv{\mathcal{E}}{\langle \phi_{n}(q=2k_F) \rangle} = \frac{\langle \phi_n(-2k_F) \rangle \omega_n(-2k_F)}{2} + \frac{1}{\sqrt{N}} \sum_{k,n} g_n \langle c^{\dagger}_{k+2k_F} c_k \rangle = 0
+\end{equation}
+Defining the electronic density 
+\begin{align}
+	\rho_q = \sum_k c^{\dagger}_{k+q} c_k,
+\end{align}
+we can rewrite the condition for energy minimisation as
+\begin{equation}
+    \omega_n (Q) \langle \phi_n (Q) \rangle + \frac{2}{\sqrt{N}}g_n\langle \rho_{-Q} \rangle = 0.
+\end{equation}
+Simple summation over all phonon modes gives us that 
+\begin{align}
+    \sum_n \left[\frac{g_n}{\sqrt{N}} \langle \phi_n(Q) \rangle + \frac{2}{N}\frac{g^2_n}{\omega_n(Q)}\langle \rho_{-Q} \rangle \right] &= 0\\
+    \Delta + \frac{2\lambda}{N(0)N}\langle \rho_{-Q} \rangle &= 0
+\end{align}
+where we introduce the dimensionless electron-phonon coupling constant
+\begin{align}
+	\lambda = \sum_{n}N(0)\frac{g^2_n}{\Omega_n}.	
+\end{align} 
+where $N(0)=\frac{2 a }{\pi v_F}$ is be the 2D density of states at $k=\pm k_F$. The density-density correlator is simply the free electron bubble, as shown below, 
+\begin{align}
+    \rho_{-Q} &= \frac{1}{N}\sum_{k}\langle c^{\dagger}_{k-2k_F} c_k \rangle = \frac{1}{N}\sum_k \langle c^{\dagger}_{2;k} c_{1;k} \rangle \\
+    &=-\frac{2a}{2\pi\beta}\int dk \sum_{i\nu_n}G_{-+}(k,i\nu_n).
+\end{align}
+Combining all the results, we can now write the gap equation as
+\begin{equation}\label{eq:self_consistency_eq}
+    \Delta = \frac{2a\lambda}{\pi N(0) \beta} \int dk \sum_{i\nu_n}G_{-+}(k,i\nu_n).
+\end{equation}
+where the factor of $2$ is due to the spin degree of freedom. The gap equation can be recast as  
+\begin{equation}
+    \frac{N(0) g^2D_0}{2\lambda} -\frac{2a g^2D_0}{2\pi \beta} \int dk \sum_{i\nu_n}\frac{G_{-+}(k,i\nu_n)}{ \Delta}=0,
+\end{equation}
+which will be useful for the computation of the phonon Green's function.
+%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%
+\section{Green's function: 0K computations}
+%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%
+We now have an understanding of the physical quantities that we need to compute for our system. The remaining task is to actually do the computation. We break the calculation of the Green's function into two part, the $T=0$ calculation, and $T\neq 0$ calculation. This is simply because one can compute the $T=0$ Green's function exactly due to the nature of the fermi function. The non-zero temperatures are in general harder and hence we look at them in later. 
+\par
+The major issue during computation of the amplitude and phase mode green's function is the divergence of the green's functions. To renormalise this divergence, we utilise the gap equation (eq \ref{eq:self_consistency_eq}) \cite{Rice:Conductivity_from_Charge_or_Spin_Density_Waves} and rewrite the green's functions as 
+\begin{align}\label{eq:defn_of_modes}
+    A_{\pm} (q,i\omega_n) = D_0 &\left[  1+\frac{2ag^2D_0}{2\pi\beta}\int dk \sum_{i\nu_n} [G_{+,+}(k+q,i\nu_n+i\omega_n)G_{-,-}(k,i\nu_n)\pm G_{+,-}(k+q,i\nu_n+i\omega_n)G_{-,+}(k,i\nu_n)]  \right. \nonumber \\ 
+    &\left. +\frac{N(0) g^2D_0}{2\lambda} - \frac{2a g^2D_0}{2\pi \beta} \int dk \sum_{i\nu_n}\frac{G_{-+}(k,i\nu_n)}{ \Delta}\right]^{-1}
+\end{align}     
+For simplicity of calculation and reference, we define the following terms, 
+\begin{align}\label{eq:F_pm_definition}
+    F_{\pm}(k,q;i\nu_n,i\omega_n) &=  G_{+,+}(k+q,i\nu_n+i\omega_n)G_{-,-}(k,i\nu_n)\nonumber \\
+    &\pm G_{+,-}(k+q,i\nu_n+i\omega_n)G_{-,+}(k,i\nu_n)  
+    - \frac{G_{-+}(k,i\nu_n)}{ \Delta} \\    
+    \alpha_{\pm}(q,\omega)&=\lim_{i\omega_n\rightarrow\omega} \int^{\infty}_{-\infty}
+    \frac{1}{\beta}\sum_{i\nu_n}F_{\pm}(k,q;i\nu_n,i\omega_n)    \label{eq:alpha_pm_defn}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phase mode}
+%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%
+%%%
+%%%
+\begin{figure}
+	\centering
+	\includegraphics[width = 0.9\linewidth]{figures/Charge_density_waves/Matsubara_summation_contour.pdf}
+	\caption{This depicts the contour for used to perform in the Matsubara summation for the Phase and Amplitude mode green's functions.}
+	\label{fig:Contour_for_matsubara_summation}
+\end{figure}
+%%%
+%%%
+As a first step toward analyzing the phase mode, we compute the function $F_{-}(k,q; i\nu_n, i\omega_n)$. Using the defintions, we get that 
+\begin{align}
+    F_{-}(k,q;i\nu_n,i\omega_n) &= \frac{(i\nu_n-\epsilon_{k-k_F}) (i\nu_n+i\omega_n-\epsilon_{k+q+k_F})-\Delta^2}{(i\nu_n+i\omega_n-\epsilon_{k+q-k_F})(i\nu_n+i\omega_n-\epsilon_{k+q+k_F})-\Delta^2}\times\frac{1}{(i\nu_n-\epsilon_{k-k_F})(i\nu_n-\epsilon_{k+k_F})-\Delta^2}  \nonumber\\ &
+    -\frac{1}{\Delta}\frac{\Delta}{(i\nu_n-\epsilon_{k-k_F})(i\nu_n-\epsilon_{k+k_F})-\Delta^2}.
+\end{align}
+Linearising the electronic dispersion around the Fermi energy $\epsilon_{k+k_F}\approx v_F k$ and $\epsilon_{k-k_F} \approx -v_{F} k $, the phase function simplifies to  
+\begin{equation}
+    F_{-}(k,q;i\nu_n,i\omega_n) = \frac{1}{(i\nu_n+v_F k)(i\nu_n-v_F k)-\Delta^2} \times \frac{(v_F q+i\omega_n)(v_F (k+q)-i\nu_n-i\omega_n)}{(i\nu_n+i\omega_n+v_F (k+q))(i\nu_n+i\omega_n-v_F (k+q))-\Delta^2}.
+\end{equation}
+We can symmetrize $F_{-}(k,q;i\nu_n,i\omega_n)$ by making the shift $k\rightarrow k+q/2$. Using the Residue theorem and the countour shown in figure \ref{fig:Contour_for_matsubara_summation}, the Matsubara summation is computed to be 
+\begin{equation}\label{eq:F_minus_defn}
+    \frac{1}{\beta}\sum_{i\nu_n}F_{-}(k,q;i\nu_n,i\omega_n)= \frac{(v_F q+i\omega_n)\{v_F (k+q/2)(s_3+s_1)-i\omega_n s_3\}}{2s_1s_3((s_1+s_3)^2+\omega^2_n)}
+\end{equation}
+% (Note- unfortunately, I have made the transformation $i\omega_n\rightarrow -i\omega_n$ unintentionally in the above and below equations. Effectively, this just serves to redefine $i\omega_n$ and does not affect the final result at all, even though it has been used repeatedly in the document.)
+where we have defined 
+\begin{align}\label{eq:defn_of_s1_and_s3}
+    s_1 &= \sqrt{\Delta^2+v^2_F(k-q/2)^2}\\
+    s_3 &= \sqrt{\Delta^2+v^2_F(k+q/2)^2}.    
+\end{align}
+Simple algebra simplifies the integration
+\begin{equation}\label{eq:sum_of_F_minus}
+    \int\: dk\:  \frac{1}{\beta}\sum_{i\nu_n}F_{-}(k,q;i\nu_n,i\omega_n) =  \int^{\infty}_{0} \frac{(v^2_F q^2+\omega^2_n)(s_3+s_1)}{2s_1s_3((s_1+s_3)^2+\omega^2_n)} dk.
+\end{equation}
+Most experimental probes of the CDW are based on optical spectroscopy, namely Raman and IR spectroscopy \cite{Demsar2014:Collective_modes_in_1D_CDW_with_femtosecond_spectroscopy,Thomson2017:Phase_channel_dynamics_in_1D_CDW}. This restricts our analysis to phonon with external momenta $q=0$, but with finite energy $\omega$. A  simple consequence of $q=0$ is that $s_1=s_3=\sqrt{\Delta^2+v_F^2 k^2} \equiv s$, which simplifies the integral 
+\begin{align}
+    \int\: dk\:  \frac{1}{\beta}\sum_{i\nu_n}F_{-}(k,q;i\nu_n,i\omega_n) =\omega^2_n \int^{\infty}_{0} \frac{dk}{s(4s^2+\omega^2_n)}
+\end{align}
+Making the sequence of substitutions, $k = \frac{\Delta}{v_F}tan(\theta)$, $t=sin(\theta)$, $a= \sqrt{1+\frac{\omega^2_n}{4\Delta^2}}$ and $x = \frac{\omega_n t}{2\Delta}$, we arrive at the solution 
+\begin{align}
+    \int\: dk\:  \frac{1}{\beta}\sum_{i\nu_n}F_{-}(k,q;i\nu_n,i\omega_n) =\frac{\omega^2_n}{2\Delta v_F\omega_n} \frac{1}{2\sqrt{1+\frac{\omega_n^2}{4\Delta^2}}} ln\left[\frac{\sqrt{1+\omega^2_n/4\Delta^2}+\omega_n/2\Delta}{\sqrt{1+\omega^2_n/4\Delta^2}-\omega_n/2\Delta}\right]
+\end{align}
+Taking the analytical continuation $i\omega_n \rightarrow \omega +i\delta$, 
+\begin{align}
+    \lim_{i\omega_n \rightarrow \omega+i\delta}\int\: dk\:  \frac{1}{\beta}\sum_{i\nu_n}F_{-}(k,q;i\nu_n,i\omega_n) =-\frac{1}{2\Delta v_F} \frac{1}{\sqrt{1-\frac{4\Delta^2}{\omega^2}}} 
+    ln\left[-\frac{\left(1+\sqrt{1-\frac{4\Delta^2}{\omega^2}}\right)}{1-\sqrt{1-\frac{4\Delta^2}{\omega^2}}}\right]
+\end{align}
+The Phase mode green's function at $T=0$ is then simply
+\begin{equation}
+    [A_{-}(0,\omega)]^{-1} = D_0 {(0,\omega)} ^{-1} + \frac{N(0)g^2}{2\lambda} + \frac{ag^2}{\pi v_F} \frac{1}{\sqrt{1-4\Delta^2/\omega^2}} ln\left[ \frac{-\left(1-\sqrt{1-\frac{4\Delta^2}{\omega^2}}\right)}{1+\sqrt{1-\frac{4\Delta^2}{\omega^2}}}  \right].
+\end{equation}
+Defining $f(x) = \frac{1}{2x^2\sqrt{1-x^{-2}}}\left\{i\pi + ln\left[\frac{1-\sqrt{1-x^{-2}}}{1+\sqrt{1-x^{-2}}} \right]   \right\}$ and $\Tilde{\omega} = \frac{\omega}{2\Delta}$, we can rewrite $A_{-}(0,\omega)^{-1}$ as 
+\begin{equation}
+    [A_{-}(0,\omega)]^{-1} = D_0(0,\omega)^{-1}+\frac{N(0) g^2}{2\lambda}+\frac{ag^2}{\pi v_F} \Tilde{\omega}^2 f(\Tilde{\omega}^2).
+\end{equation}
+An alternative (and probably a more insightful) way to express the above result is in term of inverse trignometric functions. Simple algebra indeed shows us that $A_{-}(0,\omega)$ can be rewritten as, 
+\begin{equation}\label{eq:another_form_for_A_minus}
+	[A_{-}(0,\omega)]^{-1} = [D_0(0,\omega)]^{-1}+\frac{N(0) g^2}{2\lambda}+\frac{ag^2}{\pi } \omega^2 \frac{1}{v_F\omega} \frac{1}{\sqrt{4\Delta^2-\omega^2}} sin^{-1}\left[\omega/2\Delta\right]. 
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Amplitude mode \texorpdfstring{$A_{+}(0,\omega)$}{A+ (0,omega)}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%For the Amplitude mode Green's function at $0$K, we perform the Matsubara summation in a similar fashion to the Phase mode case
+To obtain the amplitude mode Green’s function at $T=0$, we evaluate the Matsubara summation following the same steps used for the phase mode.
+\begin{equation}\label{eq:F_plus_equation}
+    \sum_{i\nu_n}F_{+}(k,q;i\nu_n,i\omega_n) = \frac{2\Delta^2(s_1+s_3)}{2s_1s_3((s_1+s_3)^2+\omega^2_n)} + \frac{(v_F q-i\omega_n)\{v_F (k+q/2)(s_3+s_1)+i\omega_n s_3\}}{2s_1s_3((s_1+s_3)^2+\omega^2_n)}
+\end{equation}
+with $s_1$ and $s_3$ as defined in equation \ref{eq:defn_of_s1_and_s3}.
+We notice that the latter term is similar to the phase mode term, which has been completely evaluated in the previous section. All we need to do is now to evaluate the term
+\begin{align}
+	    T_1 \equiv \frac{2\Delta^2(s_1+s_3)}{2s_1s_3((s_1+s_3)^2+\omega^2_n)}
+\end{align}
+%\begin{subequations}
+%    \begin{equation}
+%        T_2 \equiv \frac{(v_F q-i\omega_n)\{v_F (k+q/2)(s_3+s_1)+i\omega_n s_3\}}{2s_1s_3((s_1+s_3)^2+\omega^2_n)}
+%    \end{equation}
+%\end{subequations}
+As before, we are interested in the computing the $q=0$ result. This leads to the following simplification of the term
+\begin{equation}
+    \int^{\infty}_{-\infty}T_1\: dk = \frac{4\Delta^2}{2}\int^{\infty}_{0} \frac{dk}{s(4s^2+\omega^2_n)} = \frac{4\Delta^2}{4v_F\Delta \omega^2_n\sqrt{1+\omega^2_n/4\Delta^2}} ln\left[\frac{-\left(1+\sqrt{1+\frac{4\Delta^2}{\omega^2_n}}\right)}{1-\sqrt{1+\frac{4\Delta^2}{\omega^2_n}}}\right].
+\end{equation}
+Taking the analytical limit $i\omega_n\rightarrow\omega$, find that the first term can be simply written as  
+\begin{equation}
+    \int^{\infty}_{-\infty}T_1\: dk = \frac{1}{v_F} f(\Tilde{\omega})
+\end{equation}
+From the previous subsection, we can see that 
+\begin{equation}
+    \int^{\infty}_{-\infty}T_2\: dk = -\frac{\Tilde{\omega}^2}{v_F} f(\Tilde{\omega})
+\end{equation}
+So, 
+\begin{equation}
+    \lim_{i\omega_n\rightarrow \omega}\int^{\infty}_{-\infty}dk \sum_{i\nu_n}F_{+}(k,q;i\nu_n,i\omega_n) = \frac{1-\Tilde{\omega}^2}{v_F} f(\Tilde{\omega}^2). 
+\end{equation}
+This gives us
+\begin{equation}
+    [A_{+}(0,\omega)]^{-1} = [D_{0}(0,\omega)]^{-1} + \frac{N(0)g^2}{2\lambda} + \frac{ag^2}{\pi v_F} (\Tilde{\omega}^2-1) f(\Tilde{\omega}).   
+\end{equation}
+In terms of inverse trignometric functions, we notice that 
+\begin{equation}\label{eq:another_form_of_f_of_omega}
+	f(\Tilde{\omega}) = \frac{1}{\Tilde{\omega}\sqrt{1-\Tilde{\omega}}} sin^{-1}(\Tilde{\omega})
+\end{equation}
+and so the Amplitude more green's function is
+\begin{equation}\label{eq:another_form_for_A_plus}
+	[A_{+}(0,\omega)]^{-1} = [D_0(0,\omega)]^{-1}+\frac{N(0) g^2}{2\lambda}-\frac{ag^2}{\pi} \frac{4\Delta^2-\omega^2}{v_F\omega} \frac{1}{\sqrt{4\Delta^2-\omega^2}} sin^{-1}\left[\omega/2\Delta\right].
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Single Band Case}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Before we move on to the finite temperature calculations, we look an important limit of the above model: the one band limit (i.e. $n=1$). In this case, we notice that the equation for the Phase modes become 
+\begin{align}
+	A_{-}(0,\omega) = - \frac{\Omega^2_1-\omega^2}{2\Omega_1} +\frac{N(0)g^2}{2\lambda}+\frac{ag^2}{\pi v_{F}} \frac{\omega}{\sqrt{4\Delta^2-\omega}} \text{sin}^{-1}\left(\frac{\omega}{2\Delta}\right)
+\end{align} 
+where $g^2 = g^2_1$, $	\lambda = N(0)g^2_1/\Omega_1$, implying  
+\begin{align}
+	\frac{N(0)g^2}{2\lambda} &=  \frac{\Omega_{1}}{2},
+\end{align}
+and hence simplifying
+\begin{align}
+	A_{-}(0,\omega) = \frac{\omega^2}{2\Omega_1} +\frac{ag^2}{\pi v_{F}} \frac{\omega}{\sqrt{4\Delta^2-\omega}} \text{sin}^{-1}\left(\frac{\omega}{2\Delta}\right).
+\end{align}
+The poles of the Green's function provide us with the eigen-frequencies of the excitations. Clearly, here we notice that $\omega = 0$ satisfies the condition $A^{-1}_{-}(0,\omega)=0$, indicating that the phase mode has a zero energy excitation. This is a result of the Spontaneous symmetry breaking of the $U(1)$ gauge symmetry leading to the formation of Goldstone mode \cite{}, similar to the Higgs process. In our case, the zero energy Goldstone mode is called the phason. In fact, one can easily check that the zero even in the generic case, $A^{-1}_{-}(0,0)=0$, by noting the fact that the $sin^{-}(0)=0$, and noticing that 
+\begin{align}
+	D^{-1}_{0}(0,0)+ \frac{N(0)g^2}{2\lambda} = -g^2\left[\frac{1}{2\sum_{m} \frac{g^2_m}{\Omega_{m}}} + \frac{1}{\sum_{n} 2\frac{g^2_n}{\Omega_{n}}} \right]=0,
+\end{align}   
+indicating that the phason exists for any number of phonon bands. This however, does not disregard the fact that we can have finite energy excitations of the phase mode as well. On the other hand, the Amplitude mode does not support such a zero energy mode and has all finite energy excitations.    
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Finite Temperature calculations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phase mode \texorpdfstring{($A_{-}(q,i\omega_n)$)}{A- (0,omega)}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Proceeding as before, we obtain  
+\begin{equation}
+	\frac{1}{\beta}\sum_{i\nu_n}F_{-}(k,q;i\nu_n,i\omega_n) = \sum_{i=1}^{4} R_i,
+\end{equation}  
+where \(R_i\) denote the residues corresponding to the poles \(z_i\). These poles are given by  
+\begin{subequations}\label{eq:change_in_z_on_shift}
+	\begin{equation}
+		z_1 \;\rightarrow\; \sqrt{\Delta^2 + v_F^2\bigl(k-\tfrac{q}{2}\bigr)^2} \;\equiv\; s_1,
+	\end{equation}
+	\begin{equation}
+		z_2 \;\rightarrow\; -\sqrt{\Delta^2 + v_F^2\bigl(k-\tfrac{q}{2}\bigr)^2} \;\equiv\; -s_1,
+	\end{equation}
+	\begin{equation}
+		z_3 \;\rightarrow\; -i\omega_n+\sqrt{\Delta^2 + v_F^2\bigl(k+\tfrac{q}{2}\bigr)^2} \;\equiv\; -i\omega_n+s_3,
+	\end{equation}
+	\begin{equation}
+		z_4 \;\rightarrow\; -i\omega_n-\sqrt{\Delta^2 + v_F^2\bigl(k+\tfrac{q}{2}\bigr)^2} \;\equiv\; -i\omega_n-s_3,
+	\end{equation}
+\end{subequations}  
+where, for convenience, we have shifted the momentum as \(k \rightarrow k - q/2\).
+
+For later use, we define the \emph{residue coefficients} \(C_i\) as  
+\begin{equation}
+	C_i \equiv \frac{R_i}{n_F(z_i)},
+\end{equation}  
+where \(n_F(z)\) denotes the Fermi--Dirac distribution. These coefficients will be employed in subsequent calculations.
+
+As an initial step, let us consider the special case \(q=0\). In this limit, we find that \(s_1 = s_3 \equiv s\), with  
+\begin{equation}
+	s = \sqrt{\Delta^2 + v_F^2 k^2}.
+\end{equation}  
+Thus, the expressions simplify considerably, and we obtain
+\begin{subequations}\label{eq:phase_mode_residues}
+    \begin{equation}
+	        R_1 \rightarrow \frac{(i\omega_n)(v_F k-s-i\omega_n )}{(2s)(i\omega_n)(2s+i\omega_n)}\times n_F(s)
+	    \end{equation}
+    
+    \begin{equation}
+	        R_2 =  \frac{(i\omega_n)(v_Fk+s-i\omega_n )}{(2s)(2s-i\omega_n)(i\omega_n)} \times (1-n_F(s)) 
+	    \end{equation}
+    
+    \begin{equation}
+	        R_3 = \frac{(i\omega_n)(v_Fk-s)}{(-i\omega_n)(2s-i\omega_n)(2s)}\times n_F(s)
+	    \end{equation}
+    
+    \begin{equation}
+	        R_4 = \frac{(i\omega_n)(v_Fk+s)}{(2s+i\omega_n)(-i\omega_n)(2s)} \times (1-n_F(s))
+	    \end{equation}
+\end{subequations}
+It is easy to verify that 
+\begin{align}
+	C_1+C_2+C_3+C_4 &= 0 \\
+	C_2+C_4 &= \frac{i\omega_n(v_F k \times 2s-i\omega_n s)}{2s(4s^2+\omega^2_n)},
+\end{align}
+simplifying the expression  
+\begin{equation}
+    \sum^{4}_{i=1} R_{i} = \{1-2n_F(s)\}  \frac{i \omega_n  (2 k v_F-i \omega_n )}{8 s^3+2s\omega^2_n}.
+\end{equation}
+%We now wish to compute $\int^{\infty}_{-\infty}dk (R_1+R_2+R_3+R_4 )$. Using the properties of even and odd functions, we can rewrite the integral as
+%\begin{equation}
+%    2\int^{\infty}_{0} \left[\frac{1}{2} - \frac{1}{e^{s\beta}+1}\right] \frac{-(i \omega_n)^2}{s(4 s^2+\omega^2_n)}dk.
+%\end{equation}
+%We now consider the integral
+%\begin{equation}
+%    I' = \int^{\infty}_{0} \frac{1}{e^{s\beta}+1} \frac{1}{s(4 s^2+\omega^2_n)}dk
+%\end{equation}
+%where $\beta = 1/k_b T$ and $k_b$ is the Boltzmann constant while $T$ is the Temperature.
+%Making the substitution $x = \sqrt{\Delta^2+v^2_Fk^2}$, we find that 
+%\begin{equation}
+%    I' = \frac{1}{v_F}\int^{\infty}_{\Delta} \frac{dx}{(e^{x\beta}+1) (\sqrt{x^2-\Delta^2}) (4x^2+\omega^2_n)}. 
+%\end{equation}
+Exploiting the symmetry properties of even and odd functions, the integral in equation \ref{eq:alpha_pm_defn} can be simplified as 
+\begin{align}
+	\int_{-\infty}^{\infty} \! dk \sum^4_{i=1}R_{i} = 2\int_{0}^{\infty} \left[\frac{1}{2} - \frac{1}{e^{\beta s}+1}\right] 
+	\frac{-(i \omega_n)^2}{s\bigl(4 s^2+\omega_n^2\bigr)}\, dk.
+\end{align}
+Ignoring the term independent of the Fermi factor as well as the constant $\omega^2_n$ factor, the above just boils down to the evaluation of
+\begin{equation}
+	I' = \int_{0}^{\infty} \frac{1}{e^{\beta s}+1} 
+	\frac{1}{s\bigl(4 s^2+\omega_n^2\bigr)} \, dk ,
+\end{equation}
+which can be recast as
+\begin{equation}
+	I' = \frac{1}{v_F}\int_{\Delta}^{\infty} 
+	\frac{dx}{\bigl(e^{\beta x}+1\bigr)\,\sqrt{x^2-\Delta^2}\,\bigl(4x^2+\omega_n^2\bigr)} 
+\end{equation}
+by making the substitution $x = \sqrt{\Delta^2 + v_F^2 k^2}$. A general solution for any value of temperature is hard to find analytically. However, one can try to look at the limits $T\rightarrow 0$ and $T\rightarrow \infty$ to understand the inherent temperature dependence of the green's function. Notice here that by inherent we exclude the temperature dependence in the CDW gap ($\Delta$). 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Low Temperature limit}\label{subsec:low_temp}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%
+%%%
+\begin{figure}[t]
+    \centering
+    \includegraphics[width = 0.5\textwidth]{figures/Charge_density_waves/Plot_of_functions.png}
+    \caption{comparison of different functions in the integral}
+    \label{fig:comparison of different functions}
+\end{figure}
+%%%
+%%%
+In the low temperature limit ($T\rightarrow 0$, $\beta \rightarrow \infty$), the Fermi function can be approximated by its exponential tail, 
+\begin{align}
+	\frac{1}{e^{\beta x}+1} \;\approx\; e^{-\beta x}, 
+	\qquad x > 0.	
+\end{align}
+It is convenient to introduce dimensionless (computational) units by scaling 
+all energy variables with respect to the CDW gap \(\Delta\). 
+Specifically, we define
+\begin{align}
+	\omega' = \frac{\omega}{\Delta}, 
+	\qquad x' = \frac{x}{\Delta}, 
+	\qquad \beta' = \beta \Delta .
+\end{align}
+The integral approximated integral is then given by 
+\begin{equation}
+    I' = \frac{1}{\Delta^2 v_F}\int^{\infty}_{1} \frac{dx' e^{-x'\beta'}}{ (\sqrt{{x'}^2-1}) (4{x'}^2-\omega'^2)}.
+\end{equation}
+Again, for simplicity, we ignore the constant dimensional  factors and focus our attention on the dimensionless integral  
+\begin{equation}
+    I'' = \int^{\infty}_{1} \frac{dx' e^{-x'\beta'}}{ (\sqrt{{x'}^2-1}) (4{x'}^2-\omega'^2)}.
+\end{equation}
+To analyze the integral, we define the functions 
+\begin{align}
+	h(x) &= e^{-\beta x} \\
+	g(x) &= \frac{1}{4x^2-\omega^2} \\
+	f(x) &= \frac{1}{\sqrt{x^2-1}}.
+\end{align}
+We notice that the exponential, in the limit $\beta \rightarrow \infty$,is approximately $0$ after $x'=1+\delta x$ as shown in figure \ref{fig:comparison of different functions}. So, the major contribution to the integral is from the interval $(1,1+\delta x)$, and hence we can write
+\begin{equation}
+    I'' \approx \int^{1+\delta x}_{1} \frac{dx' e^{-x'\beta'}}{ (\sqrt{{x'}^2-1}) (4{x'}^2-\omega'^2)}
+\end{equation}
+In this interval, we can approximate $\frac{1}{4{x'}^2-\omega'^2} \approx \frac{1}{4-\omega'^2}$, which is valid since $\delta x$ can be chosen to be small enough such that $|g(1)|\gg |\dv{g(x)}{x}\delta x|$. Making the substitution $s = x-1$, we get that 
+\begin{equation}
+    I'' \approx \frac{e^{-\beta'}}{(4-\omega'^2)}\int^{\delta x}_{0} \frac{ds e^{-s\beta'}}{ (\sqrt{s^2+2s})}.
+\end{equation}
+For, $s\ll 1$, we see that $2s\gg s^2$, so ignoring $s^2$ term in the denominator, we can rewrite $I''$ as
+\begin{equation}
+    I'' \approx \frac{e^{-\beta'}}{(4-\omega'^2)}\int^{\delta x}_{0} \frac{ds e^{-s\beta'}}{ (\sqrt{2s})}
+\end{equation}
+Since, for our case, $e^{-(s+1)\beta'}$ falls rapidly, and is approximately $0$ above $s=\delta x$, we can extend the upper limit of the integral back to $\infty$, resulting in  
+\begin{equation}
+    I'' = \frac{e^{-\beta'}}{(4-\omega'^2)}\int^{\infty}_{0} \frac{ds e^{-s\beta'}}{ (\sqrt{2s})}
+\end{equation}
+Now, finally making the substitution $t=s\beta'$, and using the standard result $\int^{\infty}_{0} ds e^{-t} t^{-\frac{1}{2}} = \Gamma(1/2) = \sqrt{\pi}$, we arrive at the final result
+\begin{equation}
+    I'' = \frac{e^{-\beta'}\sqrt{\pi}}{\sqrt{2\beta'}(4-\omega'^2)}.
+\end{equation}
+%This means that 
+%\begin{equation}
+%    \int^{\infty}_{0} \frac{1}{e^{s\beta}+1} \frac{(i \omega_n)^2}{s(4 s^2+\omega^2_n)}dk \approx \frac{\omega^2}{\Delta^2v_F} \frac{e^{-\beta'}\sqrt{\pi}}{\sqrt{2\beta'}(4-\omega'^2)}.
+%\end{equation}
+Hence, for $T\rightarrow 0$, we can express 
+\(\alpha_{-}(0,\omega)\) [see Eq. \ref{eq:alpha_pm_defn}] as 
+\begin{equation}\label{eq:alpha_minus_low_temperature}
+            \alpha_{-}(0,\omega) = \frac{-\omega^2}{2v_F\omega\sqrt{\Delta^2 - \omega^2/4}} \arcsin\left(\frac{\omega}{2\Delta}\right) - (-2\omega^2) \frac{e^{-\beta\Delta}}{v_F(4\Delta^2-\omega^2)} \sqrt{\frac{\pi}{2\beta\Delta}}.
+\end{equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{High Temperature}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In the opposite limit $T\rightarrow \infty$, we can expand the exponential upto first order $e^{\beta x}\ll 1$, and hence we can approximate the Fermi Function $n_F(\beta x)$ as
+\begin{equation}
+    \frac{1}{e^{\beta x} +1} \approx \frac{1}{2} - \frac{\beta x}{4}
+\end{equation}
+In this case, the integral is now written as 
+\begin{equation}
+    I' = \frac{1}{2v_F}\int^{\infty}_{\Delta} \frac{dx(1-\frac{\beta x}{2})}{(\sqrt{x^2-\Delta^2})(4x^2-\omega^2)}
+\end{equation}
+A straightforward evaluation yields
+%Let $I_1 =\int^{\infty}_{\Delta} \frac{dx}{(\sqrt{x^2-\Delta^2})(4x^2-\omega^2)} $
+%and $I_2=\int^{\infty}_{\Delta} \frac{xdx}{(\sqrt{x^2-\Delta^2})(4x^2-\omega^2)}$. Then, we can write 
+%\begin{equation}
+%    I_2= \int^{\infty}_{0} \frac{dt}{4(t^2+\Delta^2-\omega^2/4)} = \left[\frac{1}{4\sqrt{\Delta^2-\omega^2/4}}tan^{-1}\left(\frac{x}{\sqrt{\Delta^2-\omega^2/4}} \right)\right]^{\infty}_{0} = \frac{\pi}{8\sqrt{\Delta^2-\omega^2/4}}.
+%\end{equation}
+%Similarly, replacing $x = \sqrt{\Delta^2+v^2_F k^2}$ for $I_1$
+%\begin{equation}
+%    I_1 = v_F\int^{\infty}_{0} \frac{dk}{(\sqrt{\Delta^2+v^2_F k^2})(4v^2_F k^2+4\Delta^2-\omega^2)} = \frac{1}{2\omega\sqrt{\Delta^2-\omega^2/4}}sin^{-1}\left(\frac{\omega}{2\Delta}\right)
+%\end{equation}
+%Hence, we obtain
+\begin{equation}
+    I' = \frac{1}{2v_F\sqrt{\Delta^2-\omega^2/4}}\left[ \frac{1}{2\omega}sin^{-1}\left(\frac{\omega}{2\Delta}\right)-\frac{\beta\pi}{16}\right]
+\end{equation}
+Similarly as before, we can write $\alpha_{-}(0,\omega)$ (refer equation \ref{eq:alpha_pm_defn}) as
+%    \begin{equation}
+%        \alpha_{-}(0,\omega) = \frac{-\omega^2}{2v_F\omega\sqrt{\Delta^2 - \omega^2/4}} \arcsin\left(\frac{\omega}{2\Delta}\right) - \frac{-2\omega^2}{2v_F\sqrt{\Delta^2-\omega^2/4}}\left[\frac{1}{2\omega}\arcsin\left(\frac{\omega}{2\Delta}\right)  - \frac{\beta\pi}{16}\right]
+%    \end{equation}
+\begin{equation}\label{eq:alpha_minus_high_temperature}
+		\alpha_{-}(0,\omega) = \frac{-\omega}{v_F\sqrt{4\Delta^2-\omega^2}}\left[\frac{\beta\pi\omega}{8} \right]
+\end{equation}
+where the \(\arcsin\) terms cancel out.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Amplitude mode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To look at the effect of finite temperature on the Amplitude mode, we start with the definition $F_{+}$ given in equation \ref{eq:F_pm_definition}
+\begin{equation}
+	F_{+}(k,q;i\nu_n,i\omega_n) = \frac{2\Delta^2-(v_F q+i\omega_n)\{i\nu_n+i\omega_n-(k+q)v_F\}}{[\{i\nu_n+i\omega_n-(k+q)v_F\}\{i\nu_n+i\omega_n+(k+q)v_F\}-\Delta^2]} \times \frac{1}{[\{i\nu_n-kv_F\}\{i\nu_n+kv_F\}-\Delta^2]}.
+\end{equation}
+The analytic structure of \(F_{\pm}\) is such that  pole locations are identical, while the associated residues \(R_i\) differ. Implementing the momentum shift \(k \rightarrow k - q/2\) and restricting to the case \(q=0\), the residues are simply
+\begin{align}
+	R_1 &= \frac{2\Delta^2-(i\omega_n)(s+i\omega_n-v_F k)}{(2s)(i\omega_n)(2s+i\omega_n)}\times n_F(s) \\
+	R_2 &= \frac{2\Delta^2-(i\omega_n)(-v_F k-s+i\omega_n )}{(-2s)(i\omega_n-2s)(i\omega_n)} \times (1-n_F(s_1)) \\
+	R_3 &= \frac{2\Delta^2-(i\omega_n)(s-v_Fk)}{(-i\omega_n)(-i\omega_n+2s)(2s)}\times n_F(s)
+	\\
+	R_4 &= \frac{2\Delta^2-(i\omega_n)(-v_Fk-s)}{(-2s-i\omega_n)(-i\omega_n)(-2s)} \times (1-n_F(s))
+\end{align}
+As before, the coefficients of residues $C_i=R_i/n_F(z_i)$, have the property that they sum up to $0$. The Amplitude mode $\alpha_{+}(0,\omega)$ is then simply
+\begin{align}
+	\alpha_{+}(0,\omega) =(4\Delta^2-\omega^2)\int^{\infty}_{0} dk \frac{1-2n_F(s)}{s(4s^2-\omega^2)},
+\end{align}
+the analysis of which has been done in the previous section. Utilizing the results, we simply note that the Amplitude mode green's function at Low temperature and high temperature as
+\begin{align}
+	\alpha_{+}(0,\omega) &= (4\Delta^2-\omega^2) \left[\frac{\arcsin(\omega/2\Delta)}{\omega v_F\sqrt{4\Delta^2}-\omega^2}- \frac{2e^{-\beta\Delta}}{v_F(4\Delta^2-\omega^2)}\sqrt{\frac{\pi}{2\beta\Delta}}\right] \\
+	\alpha_{+}(0,\omega) &= \frac{4\Delta^2-\omega^2}{v_F\omega\sqrt{4\Delta^2-\omega^2}} \left[\frac{\beta\pi\omega}{8} \right]
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{CDW Gap}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%
+%%%
+%\begin{figure}
+%	\centering
+%	\begin{subfigure}[b]{\textwidth}
+%		\centering
+%		\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons/Delta variation/Delta_vs_temperature_exp_values.pdf}
+%		\caption{}
+%		\label{subfig:Delta_vs_temperature_exp_values}
+%	\end{subfigure}
+%	\hfill
+%	\begin{subfigure}[b]{0.49\textwidth}
+%		\centering
+%		\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons/Delta variation/Error_in_Delta_vs_temperature_figure.pdf}
+%		\caption{}
+%		\label{subfig:Error_in_Delta_vs_temperature_figure}
+%	\end{subfigure}
+%	\caption{(a) shows the variation of $\Delta$ with temperature from the Gap equation. The variation is almost like a $\text{Tanh}$ but not really that way. In addition, note the fact that the Critical temperature is actually double the experimentally observed one. (b) This shows the error in the usage of the Newton-Dobson method.}
+%	\label{fig:Delta_vs_temperature}
+%\end{figure}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons/Delta variation/Delta_vs_temperature_exp_values.pdf}
+	\caption{Shows the variation of $\Delta$ with temperature from the Gap equation. The variation is almost like a $\text{Tanh}$ but not really that way. In addition, note the fact that the Critical temperature is actually double the experimentally observed one.}
+	\label{fig:Delta_vs_temperature}
+\end{figure}
+%%%
+%%%
+%\begin{figure}
+%	\centering
+%	\begin{subfigure}[b]{\textwidth}
+%		\centering
+%		\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons/Delta variation/T_crit_variation_with_lambda.jpg}
+%		\caption{}
+%		\label{fig:T_crit_variation_with_lambda}
+%	\end{subfigure}
+%	\caption{Variation of $\Delta$ with temperature for various values of $\Lambda$.  }
+%	\label{fig:T_crit_variation_with_lambda_}
+%\end{figure}
+
+Another quantity of physical interest is the charge-density-wave (CDW) gap, \(\Delta\), and its temperature dependence. To analyze this, we begin with the self-consistency condition given in Eq.~\eqref{eq:self_consistency_eq}
+\begin{align}
+	\Delta &= \frac{2a\lambda}{\pi N(0) \beta} \int dk \sum_{i\nu_n}G_{-+}(k,i\nu_n) \\
+	1 &= \frac{2a\lambda}{\pi N(0) \beta} \int dk \sum_{i\nu_n}\frac{1}{(i\nu_n)^2-v^2_Fk^2-\Delta^2},
+\end{align}
+ where we have used the defintion of the bare electrons green's function stated in equation \ref{eq:bare_electron_greens_function}. 
+Simple complex analysis shows that 
+\begin{align}
+	\frac{1}{\beta} \int dk \sum_{i\nu_n}\frac{1}{(i\nu_n)^2-v^2_Fk^2-\Delta^2}&= \int^{\infty}_{0} dk \frac{1-2n_F(\beta\sqrt{v^2_Fk^2+\Delta^2})}{\sqrt{v^2_Fk^2+\Delta^2}} \\
+	&= -\frac{2}{v_F}\int^{\infty}_{\Delta} dx \frac{1}{\sqrt{x^2-\Delta^2}} \left[n_F(x)-\frac{1}{2}\right],
+\end{align} 
+where we have substituted $x=\sqrt{v^2_Fk^2+\Delta^2}$ to get the last equality. The Gap equation is then simply given by 
+\begin{align}
+	\frac{\pi N(0)}{2a \lambda} = \int^{\infty}_{0} dk \frac{1-2n_F(\beta\sqrt{v^2_Fk^2+\Delta^2})}{\sqrt{v^2_Fk^2+\Delta^2}}
+\end{align}
+We notice that for $T=0$ the integral is UV divergent. One way of renormalizing this divergence is by implementing a physical cutoff momentum $k_{\rm{cut}}$. The Gap equation is now just 
+
+\begin{align}
+	&\frac{1}{v_F} \text{arcsinh}\left(\frac{v_F k_{  \rm{cut} } }{\Delta}\right) = \frac{\pi N(0)}{2\lambda a} \\
+	&k_{\rm{cut}} = \frac{\Delta_{0}}{v_F}\sinh\left({\frac{1}{\lambda}}\right).
+\end{align}
+Hence, provided we are given the experimental value of the CDW gap at $T=0$, we can extract the cutoff momentum $k_{\rm{cut}}$ and use the same for extraction of the CDW gap at finite temperatures numerically. The numerical technique employed of solving the integral equation 
+\begin{equation}\label{eq:Gap_equation_at_temperature_T}
+	\frac{\pi N(0)}{2a \lambda} = \int^{k_{\text{cut}}}_{0} dk \frac{1-2n_F(\beta\sqrt{v^2_Fk^2+\Delta^2})}{\sqrt{v^2_Fk^2+\Delta^2}}
+\end{equation}
+is the standard Newton-Dobson method. Results for the same have been shown in figure \ref{fig:Delta_vs_temperature}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Low temperature case}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Despite the numerical results, an analytical calculation for temperature dependence of the CDW gap sheds more light on the physics of the system. As before, to initiate this analysis, we start with the Low temperature regime ($T\approx 0$), and then move on to the High temperature regime. In the low $T$ regime, $\beta \gg \frac{1}{\Delta}$ and thus can approximate 
+\begin{align}
+	n_{F}\left(\sqrt{v^2_{F}k^2+\Delta^2 }\right) \approx e^{-\sqrt{v^2_{F}k^2+\Delta^2}}.
+\end{align}
+The integral Gap equation can now be approximated as
+\begin{align}
+	\int^{k_{\text{cut}}}_{0} dk \frac{1-2n_F(\beta\sqrt{v^2_Fk^2+\Delta^2})}{\sqrt{v^2_Fk^2+\Delta^2}} = \approx \frac{1}{v_F} \log\left[\frac{v_F k_{cut}+\sqrt{v^2_F k^2_{cut} +\Delta^2}}{\Delta}\right] - \sqrt{\frac{\pi}{2\beta\Delta}}e^{-\beta\Delta},
+\end{align}
+providing us with the low temperature gap equation
+\begin{equation}
+	\frac{2a\lambda}{\pi N(0)} \left[\frac{1}{v_F} \log\left[\frac{v_F k_{cut}+\sqrt{v^2_F k^2_{cut} +\Delta^2}}{\Delta}\right] - \sqrt{\frac{\pi}{2\beta\Delta}}e^{-\beta\Delta}\right]=1.
+\end{equation}
+%\begin{equation}
+%	I_1 = \int^{\infty}_{-\infty} \frac{n_F(z_1)}{z_1}dk \approx 2\int^{\infty}_{0} \frac{e^{-\beta z_1}}{z_1} 
+%\end{equation}
+%and 
+%\begin{equation}
+%	I_2 = \int^{\infty}_{-\infty} \frac{1}{z_1}dk 
+%\end{equation}
+%Making the substitution $x=\sqrt{\Delta^2+v^2_Fk^2}$, we get that
+%\begin{equation}
+%	I_1 \approx 2\int^{\infty}_{\Delta} \frac{e^-{\beta x}}{v^2_F \sqrt{x^2-\Delta^2}}.  
+%\end{equation}
+%We have solved this kind of an integral in section \ref{subsec:low_temp}. The result of this integral 
+%\begin{equation}
+%	I_1 = \sqrt{\frac{\pi}{2\beta\Delta}}e^{-\beta\Delta}
+%\end{equation}
+%Now, notice that $I_2$ diverges. Hence, we apply a cutoff $k_{cut}$ on it. This gives us that 
+%\begin{equation}
+%	I_2 = \frac{1}{v_F} \log\left[\frac{v_F k_{cut}+\sqrt{v^2_F k^2_{cut} +\Delta^2}}{\Delta}\right].
+%\end{equation}
+%Hence, we get that 
+%\begin{equation}
+%	I \approx \frac{1}{v_F} \log\left[\frac{v_F k_{cut}+\sqrt{v^2_F k^2_{cut} +\Delta^2}}{\Delta}\right] - \sqrt{\frac{\pi}{2\beta\Delta}}e^{-\beta\Delta}.
+%\end{equation} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{High temperature case}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Another interesting limit is the limit when the Temperature is large. Physically, we just mean that we are close to the critical temperature $T\approx T_C$. Physically, this means that $\Delta \rightarrow 0$. So, we can always chose a temperature regime such that $\frac{1}{k_{B}T} \sqrt{\Delta^2+v^2_{f} k^2_{cut}} \approx 0$. In this limit, one can expand the Fermi function 
+\begin{align}
+	\frac{1}{2} - \frac{1}{e^{\beta x}+1} \approx \beta x,
+\end{align}
+which simplifies the integral
+%\begin{equation}
+%	I = \frac{2}{v_F}\int^{\infty}_{\Delta} dx -\frac{1}{\sqrt{x^2-\Delta^2}} \left[\frac{1}{e^{\beta x}+1}-\frac{1}{2}\right].
+%\end{equation}
+%
+%\begin{subequations}
+%	\begin{equation}
+%		x'=x/\Delta,
+%	\end{equation}
+%	\begin{equation}
+%		\beta'=\beta\Delta,
+%	\end{equation}
+%\end{subequations}
+%we obtain that
+%\begin{equation}
+%	I = \frac{2}{v_F}\int^{\infty}_{1} dx' \frac{1}{\sqrt{x'^2-1}} \left[\frac{1}{2}-\frac{1}{e^{\beta' x'}+1}\right].
+%\end{equation}
+%As done for the low temperature case, we consider an finite cutoff $x'_{cut}$ for the integral
+%\begin{equation}
+%	I = \frac{2}{v_F}\int^{x'_{cut}}_{1} dx' \frac{1}{\sqrt{x'^2-1}} \left[\frac{1}{2}-\frac{1}{e^{\beta' x'}+1}\right]
+%\end{equation}
+%For the case that $\beta \ll \frac{1}{x'_{cut}\Delta}$. So, we can expand $\frac{1}{e^{\beta' x'}+1}$ to obtain 
+\begin{equation}
+	I = \frac{1}{2v_F}\int^{x_{cut}}_{\Delta} dx \frac{\beta x}{\sqrt{x^2-\Delta^2}} = \frac{\beta}{4v_F}\sqrt{x_{cut}^2-\Delta^2}.
+\end{equation}
+From the gap equation, we can simply get the dependence of the gap on the temperature and cutoff momentum
+\begin{equation}
+	\Delta^2 = x^2_{cut} -\frac{4 k^2_B T^2}{\lambda^2}. 
+\end{equation}
+The above is of the Landau form
+\begin{equation}\label{eq:delta_variation_with_temp}
+	\Delta=\Delta_0 \sqrt{1-\left(\frac{T}{T_C}\right)^2}
+\end{equation}
+if we attribute $\Delta_0=x_{cut}$, and the critical temperature 
+\begin{equation}\label{eq:critical_temp_eqn}
+	T_C = \frac{\lambda\Delta_0}{2k_B}.
+\end{equation}
+The above provides some validity to our treatment of the CDW state.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Behaviour of the poles of the Green's function}\label{sub_sec:Numerical_numerical_method}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%The following plots were created for the parameter values 
+%\begin{subequations}
+%	\begin{equation}
+%		v_F = 1    
+%	\end{equation}
+%	\begin{equation}
+%		k_B = 1    
+%	\end{equation}
+%	\begin{equation}
+%		\Delta = 1    
+%	\end{equation}
+%\end{subequations}
+
+Having analytically determined the temperature dependence of the amplitude and phase mode Green's functions, we now turn to the physical interpretation of the CDW state in the presence of multiple modes. The Green's functions are of central importance, as they encode information about the excitations of the CDW state. In particular, the poles of the Green's functions correspond to the quasiparticle energy eigenstates of the system. Of special interest are the eigenstates that lie within the gap, i.e.\ those with \(E_{n}<\Delta\), since these modes are experimentally accessible through Raman and infrared spectroscopic measurements~\cite{Thomson2017:Phase_channel_dynamics_in_1D_CDW}. The extraction and analysis of these modes will be the focus of this section. \\
+%%%%%%%%%%%%%%
+\begin{figure}
+	\centering
+	\hfill
+	\begin{subfigure}[b]{0.99\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons/bare_temp_dependence_low_T_case/variation of omega_0 for low Temperatures_29_9_25.pdf}
+		%		\caption{}
+		\label{subfig:amp_mode_variation_of_omega_0_with_T_Delta_const}
+	\end{subfigure}
+	\hfill
+	\caption{Variation of the eigenenergies of the amplitude mode ($\omega_0$) with temperature ($k_B T$). A }
+	\label{fig:amp_mode_variation_of_omega_0_with_T_Delta_const}
+\end{figure}
+%%%%%%%%%%%%%%
+
+To make the numerics more stable, we now shift our expression to computational units. To do this, we recollect that the defn of the poles is 
+\begin{align}
+	&A^{-1}_{\pm}(0,\omega) =0 \\
+	&D^{-1}_{0} +\frac{N(0)g^2}{2\lambda}-\frac{ag^2}{\pi}\alpha_{\pm}(0,\omega) = 0 \\ 
+	&\frac{-1}{\sum_{n} \lambda_{n}\frac{\Omega^2_n}{\Omega^2_n-\omega^2} }+\frac{1}{\lambda}-v_{F}\alpha_{\pm}(0,\omega) = 0.
+\end{align}
+Fro completions case, we revisit the definition of $\alpha_{\pm}(0,\omega)$
+\begin{align} 
+	\alpha_{+} &= (4\Delta^2-\omega^2)F(\omega,T), \text{ and }\\
+	\alpha_{-} &= -\omega^2\times F(\omega,T),\\
+	\text{ where } F(\omega,T) &= \int^{\infty}_{0} \left[1 - 2\frac{1}{e^{\beta\sqrt{\Delta^2+v^2_Fk^2}}+1}\right] \frac{1}{\sqrt{\Delta^2+v^2_Fk^2}(4 \Delta^2+v^2_Fk^2-\omega^2)}dk. \label{eq:CDW_equation_to_numerically_solve}
+\end{align}
+We approach computing the above problem in two ways, one where we numerically solve the equation \ref{eq:CDW_equation_to_numerically_solve}, while in the other we use the spectral function, defined as the Imaginary part of the green's function, to extract the poles. In the former method we fix the temperature and compute $F_{\omega}$ for varying energies in the range $0\leq\omega\leq\Delta $. Having obtained, we can extract an interpolation of the same and use this interpolated function $\tilde{F}(\omega)$ to solve for poles of the green's function.\\
+In the latter technique, we introduce a phenomenological broadening ($\Gamma_n$) to the system by introducing a small imaginary term in the bare phonon propagator
+\begin{equation}
+	d_0(0,\omega) = -\sum_n \lambda_n \frac{\Omega^2_n}{\Omega^2_n-\omega^2-i\omega\Gamma_n}.
+\end{equation} 
+The same can then be used to compute the dimensionless spectral function
+\begin{equation}
+	B_{\pm}(0,\omega)=-2\Im\left[\left(\frac{1}{d_0(0,\omega)} + \frac{1}{\lambda} -v_F\alpha_{\pm}(0,\omega)\right)^{-1}\right]
+\end{equation}
+which is the true spectral function $\tilde{A}_{\pm}(0,\omega) = -2 \rm{Im}\left[A_{\pm}\right]$ 
+\begin{align}
+	\tilde{A}_{\pm}(0,\omega) = \frac{N(0) g^2}{2} B_{\pm}(0,\omega).
+\end{align}
+We note that bpth of these methods are equivalent, but describe them here for the purpose of completion.
+%We notice that there is not much difference to the number of phonon modes at all, though the values do differ a bit. 
+%\par
+%With regards to the broadening of the peaks, we look at one of the peaks and notice that the broadening of the peak does Not change with temperature. This is shown by figure \ref{fig:variation_of_broadening_with_temp}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Explanation for the increase in phase mode frequency with Temperature} \label{sub_sec:Analytical_analytical_method}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+\begin{figure}[t]
+	\centering
+	\includegraphics[width = \textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons/temp_dep_with_delta_vary/amp_mode_phase_mode_delta_vary_fit.pdf}
+	\caption{(a) Amplitude and (b) Phase mode eigen-energy variation with increasing temperature. The critical temperature is $\frac{k_bT_c}{\Delta_0} = 0.38$.   }
+	\label{fig:amp_phase_mode_variation_for_delta_vary}
+\end{figure}
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%
+%
+%The claim that we make here is that all of the phase and amplitude mode dependence on temperature is a result of the temperature dependence of the CDW gap ($\Delta$). This can be seen clearly in \ref{fig:} where we look at the phase and amplitude mode variation while keeping $\Delta(T)$ a constant. This behavior can be seen simply because of the dependence of  
+
+
+The next step is to try and understand this behavior of the Phase mode solutions. For that, let us assume that $\omega_0$ is a solution  of equation \ref{eq:CDW_equation_to_numerically_solve} for $T = 0$K. Now, consider a small finite temperature $T_{0}$ and consider a solution of the form $\omega = \omega_{0}+\delta\omega$, with $\delta\omega\ll \omega_0$ .
+Analyzing the LHS of equation \ref{eq:CDW_equation_to_numerically_solve} for the phase mode, we simply get that  
+\begin{equation}
+	d^{-1}_{0}(0,\omega_{0}+\delta\omega) +1/\lambda + \frac{(\omega_0+\delta\omega) \arcsin\left (\frac{\omega_{0}+\delta\omega}{2\Delta}\right)}{\sqrt{4\Delta^2-(\omega_0+\delta\omega)^2}} - \frac{(\omega_0+\delta\omega)^2e^{-\beta\Delta}\sqrt{\frac{2\pi}{\beta\Delta}}}{(4\Delta^2-(\omega_0+\delta\omega)^2)}=0   
+\end{equation}
+Upto linear order in frequency change ($\delta\omega$) we can expand the terms
+\begin{align}
+	\frac{(\omega_0+\delta\omega) \arcsin\left (\frac{\omega_{0}+\delta\omega}{2\Delta}\right)}{\sqrt{4\Delta^2-(\omega_0+\delta\omega)^2}} &\approx  \frac{\omega_{0} \arcsin\left(\frac{\omega_{0}}{2\Delta}\right)}{\sqrt{4\Delta^2-\omega_0^2}}  + \frac{\delta\omega(\omega_0(4\Delta^2-\omega^2_0)+4\Delta^2\sqrt{4\Delta^2-\omega^2_0}\arcsin(\omega_0/2\Delta))}{(4\Delta^2-\omega^2_0)^2} \\
+	\frac{(\omega_0+\delta\omega)^2e^{-\beta\Delta} \sqrt{\frac{2\pi}{\beta\Delta}}}{(4\Delta^2-(\omega_0+\delta\omega)^2)} &\approx e^{-\beta\Delta} \sqrt{\frac{2\pi}{\beta\Delta}}\left[ \frac{\omega^2_0}{4\Delta^2-\omega^2_0} +\frac{8\Delta^2\omega_)\delta\omega}{(4\Delta^2-\omega^2_0)^2} \right] \\
+	d^{-1}_0(0,\omega) &\approx d^{-1}_0(0,\omega_0) + \frac{\gamma_0}{d^{2}_0(0,\omega_0)} \delta\omega \label{eq:d_0_inverse_approx_for_delta_omega} \\
+	\text{ where } \gamma_0 &= \sum_n \frac{2\lambda_n\Omega^2_n\omega_0}{(\Omega^2_n-\omega^2_0)^2} \label{eq:gamma_0_for_delta_omega}
+\end{align}
+Combining the terms, we can now see that the  
+\begin{equation}\label{eq:delta_omega_vs_temp}
+	\delta\omega = \frac{e^{-\beta\Delta}\sqrt{2\pi/(\beta\Delta)}\left[ \frac{\omega^2_0}{4\Delta^2-\omega^2_0} \right]}{ \left[\frac{(\omega_0(4\Delta^2-\omega^2_0)+4\Delta^2\sqrt{4\Delta^2-\omega^2_0}\arcsin(\omega_0/2\Delta))}{(4\Delta^2-\omega^2_0)^2} +\frac{\gamma_0}{d^2_0(0,\omega_0)} + \frac{8\Delta^2\omega_0e^{-\beta\Delta}\sqrt{2\pi/(\beta\Delta)}}{(4\Delta^2-\omega^2_0)^2} \right]}      = \frac{\omega^2_0e^{-\beta\Delta}\sqrt{2\pi/(\beta\Delta)}}{C(4\Delta^2-\omega^2_0)}. 
+\end{equation}
+The above computation indicates that the bare effect of temperature on changes in the phase and amplitude modes is extremely small (refer figure \ref{fig:amp_mode_variation_of_omega_0_with_T_Delta_const}), and implying that the large softening is a result of the temperature dependence of the CDW gap. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Effect of temperature dependence of CDW gap } \label{sub_sec:varying_Delta}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The next task is to understand the effect of the temperature dependence of the CDW gap on the amplitude and phase mode energies. For the same, we consider the experimental variation of the CDW gap \cite{Thomson2017:Phase_channel_dynamics_in_1D_CDW}
+\begin{align}\label{eq:exp_variation_of_delta_with_temp}
+	\Delta(T) = \Delta(0)\tanh\left( \sqrt{ 1.5 \left(\frac{T_C}{T} - 1\right)    } \right)^{0.55}.
+\end{align} 
+The same is shown in fig \ref{fig:amp_phase_mode_variation_for_delta_vary}. We notice clearly that the decrease in the CDW gap leads to softening of the amplitude modes based on their coupling strength ($\gamma_i$). The lowest mode always has a string softening near the critical temperature. In fact, one can easily check that $\Delta\rightarrow 0$ means that the amplitude mode and phase mode are equivalent, which can also be seen from the softening of the amplitude modes to the corresponding phase modes. The phase modes on the other hand do not show a response to the CDW gap and remain more or less unchanged over the complete temperature range. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Comparison with experiments} \label{sub_sec:exp_comparison}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\linewidth]{"D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons/temp_dep_with_delta_vary/Amplitude_mode_17_mode_fit.jpg"}
+	\label{fig:Amplitude_mode_exp_fit}
+	\caption{}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=\linewidth]{"D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons/temp_dep_with_delta_vary/Phase_mode_17_mode_fit.jpg"}
+	\label{fig:Phase_mode_exp_fit}
+	\caption{}
+\end{figure}
+%Having examined the effect of temperature on the CDW amplitude and phase modes, we now compare the theoretical results with experimental observations. Specifically, we consider the experimental data reported in Refs.~\cite{Thomson2017:Phase_channel_dynamics_in_1D_CDW,Demsar2014:Collective_modes_in_1D_CDW_with_femtosecond_spectroscopy}, where the phase and amplitude modes were probed using infrared and Raman spectroscopy, respectively. Since the data is in $THz$, we convert all physical quantities to $THz$. The material specific constants are  
+%\begin{align}
+%	\text{Boltzmann constant }\equiv k_b &= 0.02083661912 \: \rm{THz/K},\\ 	
+%	\text{Lattice length} \equiv a &= 0.756 \:\rm{nm}, \\
+%	\text{Denisty of states per spin } \equiv N(0) &= 1/121 \: \rm{THz}^{-1}, \\
+%	T_C  &=180 \: \text{K}\\
+%	\text{CDW gap}\equiv \Delta_0 &= 10 \rm{THz}\: (\approx 41 meV)
+%\end{align}
+%The CDW gap is extracted from a combination of experimental information and fitting 3 modes. Our value lies in the experimentally observed range for the CDW gap in Blue bronze, which is $\Delta_0 \approx 10-14.5 \rm{THz} (\approx 30-60 \rm{meV})$
+%\cite{Yang:Ultrafast_Melting_of_Electronic_Order,Demsar:photoinduced_CDW_to_Metal_Blue_bronze}.
+%\\
+%Experimental results depict a total of 17 modes that need to be fit.
+
+
+Having examined the effect of temperature on the CDW amplitude and phase modes, we now compare the theoretical results with experimental observations. In particular, we consider the data reported in Refs.~\cite{Thomson2017:Phase_channel_dynamics_in_1D_CDW,Demsar2014:Collective_modes_in_1D_CDW_with_femtosecond_spectroscopy}, where the phase and amplitude modes were probed using infrared and Raman spectroscopy, respectively. Since the experimental results are presented in units of terahertz (THz), we convert all physical quantities accordingly. The relevant material-specific parameters are  
+\begin{align}
+	\text{Boltzmann constant:} \quad k_B &= 0.02083661912 \: \mathrm{THz/K}, \\ 	
+	\text{Lattice constant:} \quad a &= 0.756 \:\mathrm{nm}, \\ 
+	\text{Density of states per spin:} \quad N(0) &= \frac{1}{121} \: \mathrm{THz}^{-1}, \\ 
+	\text{Critical temperature:} \quad T_C &= 180 \: \mathrm{K}, \\ 
+	\text{CDW gap:} \quad \Delta_0 &= 10 \:\mathrm{THz}\: \bigl(\approx 41 \:\mathrm{meV}\bigr).
+\end{align}
+
+The value of the CDW gap is determined from a combination of experimental data and fitting of three modes. Our result lies within the experimentally observed range for the CDW gap in blue bronze, namely \(\Delta_0 \approx 10\text{--}14.5 \:\mathrm{THz}\) \((\approx 30\text{--}60 \:\mathrm{meV})\)~\cite{Yang:Ultrafast_Melting_of_Electronic_Order,Demsar:photoinduced_CDW_to_Metal_Blue_bronze}. 
+
+\vspace{0.5em}
+Experimental studies further reveal a total of 17 modes that must be incorporated into the theoretical description. The objective is to extract the bare phonon energies \(\omega_i\) and the corresponding electron–phonon couplings \(g_i\) for each mode, which serve as the fitting parameters. 
+\\
+To obtain these parameters, I employed a range of optimization techniques to ensure convergence to a global minimum. Specifically, we implemented basic gradient descent, Covariance Matrix Adaptation Evolution Strategy (CMA-ES), and genetic algorithms (GA). Among these, GA produced the most accurate results. Notably, the parameters obtained from CMA-ES were already close to the optimal values, as the GA outcome differed only by small refinements of the CMA-ES solution. The final fir parameters are shown in table \ref{tab:parameter_values_for_all_fits_18_6_24}.\\
+%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%
+\begin{table}
+	\centering
+	\begin{tabular}{|c|c|c|}
+			\hline
+			Mode number&  Bare phonon frequency (in THz) & coupling constant ($\lambda$) \\
+			\hline
+			Mode 1 & 1.80697 & 0.39857\\
+			\hline   
+			Mode 2 &  2.22656 & 0.06190\\
+			\hline
+			Mode 3 &  2.63908 & 0.09017\\
+			\hline
+			Mode 4 &  2.55169 & 0.01010\\
+			\hline
+			Mode 5 & 2.69355 & 0.00110\\
+			\hline
+			Mode 6 &  2.76051 & 0.01715\\
+			\hline
+			Mode 7 &  3.18426 & 0.01438\\
+			\hline
+			Mode 8 &  3.45964 & 0.04434\\
+			\hline
+			Mode 9 & 3.58627 & 0.00226\\
+			\hline
+			Mode 10 &  3.68034 & 0.00292\\
+			\hline
+			Mode 11 &  3.97788 & 0.02362\\
+			\hline
+			Mode 12 & 4.01288 & 0.01592 \\
+			\hline
+			Mode 13 &  4.62167 & 0.05667\\
+			\hline
+			Mode 14 & 5.26629 & 0.00154\\
+			\hline
+			Mode 15 & 5.52733 & 0.01841\\
+			\hline
+			Mode 16 & 5.69612 & 0.00503	\\
+			\hline
+			Mode 17 & 5.86650 & 0.00150\\
+			\hline
+	\end{tabular}
+	\caption{Experimental fit parameters for CDW phase and amplitude modes in Blue bronze. }
+	\label{tab:parameter_values_for_all_fits_18_6_24}
+\end{table}
+%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%
+The fitted parameters reproduce the experimental results with high accuracy. With the exception of the first phase mode, which is experimentally pinned, the temperature dependence of all phase modes is well described by the theoretical framework. A similar level of agreement is obtained for the amplitude modes. These results support the conclusion that the Rice-type model for CDWs provides a sufficient description of the ground-state energies of both amplitude and phase modes, which was a point of contention before in the condensed matter community. \\
+One may also notice that the strength of the electron phonon coupling decreases along with increasing  bare phonon energy. This point however, is not in accordance to TDGL models \cite{Warawa2023:CDW_new_results}, where an increase in coupling with increasing phonon energy was observed (excluding the lowest lying mode). However, I believe this is simply because the microscopic model has more details embedded into it compared to the phemenological Time dependent Ginzburg-Landau (TDGL) model. \\
+Although the model reproduces the experimental spectra with good accuracy, it does not account for the observed spectral broadening, as no intrinsic broadening mechanism is included. Addressing this limitation requires the incorporation of additional physical effects beyond the present framework. The incorporation of such effects will be the subject of the subsequent chapter.
+
+

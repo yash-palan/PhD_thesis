@@ -1,0 +1,165 @@
+% %%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%
+% \section{Variational principle: Equations of motion}
+% %%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Ground state approximation: Imaginary time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Given a family of normalized states $\ket{\psi(\va{\xi})}$, where $\va{\xi}$ is the vector of variational parameters,
+\begin{align}
+    \va{\xi}\equiv 
+    \begin{pmatrix}
+        \xi_{1},\xi_{2},\ldots,\xi_{N}
+    \end{pmatrix}
+    \equiv \text{Variational parameters},
+\end{align}
+our goal is to find
+\begin{enumerate}
+    \item $\va{\xi}_{G}$ for the Ground State
+    \item $\va{\xi}(t)$ for the Dynamics of the state.
+\end{enumerate}
+We focus on the former for the moment. The best way to achieve the former is to use the Variational Principle to derive the Differential equations (DEs) which allow us to solve the above problems. \\
+A common approach to finding a DE which alligns with the variational principle is to use the Imaginary Time Evolution (ITE) technique. The normalised wavefunction $\ket{\phi(\tau)}$ at any imaginary time ($\tau$) is given by 
+\begin{equation}
+    \ket{\phi(\tau)} = \frac{e^{-H\tau} \ket{\phi(0)}}{\underbrace{(\sqrt{\bra{\phi(0)}e^{-2H\tau}\ket{\phi(0)}})}_{\text{Normalization}}}
+\end{equation}
+where $H$ is the Hamiltonian for the system.z
+% We utilize a similar strategy for the variational tates and implement the Imaginary time evolution within a {\bf restricted set of states}. 
+From the previous time dependent expression before, the DE for ITE is
+\begin{align}
+    \pdv{\ket{\phi(\tau)}}{\tau} &= -(H-\langle H\rangle)\ket{\phi(\tau)}, \text{ where }\\
+    \langle H \rangle &= \bra{\psi(\va{\xi})}H\ket{\psi(\va{\xi})} \text{ is the Mean Energy of the state} \psi(\va{\xi}).
+\end{align}
+It is to be noted that during the evolution, one needs to project the evolved state at every time step onto the appropriate tangent plane, so as to remain within our intial ans{\"a}tz, i.e.\
+\begin{align}
+    \pdv{\ket{\psi(\va{\xi})}}{\tau} &= \mathbf{P}_{\xi} \left[ -(H-\langle H\rangle)\ket{\psi(\va{\xi})}\right] \\
+    \implies \sum_{i=1} \partial_{\xi_{i}}\ket{\psi(\va{\xi})}\pdv{\xi_i}{\tau} &= \mathbf{P}_{\xi} \left[ -(H-\langle H \rangle) \ket{\psi(\va{\xi})}\right]
+\end{align}
+where $\mathbf{P}_{\xi}$ is the Projection operator on the tangent plane. The above can be simply written as a matrix equation as 
+\begin{align}
+    \sum_{j}\mathbf{G}_{i,j} \pdv{\xi_j}{\tau} &= \bra{\phi_i} \mathbf{P}_{\xi} \left[ -(H-\langle H \rangle) \ket{\psi(\va{\xi})}\right], \text{ where } \\
+    \ket{\phi_{i}} &= \partial_{\xi_{i}}\ket{\psi(\va{\xi})} \\
+    \mathbf{G}_{i,j} &= \bra{\phi_{i}}\ket{\phi_j} \equiv \text{ Gram matrix}.
+\end{align} 
+The above expression can be solved if the Gram matrix is invertible. In the case that it isn't then one only needs to remove some of the variational parameters, which would make the new Gram matrix invertible. We will look at what the above means explicitly in the upcoming sections. \\
+Another aspect to notice is that if the states are appropriately normalized, this technique will always leads to a reducing in the total energy of the system~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}. This fact combined with the variational principle guaratees the convergence to the ground state.  
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Real time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Analogous to the ITE, the real time equation of motion is simply given by 
+\begin{align}
+    \partial_{t} \ket{\psi(\va{\xi})} &= -iH\ket{\psi(\va{\xi})}, \text{ which after projection to the tangent space is } \\
+    \sum^{r_G}_{i=1}  \partial_{t}\xi_{i}\ket{\phi_i} &=-i \mathbf{P}_{\xi} H\ket{\psi(\va{\xi})}. 
+\end{align}
+The complete equation of motion is then simply, 
+\begin{align}
+    \partial_{t} \xi_{i} = \sum^{r_G}_{j=1} [G^{-1}]_{i,j} \bra{\phi_{j}}\ket{\mathbf{R}_{\psi}},
+\end{align}
+assuming that the Gram matrix is invertible. It is easy to check that under the technique for a time independent Hamiltonian, real time evolution preserves the total energy of the system, i.e.\ 
+\begin{align}
+    \dv{E}{t} = \left\langle\dv{H}{t}\right\rangle.
+\end{align}
+The above interpretation alligns perfectly with our standard understanding of the Schr{\"o}dinger equation and Ehrenfest theorem. 
+% %%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%
+% \section{Fluctuations}
+% %%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%
+% We now wish to study the fluctuations around the Ground state $\ket{\psi_{G}}$. Let us consider the evolution of the system in a state whose variational parameters are close to the Ground state.
+% \newline
+% The dynamics in this state can be described by {\bf Low energy excitations in the Tangent plane $\ket{\psi_{G}}$}. IN order to find the elementary excitations, we linearize the ITE DE. 
+% \newline
+% Taking $\va{\xi}=\va{\xi}_{G}+\va{\epsilon}$, 
+% \begin{align}
+%     \sum^{r_G}_{i=1}\ket{\phi_i} \partial_{t} (\va{\xi}_{G}+\va{\epsilon}) &= -i\mathbf{P}_{\xi} H \ket{\psi(\va{\xi_G}+\va{\epsilon})} \\
+%     \sum^{r_G}_{i=1} \ket{\phi_{i}}\partial_{t}\va{\xi_{G}}+ \ket{\phi_i}\partial_{t}\va{\epsilon} &= -i\mathbf{P}_{\xi} H\ket{\psi(\va{\xi}_{G})} -i\mathbf{P}_{\xi} \sum^{r_G}_{i=1} H\ket{\phi_i}\epsilon_i \\
+%     \partial_{t}\ket{\psi(\va{\xi}_G)} +\sum^{r_G}_{i=1} \ket{\phi_{i}}\partial_{t}\epsilon_i&= -i\mathbf{P}_{\xi} H\ket{\psi(\va{\xi}_{G})} -i\mathbf{P}_{\xi} \sum^{r_G}_{i=1} H\ket{\phi_i}\epsilon_i \\
+%     \sum^{r_G}_{i=1} \ket{\phi_{i}}\partial_{t}\epsilon_{i} &=-i\mathbf{P}_{\xi} \sum^{r_G}_{i=1} H\ket{\phi_i}\epsilon_i\\
+%     \sum^{r_G}_{i=1} \bra{\phi_j}\ket{\phi_{i}} \partial_{i}\epsilon_i &=-i \sum^{r_G}_{i=1} \bra{\phi_{j}}\mathbf{P}_{\xi}H\ket{\phi_i}\epsilon_i \\ 
+%     \sum^{r_G}_{i=1} G_{j,i} \partial_{\epsilon_i} &= -i \sum^{r_G}_{i=1} M_{j,i}\epsilon_{i},
+%  \end{align}
+%  where 
+%  \begin{equation}
+%      M_{i,j} = \bra{\phi_{i}}\mathbf{P}_{\xi}H\ket{\phi_{j}}.
+%  \end{equation}
+% The above equation of motion can be solved by introducing the vector 
+% \begin{equation}
+%     \eta = \mathbf{G}^{\frac{1}{2}} \va{\epsilon}
+% \end{equation}
+%  where we use the fact that $\mathbf{G}$ is positive definite and hence has a square root.
+%  \newline
+%  So, we get that 
+%  \begin{align}
+%      \partial_{t} \eta &= {G}^{\frac{1}{2}} \partial_{t}\va{\epsilon} \\
+%      {G}^{\frac{1}{2}} \partial_{t}\eta &= G\partial_{t}\va{\epsilon} \\
+%      \partial_{t}\eta &= -i G^{-\frac{1}{2}} M G^{-\frac{1}{2}} \eta 
+%  \end{align}
+%  Now, we define
+%  \begin{align}
+%      L = G^{-\frac{1}{2}} M G^{-\frac{1}{2}}.
+%  \end{align}
+% {\bf Remarks
+% \begin{enumerate}
+%     \item  L is Hermitian.
+%     This is clearly seen from the fact that 
+%     \begin{align}
+%         L^{\dagger} = (G^{\dagger})^{-\frac{1}{2}} M^{\dagger} (G^{\dagger})^{-\frac{1}{2}} 
+%     \end{align}
+%     Now we notice that 
+%     \begin{align}
+%         \left[G^{\dagger}\right]_{i,j} &= G^{*}_{j,i} \\
+%                                     &= \bra{\phi_{j}}\ket{\phi_{i}}^{*} \\
+%                                     &= \bra{\phi_{i}}\ket{\phi_{j}} \\
+%                                     &=G_{i,j}
+%     \end{align}
+%     So, we get that $G^{\dagger} = G$. Hence, $\left[G^{-\frac{1}{2}}\right]^{\dagger} = G^{-\frac{1}{2}}$. Similarly
+%     \begin{align}
+%         M^{\dagger}_{i,j} &= M^{*}_{j,i} \\ 
+%                         &= [\bra{\phi_{j}}\mathbf{P}_{\xi}H\ket{\phi_{i}}]^{*}\\
+%                         &=\bra{\phi_{i}}\mathbf{P}_{\xi}H\ket{\phi_{j}} \\ 
+%                         & = M_{i,j}
+%     \end{align}
+%     Hence, M is also Hermitian. This now directly implies the Hermitianity of $L$.
+%     \item L can seen as H projected on the Tangent space $H_{P}$ expresses in the orthonormal basis
+%     \begin{align}
+%         \ket{V_{k}} = \sum_{j} [G^{-1}]_{j,k}
+%     \end{align}
+%     The eigenvalues $\mu^{\lambda}$ and eigenvectors $\eta^{\lambda}$ of $L$ determine the {\color{red}Fluctuation Spectrum} and the nature of the excitations. 
+% \end{enumerate}
+%  }
+%  Clearly the eigenvalue equation for $L$ is 
+%  \begin{align}
+%      L\eta^{\lambda} = \mu^{\lambda}\eta^{\lambda}
+%  \end{align}
+%  where $\eta^{\lambda}$ is the variational parameter vector. Then the evoution equation w.r.t.\ time is 
+%  \begin{align}
+%      \eta^{\lambda}_{j}(t) = e^{-\mu^{\lambda}\eta^{\lambda}_{j}(0)}
+%  \end{align}
+%  Also, the orthonormal basis of th tangent subspace is given by 
+%  \begin{align}
+%      \ket{\psi^{\lambda}_{ex}} = \sum_{k} \eta^{\lambda}_{k} \ket{V_{k}}
+%  \end{align}
+%  This tangent plane contains both Collective modes and single particle excitations. For Gaussian states these are closely related to the Bogoliubov excitations. Hence, the above tehory can be seen as an extension of the Bogoliubov de Gennes equations. 
+%  \newline
+%  \newline
+%  The above equations clearly indicate that $\ket{V_i}$ themselves are NOT eigenstates of the $H_{P}$. The Transition amplitudes $\ket{V_i}\rightarrow \ket{V_{j}}$ is given by 
+%  \begin{align}
+%      A_{ij}(t) &=\bra{V_{j}}e^{-iH_P t}\ket{V_{i}}\\
+%                 &=\sum_{\lambda} \bra{V_{j}}e^{-iH_Pt}\ket{\psi^{\lambda}_{ex}}
+%                 \bra{\psi^{\lambda}_{ex}}\ket{V_{i}}\\
+%                 &= \sum_{\lambda} \bra{V_{j}}\ket{\psi^{\lambda}_{ex}} \bra{\psi^{\lambda}_{ex}}\ket{V_{i}} e^{-i\mu^{\lambda}t} \\
+%                 &= \sum_{\lambda} \eta^{\lambda]_{j}}\left[\eta^{\lambda}_{i}\right]^{*} e^{-i\mu^{\lambda}t}
+%  \end{align}        
+%  The Spectral function of the excitation can be defined as 
+%  \begin{align}
+%      Z_{k}(\omega) &=-\frac{1}{\pi}\Im{-i\int^{\infty}_0 A_{kk}(t) d\omega}\\
+%      &=\sum_{\lambda} -\frac{1}{\pi} \Im{-i\pi |\eta^{\lambda}_{k}|^2 \delta(\omega-\mu^{\lambda})} \\
+%      &= \sum_{\lambda} |\eta^{\lambda}_{k}|^2 \delta(\omega-\mu^{\lambda})
+%  \end{align}

@@ -1,0 +1,137 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The evolution of modern hardware technology is deeply rooted in the rapid progress of electronic engineering. This progress in the field of electronics was a result of a combination of theoretical and experimental progress in the field of many body physics, with the prime focus being electronic interactions in periodic lattices. This led to the modern understanding of metals, insulators and semi-conductors under the band theory formalism. The above formalism considered the underlying lattice to be static. However, when a lattice is displaced, the displacement can introduce interactions between the electrons and the displaced lattice ions. This interaction, the so called electron-phonon interaction, was not the focus of mainstream electronics. However, this all changed with the idea brought forth by Bardeen-Cooper and Schrieffer (BCS) in 1957 to explain the phenomenon of super-conductivity \cite{BCS:theory_of_superconductivity}.\\
+\par 
+Superconductivity was first discovered by Heike Kamerlingh Onnes in 1911 in solid mercury. This discovery led to a flurry of investigation in the new found phenomena, which was only solved by BCS in the 1960s. The proposal introduced by BCS was that the interaction of the electrons with the lattice vibrations lead to an effective attractive force between two electrons, leading to the condensation of the so called Cooper pairs, and hence leading to the first microscopic understanding of superconductivity \cite{BCS:theory_of_superconductivity}. This, in turn, sparked significant interest in studying electron-phonon interactions more deeply, with the aim of understanding the diversity of the phases that this interaction could allow. \\
+\par 
+This reawakened interest led to the first model for the electron phonon Hamiltonian, proposed by Frohlich \cite{}. In addition the discovery of Peierls and the Charge density wave (CDW) state, as well as the Kohn anomaly and the link of the CDW state to the superconducting state incited a flurry of theoretical development in the 70s and 80s.\\
+\par
+Recent advances in experimental techniques have significantly improved measurement precision \cite{} as well as provide a way to track dynamics \cite{} of the system,  uncovering new phenomena, as well as deviations from predictions made by conventional theories. This has spurred both renewed interest and the development of novel theoretical methods capable of addressing these emerging challenges. \\
+\par 
+In this thesis, I examine the effects of electron-phonon interactions from a microscopic perspective, with a focus on CDW and superconducting ground states in materials. I look at the ground state of an incommensurate CDW and investigate the effect of disorder and Long range Coulomb interactions on the same. This is then linked to recent experimental studies done in Blue-bronze \cite{}.
+
+In addition, being close to experiments, we also, propose possible alternative experimental techniques that could be useful in observation of novel phenomena in condensed matter physics. \\
+\par
+However, before I delve into the details, it is essential to provide a brief introduction about the basic theories over which everything else will be built. This is what we will do next.
+
+{\color{red} \bf Remark -  This needs to be changed since there are things that are not necessarily complete. Also, I need to restucture this since I have misrepresented how the developments took place.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Fermi liquid theory}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Hamiltonian}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The most notable development in the understanding of metals is the understanding of the Fermi sea ground state for metals, insulators and semi-conductors under the band-theoretic formalism. The most basic way of treating the same was in the Tight-binding approximation, where electrons are treated to be bound tightly to the corresponding atom, with a finite tunneling probability nearest neighbor atoms. In second quantized language, the Hamiltonian for this system is 
+\begin{align}
+    \mathcal{H} = \sum^{N}_{i=1}\epsilon_0 c^{\dagger}_{i}c_{i} - \sum^{N}_{\langle i,j \rangle } t c^{\dagger}_{i} c_{j}.
+\end{align}
+{\color{red}\it Note -  Check sign of $t$} \\
+The operator $c(c^{\dagger})$ represent electron (fermionic) annihilation (creation) operators, with the properties
+\begin{align}
+    \acomm{c_i}{c_{j}} &= \acomm{c^{\dagger}_i}{c^{\dagger}_{j}} = 0 \\
+    \acomm{c^{\dagger}_i}{c_{j}}&= \delta_{i,j},
+\end{align}
+while $\epsilon_0$ is the onsite energy, $\mu$ the chemical potential, $t$ the tunneling energy, $N$ number of sites in the lattice and $\langle i,j \rangle$ means that $i,j$ are nearest neighbors. 
+\par
+The energy eigenvalues are obtained by taking the discrete Fourier transform of the operator
+\begin{align}
+    c_{i} =\frac{1}{\sqrt{V} } \sum_{\va{k}} e^{i\va{k}\cdot \va{r}_{i}} c_{\va{k}}.
+\end{align}
+where $V=L^3$ is the volume of the cubic system with side $L$. The energy eigenvalues $E_{k}$, in 3D for a cubic lattice can be written as
+\begin{align}
+    E_{\va{k}} = \epsilon_0 - 2t\left[\cos(k_x a) + \cos(k_y a) + \cos(k_z a)\right].
+\end{align}
+{\color{red}\it Note - Check sign of $t$}\\
+In the thermodynamic limit, i.e. when $N \rightarrow \infty$, we notice that the cell spacing $a^3 =  \frac{V}{N} \rightarrow 0$, where $V$ is finite. So, we can expand the $\cos$ functions around $\va{k\cdot a} =0$, to get  
+\begin{align}
+    E_{\va{k}} &= \epsilon_0 -2t\left(1-\frac{k^2_xa^2}{2} + 1-\frac{k^2_ya^2}{2} + 1-\frac{k^2_za^2}{2}\right) \\
+    &= \epsilon_0 -6t + \frac{k^2}{2\frac{2t}{a^2}} \\
+    &= \epsilon + \frac{k^2}{2m^{*}}, 
+\end{align}
+which is just a quadratic dispersion with an effective mass $m^* = \frac{2t}{a^2}= \frac{2tN^2}{L^2}$. So, in this approximation, we can approximate the electron in a lattice as nearly free electron (NFE), with the single particle continuum Hamiltonian 
+\begin{align}\label{eq:continuum_electron_hamiltonian}
+    H_{\rm{cont}} = \sum^{N_{\rm{el}}}_{i=1}\epsilon+\frac{\hat{p}^2_i}{2m^*} \text{ or in second quantization }\quad  H_{\rm{cont}} = \sum_{k\leq k_F}\epsilon_{\va{k}} c^{\dagger}_{\va{k}} c_{\va{k}}
+\end{align}
+where $\epsilon_{\va{k}} = \epsilon+ \frac{\hbar^2k^2}{2m^{*}}$. Hence, in the thermodynamic limit, we can treat electrons in a metal as nearly free electrons. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Ground state}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Having obtained the single particle eigenvalues of the system. The single particle eigenstates are given by 
+\begin{align}
+    \ket{\psi(\va{r}_i)} = c^{\dagger}_{i}\ket{0}
+\end{align}
+where $\ket{\psi(\va{r}_i)}$ refers to the single particle Wannier state centered at the site $\va{r}_i$, and $\ket{0}$ refers to the state with no electrons. Using the above as the definition for the single particle states, and considering that we have a total number of $N_{e}$ electrons in the system, the Ground state wavefuction can be written as 
+\begin{align}
+    \ket{\rm{FS}} = \prod_{|\va{k}|\leq |\va{k_F}|} c^{\dagger}_{\va{k}} \ket{0} 
+\end{align}
+where we assume that the wavefunction is written as Slater determinant.The Fermi momentum $\va{k}_{F}$ is defined by the particle number as the momentum where 
+\begin{align}
+    \sum_{k\leq k_{F}}2=\frac{2L^3}{(2\pi)^3}\int^{\va{k}_{F}}_{0}d^{d}k = N_{e}.
+\end{align}
+where the factor of $2$ accounts for the electronic spin and we use the fact that $\frac{1}{V} \sum_{k}= \frac{1}{(2\pi)^d}\int d^dk $. In 3D, utilizing the spherical symmetry of the dispersion $E_{\va{k}}$, we can see that 
+\begin{align}
+    \frac{L^3}{(2\pi)^3}\frac{4}{3}\pi k^{3}_{F} &= \frac{N_e}{2} \\
+    k_F &=\left(\frac{3\pi^2N_e}{L^3}\right)^{1/3}.
+\end{align}
+The associated highest energy electron is given by $E_{\va{k}_{F}}$, and is defined as the Fermi Energy ($E_{F}$), which can now be written as 
+\begin{align}
+    E_{F} = \frac{\hbar^2k^2_{F}}{2m^{*}} = \frac{\hbar^2}{2m^*}\left(\frac{3\pi^2N_e}{L^3}\right)^{2/3}.
+\end{align}
+The Fermi surface refers to all momentum values $\va{k}$ such that $E_{\va{k}} = E_{F}$, which is spherical for this scenario \cite{}. \\
+The above is a short introduction on the Fermi liquid theory and the corresponding ground state of a metal.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Lattice vibrations and Phonons}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Electron phonon coupling}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The electron and phonon Hamiltonians is given by 
+\begin{align}
+    \mathcal{H}_{\rm{el}} &= \sum_{k}\epsilon_{k} c^{\dagger}_k c_{k} \quad \text{with } \epsilon_{k} = \frac{\hbar^2k^2}{2m^*}\\
+    \mathcal{H}_{\rm{ph}} &= \sum_{q} \frac{\hbar \omega^2_q}{2} \left( b^{\dagger}_{q} b_{q} +\frac{1}{2}\right) 
+\end{align}
+where $b_q$ is the phonon annihilation operator for a phonon mode with momentum $q$, while $\omega_q$ is the corresponding oscillation frequency. The interaction of the electron and ions can be written as 
+\begin{align}
+    \mathcal{H}_{\rm{el-ion}} = \int d\va{r} \: (-e)\sum_{i} V(\va{r}-\va{r}_i) \rho(\va{r}) 
+\end{align}
+where $\rho(\va{r}) = \Psi^{\dagger}({\va{r}}) \Psi({\va{r}})$ is the density of electrons at $\va{r}_i$, and $V(\va{r})$ is the effective ionic potential at $\va{r}$. In writing the above equation, we have clearly made the approximation that the ionic potential depends only on the distance from the center of the ion. So, we can expand the position of the ion into the equilibrium position $\va{r}_{0}$ and the displacement $\va{u} \equiv \va{r}-\va{r}_0$. 
+For small enough displacement $|\va{u}|$, we can expand the potential \cite{Bruss_and_flensberg}
+\begin{align}
+    V(\va{r}-\va{r}_i) \approx V(\va{r}-\va{r}_{0,i}) - \grad V(\va{r}-\va{r}_{0,i})\cdot \va{u}_i,
+\end{align}
+to break up the interaction in the two parts 
+\begin{align}
+    \mathcal{H}_{\rm{el-ion}} = \int d\va{r}\sum_{i}V(\va{r}-\va{r}_{0,i}) (-e)\rho(\va{r}) + \int d\va{r} e\sum_{i}\va{u}_i\cdot \grad V(\va{r}-\va{r}_{0,i}) \rho(\va{r}),
+\end{align}
+where the first term is taken into account in the nearly free approximation while the second is electron phonon interaction term,
+\begin{align}
+    \mathcal{H}_{\rm{el-ph}} =  \int d\va{r}\sum_{i}e \va{u}_i\cdot \grad V(\va{r}-\va{r}_{0,i}) \rho(\va{r})
+\end{align}
+The Fourier transform of the potential, displacement, and electron density operator is  
+\begin{align}
+    \grad V(\va{r}-\va{r}_{0,i}) 
+    &= \frac{1}{\sqrt{N}}\sum_{q} i\va{q} e^{iq(r-r_{0,i}) } V_{q}  \\
+    \va{u}_{i} &= \frac{1}{\sqrt{N}} \sum_{q} \left(\frac{\hbar}{2M\omega_q}\right)^{1/2} \left(b_{q}+b^{\dagger}_{-q}\right) e^{i \va{q} \cdot\va{r}_{i,0}} \\
+    \rho(r) &= \frac{1}{V}\sum_{k,k'} c^{\dagger}_{k} c_{k'} e^{i(k'-k)r}.
+\end{align}
+In addition, the properties  
+\begin{align}
+    \sum_{i}e^{iq\va{q} \cdot \va{r}_{i,0}} = N \delta_{\va{q},0} \text{ and  } \int d\va{r} \:e^{i\va{r}_{0,i}\va{q}} = V\delta(\va{q})
+\end{align}
+simplify the electron-phonon Hamiltonian as 
+\begin{align}
+    \mathcal{H}_{\rm{el-ph}} = \sum_{k,q} g_q (b_q+b^{\dagger}_{-q}) c^{\dagger}_{k+q} c_{k} 
+\end{align}
+with the electron-phonon coupling parameter defined as $g_q =i|\va{q}| e V_{q}  \left( \frac{\hbar}{2M\omega_q}\right)^{1/2} $. The above Hamiltonian is the famously known Fr{\"o}hlich Hamiltonian \cite{Frohlich:frohlich_hamiltonian_paper}.
