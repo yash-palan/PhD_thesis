@@ -471,57 +471,81 @@ Note that $\langle A B\rangle_{c}= \langle A B\rangle_{\rm{GS}} - \langle A\rang
     &+ \sum_{k} \sigma_{l,k} \sum_{m'} {(\alpha_{n,m'})}_{k} \Re{\tilde{t}_{n,m'} \langle c^{\dagger}_{n} c_{m'} \rangle_{\rm{GS}} } + \sum^{2N_b}_{k=1}\sum^{N_f}_{m'=1}{(\Gamma_b)}_{l,k}  \delta \tilde{\gamma}_{k,m'} \langle n_{n} n_{m'}\rangle ; 1\leq n\leq N_f
 \end{align}
 keeping in mind that equality holds true
-\begin{align}
+\begin{align}\label{eq:constraint_eqn_for_GS}
     &-\frac{i}{2} \sum_{k,m',n'}{(\Gamma_b)}_{l,k} \tilde{t}_{m',n'}{(\alpha_{m',n'})}_{k} \left\langle \acomm{n_{n+N_f}}{c^{\dagger}_{m'}c_{n'}}  \right\rangle + \sum_{k,m'} \sigma_{l,k}  {(\alpha_{n,m'})}_{k} \Re{\tilde{t}_{n+N_f,m'} \langle c^{\dagger}_{n} c_{m'} \rangle_{\rm{GS}} }\nonumber\\
     &+ \sum^{2N_b}_{k=1}\sum^{N_f}_{m'=1}{(\Gamma_b)}_{l,k}  \delta \tilde{\gamma}_{k,m'} \langle n_{n+N_f} n_{m'}\rangle = 0 , \text{ where } 1\leq n\leq N_f.
 \end{align}
-%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Real time equations of motion}
-%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%
-Similar to the imaginary time equations of motion, we also need to be able to simulate the dynamics of the system. To be able to simulate the dynamics, we also need the real time equation of motion for the system. This can be derived in a fashion analogous to the the ITE. The final equations of motion are given for the Gaussian parameters are given by \eref{eq:Real_time_equations_of_motion}
-\begin{subequations}
-    \begin{align}
-        \partial_{t}\Delta_{R} &= \sigma h^{t}_{\Delta} \\
-        \partial_{t}\Gamma_b &= \sigma h^{t}_{b} \Gamma_b - \Gamma_b h^{t}_{b }\sigma \\
-        \partial_{t}\Gamma_m  &=  \comm{h^{t}_{m}}{\Gamma_m}. 
-    \end{align}    
-\end{subequations}
-The equation of motion for the Non-Gaussian parameter. For the Holstein model, this is simply
-\begin{align}
-    \sigma \overline{\lambda}^{n} &= -\sigma \overline{\gamma}^{n} +\frac{i}{2} \sigma W^{l} +\Gamma_b \overline{w}^{n} 
-\end{align}
-A short derivation of both of these equations of motion is provided in \aref{app:Real_time_equations_of_motion}.
+
 %%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%
 \section{Holstein Model: Ground state analysis}
 %%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%
-\begin{figure}
+%%%%
+%%%%
+\begin{figure}[ht]
     \centering
-    \includegraphics[\textwidth]{}
+    \includegraphics[width = 0.5\textwidth]{figures/Non_gaussian_states/Imaginary_time_evolution/order_parameters_vs_mu.pdf}
+    \caption{{\color{red} Note that I need to change this so that the range is as shown in the paper. I need to re-run the codes for the points with $\Delta \mu = 0.1$ between $\mu=-6$ and $\mu = -4$.}This shows the variation of the ground state phase with $\mu$ for the parameter values $t = -J_0$, $\omega = 10J_0 $, $\gamma = 5J_0$ and $J_0 = 1$. }
+    \label{fig:ITE_Holstein_model_phase_diagram}
 \end{figure}
+%%%%
+%%%%
+%%%%
+%%%%
+\begin{figure}[ht]
+    \centering
+    % \includegraphics[width = 0.5\textwidth]{figures/Non_gaussian_states/Imaginary_time_evolution/}
+    \caption{This shows the CDW ground state phase with $\mu$ for the parameter values $t = -J_0$, $\omega = 10J_0 $, $\gamma = 5J_0$ and $J_0 = 1$. }
+    \label{fig:ITE_Holstein_model_CDW_parameters}
+\end{figure}
+%%%%
+%%%%
+%%%%
+%%%%
+\begin{figure}[ht]
+    \centering
+    % \includegraphics[width = 0.5\textwidth]{figures/Non_gaussian_states/Imaginary_time_evolution/}
+    \caption{This shows the SC ground state phase with $\mu$ for the parameter values $t = -J_0$, $\omega = 10J_0 $, $\gamma = 5J_0$ and $J_0 = 1$. }
+    \label{fig:ITE_Holstein_model_SC_parameters}
+\end{figure}
+%%%%
+%%%%
+%%%%
+%%%%
+\begin{figure}[ht]
+    \centering
+    % \includegraphics[width = 0.5\textwidth]{figures/Non_gaussian_states/Imaginary_time_evolution/}
+    \caption{This shows the CDW ground state phase with $\mu$ for the parameter values $t = -J_0$, $\omega = 10J_0 $, $\gamma = 5J_0$ and $J_0 = 1$. }
+    \label{fig:ITE_Holstein_model_CDW_parameters}
+\end{figure}
+%%%%
+%%%%
 
-
-Having now described the equations of motion for the ITE and the RTE, we can now look at the results for the ground state of the Holstein model. The strength of this variational technique lies in the domain where the electron-phonon correlation is strong. Another time scale for convergence is the phonon time motion time scales, which is determined by the phonon energy $\omega$. This being large is essential to get a smaller time of convergence. Keeping these two points in mind, we choose (as done in~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}) the physical parameters $t = -J_0$, $\omega = 10J_0 $, $\gamma = 5J_0$, $J_0 = 1$. To get the phase diagram, we vary the chemical potential $\mu$ and explore the orders in the ground state. From previous papers \cite{}, we know that the two states that we need to look for are the CDW and the SC states. The corresponding order 
-parameters are 
+Having now described the equations of motion for the ITE and the RTE, we can now look at the results for the ground state of the Holstein model. The strength of this variational technique lies in the domain where the electron-phonon correlation is strong. Another time scale for convergence is the phonon time motion time scales, which is determined by the phonon energy $\omega$. This being large is essential to get a smaller time of convergence. Keeping these two points in mind, we choose (as done in~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}) the physical parameters $t = -J_0$, $\omega = 10J_0 $, $\gamma = 5J_0$, $J_0 = 1$. To get the phase diagram, we vary the chemical potential $\mu$ and explore the orders in the ground state. From previous papers \cite{}, we know that the two states that we need to look for are the CDW and the SC states. The corresponding order parameters are 
 {\color{red}
 \begin{align}
     \Delta_{k} &= \frac{2}{N} \sum_{p} \lambda_{k-p}(\omega_0 \lambda_{k-p}-2g)\langle c_{-p,\downarrow}c_{p,\uparrow} \rangle_{\rm{GS}} \equiv \text{ SC order parameter} \\
     \rho_{s} &= \frac{1}{N}\sum_{k} \langle c^{\dagger}_{k-\pi,\sigma} c_{k,\sigma} \rangle_{\rm{GS}}. 
 \end{align}
 Note: need to change the above equations which we use for the actual calcualtions in the real space model.}
-The phase diagram for the same is shown in \fref{fig:}. Here also show the average electron density $n_{\sigma}$ in the same plot. 
+The phase diagram for the same is shown in \fref{fig:ITE_Holstein_model_phase_diagram}. The variational parameters in the CDW and SC phases have been shown in \fref{fig:}. We notice the fact that chemical potential about which the whole phase diagram is symmetric is given by $\mu_{\rm{sym}}= -\frac{2g^2}{\omega}$, which is just a mean field shift. A way to compute the same is to consider the complete Lang-Firsov transformation ($\lambda=\frac{\gamma}{\omega}$) and then compute the chemical potential where $n_{\sigma}=0.5$, which gives us the above result. We also note that the ground state automatically satisfies the constraint given by \eref{eq:constraint_eqn_for_GS}. \\
+Having now found a way to obtain the numerical ground state for the Holstein system, one can now try to understand the real time dynamics.
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Holstein Model: Real time dynamics}
-%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Superconductor }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Charge density wave}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

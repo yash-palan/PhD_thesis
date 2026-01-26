@@ -48,25 +48,7 @@ where $\mathbf{P}_{\xi}$ is the Projection operator on the tangent plane. The ab
 The above expression can be solved if the Gram matrix is invertible. In the case that it isn't then one only needs to remove some of the variational parameters, which would make the new Gram matrix invertible. We will look at what the above means explicitly in the upcoming sections. \\
 Another aspect to notice is that if the states are appropriately normalized, this technique will always leads to a reducing in the total energy of the system~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}. This fact combined with the variational principle guaratees the convergence to the ground state.  
 
-%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Real time evolution}
-%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%
-Analogous to the ITE, the real time equation of motion is simply given by 
-\begin{align}
-    \partial_{t} \ket{\psi(\va{\xi})} &= -iH\ket{\psi(\va{\xi})}, \text{ which after projection to the tangent space is } \\
-    \sum^{r_G}_{i=1}  \partial_{t}\xi_{i}\ket{\phi_i} &=-i \mathbf{P}_{\xi} H\ket{\psi(\va{\xi})}. 
-\end{align}
-The complete equation of motion is then simply, 
-\begin{align}
-    \partial_{t} \xi_{i} = \sum^{r_G}_{j=1} [G^{-1}]_{i,j} \bra{\phi_{j}}\ket{\mathbf{R}_{\psi}},
-\end{align}
-assuming that the Gram matrix is invertible. It is easy to check that under the technique for a time independent Hamiltonian, real time evolution preserves the total energy of the system, i.e.\ 
-\begin{align}
-    \dv{E}{t} = \left\langle\dv{H}{t}\right\rangle.
-\end{align}
-The above interpretation alligns perfectly with our standard understanding of the Schr{\"o}dinger equation and Ehrenfest theorem. 
+
 % %%%%%%%%%%%%%%%%%%%%%%%%
 % %%%%%%%%%%%%%%%%%%%%%%%%
 % \section{Fluctuations}
