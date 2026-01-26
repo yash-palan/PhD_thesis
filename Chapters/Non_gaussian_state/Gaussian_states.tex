@@ -1,0 +1,205 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Gaussian states}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Definitions}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+We consider a system with $N_b$ bosonic and $N_f$ Fermionic modes, where $b^{\dagger}_i,b_i( c^{\dagger}_j,c_j)$ represent the bosonic (fermionic) creation and annihilation operators.  
+% % \begin{align}
+% %     \text{Bosons} &: b^{\dagger}_i,b_{i} \:\:;\:\:(i=1,2,\ldots,N_b) \\
+% %     \text{Fermions} &: c^{\dagger}_i,c_{i} \:\:;\:\:(i=1,2,\ldots,N_f)
+To defined the Gaussian state, it is generally useful to work in the quadrature basis (majorana basis) for bosons (fermions). The quadrature operators for bosons are defined as  
+\begin{align}
+    x_{j} &= b^{\dagger}_{j}+b_{j} \\
+    p_{j} &= i(b^{\dagger}_{j}-b_{j}). 
+\end{align}
+Analogouly, the majorana operators are defined as 
+\begin{align}
+    a_{1,j} &= c^{\dagger}_{j}+c_{j} \\
+    a_{2,j} &= i(c^{\dagger}_{j}-c_{j}). 
+\end{align}
+To simplify our notation, we utilize the Nambu spinor notation and hence define the spinors $\va{R}$
+\begin{align}
+    \va{R} &\equiv 
+    \begin{bmatrix}
+     x_{1} & x_{2} & \cdots &  x_{N_{b}} & p_{1} & p_{2} &\cdots & p_{N_{b}} 
+    \end{bmatrix}^{T}, \\
+    \va{C} &\equiv 
+    \begin{bmatrix}
+     c_{1} & c_{2} & \cdots &  c_{N_{f}} & c^{\dagger}_{1} & c^{\dagger}_{2} &\cdots & c^{\dagger}_{N_{f}} 
+    \end{bmatrix}^{T},\\
+    \va{A} &\equiv 
+    \begin{bmatrix}
+     a_{1,1} & a_{1,2} & \cdots &  a_{1,N_{f}} & a_{2,1} & a_{2,2} &\cdots & a_{2,N_{f}} 
+    \end{bmatrix}^{T}
+\end{align}
+where $T$ referes to the transpose operation. It is easy enough to verify that the quadrature (majorana) operators follow the following (anti-)~commutation relation 
+% \begin{align}
+%     \comm{b^{\dagger}_{i}}{b_{j}} &= \delta_{i,j} \:\: ;\:\: \comm{b_{i}}{b_{j}}=0 \:\: ;\:\: \comm{b^{\dagger}_{i}}{b^{\dagger}_{j}}=0 \\
+%     \acomm{c^{\dagger}_{i}}{c_{j}} & = \delta_{i,j} \:\: ;\:\: \acomm{c_{i}}{c_{j}}=0 \:\: ;\:\: \acomm{c^{\dagger}_{i}}{c^{\dagger}_{j}}=0
+% \end{align}
+\begin{align}
+    \comm{x_{i}}{p_{j}}&=2i\delta_{i,j} \\
+    \acomm{a_{\alpha,i}}{a_{\beta,j}} &= 2\delta_{\alpha,\beta}\delta_{i,j}
+\end{align}  
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Gaussian state}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+A Gaussian state is generally defined as a state whose Wigner function is a Gaussian. However, in this thesis, by Gaussian functions, I will refer to the family of wavefunctions defined by the expression (in Fock space)\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}
+\begin{align}\label{eq:Gaussian_state_defn}
+    \ket{\psi_{GS}} = U_{GS}\ket{0},
+\end{align}
+where $\ket{0}$ is the true vacuum, while the operator Gaussian operator ($U_{\rm{GS}}$) describes the Gaussian Unitary transformation 
+\begin{align}
+    U_{\rm{GS}} &= e^{i\theta} \exp{\frac{i}{2}\va{R}^{\text{T}}\sigma \va{\Delta}_{R}}\exp{-\frac{i}{4}\va{R}^{\text{T}}\xi_{b} \va{R}}\exp{\frac{i}{4}\va{A}^{\text{T}} \xi_{m}\va{A}} \text{ where } \\
+    \sigma &= 
+    \begin{bmatrix}
+        0_{N_b\times N_b}&\mathds{1}_{N_b\times N_b} \\
+        -\mathds{1}_{N_b\times N_b} & 0_{N_b\times N_b}
+    \end{bmatrix}, \\
+    \xi_{b} &\rightarrow \text{Real, Symmetric matric} \\
+    \xi_{m} &\rightarrow \text{Anti-symmetric, Hermitian matrix} \\
+    \va{\Delta}_R &\rightarrow \text{Real vector}.
+\end{align} 
+One can check the above definition of the wavefunction implies that the state $\ket{\psi_{\rm{GS}}}$ has a Gaussian Wigner function, as well as make $U_{\rm{GS}}$ a Unitary operator.
+% \begin{remark}
+%     It is essential to note that the fact that $\xi_m$ is Anti-Symmetric and Hermitian implies that $(\xi_m)_{i,j}$ is completely imaginary. TO prove this, we notice that 
+%     \begin{align}
+%         (\xi_{m})_{i,j} &= (\xi^{*}_{m})_{j,i} \quad \text{as $\xi_{m}$ is Hermitian} \\
+%         (\xi_{m})_{i,j} &= -(\xi^{*}_{m})_{i,j} \quad \text{as $\xi_{m}$ is Anti-Symmetric} \\
+%         \implies \Re{(\xi_{m})_{i,j}} &= 0.
+%     \end{align}
+% \end{remark}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Gauge Degree of Freedom}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Although the definition of the Gaussian state given in equation~\ref{eq:Gaussian_state_defn} gives us an appropriate family of wavefunctions, it is not unique from a physical standpoint, owing to an inherent gauge degree of freedom in the ansatz. In this section, we understand what this guage invariance is and how we can work around it~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}.Apriori, we notice that two different Gaussian transformations $U_{GS}$, $\Tilde{U}_{GS}\equiv U_{GS}V_{GS}$, can lead same Gaussian state provided that 
+\begin{align}\label{eq:gauge_transformation_condition}
+        V_{GS} \ket{0} = \ket{0}.
+\end{align}
+However, it may so happen that no non-trivial solutions exist. To prove that this is not the case, we  consider the following choice 
+\begin{align}
+    V_{GS} &= \exp{ib^{\dagger}\chi_{b}b}\exp{ic^{\dagger}\chi_{f}c} \text{ where }\\
+    \chi_{b},\chi_{f} &\equiv \text{Hermitian Matrices}\\
+    b &= {[b_{1}\:\: b_{2} \cdots b_{N_{b}}]}^{\text{T}} \\
+    c &= {[c_{1}\:\: c_{2} \cdots c_{N_{f}}]}^{\text{T}}.
+\end{align}
+The above ansatz satisfies equation~\ref{eq:gauge_transformation_condition}. This can be understood by noting that $c_{i}\ket{0} = 0$, which implies that $\exp{ic^{\dagger}\chi_{f}c}\ket{0}\ket{0}$. The same holds true even for the bosonic part. This proves that there exists a non-trivial solution to the equation~\ref{eq:gauge_transformation_condition}. Now, all that needs to be shown that is that $\tilde{U}_{\rm{GS}}$ is a true Gaussian state, as defined by equation\ref{eq:Gaussian_state_defn}. To prove this statement, we compute the conditions under which $\tilde{U}_{GS}$ and $U_{GS}V_{GS}$ lead to the same transformation for $\delta R_{i}$ and $A_{i}$, i.e. 
+\begin{align}
+    \tilde{U}^{\dagger}_{GS} \delta R_i \tilde{U}_{GS} = V^{\dagger}_{GS}U^{\dagger}_{GS} \delta R_{i} U_{GS} V_{GS}\\
+    \tilde{U}^{\dagger}_{GS} A_i \tilde{U}_{GS} = V^{\dagger}_{GS}U^{\dagger}_{GS} A_{i} U_{GS} V_{GS}.
+\end{align}
+Then, the relationship between $\tilde{\xi}_{b}$,$\tilde{\xi}_{m}$ is given by 
+\begin{align}
+    e^{\sigma \tilde{\xi}_{b}} &= \frac{1}{2} e^{\sigma \xi_b} W_b \begin{bmatrix}
+        e^{i\chi_{b}} & 0 \\
+        0 & e^{-i\chi^{*}_{b}}
+    \end{bmatrix} W^{\dagger}_b \\
+    e^{i\tilde{\xi}_{b}} &= \frac{1}{2} e^{i \xi_b} W_f \begin{bmatrix}
+        e^{i\chi_{f}} & 0 \\
+        0 & e^{-i\chi^{*}_{f}}
+    \end{bmatrix} W^{\dagger}_f
+\end{align}
+where the matrix
+\begin{align}
+    W_b = \begin{bmatrix}
+        \mathds{1}_{N_b\times N_b} &  \mathds{1}_{N_b\times N_b}\\
+        -i\mathds{1}_{N_b\times N_b} & i\mathds{1}_{N_b\times N_b}
+    \end{bmatrix}
+\end{align}
+relates $R$ and $B = (b_{1},\ldots,b_{N_b}, b^{\dagger}_{1},\ldots , b^{\dagger}_{N_b})$ by $R = W_b B$, while
+\begin{align}\label{eq:connection_between_A_and_C}
+    W_m = \begin{bmatrix}
+        \mathds{1}_{N_f \times N_F} & \mathds{1}_{N_f \times N_F} \\
+        -i\mathds{1}_{N_f \times N_F} & i\mathds{1}_{N_f\times N_F}        
+    \end{bmatrix} 
+\end{align}
+relates $A$ and $C$ by the expression $A = W_m C$. Hence, combining the results, we notice that we have obtained a whole class of Unitary transformations which give rise to the same physical state are equivalent. This is the guage invariance which makes the definition of the state ambiguous. 
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Unique way of definition}\label{subsec:unique_way_of_defn}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+A recipie to get a unique definition for the family of transformations that gives rise to the same state, is to select a representative for each such family. Mathematically, this implies looking at the coset space of full space of all unitary transformations, and selecting a representation for each coset. This is easily achieved by defining the choosing the representatives to be the covariance matrices 
+\begin{align}
+    {(\Delta_{R})}_{i} &= \bra{\Psi_{GS}} R_{i}\ket{\Psi_{GS}}\\
+    {(\Gamma_{b})}_{i,j} &= \frac{1}{2} \bra{\Psi_{GS}} \acomm{\delta R_{i}}{\delta R_{j}} \ket{\Psi_{GS}} \\
+    {(\Gamma_{m})}_{i,j} &= \frac{i}{2} \bra{\Psi_{GS}} \comm{A_{i}}{A_{j}} \ket{\Psi_{GS}}.
+\end{align}
+The above set of variational parameters completely describe the Guassian state, and so going forward, whenever we refer to the Guassian varaiational parameters, we will refer to the Displacement vector ($\Delta_r$) and the covariance matrices ($\Gamma_b,\Gamma_m$). We now describe the properties of the covariance matrices which will be used extensively  
+\begin{enumerate}
+    \item Bosonic Covariance matrix ($\Gamma_b$)
+    \begin{enumerate}
+        \item Real matrix ($\Gamma_b \in M(2N_b,\mathds{R})$)
+        \item Symmetric matrix ($\Gamma_b = \Gamma^{T}_b$)
+        \item Symplectic matrix ($\Gamma_b \sigma \Gamma^{T}_b = \sigma$)
+        \item Relationship to $\Gamma_{b}$ for Pure states: $\Gamma_b = S_b S^{T}_b $, where $S_b = e^{\sigma \xi_b}$.  
+    \end{enumerate}
+    \item Majorana Covariance matrix ($\Gamma_m$)
+    \begin{enumerate}
+        \item Real matrix 
+        \item Anti-Symmetric 
+        \item Relationship to $\xi_m$: $U_{m}  U^{T}_{m}= U^{T}_{m} U_{m} = \mathds{1}$, where $U_m = e^{i\xi_m}$ is a Unitary matrix 
+        \item Condition of Pure state: $\Gamma^2_m = -\mathds{1}$.
+    \end{enumerate}
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Non-Gaussian wavefunction ans{\"a}tz}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+It is well known that the Gaussian family of wavefunctions is equivalent to modelling a system under the mean field approximation. However, mean field approximation cannot always capture the true ground state of a model. As a result, several approaches have been developed to consider corrrelations that go beyond mean field the approximation. In this thesis, the approach that is considered is similar to the one used in~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems},where the variational state has the form
+\begin{align}\label{eq:Non_gaussian_state_defn}
+    \ket{\psi_{\rm{GS}}} &= U_{\rm{NGS}}\ket{0}\\
+    U_{\rm{NGS}} &= U_{\rm{S}} U_{\rm{GS}}.
+\end{align}
+The unitary operation $U_{\rm{S}}$ encodes extra correlations that cannot be captured within a Gaussian state approximation. This construction is inspired by a variety of well-established transformations used in different many-body models to encode nontrivial entanglement and correlations beyond mean-field theory. We now discuss several representative examples of such transformations,
+% \begin{enumerate}
+%     \item $U_4 = \exp{i C^{\dagger}\xi_f C} \exp{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}\exp{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}$
+%     \item $U_{5} = e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC} e^{i R^{T}\sigma \overline{\Delta}_{R}}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R} \times \exp{i\left(\sum_{i,j}\frac{1}{2} \omega^{ff}_{i,j}:n^{f}_{i}n^{f}_{j}: + \frac{1}{2} \omega^{bb}_{i,j}:n^{b}_{i}n^{b}_{j}: +  \omega^{bf}_{i,j}n^{b}_{i}n^{f}_{j}\right)}$
+% \end{enumerate}
+% The above obviously look extremely intimidating and hence it is better to break down each transformation term by term. Let us first consider the operator
+\begin{enumerate}
+    \item Parity Transformation~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}: $U_S= \frac{1}{\sqrt{\mathcal{N}}} e^{\lambda P}$, where $P = \exp{i\pi \sum_{j}b^{\dagger}_j b_j}$ is the Parity operator. This type of transformation is useful in cases where the Parity of the system is conserved.
+    \item {\bf Lang Firsov type Polaron Transformation~\cite{Hohenadler_2007}:} 
+    Now, we consider the term 
+    \begin{align}
+        U_{Pol} = e^{\sum_{i,j} \overline{\omega}_{i,j} R_{j} n^{f}_{j}},
+    \end{align}
+    where $n^{f}_{j}$ refers to the density of the Fermions. The above is the standard Lang-Firsov transformation which is used to study correlated electron-phonon systems under the polaron approximation.
+    \item {\bf Lee-Low-Pines type Polaron Transformation~ \cite{Lee1966:Lee_low_pines_transformation,Hong2017:Hatree_fock_fermi_polaron,Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}:}
+    Now we consider $U_5$ and the term $\omega^{bf}_{i,j}$. The Lee-Low-Pines Polaron ans{\"a}tz for Bose Polaron is given by 
+    \begin{align}
+        U_{\rm{S}} = e^{\, i \hat{\mathbf{r}} \cdot \sum_{k} \mathbf{k}\, \hat{a}^\dagger_{k} \hat{a}_{k}}
+    \end{align}
+    where $\va{r}$ is the position of the impurity and $\va{k}$ is the momentum of the bosons. In the second quantised fomalism, this can be rewritten as 
+    \begin{align}
+        U_{\rm{S}} = e^{\, i \hat{\mathbf{r}} \cdot \sum_{k} \mathbf{k}\, \hat{a}^\dagger_{k} \hat{a}_{k}} 
+        % \left[\alpha_0 \,\hat{c}^\dagger_p \lvert 0 \rangle
+        % + \sum_{k,q} \alpha_{kq} \,\hat{c}^\dagger_{p+q-k} \lvert 1_k\,1_q \rangle
+        % + \frac{1}{2!} \sum_{k,k',q,q'} \alpha_{k k' q q'} \,
+        % \hat{c}^\dagger_{p+q+q'-k-k'} \lvert 1_k\,1_{k'}\,1_q\,1_{q'} \rangle\right]
+        \left[c^{\dagger}_{k}\ket{0} \otimes \ket{\Psi_{\rm{GS}}}_b\right],
+    \end{align} 
+    which is reminiscent of the type of ans{\"a}tz that we use.
+    \item {\bf Flux Attachment~\cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}:} One can consider the following unitary transformation
+        \begin{align}
+            U_{FA} = \exp{\frac{i}{2} \sum_{i,j} \omega^{f}_{i,j} :n^{f}_{i} n^{f}_{j}:},
+        \end{align}
+        as a Flux attachment to a fermion. This is better understood by considering the action of the above operator on $c_{j}$, 
+        \begin{align}
+            U^{\dagger}_{\rm{FA}} c_{j}U_{FA} = e^{i\sum_{i} \omega^{f}_{i,j} n^{f}_{i}} c_{j}.
+        \end{align}
+        The above expression can be physically understood as attaching a phase of $\omega^{f}_{i,j}$ to a particle in the orbital $j$. This is extremely reminiscent of the Peierl's Substitution for the wavefunction of a particle in an external, slowly varying magnetic field. In fact, we also know that the phase added to the wavefunction is equal to the flux of the magnetic field through a Plaquette (for example electrons in Graphene). So, we can effectively interpret the matrix $\omega^{f}_{i,j}$ as the flux and thus interpret the above transformation as a flux attachment transformation, making it extremely useful in studying Quantum Hall systems.
+\end{enumerate}
+These examples provide strong empirical motivation for the choice of the non-Gaussian variational wavefunction ans{\"a}tz.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%

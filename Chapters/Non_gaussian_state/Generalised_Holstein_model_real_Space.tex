@@ -1,0 +1,618 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Generalised Holstein Model Real Space}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now get back again to the model we started with, which is the Generalised Holstein model in Real space. As before, we consider the Hamiltonian
+\begin{align}
+    H_{Hol}  = \sum_{i,j} t_{i,j} c^{\dagger}_i c_{j}-\sum_{j}\mu c^{\dagger}_j c_j + \sum_{i} (\omega_b)_{i,j} b^{\dagger}_{i}b_j + \sum_{i,j} \gamma_{i,j} (b^{\dagger}_{i} + b_{i}) c^{\dagger}_{j} c_{j},  
+\end{align}
+which basically describes the interaction between the electron and phonons in materials, where we treat the phonons and electrons in the Real space. The job is now to be able to answer this question. We are generally interested in the phase transition of CDWs to super-conductivity and see the dynamics as well as being able to find the ground state for the systems. Effectively we are interested in dynamical phase transitions.
+\newline
+\newline
+However, to be able to solve this, we use the method of Shi and Cirac, where they consider Non Gaussian gorund states. The way they do this is by transforming the system to a frame where the effective wavefunction is a Gaussian. It turns out that this transformation also has a degree of freedom which can also allow us to span a larger range than just what a static transformation would in-principle allow us. Some examples of such transformations are 
+\begin{itemize}
+    \item Lee-Low Pines Polaron Transformation
+    \item Lang Firsov Transformation 
+    \item Jastrow factor/transformation for electrons
+\end{itemize}
+For our Scenario of the Holstein (Frohlich) model, we will be interested in the {\color{red}\bf Lang-Firsov transformation}, which can remove the electron-phonon interaction to give us an effective electron electron interaction. This is similar to integrating out the phonons from the system. 
+The exact transformation is given by 
+\begin{align}
+    S= i \sum_{i,j} \lambda_{i,j} p_{i} c^{\dagger}_{j} c_{j} 
+\end{align}
+where we defined 
+\begin{align}
+    x_{i} &= b^{\dagger}_i + b_{i} \\
+    p_{i} &= i(b^{\dagger}_i - b_{i})
+\end{align}
+and the Variational Parameters {\color{red}$\lambda_{i,j} \in \mathds{R}$, due to the fact that $e^{S}$ must be a Unitary transformation}.
+%%%
+%%%
+\begin{tcolorbox}
+    {\bf Remark: Fermionic Indices} 
+    \newline
+    In principle, the Fermionic Index \enquote{$j$} can represent just the Fermion location or can also represent the spin as well i.e.
+    \begin{align}
+        j = (j_p,j_s)
+    \end{align}
+    where $j_p$ gives the site information while $j_s$ encodes the Spin information. For simplicity we will use the short hand notation.
+\end{tcolorbox}
+%%%
+%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Trial wavefunction and transformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now consider the Variational wavefunction
+\begin{align}
+    \ket{\Psi_{NGS}} = U_S U_{GS}\ket{0} = e^{S} U_{GS}\ket{0}
+\end{align}
+where $\ket{0}$ represents the vacuum of the system (i.e.\ no excitations). In this type of a variational ansatz, it has been shown by Shi. et. al. \cite{Cirac:Variational_study_with_non_gaussian_states}, that the Hamiltonian in the Rotating frame ($\tilde{H}_{rot}$) is given by 
+% \begin{align}
+%     \tilde{H}_{rot} = e^{-S} H e^{S}
+% \end{align}
+\begin{align}
+    \tilde{H}_{rot} = U^{\dagger}_S H U_S  = e^{-S} H e^{S}
+\end{align}
+Using the BCH identity, we can easily show that the Rotating frame Hamiltonian for our choice of Transformation $S$ is given as 
+\begin{align}
+    \tilde{H}_{Hol} &= \sum^{N_f}_{i,j=1} \tilde{t}_{i,j} c^{\dagger}_{i}c_{j} -\sum^{N_f}_{j=1}\mu_j c^{\dagger}_{j}c_{j} + \sum^{N_b}_{k,j=1} \left(\omega_{b}\right)_{k,l} b^{\dagger}_{k} b_{l} +\sum_{k,i} \delta \gamma_{k,i} x_{k}n_{i} +\sum^{N_f}_{i,j=1} \frac{V^{e}_{i,j}}{2}n_{i}n_{j}
+\end{align}
+where 
+
+\begin{align}
+    \delta \gamma_{k,i} &= \gamma_{k,i} - \left[\omega_b \lambda\right]_{k,i} \in \mathds{R} &\equiv \text{Effective $e^{-}$-ph interaction}\\
+    V^{e}_{i,j} &= 2 [\lambda^{T} \omega_b \lambda]_{i,j} -2 [g^{T}\lambda]_{i,j} - 2 [g^{T}\lambda]_{j,i} \in \mathds{R} &\equiv \text{Effective $e^{-}$-$e^{-}$ interaction} \\
+    \alpha_{i,j} &= \begin{cases}
+        0 \:\: ;\:\: 1\leq k\leq N_b \\
+        \lambda_{k,i}-\lambda_{k,j} \:\: ;\:\: N_b < k\leq 2N_b
+    \end{cases} \in \mathds{R} \\
+    \tilde{t}_{i,j} &= t_{i,j}\exp[-i\alpha^{T}_{i,j}\cdot\va{R}] \\
+    \left[\lambda^{T}\omega_b \lambda \right]_{i,j} &= \sum^{N_b}_{k,l=1} \lambda_{k,i} \omega_{k,l}\lambda_{l,j} \\
+    \left[g^{T} \lambda \right]_{i,j} &= \sum^{N_b}_{k=1} g_{k,i} \lambda_{k,j} \\
+    \left[ \omega_b \lambda \right]_{k,j} &= \sum^{N_b}_{l=1} \left(\omega_{b}\right)_{k,l}\lambda_{l,j} \\
+    n_{i} &= c^{\dagger}_{i}c_{i} &\equiv \text{The Density Operator}
+\end{align}
+From the above Hamiltonian we can easily understand the physical meaning of each term 
+\begin{enumerate}
+    \item Electron hopping strength ($\langle t_{i,j}\rangle$) 
+    \item Chemical potential of the electron at each site ($\mu_i$). 
+    Could be interesting to look at a gradient in the chemical potential, as that might allow interesting transition properties between phases,
+    \item Phonon Self energy ($\omega_k$)
+    \item Reduced electron phonon coupling ($\delta \gamma_{k,j}$) 
+    \item Effective Electron electron interaction ($V^{e}_{i,j}$)
+\end{enumerate}
+With the above, we are now ready to be able to get the equations of motion for our model.
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Hamiltonian Derivatives}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phonon Kinetic energy term}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, we have that 
+\begin{align}
+    \tilde{H}_{Hol} &= \sum^{N_f}_{i,j=1} \tilde{t}_{i,j} c^{\dagger}_{i}c_{j} -\sum^{N_f}_{j=1}\mu_j c^{\dagger}_{j}c_{j} + \sum^{N_b}_{k,l=1} \left(\omega_{b}\right)_{k,l} b^{\dagger}_{k} b_{l} +\sum_{k,i} \delta \gamma_{k,i} x_{k}n_{i} +\sum^{N_f}_{i,j=1} \frac{V^{e}_{i,j}}{2}n_{i}n_{j}
+\end{align}
+For our model, we choose Einstein phonons (i.e.\ $\omega_{k,l} = \omega_{k}\delta_{k,l}$). Then the Hamiltonian simplifies as 
+\begin{align}
+    \tilde{H}_{Hol} &= \sum^{N_f}_{i,j=1} \tilde{t}_{i,j} c^{\dagger}_{i}c_{j} -\sum^{N_f}_{j=1}\mu_j c^{\dagger}_{j}c_{j} + \sum^{N_b}_{k} \omega_{k} b^{\dagger}_{k} b_{k} +\sum_{k,i} \delta \gamma_{k,i} x_{k}n_{i} +\sum^{N_f}_{i,j=1} \frac{V^{e}_{i,j}}{2}n_{i}n_{j}
+\end{align}
+Then clearly, we can simplify the phonon Kinetic energy term as  
+\begin{align}
+    &\sum^{N_b}_{k=1} \omega_{k} b^{\dagger}_k b_{k} = \sum^{N_b}_{k=1} \omega_{k} \frac{x_k-ip_k}{2} \frac{x_k+ip_k}{2} = \sum^{2N_b}_{k=1} \frac{(\omega_B)_{k,l}}{4} R_{k}R_{l} - \sum^{N_b}_{k=1}\frac{\omega_{k}}{2} \\
+    &\text{where} \:\: \quad \quad\quad
+    \omega_{B} = \text{diag}(\omega_1,\ldots,\omega_{N_b},\omega_{1},\ldots,\omega_{N_b} )
+\end{align}
+The above leads to the simplification 
+\begin{align}\label{eq:Hamiltonian_in_rotating_frame}
+    \tilde{H}_{Hol} &= \sum^{N_f}_{i,j=1} \tilde{t}_{i,j} c^{\dagger}_{i}c_{j} -\sum^{N_f}_{j=1}\mu_j c^{\dagger}_{j}c_{j} + \sum^{2N_b}_{k=1} \frac{(\omega_B)_{k,l}}{4} R_{k}R_{l} +\sum_{k,i} \delta \gamma_{k,i} x_{k}n_{i} +\sum^{N_f}_{i,j=1} \frac{V^{e}_{i,j}}{2}n_{i}n_{j}  - \sum^{N_b}_{k=1}\frac{\omega_{k}}{2}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Energy Expectation value}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+From \eref{eq:Hamiltonian_in_rotating_frame} we get that 
+\begin{align}
+    E &= \langle \tilde{H}_{rot} \rangle_{GS} \\
+    &= \sum^{N_f}_{i,j=1} \langle \tilde{t}_{i,j} \rangle \langle c^{\dagger}_{i} c_{j}\rangle_{GS} - \sum^{N_f}_{j=1} \mu_{j} \langle c^{\dagger}_{j}c_{j}\rangle_{GS} + \sum^{2N_b}_{k,l=1} (\omega_{B})_{k,l} \langle R_{k} R_{l} \rangle +\sum_{k,i} \delta\gamma_{k,i} \langle x_{k} \rangle_{GS} \langle n_{i} \rangle_{GS} \nonumber \\
+    & + \sum^{N_f}_{i,j=1}\frac{V^{e}_{i,j}}{2}\langle n_{i}n_{j} \rangle_{GS}-\sum_{k} \frac{\omega_k}{2} \\
+    &=\sum^{N_f}_{i,j=1} \langle \tilde{t}_{i,j} \rangle \langle c^{\dagger}_{i} c_{j}\rangle_{GS} - \sum^{N_f}_{j=1} \left(\mu_{j} - \frac{V^{e}_{j,j}}{2}\right) \langle c^{\dagger}_{j}c_{j}\rangle_{GS} + \sum^{2N_b}_{k,l=1} (\omega_{B})_{k,l} \langle R_{k} R_{l} \rangle +\sum_{k,i} \delta\gamma_{k,i} \langle x_{k} \rangle_{GS} \langle n_{i} \rangle_{GS} \nonumber \\
+    & + \sum^{N_f}_{i,j=1}\frac{V^{e}_{i,j}}{2}\langle c^{\dagger}_{i}c^{\dagger}_{j}c_{j} c_{i}\rangle_{GS} -\sum_{k} \frac{\omega_k}{2}
+\end{align}
+Now, one can check easily that 
+\begin{align}
+    \langle R_{k} R_{l} \rangle_{GS} &= \left(\Delta_{R}\right)_{k}\left(\Delta_{R}\right)_{l} + \left(\Gamma_{b}\right)_{k,l} + \frac{1}{2}\acomm{\delta R_{k}}{\delta R_{l}} \\
+    &= \left(\Delta_{R}\right)_{k}\left(\Delta_{R}\right)_{l} + \left(\Gamma_{b}\right)_{k,l} + i(\delta_{k,l+N_b}-\delta_{k+N_b,l}) \\
+    \langle c^{\dagger}_{i} c^{\dagger}_j c_{j} c_{i} \rangle_{GS} &= \langle n_{i} \rangle_{GS} \langle n_{j} \rangle_{GS} + \langle c^{\dagger}_{i}c^{\dagger}_{j} \rangle_{GS} \langle c_{j}c_{i} \rangle_{GS} -  \langle c^{\dagger}_{i}c_{j} \rangle_{GS} \langle c^{\dagger}_{j} c_{i} \rangle_{GS}  
+\end{align}
+where we use Wick's theorem in the last line. Using the above two equations, we can easily see that the Energy expectation value $E$ is given by 
+\begin{align}
+    E &= \sum^{N_f}_{i,j=1} \langle \tilde{t}_{i,j} \rangle_{GS} \langle c^{\dagger}_{i} c_{j} \rangle_{GS} - \sum^{N_f}_{i=1} \tilde{\mu}_{i} \langle n_{i} \rangle_{GS} + \frac{1}{4}\Delta^{T}_{R}\omega_{B}\Delta_{R}+ \frac{1}{4} \Tr[{\omega_B\Gamma_b}] + \sum_{k,j} \delta{\gamma}_{k,i} (\Delta_{R})_k \langle n_i\rangle \nonumber \\
+    &+ \sum^{N_f}_{i,j=1}\frac{V^{e}_{i,j}}{2} \left[\langle n_{i} \rangle_{GS} \langle n_{j} \rangle_{GS} + \langle c^{\dagger}_{i}c^{\dagger}_{j} \rangle_{GS} \langle c_{j}c_{i} \rangle_{GS} -  \langle c^{\dagger}_{i}c_{j} \rangle_{GS} \langle c^{\dagger}_{j} c_{i} \rangle_{GS}  \right] -\sum^{N_b}_{k=1} \frac{\omega_k}{2}
+\end{align}
+where we have defined 
+\begin{align}
+    \tilde{\mu}_j = \mu_j - \frac{V^{e}_{j,j}}{2}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Equation of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+To get to the equations of motion, we first need to be able to compute the functional derivatives
+\begin{multicols}{3}%
+   \noindent%
+   {%
+      \begin{equation}O_{\Delta} = 2\fdv{\langle O \rangle}{\Delta_R}\end{equation}%
+      \begin{equation}h_{\Delta} = 2\fdv{\langle \tilde{H}_{Hol} \rangle}{\Delta_R}\end{equation}%
+   }%
+   {%
+      \begin{equation}O_{b} = 4\fdv{\langle O \rangle}{\Gamma_b}\end{equation}%
+      \begin{equation}h_{b} = 4\fdv{\langle \tilde{H}_{Hol} \rangle}{\Gamma_b}\end{equation}%
+   }%
+   {%
+      \begin{equation} O_{m} = 4\fdv{\langle O \rangle}{\Gamma_m}\end{equation}%
+      \begin{equation}h_{m} = 4\fdv{\langle \tilde{H}_{Hol} \rangle}{\Gamma_m}\end{equation}%
+   }%
+\end{multicols}
+
+where 
+\begin{multicols}{2}%
+    \noindent%
+    {%
+    \begin{equation} O = U^{-1}_{S} \pardv{\tau}{U_{S}}\end{equation}%
+    }%
+    {%
+    \begin{equation}U_{S} = e^{S}\end{equation}%
+    }%
+\end{multicols}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Computation of Partial Derivatives of $O$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+To be able to compute the partial derivative of $\langle O \rangle$, we first need to compute the expectation value. So, 
+\begin{align}
+    O &= U^{-1}_{S}\pardv{\tau}{U_S} =  i\sum_{k,j} \pardv{\tau}{\lambda_{k,j}} p_{k} c^{\dagger}_{j}c_{j} 
+\end{align}
+The expectation value with respect to the Gaussian state can be easily found out to be 
+\begin{align}
+    \langle O \rangle =i  \sum_{k,j} \pardv{\tau}{\lambda_{k,j}} (\Delta_{p})_{k} \frac{1+(\Gamma_m)_{j,j+N_f}}{2} 
+\end{align}
+From this, we can again easily see that 
+\begin{multicols}{2}%
+    \noindent%
+    {\begin{align}%
+        (O_{\Delta})_{l} &= i\sum_{j} (1+(\Gamma_{m})_{j,j+N_f}) \pardv{\tau}{\lambda_{l,j} } 
+    \end{align}%
+    }%
+    {\begin{align}%
+        \text{and} \quad(O_{b}) &= 4\fdv{\langle O \rangle}{\Gamma_{b}} = 0
+    \end{align}%
+    }%
+\end{multicols}%
+In addition, 
+\begin{align}
+    (O_{m})_{i,j} &= 4\fdv{\langle O \rangle}{(\Gamma_{m})_{i,j}} = i\sum_{k'} (\Delta_{R})_{k'} (\pardv{\tau}{\lambda_{k',i}} \delta_{i+N_f,j} -\pardv{\tau}{\lambda_{k',j}} \delta_{j+N_f,i} )
+\end{align}
+Defining 
+\begin{align}
+    (o_{m})_{i,j} = i\sum_{k'} \pardv{\tau}{\overline{\lambda}_{k',i}} (\Delta_{R})_{k'}\delta_{i,j} 
+\end{align}
+we can write 
+\begin{align}
+    O_m = \begin{bmatrix}
+        0_{N_f \times N_f} & o_m \\
+        -o_m & 0_{N_f \times N_f}
+    \end{bmatrix}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Computation of Partial Derivatives of the Hamiltonian}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+The equations of motion require us to now be able to compute the partial derivatives of the Hamiltonian with respect to the Gaussian variational parameters. The energy functional $E$ is given by 
+\begin{align}
+    E &= \sum^{N_f}_{i,j=1} \langle \tilde{t}_{i,j} \rangle_{GS} \langle c^{\dagger}_{i} c_{j} \rangle_{GS} - \sum^{N_f}_{i=1} \tilde{\mu}_{i} \langle n_{i} \rangle_{GS} + \frac{1}{4}\Delta^{T}_{R}\omega_{B}\Delta_{R}+ \frac{1}{4} \Tr[{\omega_B\Gamma_b}] + \sum_{k,j} \delta{\gamma}_{k,i} (\Delta_{R})_k \langle n_i\rangle \nonumber \\
+    &+ \sum^{N_f}_{i,j=1}\frac{V^{e}_{i,j}}{2} \left[\langle n_{i} \rangle_{GS} \langle n_{j} \rangle_{GS} + \langle c^{\dagger}_{i}c^{\dagger}_{j} \rangle_{GS} \langle c_{j}c_{i} \rangle_{GS} -  \langle c^{\dagger}_{i}c_{j} \rangle_{GS} \langle c^{\dagger}_{j} c_{i} \rangle_{GS}  \right] -\sum^{N_b}_{k=1} \frac{\omega_k}{2}
+\end{align}
+where 
+\begin{align}
+    \langle \tilde{t}_{i,j} \rangle &= \langle t_{i,j} \exp{iR^{T}\alpha_{i,j}}   \rangle \\
+    &= t_{i,j} e^{i\Delta^{T}_{R}\alpha_{i,j}} e^{-\frac{1}{2} \alpha^{T}_{i,j}\Gamma_{b}\alpha_{i,j}}\\
+    \mu_i &= \mu-\frac{V^{e}_{i,i}}{2}
+\end{align}
+and hence 
+\begin{align}
+    \fdv{\langle \tilde{t}_{i,j}\rangle}{(\Gamma_{b})_{k,l}} = \langle \tilde{t}_{i,j} \rangle \left[ -\frac{1}{2} (\alpha_{i,j})_{k'} \frac{\delta_{k,k'}\delta_{l,l'}+\delta_{k,l'}\delta_{l,k'}}{2} (\alpha_{i,j})_{l'} \right]. 
+\end{align}
+\newline
+Using the above results, it is easy to see that 
+\begin{align}
+    (h_{\Delta})_{k} &= 2\sum^{N_f}_{i=1} \delta \tilde{\gamma}_{k,i} \langle c^{\dagger}_{i} c_{i} \rangle_{GS} -2i\sum^{N_f}_{i,j=1} \langle \tilde{t}_{i,j} \rangle_{GS} (\alpha_{i,j})_{k} \langle c^{\dagger}_{i} c_{j} +\frac{1}{2} \sum^{N_b}_{l=1} \left[ \omega_{B} +\omega^{T}_{B} \right]_{k,l}(\Delta_R)_l
+\end{align}
+{\color{blue}
+\begin{equation}
+\boxed{
+    h_{\Delta} = -2i\sum_{i,j}  \langle \tilde{t}_{i,j} \rangle \alpha_{i,j} \langle c^{\dagger}_{i} c_{j} \rangle + 2\sum_{i} \delta \tilde{\gamma}_{i} \langle c^{\dagger}_{i}c_i \rangle +\frac{1}{2} \Delta^{T}( \omega^{T}_B + \omega_B )
+    }
+\end{equation}
+}
+where 
+\begin{align}
+    \delta \tilde{\gamma}_{i} &= \begin{bmatrix}
+        \delta \tilde{\gamma}_{1,i}, \ldots, \delta \tilde{\gamma}_{2N_{b},i} 
+    \end{bmatrix}^{T} \:\: \text{and}\\
+    \delta \tilde{\gamma}_{k,i} &= \begin{cases}
+        \delta\gamma_{k,i} ;\:\: 1\leq k\leq N_b \\
+        0 ;\:\: N_b< k \leq 2N_b
+    \end{cases}    
+\end{align}
+Similarly, we see that 
+{\color{blue}
+\begin{equation}
+\boxed{
+    (h_{b})_{k,l} = -2\sum_{i,j} \langle \tilde{t}_{i,j} \rangle (\alpha_{i,j})_k (\alpha_{i,j})_l \langle c^{\dagger}_{i} c_{j} \rangle + \frac{1}{2} (\overline{\omega}+ \overline{\omega}^{T})
+    }
+\end{equation}
+}
+where we have used the fact that 
+\begin{align}
+    \pdv{(\Gamma_b)_{i,j}}{(\Gamma_b)_{\alpha,\beta}}  = \frac{\delta_{i,\alpha} \delta_{j,\beta} + \delta_{i,\beta}\delta_{j,\alpha}}{2} .
+\end{align}
+Finally, to get the equation of motion for the Fermions, we need to compute 
+\begin{align}
+    (h_{m})_{\alpha,\beta} = 4\pdv{E}{(\Gamma_m)_{\alpha,\beta}}.
+\end{align}
+Using \eqref{eq:energy_functional_equation}, we can see that 
+\begin{align}
+    \pdv{E}{(\Gamma_m)_{\alpha,\beta}} &= \sum^{N_f}_{i,j=1} \left[ \langle\tilde{t}_{i,j} \rangle_{GS} -\tilde{\mu}_{i} \delta_{i,j} +\delta_{i,j}\sum^{2N_b}_{k=1}\tilde{g}_{k,i}(\Delta_{R})_k -\frac{V^{e}_{i,j}+V^{e}_{j,i}}{2}\langle c^{\dagger}_{j}c_{i} \rangle +\sum^{N_f}_{i'=1}\frac{V^{e}_{i,i'}+V^{e}_{i',i}}{2} \langle n_{i'} \rangle\delta_{i,j}  \right] \nonumber\\
+    &\pdv{\langle c^{\dagger}_{i}c_{j} \rangle}{(\Gamma_{m})_{\alpha,\beta}} + \sum^{N_f}_{i,j=1} \frac{V^{e}_{i,j}}{2} \pdv{\langle c^{\dagger}_{i}c^{\dagger}_{j} \rangle} {(\Gamma_m)_{\alpha,\beta}} \langle c_j c_{i} \rangle + \sum^{N_f}_{i,j=1} \frac{V^{e}_{j,i}}{2} \pdv{\langle c_i c_{j} \rangle_{GS}} {(\Gamma_m)_{\alpha,\beta}}  \langle c^{\dagger}_{j}c^{\dagger}_{i} \rangle_{GS} \\
+    &= \sum^{N_f}_{i,j=1} \epsilon_{i,j} \pdv{\langle c^{\dagger}_{i}c_{j} \rangle}{(\Gamma_{m})_{\alpha,\beta}} + \sum^{N_f}_{i,j=1} \left[ \frac{\Delta_{i,j}}{2} \pdv{\langle c^{\dagger}_{i}c{\dagger}_{j}\rangle}{(\Gamma_{m})_{\alpha,\beta}} + \frac{\left(\Delta^{\dagger}\right)_{i,j}}{2}\pdv{\langle c_{i}c_{j} \rangle_{GS}}{(\Gamma_m)_{\alpha,\beta}} \right]
+\end{align}
+where 
+\begin{align}
+    \epsilon_{i,j} &= \langle \tilde{t}_{i,j} \rangle_{GS} -\tilde{\mu}_{i} \delta_{i,j}  - \frac{V^{e}_{i,j}+V^{e}_{j,i}}{2}  \\
+    \tilde{\mu}_{i} &= \underbrace{\mu_{i}}_{\text{On site Chemical potential}} - \underbrace{\sum_{k} \delta \tilde{\gamma}_{k,i} \left(\Delta_R\right)_{k}}_{\text{Phonon contribution}} +\underbrace{\sum^{N_f}_{i'=1}\frac{V^{e}_{i,i'}+V^{e}_{i',i}}{2} \langle n_{i'} \rangle_{GS}}_{\text{On site $e^-$ repulsion (Hatree type term)}} \\
+    \Delta_{i,} &= V^{e}_{i,j} \langle c_{j}c_{i} \rangle 
+\end{align}
+Then we clearly see that the term $h_m$ is given by 
+{\color{blue}
+\begin{equation}
+\boxed{
+    h_m = \frac{1}{2}\begin{bmatrix}
+        -i(\epsilon - \epsilon^{T}) & (\epsilon +\epsilon^{T}) \\
+        -(\epsilon +\epsilon^{T}) & -i(\epsilon - \epsilon^{T})
+    \end{bmatrix} 
+    +\frac{1}{2} \begin{bmatrix}
+    -i(\Delta +\Delta^{\dagger}) &  (\Delta^{\dagger}-\Delta) \\
+    (\Delta^{\dagger}-\Delta ) & i(\Delta^{\dagger}+\Delta)
+    \end{bmatrix}
+    }.
+\end{equation}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Equations of motion : Imaginary Time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+The previous two sections now allow us the possibility to be able to write the complete equations of motion as given in \cite{Cirac:Variational_study_with_non_gaussian_states}
+\begin{align}
+    \pardv{\tau}{\Delta_R} &= -\Gamma_b h_{\Delta}-i\sigma O_{\Delta} \\
+    \pardv{\tau}{\Gamma_b} &= \sigma^T h_{b}\sigma- \Gamma_b h_{b}\Gamma_b + i\Gamma_b O_b \sigma - i\sigma O_b \Gamma_b \\
+    \pardv{\tau}{\Gamma_m} &= -h_m -\Gamma_m h_m + i\comm{\Gamma_m}{O_m}.
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Equations of motion : Real Time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+The previous two sections now allow us the possibility to be able to write the complete Real time equations of motion as 
+\begin{align}
+    \pardv{\tau}{\Delta_R} &= \sigma h^{t}_{\Delta} \\
+    \pardv{\tau}{\Gamma_b} &= \sigma h^{t}_{b}\Gamma_b -\Gamma_b h^{t}_{b}\sigma\\
+    \pardv{\tau}{\Gamma_m} &= \comm{h^{t}_{m}}{\Gamma_m},
+\end{align}
+where we have defined 
+\begin{align}
+    h^{t}_{\Delta} &= h_{\Delta} - iO_{\Delta}  \\
+    h^{t}_{b} &= h_{b} - iO_{b} \\
+    h^{t}_{m} &= h_{m} - iO_{m} 
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Equation of motion : Non Gaussian parameter }
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+The cubic term in the expansion of an operator $ U^{\dagger}_{GS} \Sigma U_{GS}$ is given by 
+\begin{align}
+    \sum_{l,m,n} (S_b R)_l (h_c)_{l,m,n} :(U_{f}C)_{m} (U_fC)_{n}  : \quad \text{where} \quad (h_c)_{l,m,n} = \frac{\partial\langle \Sigma\rangle}{\partial (\Delta_{R})_l\partial (\Gamma_f)_{m,n}} .
+\end{align}
+The above means that the cubic term of the expansion for $O$ is given by 
+\begin{align}
+    \frac{\partial\langle O\rangle}{\partial (\Delta_{R})_l\partial (\Gamma_f)_{m,n}}.
+\end{align}
+We know from the previous section that the expectation value of the operator $O$ is given by  
+\begin{align}
+    \langle O \rangle = \sum_{l,n,\sigma} (\Delta_p)_{l} \pardv{\tau}{\lambda_{l,n\sigma} } (\Gamma_f)_{n+N_f,n+N_f}.
+\end{align}
+This means that 
+\begin{align}
+    \frac{\partial\langle O\rangle}{\partial (\Delta_{R})_l\partial (\Gamma_f)_{n+N_f,n+N_f;,\sigma}} = i \pardv{\tau}{\lambda_{l,n\sigma}}
+\end{align}
+and hence 
+\begin{align}
+    \delta O_{cubic} = \sum_{l,m,\sigma}(S_b R)_{l+N_f} (i \pardv{\tau}{\lambda_{l,n\sigma}} ):(U_{f}C)_{m+N_f,\sigma} (U_fC)_{m,\sigma}  : 
+\end{align}
+The above is equation 135 with the difference that $(S_b R)_l$ gets replaced by $(S_b R)_{l+N_f}$. 
+\newline
+Similarly, we can now try to find the cubic terms for the Hamiltonian in the rotating frame ($\tilde{H}$). By performing some simple algebra, we can easily see that 
+\begin{align}
+     \frac{\partial\langle \tilde{H}\rangle}{\partial (\Delta_{R})_l\partial (\Gamma_f)_{m,n;\sigma}} = \begin{cases}
+         \delta\tilde{g}_{l,m,\sigma} \delta_{m,n} - i\tilde{t}_{m,n,\sigma} w_{l,m,n,\sigma} \:\: ; \:\: N_f < n,m\leq 2N_f \\
+         0\:\: ;\:\: \text{Otherwise}
+     \end{cases}
+\end{align}
+Hence
+\begin{align}
+    \delta \tilde{H}_{cubic}\ket{0} = \sum_{l,m,n,\sigma} (S_bR)_l (\delta\tilde{g}_{l,m,\sigma} \delta_{m,n} - i\tilde{t}_{m,n,\sigma} w_{l,m,n,\sigma}) :(U_fC)_{m+N_f} (U_fC)_{n} : 
+\end{align}
+The above equation is eqn 136 of the paper. However, it is the same upto a minus sign (I believe that the minus sign in the paper is incorrect since if we do the above derivation by Wick's thm, we still get what I have obtained).
+\newline
+For imaginary time evolution, we know that 
+\begin{align}
+    \delta O \ket{0} &= -\delta \tilde {H} \ket{0} \\
+    \delta O_{cubic} \ket{0} &= -\delta \tilde {H}_{cubic} \ket{0}.
+\end{align}
+The above is a simple result of the fact that states with different particle numbers are orthogonal (i.e.\ the number of bosons and fermions in a state).
+The above statement is made more rigorous by acting the state 
+\begin{align}
+    \ket{D_{l,n}} = b^{\dagger}_{l} :(U_fC)_{m+N_f} (U_fC)_m : 
+\end{align}
+on the LHS and RHS of the above equation to get 
+\begin{align}
+    \bra{D_{l,n}}\delta O_{cubic} \ket{0} &= -\bra{D_{l,n}}\delta \tilde {H}_{cubic} \ket{0}
+\end{align}
+where 
+\begin{align}
+    \bra{D_{l,n}}\delta O_{cubic} \ket{0} &= \bra{0}  (: (U_fC)_{m+N_f,\sigma} (U_fC)_{m,\sigma}:)^{\dagger} b_l  \nonumber
+    \\
+    &\left\{\sum_{l',m',\sigma'} (S_b R)_{l'+N_f} b^{\dagger}_{l'} (i\pardv{\tau}{\lambda_{l',m'\sigma'}})  :(U_fC)_{m'+N_f,\sigma'} (U_fC)_{m',\sigma'}: \right\}\ket{0}\\
+    \bra{D_{l,n}}\delta O_{cubic} \ket{0} &= \sum_{l',n',\sigma'}[(S_{b})_{l'+N_f,l} + i (S_{b})_{l'+N_f,l+N_f}] (i\pardv{\tau}{\lambda_{l',m'\sigma'}}) \langle n_{m,\sigma} n_{m',\sigma'} \rangle_{c}
+\end{align}
+where we use the fact that 
+\begin{align}
+    \bra{0} (:(U_fC)_{m+N_f,\sigma} (U_fC)_{m,\sigma}:)^{\dagger}  :(U_fC)_{m'+N_f,\sigma'} (U_fC)_{m',\sigma'}: \ket{0} \nonumber &=  \langle n_{m,\sigma} n_{m',\sigma'} \rangle_{GS}- \langle  c^{\dagger}_{m',\sigma'} c_{m',\sigma'}  \rangle_{GS}\langle  c^{\dagger}_{m,\sigma} c_{m,\sigma}  \rangle_{GS} \\
+    &=\langle n_{m,\sigma} n_{m',\sigma'} \rangle_{c}, \:\: \text{and}\\
+    \bra{0} b_{l} (S_{b}R)_{l'}\ket{0} &=(S_{b})_{l',l} + i (S_{b})_{l',l+N_f}.
+\end{align}
+Clearly, from the above we see that we somewhat have been able to extract the time derivative of the variational parameter. Now to compute the RHS of the equation of motion for the variation parameter, we notice that the first term in $\delta \tilde{H}_{cubic}$ is similar to $\delta O_{cubic}$, i.e.\ 
+\begin{align}
+    \delta \tilde{H}_{cubic,1} = \sum_{l,m,\sigma} (S_b R)_l \delta \tilde{g}_{l,m,\sigma} :(U_fC)_{m+N_f,\sigma} (U_fC)_{m,\sigma}:
+\end{align}
+and hence we can easily see that
+\begin{align}
+    \bra{D_{l,n}} \delta \tilde{H}_{cubic,1}  \ket{0} = \sum_{l',n',\sigma'}[(S_{b})_{l',l} + i (S_{b})_{l',l+N_f} ]\delta\tilde{g}_{l',m',\sigma'} \langle n_{m,\sigma} n_{m',\sigma'} \rangle_{c}
+\end{align}
+This now leaves us with the second term 
+\begin{align}
+    \tilde{H}_{cubic,2} = -i\sum_{l,m,\sigma,n} (S_b R)_l \tilde{t}_{m,n,\sigma} w_{l,m,n,\sigma}: (U_fC)_{m+N_f,\sigma} (U_fC)_{n,\sigma}:
+\end{align}
+Anticipating the need of the following expectation values, we now compute 
+\begin{align}
+    &\bra{0} (: (U_fC)_{m+N_f,\sigma} (U_fC)_{m,\sigma}:)^{\dagger}  :(U_fC)_{m'+N_f,\sigma'} (U_fC)_{n',\sigma'}: \ket{0} 
+    =\langle n_{m,\sigma} c^{\dagger}_{m',\sigma'} c_{n',\sigma'} \rangle_{GS}- \langle  c^{\dagger}_{m',\sigma'} c_{n',\sigma'}  \rangle_{GS}\langle  c^{\dagger}_{m,\sigma} c_{m,\sigma}  \rangle_{GS}
+\end{align}
+By simple commutator algebra, we can easily show that 
+\begin{align}
+    &\langle n_{m,\sigma} c^{\dagger}_{m',\sigma'} c_{n',\sigma'}  \rangle_{GS} =\frac{1}{2}\left \langle \acomm{n_m,\sigma}{c^{\dagger}_{m',\sigma'}c_{n',\sigma'}} \right\rangle_{GS}+\frac{1}{2} \delta_{\sigma,\sigma'}\left( \delta_{m,m'}\langle c^{\dagger}_{m,\sigma}c_{n',\sigma'} \rangle_{GS}  -\delta_{m,n'} \langle c^{\dagger}_{m',\sigma}c_{m,\sigma'} \rangle_{GS}  \right)  
+\end{align}
+Using the facts that 
+\begin{multicols}{2}
+    \noindent%
+    {\begin{equation}%
+        w_{m',m,\sigma} = -w_{m,m',\sigma}
+    \end{equation}%
+    }%
+    {\begin{equation}%
+        \tilde{t}_{n,m,\sigma} = \tilde{t}^{*}_{m,n,\sigma} 
+    \end{equation}%
+    }%
+\end{multicols}
+we can simplify 
+\begin{align}
+    &\sum_{m',n',\sigma'}\tilde{t}_{m',n',\sigma'} w_{l',m',n',\sigma'}  \left[\frac{1}{2} \delta_{\sigma,\sigma'}\left( \delta_{m,m'}\langle c^{\dagger}_{m,\sigma}c_{n',\sigma'} \rangle_{GS}  -\delta_{m,n'} \langle c^{\dagger}_{m',\sigma}c_{m,\sigma'} \rangle_{GS}  \right)\right] \nonumber \\
+    &= \frac{1}{2}\sum_{m'} w_{l',m,m',\sigma} \left[{\langle c^{\dagger}_{m,\sigma}c_{m',\sigma}\rangle} \tilde{t}_{m,m',\sigma} + ({\langle c^{\dagger}_{m,\sigma}c_{m',\sigma}\rangle} \tilde{t}_{m,m',\sigma})^* \right] 
+    = \sum_{m'} w_{l',m,m',\sigma} \Re{\langle c^{\dagger}_{m,\sigma}c_{m',\sigma}\rangle \tilde{t}_{m,m',\sigma} }
+\end{align}
+This means that 
+\begin{align}
+   \bra{D_{l,n}} \tilde{H}_{cubic,2} \ket{0} &= -i\left\{ \frac{1}{2} \sum_{l',m',\sigma',n'} \left\langle \acomm{n_{m,\sigma}}{c^{\dagger}_{m',\sigma'}c_{n',\sigma'}} \right\rangle_c   \tilde{t}_{m',n',\sigma'} w_{l',m',n',\sigma'} [ (S_{b}R)_{l',l} + i(S_{b}R)_{l',l+N_f}] \right.  \nonumber \\
+   & \left.+\sum_{m',l'} w_{l',m,m',\sigma} \left[ (S_{b}R)_{l',l} + i(S_{b}R)_{l',l+N_f}\right] \Re{\langle c^{\dagger}_{m,\sigma}c_{m',\sigma}\rangle \tilde{t}_{m,m',\sigma} } \right\}
+\end{align}
+So, the equation of motion for the variational parameter is given by 
+\begin{align}
+    &-\sum^{N_b}_{l'=1}\sum_{m',\sigma'}[(S_{b})_{l'+N_b,l} + i (S_{b})_{l'+N_b,l+N_b}] (i\pardv{\tau}{\lambda_{l',m'\sigma'}}) \langle n_{m,\sigma} n_{m',\sigma'} \rangle_{c} \nonumber \\
+    &=\sum^{2N_b}_{l'=1}\sum_{m',\sigma'}[(S_{b})_{l',l} + i (S_{b})_{l',l+N_b} ]\delta\tilde{g}_{l',m',\sigma'} \langle n_{m,\sigma} n_{m',\sigma'} \rangle_{c} \nonumber\\
+    &-i\left\{ \frac{1}{2} \sum_{l',m',\sigma',n'} \left\langle \acomm{n_{m,\sigma}}{c^{\dagger}_{m',\sigma'}c_{n',\sigma'}} \right\rangle_c   \tilde{t}_{m',n',\sigma'} w_{l',m',n',\sigma'} [ (S_{b}R)_{l',l} + i(S_{b}R)_{l',l+N_b}] \right.  \nonumber \\
+   & \left.+\sum^{2N_b}_{l'=1}\sum^{N_f}_{m'=1} w_{l',m,m',\sigma} \left[ (S_{b}R)_{l',l} + i(S_{b}R)_{l',l+N_b}\right] \Re{\langle c^{\dagger}_{m,\sigma}c_{m',\sigma}\rangle \tilde{t}_{m,m',\sigma} } \right\} 
+\end{align}
+\begin{align}
+    &-i\sum^{2N_b}_{l'=1}[(S_{b})_{l',l} + i (S_{b})_{l',l+N_b}] \overline{\lambda}^{n,\sigma}_{l'} = \sum^{2N_b}_{l'=1} [(S_{b})_{l',l} + i (S_{b})_{l',l+N_b} ] \overline{g}^{n,\sigma}_{l'} \nonumber\\
+    &-\frac{i}{2} \sum_{l'} \{ (S_{b})_{l',l}
+    +i (S_b)_{l',l"+N_b}\} (\overline{W}^{n,\sigma})_{l'} -i\sum_{l'} \left[ (S_{b}R)_{l',l} + i(S_{b}R)_{l',l+N_b}\right] (\overline{w}^{n,\sigma})_{l'}
+\end{align}
+where we have defined the quantities,
+\begin{align}
+    \tilde{\lambda}_{l',m',\sigma'} &= \begin{cases}
+        0\:\:, \:\: 1\leq l'<N_f \\
+         \lambda_{l'-N_f,m',\sigma'}\:\:, \:\: 1< l'\leq 2N_f
+    \end{cases} \\
+    \overline{\lambda}^{n,\sigma}_{l} &= \sum_{n',\sigma'} \pardv{\tau}{\tilde{\lambda}_{l,n',\sigma'}} \langle n_{n,\sigma}n_{n',\sigma'} \rangle \\
+    \overline{g}^{n,\sigma}_{l} &= \sum_{m',\sigma'} \delta\tilde{g}_{l,m',\sigma'} \langle n_{m,\sigma} n_{m',\sigma'} \rangle_{c} \\
+    \overline{w}^{m,\sigma}_{l'} &= \sum_{m'} w_{l',m,m',\sigma} \Re[\langle c^{\dagger}_{m,\sigma} c_{m',\sigma}\rangle_{GS} \tilde{t}_{m,m',\sigma} ] \\
+    \overline{W}^{n,\sigma}_{l'} &= \sum_{m',n,',\sigma'} \overline{t}_{m',n',\sigma} w_{l',m',n',\sigma'}  \left\langle \acomm{n_{n,\sigma}}{c^{\dagger}_{m',\sigma'}c_{n',\sigma'}} \right\rangle_c 
+\end{align}
+
+Let us first analyze the equation 
+% \begin{align}
+%     t_{lhs} &= t_{rhs,1} + t_{rhs,2} +t_{rhs,3} \\
+%     i\sum^{2N_b}_{l'=1}[(S_{b})_{l'+N_f,l} + i (S_{b})_{l'+N_f,l+N_f}] \overline{\lambda}^{n,\sigma}_{l'} & =\sum^{2N_b}_{l'=1} [(S_{b})_{l',l} + i (S_{b})_{l',l+N_f} ] \overline{g}^{n,\sigma}_{l} 
+% \end{align}
+Equating the real and imaginary parts of the above equation ,we get that 
+\begin{align}
+    (S^{T}_{b}\overline{\lambda}^{n,\sigma})_{l} &= -(S^{T}_{b}\overline{g}^{n,\sigma})_{l+N_f} +(S^{T}_{b}\overline{w}^{n,\sigma})_{l} -\frac{1}{2} (S^{T}_{b}\overline{\xi}^{n,\sigma})_{l+N_f} \\
+    (S^{T}_{b}\overline{\lambda}^{n,\sigma})_{l+N_f} &= (S^{T}_{b}\overline{g}^{n,\sigma})_{l} + (S^{T}_{b}\overline{w}^{n,\sigma})_{l+N_f} + \frac{1}{2} (S^{T}_{b}\overline{\xi}^{n,\sigma})_{l} 
+\end{align}
+where we define 
+\begin{align}
+    \overline{W}^{n,\sigma}_{l} = i\overline{\xi}^{n,\sigma}_{l}
+\end{align}
+%%%%%%
+%%%%%%
+\begin{tcolorbox}
+{\bf Aside: } Showing that $\overline{W}^{n,\sigma}_{l} $ is completely imaginary.
+\begin{align}
+    (\overline{W}^{n,\sigma})^{*}_{l} &=  \left[\sum_{m',n,',\sigma'} \overline{t}_{m',n',\sigma} w_{l',m',n',\sigma'}  \left\langle \acomm{n_{n,\sigma}}{c^{\dagger}_{m',\sigma'}c_{n',\sigma'}} \right\rangle_c \right]^{*} \\
+    &= \sum_{m',n,',\sigma'} \overline{t}^{*}_{m',n',\sigma} w^{*}_{l',m',n',\sigma'}  \left\langle \acomm{n_{n,\sigma}}{c^{\dagger}_{n',\sigma'}c_{m',\sigma'}} \right\rangle_c \\
+    &= -\sum_{m',n,',\sigma'} \overline{t}_{n',m',\sigma} w_{l',n',m',\sigma'}  \left\langle \acomm{n_{n,\sigma}}{c^{\dagger}_{n',\sigma'}c_{m',\sigma'}} \right\rangle_c \\
+    &= -\sum_{m',n,',\sigma'} \overline{t}_{m',n',\sigma} w_{l',m',n',\sigma'}  \left\langle \acomm{n_{n,\sigma}}{c^{\dagger}_{m',\sigma'}c_{n',\sigma'}} \right\rangle_c \\
+    &= -(\overline{W}^{n,\sigma})_{l}
+\end{align}
+Hence, $\overline{W}^{n,\sigma}_{l}$ is completely imaginary.
+\end{tcolorbox}
+%%%%%%
+%%%%%%
+The above can be written in matrix format as 
+\begin{align}
+    S^{T}_b \overline{\lambda}^{n,\sigma} &= -\sigma S^{T}_{b} \overline{g}^{n,\sigma} + S^{T}_{b} \overline{w}^{n,\sigma} -\frac{1}{2} \sigma S^{T}_b \overline{\xi}^{n,\sigma} \\
+    \overline{\lambda}^{n,\sigma} &= -\sigma\Gamma_b \overline{g}^{n,\sigma} + \overline{w}^{n,\sigma} -\frac{1}{2}\sigma\Gamma_b \overline{\xi}^{n,\sigma}\\
+    \sigma \overline{\lambda}^{n,\sigma} &= \Gamma_b \overline{g}^{n,\sigma} + \sigma\overline{w}^{n,\sigma} +\frac{1}{2}\Gamma_b \overline{\xi}^{n,\sigma} \\
+    \sigma \overline{\lambda}^{n,\sigma} &= -\frac{i}{2}\Gamma_b \overline{W}^{n,\sigma}+\Gamma_b \overline{g}^{n,\sigma} + \sigma\overline{w}^{n,\sigma} 
+\end{align}
+where we use the fact that 
+\begin{align}
+    (S^{T}_{b})^{-1} \sigma S^{T}_{b} = (S^{T}_{b})^{-1} \sigma S^{-1}_b S_{b} S^{T}_{b} = \sigma \Gamma_b    
+\end{align}
+because $S^{T}_b$ is Symplectic and $\Gamma_b = S_{b}S^{T}_{b}$ 
+\begin{align}
+    \overline{\lambda}^{n,\sigma} = -\frac{1}{2} \sigma \Gamma_b\overline{\xi}^{n,\sigma} + \overline{w}^{n,\sigma}-\sigma \Gamma_b \overline{g}^{n,\sigma} \\
+\end{align}
+{\color{blue}
+\begin{equation}
+    \boxed{
+        \sigma\overline{\lambda}^{n,\sigma} = -\frac{i}{2}  \Gamma_b\overline{W}^{n,\sigma} + \sigma \overline{w}^{n,\sigma}+ \Gamma_b \overline{g}^{n,\sigma}
+    }
+\end{equation}
+}
+By definition, we get that 
+\begin{align}
+    \sigma\overline{\lambda}^{n,\sigma} = \begin{bmatrix}
+        \overline{\lambda}^{n,\sigma}_{l+N_f} & 0 
+    \end{bmatrix}^{T}
+\end{align}
+Now equating the corresponding rows on both sides of the equation, we get the constraint equation as well as the equation of motion for $\lambda_{l,m,\sigma}$, which are exactly as given in the paper. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Non-Gaussian Parameter: Another equation of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+The issue with the above equation of motion is that there is a high amount of redundancy in the equation. This is because our system is {\color{red} \bf translationally invariant} which leads us to make the Ansatz for the Variational Parameter as 
+\begin{align}
+    \lambda_{n,m} = \frac{1}{N_b}\sum_{q} \tilde{\lambda}_{q} e^{i(\va{r}_n-\va{r}_m)\cdot \va{q}}
+\end{align}
+In fact, we notice that the above transformation gives us the initial Lang-Firsov transformation in the Fourier space i.e.\
+\begin{align}
+    S &= i\sum_{n,m}\lambda_{n,m} p_{n} c^{\dagger}_{m}c_{m} \\
+    &= \frac{i}{N_b} \sum_{n,m}\sum_{q}\lambda_{q} e^{iq(r_n-r_m)}p_{n} c^{\dagger}_{m}c_{m} \\
+    &= \frac{i}{\sqrt{N_b}}\sum_{m}\sum_{q}\lambda_{q} e^{-i\va{q}\cdot\va{r}_m)}p_{q} c^{\dagger}_{m}c_{m} \\
+    &= \frac{i}{\sqrt{N_b}}\sum_{m}\sum_{q}\lambda_{-q} e^{i\va{q}\cdot\va{r}_m)}p_{-q} c^{\dagger}_{m}c_{m}
+\end{align}
+where use the fact that 
+\begin{align}
+    p_{q} &= \frac{1}{\sqrt{N_b}}\sum_{i} e^{ikr_i} p_{i}
+\end{align}
+with the only difference that we have $\lambda_{q} \rightarrow \lambda_{-q} $ i.e.\ our variational parameters are just momentum inverted.
+\newline
+\par
+Having said that we now see that the equation of motion is 
+\begin{align}
+    &\frac{1}{N_b}\sum_{q} \sum_{m,n} \pardv{\tau}{\lambda_{q}} e^{i\va{q} \cdot(\va{r}_{l}-\va{r}_{m})} \langle n_{m}n_{n} \rangle_{c} = \text{RHS}_{l,n} \\
+    &\sum_{l} e^{-i\va{q}\cdot\va{r}_{l}}\frac{1}{N_b}\sum_{q'} \sum_{m,n} \pardv{\tau}{\lambda_{q}} e^{i\va{q'} \cdot(\va{r}_{l}-\va{r}_{m})} \langle n_{m}n_{n} \rangle_{c} = \sum_{l} e^{-i\va{q}\cdot\va{r}_{l}} \text{RHS}_{l,n} \\
+\end{align}
+Using the property that 
+\begin{align}
+    \sum_{l} e^{i(\va{q'}-\va{q}) \cdot \va{r}_{l}} = N_b \delta(\va{q}-\va{q'})
+\end{align}
+To get that 
+\begin{align}
+    &\pardv{\tau}{\lambda_q} \left[\sum_{m}e^{-i\va{q}\cdot\va{r}_{m}} \langle n_m n_n \rangle_{c} \right] = \sum_{l}e^{-i\va{q}\cdot\va{r}_{l}} \text{RHS}_{l,n} \\
+    &\pardv{\tau}{\lambda_q} \left[\sum_{m,n}e^{-i\va{q}\cdot\va{r}_{m}} \langle n_m n_n \rangle_{c} \right] = \sum_{l,n}e^{-i\va{q}\cdot\va{r}_{l}} \text{RHS}_{l,n} \\
+    &\pardv{\tau}{\lambda_q} = \frac{ \sum_{l,n}e^{-i\va{q}\cdot\va{r}_{l}} \text{RHS}_{l,n}}{\sum_{m,n}e^{-i\va{q}\cdot\va{r}_{m}} \langle n_m n_n \rangle_{c} }
+\end{align}
+Hence, the way to get the Variational Parameters in Fouier space is given by 
+{\color{blue}
+\begin{align}
+\boxed{
+    \pardv{\tau}{\lambda_q} = \frac{ \sum_{l,n}e^{-i\va{q}\cdot\va{r}_{l}} \text{RHS}_{l,n}}{\sum_{m,n}e^{-i\va{q}\cdot\va{r}_{m}} \langle n_m n_n \rangle_{c} }
+    }
+\end{align}
+}
+which is what we use in our model for now. All the results that we have are using this model. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Reason for the above extraction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\par
+One might argue that it would be better (and more general) to find the solution to equation \ref{eq:equation_of_motion_for_lambda_bar_NGP} and then use that to get $\lambda_q$ or even rewrite all expressions in $\lambda_q$ in terms of $\overline{\lambda}_{q,j}$ and the go on from there. 
+\newline
+\par
+However the above can indeed lead to an interesting issue, which has to do with the fact that the connected part of the Density density correlation (i.e.\ $\langle n_{i}n_{j}\rangle_{C} $) matrix can indeed be singular. One case in which this obvious is in the case when we have a purely Gaussian state. So for a system with non interacting phonons and electrons, we get the ground state to be the product of the Gaussian state with 0 phonons and appropriate number of electrons. To make the physical understanding even easier, we can consider a completely filled band or electron in the TB model. For this case, we find that matrix $\langle c^{\dagger}_{i} c_{j} \rangle = \delta_{i,j}$. Then, we clearly see that $\langle n_{i}n_{j} \rangle = \langle n_{i} \rangle \langle n_{j} \rangle$, implying that $\langle n_{i}n_{j} \rangle_c = 0$. This situation clearly depicts the problem we can run into while dealing with the generic scenario.
+\newline
+\par
+A more technical way to say this would be that the matrix is numerically ill defined. The above can mean a lot of thing. In our case it means that the matrix is {\color{red}nearly Singular}. An example of a nearly singular matrix is 
+\begin{align}
+    \begin{bmatrix}
+        1 & 2 \\
+        2 & 3.99999
+    \end{bmatrix} \approx 
+        \begin{bmatrix}
+        1 & 2 \\
+        2 & 4
+    \end{bmatrix} \:\:\text{which is singular}.
+\end{align}
+The issue with such matrices is that the solutions are unstable, since a small change in the vector that we multilpy by results in a huge change in the final solution that we obtain. This leads to the propogation and streghtening of numerical errors like floating point errors, and others. This can be disastrous for our case, since we have $2N_f \times 2N_f$ matrices, with $N_f \sim 100$. In fact, for our case, we get that the determinant is $\sim 10^{-120}$, which can clearly leads to problems in numerics. 
+\par
+This is why we choose a specific form (from the Physical insight of translational invariance of the system), to solve for $\lambda_q$, rather than the more general $\overline{\lambda}_{k,j}$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Formulas for $\langle\acomm{n_j}{c^{\dagger}_{i'}c_{j'}}_c \rangle$ and $\langle n_{i}n_{j} \rangle_c$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, we can easily see that 
+\begin{align}
+    \left\langle\acomm{n_j}{c^{\dagger}_{i'}c_{j'}}\right\rangle_c &= \langle c^{\dagger}_j c_j c^{\dagger}_{i'} c_{j'} \rangle - \langle c^{\dagger}_j c_j \rangle \langle c^{\dagger}_{i'} c_{j'} \rangle + \langle c^{\dagger}_{i'} c_{j'} c^{\dagger}_{j} c_{j} \rangle - \langle c^{\dagger}_j c_j \rangle \langle c^{\dagger}_{i'} c_{j'} \rangle  \\
+    &= -\langle c^{\dagger}_{j} c^{\dagger}_{i'} \rangle \langle c_{j} c_{j'} \rangle + \langle c^{\dagger}_{j} c_{j'} \rangle \langle c_{j}c^{\dagger}_{i'} \rangle -\langle c^{\dagger}_{i'} c^{\dagger}_{j'} \rangle \langle c_{j'} c_{j} \rangle + \langle c^{\dagger}_{i'} c_{j} \rangle \langle c_{j'}c^{\dagger}_{j} \rangle \\
+    &=-2\langle c^{\dagger}_{j} c^{\dagger}_{i'} \rangle \langle c_{j} c_{j'} \rangle + \langle c^{\dagger}_{j} c_{j'} \rangle \langle c_{j}c^{\dagger}_{i'} \rangle + \langle c^{\dagger}_{i'} c_{j} \rangle \langle c_{j'}c^{\dagger}_{j} \rangle
+\end{align}
+and that 
+\begin{align}
+    \langle n_{j} n_{j'} \rangle = -\langle c^{\dagger}_{j} c^{\dagger}_{j'} \rangle \langle c_{j} c_{j'} \rangle + \langle c^{\dagger}_{j} c_{j'} \rangle \langle c_{j}c^{\dagger}_{j'} \rangle
+\end{align}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%

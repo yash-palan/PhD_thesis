@@ -1,0 +1,682 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Holstein model attached to a metallic reservoir}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%
+%%%%
+\begin{figure}[t]
+    \centering
+    \hfill
+    % \begin{subfigure}{0.45 \textwidth}
+    %     \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/System_surrounding_picture.pdf}
+    %     \label{subfig:}
+    % \end{subfigure}
+    % \hfill
+    \begin{subfigure}{\textwidth}
+        \includegraphics[width = \textwidth]{figures/system_surrounding_dynamics/Our_system.pdf}
+        \label{subfig:our_system}
+    \end{subfigure} 
+    \caption{System surrounding interaction: cartoon pic for our system and surrounding. }
+    \label{fig:sys_surr_interaction_cartoon}
+\end{figure}
+%%%%
+%%%%
+In the real time dynamics, we saw that the order parameter does not change mainly because the average density of the system does not change (so we still be at half filling). So, to allow for the order parameter to change, we need to also allow for density change. 
+\par
+Density change can be achieved by simply attaching a metallic reservoir to the system. The Hamiltonian for the complete system the is given by 
+\begin{align}
+    \mathcal{H}_{\rm{tot}} = \mathcal{H}_{\rm{sys}} + \mathcal{H}_{\rm{surr}} + \mathcal{H}_{\rm{tun}}
+\end{align}
+where 
+\begin{align}
+    \mathcal{H}_{\rm{sys}}  &= \mathcal{H}_{\rm{Holstein}} \\
+    \mathcal{H}_{\rm{surr}} &= \sum_{i,j} t_{2;i,j} d^{\dagger}_{i}d_{j} -\sum_{i}\mu_{2} d^{\dagger}_{i}d_{i} \\
+    \mathcal{H}_{\rm{tun}} &= \sum_{\sigma =\uparrow,\downarrow }t_{\rm{tun}} (d^{\dagger}_{1,\sigma}c_{1,\sigma}+c^{\dagger}_{1,\sigma}d_{1,\sigma}).
+\end{align}
+The system is attached to the wire at one point. The fermionic annihilation operators $d_{i}(c_i)$ annihilate electrons in the surrounding(system). 
+We treat the wire as the surrounding/ electron reservoir. This simple addition allows us to change the density in the system. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Equations of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Initial wavefunction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The task is now to be able to find the equations of motion for the extended system. However, before we do so, we must look at the family of variational states over which we will minimize the energy. So, the wavefunction ansatz is given by 
+\begin{align}
+    \ket{\Psi_{\rm{NGS}}} = e^{S}U_{\rm{GS}}\ket{0}
+\end{align}
+where 
+\begin{align}
+    U_{GS} &= e^{i\theta}e^{\frac{i}{2}R^{T}\sigma \Delta_{R}} e^{-\frac{i}{4}R^{T}\xi_b R} e^{\frac{i}{4}A^T\xi_{M}A} \text{ and }\\
+    S &= i\sum_{k,i}\lambda_{k,i} p_{k} c^{\dagger}_{i}c_{i}.
+\end{align}
+As a note, the new Majorana modes are defined by 
+\begin{align}
+    \va{f} &=\left[ c_{1}, c_{2}, \ldots, c_{N_{f,1}},d_{1},d_{2},\ldots,d_{N_{f,2}} \right]\\
+    a_{1,i} &= f_{i}+f^{\dagger}_{i} \\
+    a_{2,i} &= i\left(f^{\dagger}_{i}-f_{i}\right)\\
+    A &= \left[a_{1,1},a_{1,2},\ldots, a_{1,N_f},a_{2,1},\ldots, a_{2,N_f}\right] \\
+    N_f &= N_{f,1}+N_{f,2}.
+\end{align}
+This way we have taken care of all fermionic interactions in the $\Gamma_M$ matrix. 
+\par
+The transformed Hamiltonian is can then be given by 
+\begin{align}
+    \tilde{H}_{\rm{tot}} &= e^{-S} \mathcal{H}_{\rm{tot}} e^{S} \\
+    &= \underbrace{e^{-S} \mathcal{H}_{\rm{sys}} e^{S}}_{\tilde{H}_{\rm{hol}}} + e^{-S} \mathcal{H}_{\rm{surr}} e^{S}+ e^{-S} \mathcal{H}_{\rm{tun}} e^{S}.
+\end{align}
+Noting the fact that $\comm{n_{i}}{d_{j}}=0$, implying that $\comm{S}{d_{i}}=0$ and hence $e^{S} \mathcal{H}_{\rm{surr}} = \mathcal{H}_{\rm{surr}} e^{S}$. In addition, using the transformation rule that 
+\begin{align}
+    e^{-S} c_{i} e^{S} = e^{i\sum_{l}R_{l}\lambda_{l,i}}c_{i},
+\end{align}
+to get that 
+\begin{align}
+    \tilde{\mathcal{H}}_{\rm{tun}}=e^{-S} \mathcal{H}_{\rm{tun}} e^{S} = \sum_{\sigma=\uparrow,\downarrow} \tilde{t}_{\rm{tun},\sigma}  d^{\dagger}_{1,\sigma} c_{1,\sigma} + \tilde{t}^{\dagger}_{\rm{tun}}  c^{\dagger}_{1 ,\sigma} c_{1,\sigma}   
+\end{align}
+where 
+\begin{align}
+    \tilde{t}_{\rm{tun}} = t_{\rm{tun}}e^{i\sum_{l}p_{l}\lambda_{l,i}}c_{i}.
+\end{align}
+% The above, however leads to an effective reduction in the tunneling due to the polaronic dressing of the electron in the system. This is however an effect that we do not wish for since it will slow the transport between the two systems. One way to remedy the above is to just state that $t_{\rm{tun}}$ is large enough that it nullifies this decrease and can be approximated to be a constant which can be chosen by us. 
+% \par 
+% Another way of looking at the same is to consider that we connect the wire to the system after the system has obtained equilibrium, and so physically we do not expect the Lang-Firsov to affect the wire-system tunneling. So, we claim that the final Hamiltonian is given by 
+% \begin{align}
+%     \tilde{H}_{\rm{tot}}
+%     &= \tilde{H}_{\rm{hol}} +  \mathcal{H}_{\rm{surr}} +  \mathcal{H}_{\rm{tun}} .
+% \end{align}
+% where $\tilde{t}_{\rm{tun}}$ is chosen to be a constant for the moment. We can easily incorporate the effect of the polaronic dressing in the equation of motion later. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Trail 1: No change in tunnneling matrix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The above, however leads to an effective reduction in the tunneling due to the polaronic dressing of the electron in the system. This is however an effect that we do not wish for since it will slow the transport between the two systems. One way to remedy the above is to just state that $t_{\rm{tun}}$ is large enough that it nullifies this decrease and can be approximated to be a constant which can be chosen by us. 
+\par 
+Another way of looking at the same is to consider that we connect the wire to the system after the system has obtained equilibrium, and so physically we do not expect the Lang-Firsov to affect the wire-system tunneling. So, we claim that the final Hamiltonian is given by 
+\begin{align}
+    \tilde{H}_{\rm{tot}}
+    &= \tilde{H}_{\rm{hol}} +  \mathcal{H}_{\rm{surr}} +  \mathcal{H}_{\rm{tun}} .
+\end{align}
+where $\tilde{t}_{\rm{tun}}$ is chosen to be a constant for the moment. We can easily incorporate the effect of the polaronic dressing in the equation of motion later. 
+Having defined the wavefunction ansatz and the updated Hamiltonian, we can now describe the equations of motion for the system. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion for bosons}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Since we have no bosonic interaction in the tunelling or surroundings, the equation of motion for the same does not change, and so we have the only $h_{\Delta}$ and $h_{b}$ matrices.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion for the fermions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To get the fermionic equation of motion, we rewrite the Hamiltonian as 
+\begin{align}
+    \tilde{H}_{\rm{tot},\rm{fermionic}} &= \sum_{i,j} \overline{t}_{i,j}f^{\dagger}_{i}f_{j} - \sum_{i} \overline{\mu}_{i} f^{\dagger}_{i}f_{i}  +\sum_{i,k} \delta \gamma_{k,i} x_{k}c^{\dagger}_{i}c_{i} +\sum_{i,j}\frac{ V^{e}_{i,j}}{2} n_{i}n_{j}\\
+    &= \sum_{i,j} \overline{t}_{i,j}f^{\dagger}_{i}f_{j} - \sum_{i} \overline{\mu}_{i} f^{\dagger}_{i}f_{i}  +\sum_{i,k} \delta \overline{\gamma}_{k,i} x_{k}f^{\dagger}_{i}f_{i} +\sum_{i,j}\frac{ \overline{V}^{e}_{i,j}}{2} f^{\dagger}_{i}f_{i}f^{\dagger}_{j}f_{j}
+\end{align}
+where 
+\begin{align}
+    \delta \overline{\gamma} &= \left[\begin{array}{c:c}
+    \delta \gamma_{0_{N_{b}\times N_{f,1}}}     &  0_{N_b\times N_{f,2}}
+    \end{array}\right]_{N_b\times N_f} \\
+    \overline{V}^{e} &= \left[\begin{array}{c:c}
+    V^e_{{N_{f,1}\times N_{f,1}}}     &  0_{N_b\times N_{f,2}} \\
+    \hdashline
+    0_{N_{f,2}\times N_{f,1}} & 0_{N_{f,2}\times N_{f,2}}
+    \end{array}\right]_{N_f\times N_f}
+\end{align}
+Using the above definitions, we have remoulded the hamiltonian to the previous case, and hence we can define
+\begin{align}
+    \overline{\epsilon}_{i,j} &= \overline{t}_{i,j} - \overline{\mu}_{i}\delta_{i,j} +\sum_{k}\delta \overline{\gamma}_{k,i} \langle x_{k} \rangle \delta_{i,j} + \sum_{l} \overline{V}^{e}_{j,l}\langle f^{\dagger}_{l}f_{l} \rangle\delta_{i,j}-\overline{V}^{e}_{i,j}\langle f^{\dagger}_{j}f_{i} \rangle \text{ or }\\
+    \overline{\epsilon} &= \overline{t}-\overline{\mu}\mathds{1}_{N_f \times N_f} +  \left[\begin{array}{c:c}
+         \sum_{k}\delta {\gamma}_{k,i} \langle x_{k} \rangle \delta_{i,j} + \sum_{l} {V}^{e}_{j,l}\langle f^{\dagger}_{l}f_{l} \rangle\delta_{i,j}- {V}^{e}_{i,j}\langle f^{\dagger}_{j}f_{i} \rangle & 0_{N_{f,1} \times N_{f,2}} \\
+         \hdashline
+         0_{N_{f,2} \times N_{f,1}} & 0_{N_{f,2} \times N_{f,2}}
+    \end{array}\right]
+\end{align}
+Another way to represent the same is as 
+\begin{align}
+     \overline{\epsilon} &= \left[\begin{array}{c:c}
+           \epsilon_{11}  & \epsilon_{12} \\
+         \hdashline
+          \epsilon_{21} &  \epsilon_{22}
+    \end{array}\right]\\
+    (\epsilon_{11})_{i,j} &= \epsilon_{i,j} \\
+    (\epsilon_{22})_{i,j} &= (t_{2})_{i,j}-\mu_{2}\delta_{i,j} \\
+    (\epsilon_{12})_{i,j} &= (t^{\dagger}_{\rm{tun}})_{i,j} \\
+    (\epsilon_{12})_{i,j} &= (t_{\rm{tun}})_{i,j}.
+\end{align}
+Similarly, we also notice that 
+\begin{align}
+    \overline{\Delta} = \left[\begin{array}{c:c}
+           \Delta  & 0_{N_{f,1} \times N_{f,2}} \\
+         \hdashline
+         0_{N_{f,2} \times N_{f,1}} & 0_{N_{f,2} \times N_{f,2}}
+    \end{array}\right]
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion: Variational parameters}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The equation of motion for the variational parameter does not change since there is no new term which is of the form $x_{q}c^{\dagger} c$. So, the equation remains the same as before. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Trail 2: Changed tunneling matrix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The above is a cop out but does not deal with the system appropriately. To do so, we have to include the effect of the polaronic dressing on the system's fermions. So, basically we need
+\begin{align}
+    \tilde{H}_{\rm{tot}}
+    &= \tilde{H}_{\rm{hol}} +  \mathcal{H}_{\rm{surr}} +  \tilde{\mathcal{H}}_{\rm{tun}}.
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Generalisation of the tunneling Hamiltonian}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To be able to make the tunneling part more generic, we need to generalise the way we write the tunneling Hamiltonian. This generalisation is given by 
+\begin{align}
+    \mathcal{H}_{\rm{tun}} = \sum^{N_{f;2}}_{i=1}\sum^{N_{f;1}}_{j=1} \left(t_{\rm{tun}}\right)_{i,j} d^{\dagger}_{i}c_{j} + \sum^{N_{f;1}}_{i=1}\sum^{N_{f;2}}_{j=1} \left(t^{\dagger}_{\rm{tun}}\right)_{i,j} c^{\dagger}_{i}d_{j}.
+\end{align}
+The transformed Hamiltonian is given by 
+\begin{align}
+    \tilde{\mathcal{H}}_{\rm{tun}} = \sum^{N_{f;2}}_{i=1}\sum^{N_{f;1}}_{j=1} \left(\tilde{t}_{\rm{tun}}\right)_{i,j} d^{\dagger}_{i}c_{j} + \sum^{N_{f;1}}_{i=1}\sum^{N_{f;2}}_{j=1} \left(\tilde{t}^{\dagger}_{\rm{tun}}\right)_{i,j} c^{\dagger}_{i}d_{j}
+\end{align}
+where 
+\begin{align}
+    \left(\tilde{t}_{\rm{tun}}\right)_{i,j} &= t_{i,j} e^{i\sum_{l} p_{l} \lambda_{l,j}} \\
+    \left(\tilde{t}^{\dagger}_{\rm{tun}} \right)_{i,j} &=\left( \tilde{t}_{\rm{tun} }\right)_{j,i}= t_{j,i} e^{-i\sum_{l} p_{l} \lambda_{l,i}}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion for bosons}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The above change leads to a change in the equation of motion for bosons since we have an interaction between the phonons and the system's electrons. 
+To include this, all we need to compute is 
+\begin{align}
+    \pdv{\tilde{\mathcal{H}}_{\rm{tun}}}{\Delta_r}.
+\end{align}
+We remember that 
+\begin{align}
+    \langle \tilde{t}_{\rm{tun}} \rangle_{i,j} = t_{i,j} e^{i (\Delta_{R} \tilde{\lambda})_{j} } e^{-\frac{1}{2} (\tilde{\lambda}^{T}\Gamma_b\tilde{\lambda})_{j,j}  } 
+\end{align}
+where 
+\begin{align}
+    \tilde{\lambda}_{l,j} = \begin{cases}
+       0, \quad  1 \leq l\leq N_b \\
+       \lambda_{l-N_b,j}, \quad N_b<l\leq 2N_b
+    \end{cases}.
+\end{align}
+Then, we get 
+\begin{align}
+    \pdv{(\tilde{t}_{\rm{tun}})_{i,j}}{(\Delta_{r})_{\alpha}} &= i \tilde{t}_{i,j} \tilde{\lambda}_{\alpha,j}
+\end{align}
+\begin{align}
+    \pdv{(\tilde{t}_{\rm{tun}})_{i,j}}{(\Delta_{x})_{\alpha}} &= 0 \\
+    \pdv{(\tilde{t}_{\rm{tun}})_{i,j}}{(\Delta_{p})_{\alpha}} &= i \tilde{t}_{i,j} \lambda_{\alpha,j}.
+\end{align}
+The above two results give us that 
+\begin{align}
+    \pdv{\tilde{\mathcal{H}}_{\rm{tun}}}{(\Delta_r)_{\alpha}} = i\sum_{i,j} (\tilde{t}_{\rm{tun}})_{i,j} \langle d^{\dagger}_{i}c_{j} \rangle \begin{bmatrix}
+        0 \\
+        \lambda_{\alpha,j}
+    \end{bmatrix} -i\sum_{i,j} (\tilde{t}^{\dagger}_{\rm{tun}})_{i,j} \langle c^{\dagger}_{i}d_{j} \rangle \begin{bmatrix}
+        0 \\
+        \lambda_{\alpha,i}
+    \end{bmatrix}
+\end{align}
+Hence, we get that
+\begin{tcolorbox}
+    \begin{align}
+    (h_{\Delta})_{\rm{tun}} = 2i\sum_{i,j} (\tilde{t}_{\rm{tun}})_{i,j} \langle d^{\dagger}_{i}c_{j} \rangle \begin{bmatrix}
+        0 \\
+        \lambda_{\alpha,j}
+    \end{bmatrix} - 2i\sum_{i,j} (\tilde{t}^{\dagger}_{\rm{tun}})_{i,j} \langle c^{\dagger}_{i}d_{j} \rangle \begin{bmatrix}
+        0 \\
+        \lambda_{\alpha,i}
+    \end{bmatrix}
+\end{align}
+\end{tcolorbox}
+
+Similarly, as above, we see that 
+\begin{tcolorbox}
+    \begin{align}
+        (h_{b,\rm{tun}})_{l,l'} =-2 \sum_{i,j} \langle \tilde{t}_{\rm{tun}} \rangle_{i,j} \langle d^{\dagger}_{i} c_{j} \rangle  \tilde{\lambda}_{l,j} \tilde{\lambda}_{l',j} -2 \sum_{i,j} \langle \tilde{t}^{\dagger}_{\rm{tun}}  \rangle_{i,j} \tilde{\lambda}_{l,i} \tilde{\lambda}_{l',i} \langle c^{\dagger}_{i}d_{j} \rangle . 
+    \end{align}
+\end{tcolorbox}
+The above can be stated simply as 
+\begin{align}
+    (h_{b,\rm{tun}})_{l+N_b,l'+N_b} =-2 \sum_{i,j} \langle \tilde{t}_{\rm{tun}} \rangle_{i,j} \langle d^{\dagger}_{i} c_{j} \rangle  \lambda_{l,j} \lambda_{l',j} -2 \sum_{i,j} \langle \tilde{t}^{\dagger}_{\rm{tun}}  \rangle_{i,j} \lambda_{l,i} \lambda_{l',i} \langle c^{\dagger}_{i}d_{j} \rangle .
+\end{align}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion for the fermions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To get the fermionic equation of motion, we rewrite the Hamiltonian as 
+\begin{align}
+    \tilde{H}_{\rm{tot},\rm{fermionic}} &= \sum_{i,j} \overline{t}_{i,j}f^{\dagger}_{i}f_{j} - \sum_{i} \overline{\mu}_{i} f^{\dagger}_{i}f_{i}  +\sum_{i,k} \delta \gamma_{k,i} x_{k}c^{\dagger}_{i}c_{i} +\sum_{i,j}\frac{ V^{e}_{i,j}}{2} n_{i}n_{j}\\
+    &= \sum_{i,j} \overline{t}_{i,j}f^{\dagger}_{i}f_{j} - \sum_{i} \overline{\mu}_{i} f^{\dagger}_{i}f_{i}  +\sum_{i,k} \delta \overline{\gamma}_{k,i} x_{k}f^{\dagger}_{i}f_{i} +\sum_{i,j}\frac{ \overline{V}^{e}_{i,j}}{2} f^{\dagger}_{i}f_{i}f^{\dagger}_{j}f_{j}
+\end{align}
+where 
+\begin{align}
+    \delta \overline{\gamma} &= \left[\begin{array}{c:c}
+    \delta \gamma_{0_{N_{b}\times N_{f,1}}}     &  0_{N_b\times N_{f,2}}
+    \end{array}\right]_{N_b\times N_f} \\
+    \overline{V}^{e} &= \left[\begin{array}{c:c}
+    V^e_{{N_{f,1}\times N_{f,1}}}     &  0_{N_b\times N_{f,2}} \\
+    \hdashline
+    0_{N_{f,2}\times N_{f,1}} & 0_{N_{f,2}\times N_{f,2}}
+    \end{array}\right]_{N_f\times N_f}
+\end{align}
+Using the above definitions, we have remoulded the hamiltonian to the previous case, and hence we can define
+\begin{align}
+    \overline{\epsilon}_{i,j} &= \overline{t}_{i,j} - \overline{\mu}_{i}\delta_{i,j} +\sum_{k}\delta \overline{\gamma}_{k,i} \langle x_{k} \rangle \delta_{i,j} + \sum_{l} \overline{V}^{e}_{j,l}\langle f^{\dagger}_{l}f_{l} \rangle\delta_{i,j}-\overline{V}^{e}_{i,j}\langle f^{\dagger}_{j}f_{i} \rangle \text{ or }\\
+    \overline{\epsilon} &= \overline{t}-\overline{\mu}\mathds{1}_{N_f \times N_f} +  \left[\begin{array}{c:c}
+         \sum_{k}\delta {\gamma}_{k,i} \langle x_{k} \rangle \delta_{i,j} + \sum_{l} {V}^{e}_{j,l}\langle f^{\dagger}_{l}f_{l} \rangle\delta_{i,j}- {V}^{e}_{i,j}\langle f^{\dagger}_{j}f_{i} \rangle & 0_{N_{f,1} \times N_{f,2}} \\
+         \hdashline
+         0_{N_{f,2} \times N_{f,1}} & 0_{N_{f,2} \times N_{f,2}}
+    \end{array}\right]
+\end{align}
+Another way to represent the same is as 
+\begin{align}
+     \overline{\epsilon} &= \left[\begin{array}{c:c}
+           \epsilon_{11}  & \epsilon_{12} \\
+         \hdashline
+          \epsilon_{21} &  \epsilon_{22}
+    \end{array}\right]\\
+    (\epsilon_{11})_{i,j} &= \epsilon_{i,j} \\
+    (\epsilon_{22})_{i,j} &= (t_{2})_{i,j}-\mu_{2}\delta_{i,j} \\
+    (\epsilon_{12})_{i,j} &= (\tilde{t}^{\dagger}_{\rm{tun}})_{i,j} \\
+    (\epsilon_{21})_{i,j} &= (\tilde{t}_{\rm{tun}})_{i,j}.
+\end{align}
+Similarly, we also notice that 
+\begin{align}
+    \overline{\Delta} = \left[\begin{array}{c:c}
+           \Delta  & 0_{N_{f,1} \times N_{f,2}} \\
+         \hdashline
+         0_{N_{f,2} \times N_{f,1}} & 0_{N_{f,2} \times N_{f,2}}
+    \end{array}\right]
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion: Variational parameters}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The equation of motion for the variational parameter does not change since there is no new term which is of the form $x_{q}c^{\dagger} c$. So, the equation remains the same as before.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Initialisation of matrices}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Extraction of system fermionic matrix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The next issue that one may face here is the extraction and initialisation of the $\Gamma_M$ matrix. This is simply because now $\Gamma_M$ is more convoluted as compared to before due to the presence of the $d_{i}$ fermions. However, we notice the fact that 
+\begin{align}
+    \Gamma_M &= \left[\begin{array}{c:c|c:c}
+         \Gamma_{M;11,cc}&\Gamma_{M;11,cd} & \Gamma_{M;12,cc}&\Gamma_{M;12,cd}   \\
+         \hdashline
+        \Gamma_{M;11,dc}& \Gamma_{M;11,dd} &\Gamma_{M;12,dc}&\Gamma_{M;12,dd}  \\
+             \hline
+    \Gamma_{M;21,cc}&\Gamma_{M;21,cd} & \Gamma_{M;22,cc}&\Gamma_{M;22,cd}   \\
+         \hdashline
+        \Gamma_{M;21,dc}& \Gamma_{M;21,dd} &\Gamma_{M;22,dc}&\Gamma_{M;22,dd}
+    \end{array}\right]
+\end{align}
+where 
+\begin{align}
+    (\Gamma_{M;11})_{i,j} &= \frac{i}{2} \langle \comm{a_{1,i}}{a_{1,j}} \rangle \\
+    (\Gamma_{M;11,cc})_{i,j} &= \frac{i}{2} \langle \comm{c^{\dagger}_i+c_{i}}{c^{\dagger}_j+c_{j}} \rangle = \Gamma_{m,11}
+\end{align}
+where $\Gamma_{m}$ is the Majorana covariance matrix for the system fermions. Similarly, we link
+\begin{align}
+    \Gamma_{M;12,cc} &= \Gamma_{m,12} \\
+    \Gamma_{M;21,cc} &= \Gamma_{m,21} \\
+    \Gamma_{M;22,cc} &= \Gamma_{m,22}.
+\end{align}
+Providing us with a way to extract the system's covariance matrix from the complete covariance matrix. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Initial covariance matrix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Given that we evolve the ground state of the system individually, we notice that we have to create the complete $\Gamma_M$ matrix using the $\Gamma_{m,1}$ and $\Gamma_{m,2}$ matrices. One can question how we can do this? We have two ways for doing the same and we outline them below. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Method 1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The first idea is to use the $\Gamma_f$ matrices for the two subsystems to generate the complete $\Gamma_M$ matrix. To do so, we use the fact that the two systems are independent and hence the matrices 
+\begin{align}
+    \Gamma_{M;ij,cd} = \Gamma_{M;ij,dc} = 0 , \text{ where } i,j=1,2. 
+\end{align}
+This the gives us that 
+\begin{align}
+    \Gamma_M &= \begin{array}{c |c:c|c:c|}
+    &\overbrace{}^{N_{f,1}} & \overbrace{}^{N_{f,2}} & \overbrace{}^{N_{f,1}}& \overbrace{}^{N_{f,2 }}\\
+    \hline N_{f,1}\left\{ \right.&    \Gamma_{m,1;11}& 0 & \Gamma_{m,1;12}&0   \\
+         \hdashline
+    N_{f,2}\left\{ \right.  &  0 & \Gamma_{m,2;11} & 0 &\Gamma_{m,2;12}  \\           
+    \hline N_{f,1}\left\{ \right. & \Gamma_{m,1;21} &  0 & \Gamma_{m,1;22}& 0   \\
+         \hdashline
+   N_{f,2}\left\{ \right.  &   0 & \Gamma_{m,2;21} & 0 &\Gamma_{m,2;22} \\
+   \hline
+    \end{array} \\
+    &= \left[\begin{array}{c:c|c:c}
+    \Gamma_{m,1;11}& 0 & \Gamma_{m,1;12}&0   \\
+         \hdashline
+    0 & \Gamma_{m,2;11} & 0 &\Gamma_{m,2;12}  \\ 
+    \hline \Gamma_{m,1;21} &  0 & \Gamma_{m,1;22}& 0   \\
+         \hdashline
+    0 & \Gamma_{m,2;21} & 0 &\Gamma_{m,2;22}
+    \end{array} \right]
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Method 2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The second way is to use the matrix $\Gamma_F = \frac{1}{2} -\frac{i}{4}W^{\dagger}_m \Gamma_M W_{m}$. Using the definition, we extract $\Gamma_{f,1}$ and $\Gamma_{f,2}$. Using this, can see that 
+\begin{align}
+    \left[f^{\dagger}_if_j\right] &= \left[\begin{array}{c:c}
+        \left[c^{\dagger}_{i}c_j\right]_{N_{f,1}\times N_{f,1}} & \left[c^{\dagger}_{i}d_j\right]_{N_{f,1}\times N_{f,2}} \\
+        \hdashline
+        \left[d^{\dagger}_{i}c_j\right]_{N_{f,2}\times N_{f,1}} & \left[d^{\dagger}_{i}d_j\right]_{N_{f,2}\times N_{f,2}}
+    \end{array} \right] = \left[\begin{array}{c:c}
+        \Gamma_{f,1;11} & 0 \\
+        \hdashline
+        0 & \Gamma_{f,2;11}
+    \end{array} \right] \\
+    \left[f^{\dagger}_if^{\dagger}_j\right] &= \left[\begin{array}{c:c}
+        \left[c^{\dagger}_{i}c^{\dagger}_j\right]_{N_{f,1}\times N_{f,1}} & \left[c^{\dagger}_{i}d^{\dagger}_j\right]_{N_{f,1}\times N_{f,2}} \\
+        \hdashline
+        \left[d^{\dagger}_{i}c^{\dagger}_j\right]_{N_{f,2}\times N_{f,1}} & \left[d^{\dagger}_{i}d^{\dagger}_j\right]_{N_{f,2}\times N_{f,2}}
+    \end{array} \right] = \left[\begin{array}{c:c}
+        \Gamma_{f,1;12} & 0 \\
+        \hdashline
+        0 & \Gamma_{f,2;12}
+    \end{array} \right] \\
+        \left[f_if_j\right] &= \left[\begin{array}{c:c}
+        \left[c_{i}c_j\right]_{N_{f,1}\times N_{f,1}} & \left[c_{i}d_j\right]_{N_{f,1}\times N_{f,2}} \\
+        \hdashline
+        \left[d_{i}c_j\right]_{N_{f,2}\times N_{f,1}} & \left[d_{i}d_j\right]_{N_{f,2}\times N_{f,2}}
+    \end{array} \right] = \left[\begin{array}{c:c}
+        \Gamma_{f,1;21} & 0 \\
+        \hdashline
+        0 & \Gamma_{f,2;21}
+    \end{array} \right]  \\
+    \left[f_if^{\dagger}_j\right] &= \left[\begin{array}{c:c}
+        \left[c_{i}c^{\dagger}_j\right]_{N_{f,1}\times N_{f,1}} & \left[c_{i}d^{\dagger}_j\right]_{N_{f,1}\times N_{f,2}} \\
+        \hdashline
+        \left[d_{i}c^{\dagger}_j\right]_{N_{f,2}\times N_{f,1}} & \left[d_{i}d^{\dagger}_j\right]_{N_{f,2}\times N_{f,2}}
+    \end{array} \right] = \left[\begin{array}{c:c}
+        \Gamma_{f,1;22} & 0 \\
+        \hdashline
+        0 & \Gamma_{f,2;22}
+    \end{array} \right]
+\end{align}
+where 
+\begin{align}
+    \Gamma_F &= \left[\begin{array}{c:c}
+         \left[f^{\dagger}_{i}f_{j}\right]& \left[f^{\dagger}_{i}f^{\dagger}_{j}\right] \\
+         \hdashline
+         \left[f_{i}f_{j}\right] & \left[f_{i}f^{\dagger}_{j}\right] 
+    \end{array}\right]=\left[\begin{array}{c:c|c:c}
+         \Gamma_{f,1;11} & 0 & \Gamma_{f,1;12} & 0 \\
+        \hdashline
+        0 & \Gamma_{f,2;11}& 0 & \Gamma_{f,2;12}  \\
+         \hline
+         \Gamma_{f,1;21}& 0 & \Gamma_{f,1;22} & 0\\ 
+         \hdashline
+         0 &\Gamma_{f,1;21} & 0 &\Gamma_{f,1;22} 
+    \end{array}\right].
+\end{align}
+We can now recompute $\Gamma_M$ by using the equation 
+\begin{align}
+    \Gamma_{M} = -i\left[2\mathds{1} - 4W_{m}\Gamma_F W^{\dagger}_{m}\right]
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Initial tunneling matrix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, we also need to figure out a way to create the initial tunneling matrix. This is easily done by noticing that 
+\begin{align}
+    \overline{t} = \left[\begin{array}{c:c}
+         t_{1} & t_{tun} \\
+         \hdashline
+         t^{\dagger}_{tun}& t_2 
+    \end{array}\right]
+\end{align}
+where 
+\begin{align}
+    t_2 &= \begin{bmatrix}
+        0 & t_{2,0} & 0& \ldots & 0 &0\\
+        t_{2,0} & 0 & t_{2,0} &\ldots &0&0 \\
+        0 & t_{2,0} & 0 & \ldots &0&0 \\
+        \vdots & \vdots &\vdots &&\vdots&\vdots\\
+        0 & 0 & 0& \vdots & 0 & t_{2,0}\\
+        0 & 0 & 0 & \ldots&t_{2,0} &0
+    \end{bmatrix}\\
+    t_{\rm{tun}} &= \begin{bmatrix}
+        & d_1&d_2 & \ldots&d_{N_{f,2}/2} & d_{N_{f,2}/2+1}  & \ldots & d_{N_{f,2}}\\
+        c^{\dagger}_1& t_{tun,0} & 0 &  \ldots & 0 &0 &\ldots &0\\        
+        c^{\dagger}_2& 0 & 0 &  \ldots &0&0 &\ldots& 0 \\
+        \vdots& \vdots & \vdots& &\vdots &\vdots&&\vdots\\
+        c^{\dagger}_{N_{f,1}/2}& 0 & 0 & 0& \vdots & 0 & t_{2,0}\\
+        c^{\dagger}_{N_{f,1}/2+1}& 0 & 0 & 0 & \ldots&t_{2,0} &0\\
+        \vdots& \vdots & \vdots &\vdots &&\vdots&\vdots\\
+        c^{\dagger}_{N_{f,1}}& 0& 0 & & \ldots & 0 &0\\      
+    \end{bmatrix}_{N_{f,1}\times N_{f,2}}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proof of concept: Two metallic wires}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+As a proof of concept, we can reduce the Holstein model to a free electron gas by turning off the electron phonon interaction. In this case, the ground state of the system is Gaussian and hence we can ignore the Non-Gaussian transformation.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Real time evolution for our system}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Superconductor to CDW quench}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now look at the results for the Gaussian real time evolution for our system, which is show in figure \ref{fig:real_time_dynamics_figure_1}. Here we notice that we can see the rise of the CDW order in the system, which is exactly inversely correlated to the SC order. 
+%%%
+%%%
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/system_surrounding_dynamics/Real_time_evolution/omega_10_gamma_5/CDW_to_SC_quench/average_density_sys_1.png}
+    \includegraphics[width =0.49\linewidth]{figures/system_surrounding_dynamics/Real_time_evolution/omega_10_gamma_5/CDW_to_SC_quench/average_order_parameters_t_20.png}
+    \caption{Quench from a CDW state to a Superconducting state by removal of electronic density. The initial parameters for this simulation are given by $\omega_0 = 10J_0$, $t=-J_0$,$\gamma_0 = 5J_0$,$\Gamma = 0J_0$,$\mu_{\text{ini}}=-4.9$,$\mu_{\text{final}}=-4.9$. Notice that a quench in chemical potential is not done since it will not affect the dynamics but just the zero energy of the system (for fixed density).}
+    \label{fig:CDW_to_SC_quench}
+\end{figure}
+%%%
+%%%
+
+
+%%%%
+%%%%
+\begin{figure}
+    \centering
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/omega_10_gamma_5/mu_sys_-4.9_mu_surr_0/average_density_sys_1.pdf}
+        % \caption{Caption}
+        \label{subfig:denisty_system_variation}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/omega_10_gamma_5/mu_sys_-4.9_mu_surr_0/average_density_sys_2.pdf}
+        % \caption{Caption}
+        \label{subfig:density_surrounding_variation}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/omega_10_gamma_5/mu_sys_-4.9_mu_surr_0/energy_variation_with_time_t_20.pdf}
+        % \caption{Caption}
+        \label{subfig:phonon_energy_variation}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/omega_10_gamma_5/mu_sys_-4.9_mu_surr_0/interaction_energy_with_time_t_20.pdf}
+        % \caption{Caption}
+        \label{subfig:interaction_energy_variation}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/omega_10_gamma_5/mu_sys_-4.9_mu_surr_0/average_order_parameters_t_20.pdf}
+        % \caption{Caption}
+        \label{subfig:order_parameter_variation}
+    \end{subfigure}
+    % \includegraphics[width=0.5\linewidth]{}
+    \caption{This shows the results for the Gaussain real time evolution of the system with parameters $\omega_0 = 10 J_0$,$\gamma_0 = 5 J_0$ and $\mu=-4.9$, $t_{1} = -J_0$ and the surroundings with $t_{2}= -J_0$, $\mu_{\rm{ini}}=-1.5$, quenched to $\mu_{{\rm{final}}}=0$. The systems are created independently initially. At time $0$, we turn on the coupling between the system and the surrounding allowing for dynamics.}
+    \label{fig:real_time_dynamics_figure_1}
+\end{figure}
+%%%%
+%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{CDW to SC quench}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Using the same idea, we can also look at the CDW to SC quench. The results for the same are shown in \fref{fig:CDW_to_SC_quench}. 
+\par 
+Here, we notice that we can observe the growth of the SC order parameter with time. Again, the initial conditions for the system are as before except that we prepare the system in a CDW ordered state instead of a super-conducting one, as done before. Then, by quenching density, we observe that we get a rise in the SC order parameter, indicating that our model can also handle the inverse. This makes it possible for us to even look at the growth of SC order (along with CDW order) in our system.
+\par 
+Remarks - Before we proceed, the claim that we get a SC order is due to the fact that we now have a density $\rho_{\rm{avg}}<0.5$ at any time $t>0$. In this regime of density, the ground state is a superconducting one. Hence, we expect the electronic system to lose energy to the phonons which then gives us a reduction in the Free energy landscape of the electronic system and hence an approach to the true ground state (similar to thermalisation, but not exactly).
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Domain wall physics}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The above simulations give us proof of concept of our methodology, which we can now use to look at more interesting physics. One such thing is domain wall physics. The most simple type of domain walls that one can simulate in such simulations is {\bf Phase slip domains}. Some example of phase slip domains are  
+\begin{enumerate}
+    \item Josephson junction 
+    \begin{itemize}
+        \item Here we see a phase difference between the two SC domains in the system.
+    \end{itemize}
+    \item Topological defects
+    \begin{itemize}
+        \item Here we can look at the effect of a phase slip in the domains of a CDW and look at dynamics of the formation of Topological defects \cite{Zong2019}. 
+    \end{itemize}
+\end{enumerate}
+One could also look at the hidden states, as done in \cite{Zong2019}. This however is harder compared to domain wall physics. So, as a start we first look at these domain wall physics (atleast for a paper).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{CDW domain wall}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+AS stated before, one of things that we can look into is domain wall physics, namely CDW and SC domain wall physics. Here, we first look at CDW domain walls. \\
+\par
+\begin{tcolorbox}
+    {\bf Idea: The idea is to create two opposite CDW domains in our system and observe the evolution, creation and breakdown of the CDW domain wall.}     
+\end{tcolorbox}
+{\bf Methodology:}
+\begin{enumerate}
+    \item {\bf Induction of domains}
+    \begin{enumerate}
+        \item To be able to implement the above idea, we first need two domains in our simulation, which we can look into. 
+        So, we first need to {\bf induce the domains into a base system}.
+        \item Induction of a CDW is achieved by simply having a $10\times 10$ surrounding couple with CDW fluctuations couple to the our system and allow density transfer between the two.
+        \item {\bf Creation of CDW subsystem}
+        \begin{enumerate}
+            \item The CDW domains in the surroundings can be induced by hand.
+            \item To induce them by hand, we just have a system with the Hamiltonian 
+            \begin{align}
+                H_{\rm{surr}} = -\sum_{\va{i}} \mu_{\va{i}} c^{\dagger}_{\va{i}} c_{\va{i}}
+            \end{align}
+            where 
+            \begin{align}
+                \mu_{\va{i}} = \begin{cases}
+                    1, i_x+i_y = \text{even, and } 0<i_x+i_y<5  \\
+                    -1, i_x+i_y = \text{odd, and } 0<i_x+i_y<5 \\
+                    -1, i_x+i_y = \text{even, and } 13 <i_x+i_y < 20  \\
+                    1, i_x+i_y = \text{odd, and } 13 <i_x+i_y< 20 \\
+                    -1, \text{otherwise}
+                \end{cases}
+            \end{align}
+            The above chemical potential creates the two checkerboard patterns that we want for our surroundings. In addition, it also keep the middle unfilled, since we will use that region to remove density from our system.
+            \item Use imaginary time evolution to get the ground state of the surrounding. This generates the necessary surrounding state. 
+        \end{enumerate}
+    \end{enumerate}
+    \item {\bf Adding CDW correlations to the system}
+    \begin{enumerate}
+        \item The next task is to induce the same into our system.
+        \item So, we now consider a state with no CDW order (for our 2D Holstein model, we consider the SC ground state).
+        \item We now couple our system with the surroundings using the Hamiltonian 
+        \begin{align}
+            H_{tot} = \sum_{i,j} J_{i,j} c^{\dagger}_{i} d_{j} +h.c.
+        \end{align}
+        where $J_{i,j}$ is chose s.t.\ there is only one site of the usrrounding interacting with one site on the system (ideally one can imagine the surrounding sitting below the system and interacting with it).
+        \item We then real time evolve the above until the correlations are embedded into the system.  
+    \end{enumerate}
+    \item {\bf Removing density in the system}
+    \begin{enumerate}
+        \item Another issue that we faced was that we needed to be at $\rho = 0.5$ to get the appropriate CDW state, else the CDW state does not evolve properly.
+        \item To deal with this, we again use the previous coupling to remove (/add) electronic density until we come close to $\rho = 0.5$ (by close we mean numerically close, so like $0.5\pm 0.01$). 
+    \end{enumerate}
+    \item {\bf Complete real evolution of system}
+    \begin{enumerate}
+        \item Having now induced the CDW correlations, we now decouple the system from the surroundings so that we can analyze domain wall physics.
+    \end{enumerate}
+\end{enumerate}
+Using the above methodology, we can now look at domain wall physics in the CDW sector. The results for the same have been shown in figure \ref{fig:CDW_domain_wall}.
+
+\begin{figure}
+    \centering
+    \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/CDW domain walls/average_density_sys_1.pdf}
+    \caption{}
+    \label{subfig:CDW_domain_walls_average_dens_sys}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/CDW domain walls/average_density_sys_2.pdf}
+        \caption{}
+        \label{subfig:CDW_domain_walls_average_dens_surr}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/CDW domain walls/average_order_parameters_t_20.pdf}
+        \caption{}
+        \label{subfig:CDW_domain_walls_average_order_parameters_t_20}
+    \end{subfigure}
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/system_surrounding_dynamics/Real_time_evolution/CDW domain walls/structure_factor_time_evolution_at_cdw_wavevector_t_20.pdf}
+        \caption{}
+        \label{subfig:CDW_domain_walls_structure_factor}
+    \end{subfigure}
+    \caption{}
+    \label{fig:CDW_domain_wall}
+\end{figure}
+

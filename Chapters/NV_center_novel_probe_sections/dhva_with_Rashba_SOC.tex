@@ -1,0 +1,188 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{dHvA with Rashba Spin orbit coupling}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Having given a brief summary of the de-Haas-van-Alpen effect and the way to incorporate Landau level effects in a model Hamiltonian, we proceed to add Rashba SOC to the model. To do so, we remember that addition of the vector potential to a model is simply done by making the transformation $p_{i}\rightarrow \Pi_{i} = p_{i}-\frac{q}{c}A_{i}$ \cite{Wang:Magnetization_in_2DEG_in_perpendicular_magnetic_field}.
+Doing the above we obtain the following Hamiltoninan \cite{Wang:Magnetization_in_2DEG_in_perpendicular_magnetic_field}
+\begin{align}
+    H = \frac{1}{2m^*}\left(\va{\Pi}\right)^2 \mathds{1} + \alpha (\Pi_{x}\sigma_y-\Pi_y\sigma_x)+\frac{1}{2} g_s\mu_{b}B\sigma_z
+\end{align}
+where $\Pi_i =p_{i}+eA_i $ is the canonical momentum and $\va{p} = \frac{\hbar}{i}\grad $.
+The Hamiltonian in the Landau Gauge $\va{A} = (-By,0,0)$ is given by 
+\begin{align}
+    H = \frac{\left(p_x-eBy\right)^2+p^2_y}{2m^*} \mathds{1} +\gamma \sigma_z + \alpha (\left(p_x-eBy\right)\sigma_y-p_y\sigma_x) \text{ where }\gamma = \frac{1}{2}g_s\mu_b B.
+\end{align}
+The above Hamiltonian commutes with the momentum operator in the X direction ($\comm{H}{p_x}=0$), implying that $k_x$ is a good quantum number and allowing us to rewrite the Hamiltonian as
+\begin{align}
+    H_{\text{eff}}= \frac{\left(\hbar k_x-eBy\right)^2+p^2_y}{2m^*} \mathds{1} +\gamma \sigma_z + \alpha \left[\left(\hbar k_x-eBy\right)\sigma_y-p_y\sigma_x\right].
+\end{align}
+As before, the location of the guiding center is given by $y=y_0 = \frac{l^2_b}{k_x}$, with Magnetic length $l_b=\sqrt{\frac{\hbar}{eB}}$. The Hamiltonian can now be broken into 3 Parts
+% \begin{align}
+%         H_{\text{eff}} &= \underbrace{\frac{(y-y_0)^2 e^2B^2}{2m^*}  + \frac{p^2_x}{2m^*}}_{H_{\text{har}}} +\underbrace{\alpha(-eB(y-y_0) \sigma_y -p_y\sigma_x )}_{R} + \underbrace{\gamma \sigma_z}_{H_{\text{zee}}}
+% \end{align}
+\begin{align}
+    H_{eff} &=H_{\text{har}} + H_{R} + H_{\text{zee}}
+\end{align}
+where
+\begin{align}
+    H_{\text{har}} &= \frac{p^2_{y'}+(m^*\omega_c y')^2}{2m^*}\text{ with }  y'=y-y_0, \omega_c = \frac{eB}{m^*} \\
+    H_R &= -\alpha(eB(y')\sigma_y + p_{y'}\sigma_x) \\
+    H_{\text{zee}} &= \gamma \sigma_z
+\end{align}
+The Harmonic oscillator term miotivates us to define the ladder operators,
+\begin{align}
+    a_{\pm} &= \frac{1}{\sqrt{2m^*\hbar \omega_c}} (\mp ip_{y'}+m^*\omega_cy') \\
+    y' &= \sqrt{\frac{\hbar}{2m^*\omega_c}} (a_{+} + a_{-})\quad ;
+    \quad p_{y'}  = i\sqrt{\frac{\hbar\omega_cm^*}{2}}(a_{+}-a_{-}).
+\end{align}
+In the creation and annihilation operator formalism, the Hamiltonian can be rewritten as 
+\begin{align}
+    H_{har} &= \hbar \omega_c \left( a^{\dagger} a+\frac{1}{2}\right)\mathds{1}_{2\times 2} \\
+    H_R &= -\alpha\sqrt{\frac{\hbar \omega_c m^*}{2}}\left( a_{+}(\sigma_{y}+i\sigma_x) +a_{-}(\sigma_{y}-i\sigma_{x}) \right)=  -2\alpha\sqrt{\frac{\hbar \omega_c m^*}{2}} \begin{bmatrix}
+        0 & -ia_{-} \\
+        ia_+ & 0
+    \end{bmatrix} \\
+    H_{zee} &= \gamma \sigma_z.
+\end{align}
+The task is now to find the eigenvalues and eigenstates for the above Hamiltonian. Let the number states be defined by $\ket{n}$, where the action of the annihilation and creation opertors on the number states is defined to be $a_{-}\ket{n} = \sqrt{n}\ket{n-1}$ and $a_{+}\ket{n} = \sqrt{n+1}\ket{n+1}$. For the eigenvectors, we consider the ansatz
+\begin{align}
+    \ket{\psi^{\pm}_{n,k_x}} = \ket{n,k_x,\pm} = \begin{bmatrix}
+        \cos{\theta^{\pm}_n} \ket{n-1,k_x} \\
+        i\sin{\theta^{\pm}_n} \ket{n,k_x}
+    \end{bmatrix} \text{ , }n\geq 1.
+\end{align} 
+% \begin{align}
+%     H_{\text{har} }\ket{\psi_{n}}&= \hbar \omega_c \begin{bmatrix}
+%         \cos(\theta^{\pm}_{n}) \left(n-\frac{1}{2}\right)\ket{n-1})\\
+%         i\sin(\theta^{\pm}_{n}) \left(n+\frac{1}{2}\right) \ket{n}
+%     \end{bmatrix}\\
+%     H_{R}\ket{\psi_{n}}&= -\alpha \sqrt{2\hbar \omega_c m^*} \begin{bmatrix}
+%         \sin(\theta^{\pm}_{n}) \sqrt{n}\ket{n-1}\\
+%         i\cos(\theta^{\pm}_{n}) \sqrt{n}\ket{n}
+%     \end{bmatrix}\\
+%     H_{\text{zee}}\ket{\psi_{n}}&=\gamma \begin{bmatrix}
+%         \cos(\theta^{\pm}_{n}) \ket{n-1}\\
+%         -i\sin(\theta^{\pm}_{n}) \ket{n}
+%     \end{bmatrix}
+% \end{align}
+The eigenvector equation $H_{eff} \ket{\psi^{\pm}_{n,k_x}} = E^{\pm}_{n}\ket{\psi^{\pm}_{n,k_x}}$ is simply given by  
+\begin{align}
+    \left[\hbar \omega_c \left(n-\frac{1}{2}\right) + \gamma\right]\cos(\theta^{\pm}_{n}) -\sqrt{n} \sin(\theta^{\pm}_{n}) \alpha\sqrt{2\hbar \omega_{c} m^*} &= E^{\pm}_{n} \cos(\theta^{\pm}_{n}) \\
+    \left[\hbar \omega_c \left(n+\frac{1}{2}\right) - \gamma\right]\sin(\theta^{\pm}_{n}) -\sqrt{n} \cos(\theta^{\pm}_{n}) \alpha\sqrt{2\hbar \omega_{c} m^*} &= E^{\pm}_{n} \sin(\theta^{\pm}_{n}) 
+\end{align}
+while the eigenvalue equation is
+% \begin{align}
+%     \tan(\theta^{\pm}_{n}) = -\frac{1}{\alpha\sqrt{2n\hbar \omega_c m^*}} \left[E^{\pm}_{n}-\hbar\omega_c\left(n-\frac{1}{2}\right)-\gamma\right]
+% \end{align}
+\begin{align}
+     &\left[ E^{\pm}_{n} -\hbar\omega_c\left(n-\frac{1}{2}\right)-\gamma\right] \left[ E^{\pm}_{n} -\hbar\omega_c\left(n+\frac{1}{2}\right)+\gamma\right]=2\hbar \omega_{c}m^* n\alpha^2  \\
+     &E^{\pm}_{n} = \hbar \omega_c n \pm\sqrt{2\frac{m^*\alpha^2n}{\hbar \omega_c} +\frac{1}{4} \left(1-\frac{\gamma}{\hbar \omega_c}\right)^2}= \hbar \omega_c \left[n\pm\frac{1}{2}\sqrt{8\eta^2 n+(1-g)^2}  \right]
+\end{align}
+where 
+\begin{align}
+    \eta &= \frac{\alpha m^*l_b}{\hbar} = \alpha\sqrt{\frac{m^*}{\hbar \omega_c}} \quad ; \quad
+    g= \frac{g_sm^*}{2m_{e}} \text{ and } \\
+    \tan(\theta^{\pm}_{n}) &= -\frac{1}{2\alpha}\sqrt{\frac{\hbar \omega_c}{2m^* n}} \left[(1-g) \pm \sqrt{8\eta^2 n +(1-g)^2}\right]
+\end{align}
+where $m_e$ is the bare mass of the electron. We remark that the above ansatz leaves out the ground state solution, 
+\begin{align}
+    \ket{\psi_{0}} = \begin{bmatrix}
+         0 \\ \ket{0}\otimes \ket{k_x}
+    \end{bmatrix} \text{ with the energy } E_{0} = \frac{\hbar \omega_c}{2}(1-g).
+\end{align}
+The above gives us the complete spectrum of the system with Rashba spin orbit coupling.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expectation value of Z direction Spin magnetic moment}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The point of all of this computation is to be able to see the effect of the Landau level formation of the band on the Puali susceptibility of the 2D electron gas. For that we need the Expectation value of the $\sigma_z$ operator. A trivial computation shows that 
+\begin{align}
+    \langle \sigma_z \rangle_{n;\pm} &= \cos^2(\theta^{\pm}_{n}) - \sin^2(\theta^{\pm}_{n}) = \frac{1-\epsilon^2_{n;\pm}}{1+\epsilon^2_{n;\pm}} \text{ where } \epsilon = -\frac{1}{2\alpha}\sqrt{\frac{\hbar \omega_c}{2m^* n}} \left[(1-g) \pm \sqrt{8\eta^2 n +(1-g)^2}\right].
+\end{align}
+The numerator and denominator can be evaluated simply as,  
+\begin{align}
+    1-\epsilon^2_{n;\pm} = 1 - \frac{1}{8\eta^2n}\left\{8\eta^2n+(1-g)^2 +(1-g)^2 \pm 2(1-g) \sqrt{8\eta^2n+(1-g)^2} \right\}.
+\end{align}
+To get a simple analytic equation for the magnetisation, we expand for $a = \frac{(1-g)}{\sqrt{8\eta^2n}} \ll1 $, simplify the $\sigma_z$ expectation value to $\langle \sigma_z \rangle_{n;\pm}= \frac{\mp a}{1\pm a}$.
+The magnetisation can then simply be computed as 
+\begin{align}
+    \langle \mu^{\pm}_{m} \rangle &= \sum^{n_{M;\pm}}_{n=1} \lfloor \rho B\rfloor \frac{1}{2}g_s \mu_{b} \cos(2\theta^{\pm}_{n}) 
+    \approx \mp \lfloor \rho B\rfloor \frac{1}{2}g_s \mu_{b}(2a') \left[\sqrt{n_{M;\pm}}-1 \mp  
+    a' \log(\frac{\sqrt{n_{M;\pm}}\pm a'}{1\pm a'})  \right] 
+\end{align}
+where $a' = \frac{1-g}{\sqrt{8\eta^2}} = \frac{a}{\sqrt{n}}$.
+However, note that we have still not included the contribution from the $\ket{\psi_{0}}$ term. So, the total magnetic moment is given by 
+\begin{align}
+    \langle \mu_m \rangle =
+    \begin{cases}
+        (\mp 2a') \left(\frac{1}{2}g_s \mu_{b}\right) \lfloor \rho B \rfloor  \left[ \sqrt{n_{M;+}} -\sqrt{n_{M;-}}+ a'\log(\frac{(\sqrt{n_{M;+}}+a')(\sqrt{n_{M;-}}-a')}{(1+a')(1-a')}) \right]
+        -\frac{1}{2}g_s\mu_b\lfloor \rho B\rfloor & ,\:\: n_{M;+}\geq 0 \\
+        \lfloor \rho B\rfloor \frac{1}{2}g_s \mu_{b}(2a') \left[\sqrt{n_{M;\pm}}-1 +  
+        a' \log(\frac{\sqrt{n_{M;-}}- a'}{1- a'})  \right] &,\:\:  n_{M;+}\leq 0
+    \end{cases}
+\end{align}
+where by $n_{M;+}\leq 0 $ means that none of the positive energy levels are occupied. Note that the above is only for the scenario that $m\alpha^2\gg \hbar \omega_c$ which basically means that $\eta^2\gg 1$ and also for $8\eta^2\gg(1-g)^2$. This means that the Spin Magnetisation is simply given by 
+\begin{align} \label{eq:landau_level_plus_rashba_magnetisation_equation}
+    M_z =
+    \begin{cases}
+        \frac{1}{L_xL_y} \left\{\left(\frac{1}{2}g_s \mu_{b}\right) \lfloor \rho B \rfloor  \left[ \sqrt{n_{M;+}} -\sqrt{n_{M;-}}+ a'\log(\frac{(\sqrt{n_{M;+}}+a')(\sqrt{n_{M;-}}-a')}{(1+a')(1-a')}) \right]
+        -\frac{1}{2}g_s\mu_b\lfloor \rho B\rfloor \right\} & ,\:\: n_{M;+}\geq 0 \\
+        \frac{2a'}{L_xL_y}\lfloor \rho B\rfloor \frac{1}{2}g_s \mu_{b} \left[\sqrt{n_{M;\pm}}-1 +  
+        a' \log(\frac{\sqrt{n_{M;-}}- a'}{1- a'})  \right] &,\:\:  n_{M;+}\leq 0
+    \end{cases}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%
+%%
+\begin{figure}
+\centering
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/NV_center_novel_probe/de-haas-van-alpen figures/constant_mu/Magnetisation_g_s_40_m_0p17_mu_2p3177_meV_temp_variation.jpg}
+        \caption{}
+        \label{fig:dhva_magnetisation_plot_1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/NV_center_novel_probe/de-haas-van-alpen figures/constant_mu/Magnetisation_g_s_40_m_0p17_mu_1p1588_meV_temp_variation.jpg}
+        \caption{}
+        \label{fig:dhva_magnetisation_plot_2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/NV_center_novel_probe/de-haas-van-alpen figures/constant_mu/Magnetisation_g_s_40_m_0p8_mu_2p3177_meV_alpha_2e4_temp_variation.jpg}
+        \caption{}
+        \label{fig:dhva_magnetisation_plot_3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/NV_center_novel_probe/de-haas-van-alpen figures/constant_mu/Pauli_susceptibility_g_s_40_m_0p8_mu_2p3177_meV_alpha_2e4_temp_variation_v2.jpg}
+        \caption{}
+        \label{fig:dhva_pauli_susceptibility_plot_1}
+    \end{subfigure}
+    
+    \caption{(a)-(c) Magnetic susceptibility variation with perpendicular magnetic field with field strength $B$ parameters (a) $m^{*}=0.17$,$g = 40$,$\mu = 2.3177$ meV, (b) $m^{*}=0.17$,$g = 40$,$\mu = 1.1588$ meV, (c) $m^{*}=0.8$,$g = 40$,$\mu = 2.3177$ meV.
+    (d) Pauli susceptibility as a function of $B$.}
+    \label{fig:Rashba_plus_dHvA_plots_new}
+\end{figure}
+%%
+%%s
+
+
+To understand the effect of orbital currents on the behavior of the magnetisation, we first need to understand the effect of the Rashba SOC as well as the Zeeman field splitting. The orbital currents just form Landau level, the splitting of which is controlled by the Rashba SOC and the Zeeman energy. Depending on the gyromagnetic ratio, the Zeeman energy may be enough to push one Landau level below the other. For a free electron, this does not happen $g= 2 \implies 1-g < 1$ . Rashba SOC coupling changes this dynamic. Hence, what we need are systems with large effective electron mass or large gyromagnetic ratios (or both). 
+
+The quantum oscillations are clearly captured in our model, as seen in \ref{fig:Rashba_plus_dHvA_plots_new}. Increasing large gyromagnetic ratio and effective electron mass suppresses the quantum oscillations as seen by  comparing figure \ref{fig:dhva_magnetisation_plot_3} to figure \ref{fig:dhva_magnetisation_plot_1}.  Another important point to note is the deviation in the phase transition from the theoretically predicted one. The reason for this is simply the discretisation of the band structure when we go to the Landau level picture. It so happens that the lowest $n\geq 1$ +ve Landau level is unoccupied at a value of magnetic field which is less than the prediction from the band theory formalism. This difference in the phase transition increases with Rashba SOC energy as compared to the Zeeman energy at the phase transition. 
+
+The addition of temperature to the model smears out the phase transition. Temperature also leads to a broadening of the Landau levels, which in turn suppresses the oscillations, as shown in \ref{fig:dhva_pauli_susceptibility_plot_1 }. Experimentally, extremely clean samples are needed to observe quantum oscillations. The above two reasons make it unlikely for one to see quantum oscillations experimentally. Nevertheless, quantum oscillations themselves provide important information about the system and can be used as a sensitive probe for the same. 

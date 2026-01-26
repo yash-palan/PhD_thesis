@@ -1,0 +1,366 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{2D Superconductor }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The motivation behind using NV-based NMR techniques as a probe lies in their ability to perform in-situ, localized measurements within a system. This capability is particularly valuable for studying systems where physical contact is challenging, such as 2D heterostructures. These heterostructures are of significant interest because they are predicted to host exotic phases—including topological states featuring Majorana fermions. In principle, an NV-based probe could enable the experimental observation of such states. It is this claim that we now aim to investigate.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Out of plane magnetic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Hamiltonian: Eigenvalues and Eigenvectors}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now study a hybrid system consisting of a 2D semiconductor with Rashba SOC, coupled to a superconductor by the proximity effect and subjected to an out of plane magnetic field. Through the proximity effect, the semiconductor adopts superconducting properties, and under the magnetic field undergoes a topological transition from a s-wave to p-wave superconductor (p+ip) \cite{Oreg:Helical_liquids_and_mjoranas_in_wires,Alicea:New_directions_to_majorana_fermions,Bjrnson:vortex_majorana_fermions}.
+The system is modelled using the Hamiltonian \cite{Oreg:Helical_liquids_and_mjoranas_in_wires}
+\begin{subequations}
+    \begin{equation}
+        H = H_{K.E.}+ H_{S.O.C.}+ H_{perp} + H_{S.C.},
+    \end{equation}
+    where 
+    \begin{equation}
+        H_{K.E.\ }= \sum_{\alpha'}\int d^2 r \Psi^{\dagger}_{\alpha^{'}} \left(\frac{\hat{p}^2}{2m}-\mu \right) \Psi_{\alpha^{'}} \equiv \text{Kinetic energy of electrons}
+    \end{equation}
+    \begin{equation}
+        H_{S.O.C.}= \sum_{\alpha',\beta'}\int d^2r \alpha \Psi^{\dagger}_{\alpha^{'}} (\hat{p}_x\sigma_y- \hat{p}_y\sigma_x)_{\alpha^{'} \beta^{'}} \Psi_{\beta^{'}} \equiv \text{Rashba Spin orbit coupling}
+    \end{equation}    
+    \begin{equation}
+        H_{perp}=  \sum_{\alpha',\beta'}\int d^2r E_z \Psi^{\dagger}_{\alpha^{'}} (\sigma_z )_{\alpha^{'} \beta^{'}} \Psi_{\beta^{'}} \equiv \text{Zeeman splitting}
+    \end{equation}
+    \begin{equation}
+        H_{S.C.}= \int d^2r  \left[\Delta(\va{r}) \Psi_{-} \Psi_{+} + \Delta^*(\va{r})\Psi^{\dagger}_{+} \Psi^{\dagger}_{-}\right] \equiv \text{Proximity coupling }
+    \end{equation}
+    where $\Delta$, $E_z = \frac{g\mu_b B}{2}$ is the s wave superconducting band gap (/Proximity strength) and the Zeeman energy of the electrons. The indices $\alpha^{'},\beta^{'}$ are Spin indices.     
+\end{subequations}
+For a local area, the proximitised gap can be approximated as being uniform. This approximation allows us to fourier transform the Hamiltonian and extract the Bloch Hamiltonian for the system. The Bloch Hamiltonian $\mathcal{H}$ is given by \cite{Oreg:Helical_liquids_and_mjoranas_in_wires,Sau:Generic_new_platform_for_topological_quantum_computing}
+\begin{align}
+    \mathcal{H} = \xi_k\tau_z\otimes \mathcal{I}_{2\times 2} + B\mathcal{I}_{2\times2} \otimes \sigma_z + \tau_z \otimes \alpha( k_x\sigma_y-k_y\sigma_x) +\Delta \tau_x\otimes \mathcal{I}_{2\times2}.
+\end{align}
+An explicit derivation of the same is provided in appendix \ref{app:2D_superconductor_hmiltonian_fourier_transform}.
+The eigenvalues for the Bloch Hamiltonian are given by
+\begin{align}\label{eq:SC_plus_rashba_energy_spectrum}
+    E_{j,l}(\va{k}) = j\sqrt{\xi^2_k+ B^2 + \Delta^2+\alpha^2k^2\pm 2l\sqrt{k^2\alpha^2\xi^2_k + B^2\Delta^2+\xi^2_kB^2}}, \quad \text{where }l,m = \pm .
+\end{align}
+The rotational symmetry around the Z axis of the system force the eigenvalues to be independent of the in plane angle, as is seen from the equations. The complex structure of the eigenvalues also imposes a complex structure on the eigenvectors. By computing these eigenvectors implicitly, we obtain a succinct representation for the eigenvector $\frac{1}{\mathcal{N}}\left[a \quad  b \quad c \quad d  \right]^T$ with eigenvalue $E$
+\begin{align}
+    d &=1 \\
+    c &= \frac{(E+B)^2-\xi_k^2-\Delta^2-\alpha^2k^2}{2\alpha(\xi_k-B)(ik_x-k_y)}\\
+    b &= \frac{(E+\xi_k)^2-B^2-\Delta^2-\alpha^2k^2}{2(\xi_k-B)\Delta}   \\
+    a &= \frac{(E-B+\xi_k)}{\Delta} c-\frac{\alpha(ik_x+k_y)}{\Delta}
+\end{align}
+with the normalisation $\mathcal{N} = \sqrt{|a|^2+|b|^2+|c|^2+|d|^2}$. Explicit steps for the derivation have been shown in appendix \ref{app:2d_supercondutor_eigenvector_computation}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Magnetisation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The end goal of this computation is to be able to obtain an equation for the Pauli susceptibility in the system. As before, this implies the calculation of the magnetisation, which here is the $M_z$ component, since the magnetic field is along the z-direction in our model. A straightforward calculation (shown in appendix 
+\ref{app:2D_superconductivity_out_of_plane_magentisation_calucaltion}) yields the following result for the magnetic moment  
+\begin{align}
+    \langle \mu_z \rangle(E) &= \frac{g\mu_b}{2}\left[ \frac{1}{4}\left\{(E-B+\xi_{k})^2 +\Delta^2 \right\}\left\{(E+B)^2-\xi^2_k-\Delta^2-\alpha^2k^2\right\}^2 + \alpha^4k^4(\xi_k-B)^2 \right. \nonumber\\
+    &\left. +\alpha^2k^2(\xi_k-B)(E-B+\xi_k)\left\{(E+B)^2-\xi_k^2-\Delta^2-\alpha^2k^2\right\} - \alpha^2k^2\Delta^2(\xi_k-B)^2 \right. \nonumber\\
+    &\left. - \frac{1}{4}\alpha^2k^2\left[(E+\xi_k)^2-B^2-\Delta^2-\alpha^2k^2\right]^2  \right] \nonumber\\
+    &\times \left[\frac{1}{4}\left\{(E-B+\xi_{k})^2 +\Delta^2 \right\}\left\{(E+B)^2-\xi^2_k-\Delta^2-\alpha^2k^2\right\}^2 + \alpha^4k^4(\xi_k-B)^2 \right. \nonumber \\
+    &\left. \alpha^2k^2(\xi_k-B)(E-B+\xi_k)\left\{(E+B)^2-\xi_k^2-\Delta^2-\alpha^2k^2\right\} + \alpha^2k^2\Delta^2(\xi_k-B)^2 \right. \nonumber\\
+    &\left.+\frac{1}{4}\alpha^2k^2 \left\{(E+\xi_k)^2-B^2-\Delta^2-\alpha^2k^2\right\}^2   \right]^{-1}.
+\end{align}
+The magnetisation per unit volume at $T= 0$K is then simply
+\begin{align}
+    M = \frac{1}{2}\frac{1}{4\pi^2} \int dk_xdk_y \: \left[\langle \mu_z \rangle (E_{-;-}) + \langle \mu_z \rangle (E_{-;+})\right],
+\end{align}
+where the factor of half comes due to double counting of the holes and electronic contributions. 
+The dependence of both the integrands on the absolute value of the momentum $k = \sqrt{k_x^2+k_y^2}$ provides a simplification to the above expression by the rotation to the polar basis 
+\begin{align}
+    M = \frac{1}{2}\frac{2\pi}{4\pi^2} \int^{\infty}_{0} k dk  \: \left(\langle S_z \rangle_{E_{-;-}} + \langle S_z \rangle_{E_{-;+}}\right) =\frac{1}{8\pi} \int^{\infty}_{0} dx  \: \left\{\langle \mu_z \rangle({E_{-;-}}) + \langle \mu_z \rangle(E_{-;+})\right\}
+\end{align}
+where we have redefined 
+\begin{align}
+    \langle \mu_z \rangle\left(E(x)\right) &=  \frac{\mu_b g}{2}\left[ \frac{1}{4}\left\{(E-B-\xi_{x})^2 +\Delta^2 \right\}\left\{(E+B)^2-\xi^2_x-\Delta^2-\alpha^2x\right\}^2 + \alpha^4x^2(\xi_x-B)^2- \alpha^2x\Delta^2(\xi_x-B)^2  \right. \nonumber\\
+    &\left. +\Delta^2\alpha^2x(\xi_x-B)\left\{(E+B)^2-\xi_x^2-\Delta^2-\alpha^2x\right\} - \frac{1}{4}\alpha^2x\left[(E+\xi_x)^2-B^2-\Delta^2-\alpha^2x\right]^2 \right] \nonumber\\
+    &\times \left[\frac{1}{4}\left\{(E-B-\xi_{x})^2 +\Delta^2 \right\}\left\{(E+B)^2-\xi^2_x-\Delta^2-\alpha^2x\right\}^2 + \alpha^4x^2(\xi_x-B)^2 + \alpha^2x\Delta^2(\xi_x-B)^2\right. \nonumber \\
+    &\left. +\alpha^2x\Delta^2(\xi_x-B)\left\{(E+B)^2-\xi_x^2-\Delta^2-\alpha^2x\right\} +\frac{1}{4}\alpha^2x \left\{(E+\xi_x)^2-B^2-\Delta^2-\alpha^2x\right\}^2   \right]^{-1} \:, \\
+     E_{j;l}(x) &= j\sqrt{\xi^2_{x}+B^2+\Delta^2+\alpha^2x+2l\sqrt{\xi_{x}^2\alpha^2x+B^2\Delta^2 + B^2\xi_{x}^2 }}\:,\:j,l=\pm 1 \:\text{and}\\
+    \xi_x &= \frac{x}{2m} - \mu.
+\end{align}
+The finite-temperature generalization of the magnetization is expressed as
+\begin{align}
+    M =\frac{1}{8\pi} \int^{\infty}_{0} dx  \: \sum_{i,j=\pm1}\left[ 
+    n_f\left(\frac{E_{i;j}}{k_bT}\right)\langle \mu_z \rangle(E_{i;j})  \right],
+\end{align}
+where $n_f(x) = \frac{1}{e^{x}+1}$ denotes the Fermi function.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Phase diagram}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{figures/NV_center_novel_probe/2D_superconductor/Out_of_plane_field/out_of_plane_2D_SC_pauli_sus_plots_final.pdf}
+         \caption{}
+         \label{subfig:out_of_plane_2D_SC_pauli_sus_plots_final}
+     \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{figures/NV_center_novel_probe/2D_superconductor/Out_of_plane_field/out_of_plane_2D_SC_pauli_sus_plots_finite_temp_final.pdf}
+         \caption{}
+         \label{subfig:out_of_plane_2D_SC_pauli_sus_plots_finite_temp_final}
+     \end{subfigure}
+    \caption{(a) Variation of the Pauli susceptibility with the Zeeman energy $E_z$ for various values of Rashba spin-orbit coupling parameter $\alpha$, but fixed chemical potential $\mu=0.4$ and superconducting order parameter $\Delta=0.3$. (b) Variation of the phase transition for finite temperatures. }
+    \label{fig:2D_superconductor_out_of_plane_plots}
+\end{figure}
+The phase diagram of the 2D superconducting system with Rashba SOC and an out-of-plane magnetic field is well known. A topological phase transition occurs at the critical Zeeman energy $E_{z}=\sqrt{\mu^2+|\Delta|^2}$ from an s-wave to a p-wave superconductor\cite{Oreg:Helical_liquids_and_mjoranas_in_wires,Alicea:New_directions_to_majorana_fermions,Bjrnson:vortex_majorana_fermions}. As shown in Figure \ref{subfig:out_of_plane_2D_SC_pauli_sus_plots_final}, the Pauli susceptibility exhibits a divergence at the critical magnetic field, indicating a topological phase transition. This behavior suggests that the topological phase transition could be experimentally detected through measurements of the Pauli susceptibility. \\
+A natural next step is to investigate the effect of finite temperatures on the signature of the topological phase transition in the Pauli susceptibility. The basic effect of temperature is two fold, first to reduce the Superconducting order parameter, leading to a shift in the critical $E_{z}$ to smaller values with increasing temperature, and second to add conduction electrons which smoothen the Fermi function and hence the phase transition. These two effects can be easily observed in figure \ref{subfig:out_of_plane_2D_SC_pauli_sus_plots_finite_temp_final}. The upshot of the above simulation is that the phase transition is accompanied by a sharp singularity in the Pauli susceptibility, providing a non-invasive method of locating the phase transition.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Behavior at Phase transition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In fact, experimental observation of the phase transition provides more insight rather than simple observation of the transition. The $E_z \rightarrow 0 $ limit provides information regarding the ratio of the Superconducting order parameter to the Spin orbit coupling energy 
+\begin{align}
+    \left. \chi_p\right|_{E_z \rightarrow 0} = -\frac{2m\mu_0}{3\pi}\left(\frac{g\mu_b}{2}\right)^2 \frac{m\alpha^2}{\Delta} \left[-\frac{\mu}{\Delta} -1 +\frac{\Delta^2+2\mu^2}{2\Delta\sqrt{\Delta^2+\mu^2}}\right].
+\end{align}
+An explicit derivation for the same is given in Appendix \ref{app:computation_of_Pauli_susceptibility_for_B_0}. In addition, we notice that the singularity at the topological transition is inversely proportional to the Rashba SOC parameter. We try to derive an analytical expression for the behavior of the Pauli susceptibility near the critical magnetic field $E_{z;c} = \sqrt{\Delta^2+\mu^2}$. Expanding the eigenvalue $E_{+,-}$ near zero momentum $k=0$,
+\begin{align}
+    E_{+,-} \approx \sqrt{(E_z-E_{z;c})^2 + k^2\left[\alpha^2-\frac{\mu}{m}+\frac{\mu}{m}\left(\frac{B^2-m\alpha^2\mu}{E_z E_{z;c}}\right)\right]}.
+\end{align}
+The expansion is performed near $k=0$ because the gap closing occurs at this point, indicating that states with small $k$ dominate the divergence. Similarly, for the other eigenvalue $E_{-,-}$, the expansion around 
+$k\sim 0$ yields
+\begin{align}
+    E_{-,-} \approx -\sqrt{(E_z-E_{z;c})^2 + k^2\left[\alpha^2-\frac{\mu}{m}+\frac{\mu}{m}\left(\frac{E_z^2-m\alpha^2\mu}{E_z E{z;c}}\right)\right]}, \text{ since } E_{-,-} = -E_{+,-}.
+\end{align}
+The bands which participate in the topological transition are $E_{-,-}$ and $E_{-,+}$. The remaining bands can be assumed to be constant near the transition and in the small momentum regime. For $T=0$, the only filled band is $E_{-,-}$ and so we will focus on computing its  contribution to the Pauli susceptibility. To compute this we also need to expand the eigenvectors near $k\sim 0$ and $E_{z}\sim E_{z;c}$. From before, the eigenvectors are given by 
+\begin{align}
+    \ket{\psi} = \begin{bmatrix}
+        a & b & c & 1
+    \end{bmatrix}^{T},
+\end{align}
+where 
+\begin{equation}
+    c = \frac{(E+E_z)^2-\xi_k^2-\Delta^2-\alpha^2k^2}{2\alpha(\xi_k-B)(ik_x-k_y)}, \quad     b = \frac{(E+\xi_k)^2-E_z^2-\Delta^2-\alpha^2k^2}{2(\xi_k-E_z)\Delta}, \quad \text{and}\quad     a = \frac{(E-E_z+\xi_k)}{\Delta} c-\alpha(ik_x+k_y)
+\end{equation}
+and the normalisation factor is then given by 
+\begin{align}
+    N = \frac{\sqrt{\text{denominator}}}{\alpha k \Delta |\xi_k-B|}.
+\end{align}
+The $\text{denominator}$ is the denominator of equation \ref{eq:2D_superconductor_out_of_plane_field_magnetic_moment}. The normalised vector is then 
+\begin{align}
+    \ket{\psi} = \begin{bmatrix}
+        a_N & b_N & c_N & d_N 
+    \end{bmatrix}^T
+\end{align}
+where we have that 
+\begin{align}
+    d_{N} &= \frac{\alpha k \Delta |\xi_k-E_z|}{\sqrt{\text{denominator}}} \\ 
+    c_{N} &= -\frac{(E+B)^2-\xi^2_k-\Delta^2-\alpha^2k^2}{2(\xi_k-E_z)k}\times\frac{|\xi_k-B|\Delta (ik_x+k_y)}{\sqrt{\text{denominator}}} \\
+    b_{N} &= \frac{(E+\xi_k)^2-B^2-\Delta^2-\alpha^2k^2}{2(\xi_k-E_z)}\times \frac{|\xi_k-B|\alpha k}{\sqrt{\text{denominator}}} \\
+    a_N &= \frac{E-E_z+\xi_k}{\Delta}c-\frac{\alpha}{\Delta} (ik_x+k_y).
+\end{align}
+Expanding the the denominator around zero momentum $k=0$ yields
+\begin{align}
+    &\text{denominator} = \frac{1}{4} \left\{(E_z-|E_z-E_{z;c}|)^2-\mu^2-\Delta^2\right\}^2\left\{\Delta^2+ (|E_z-E_{z;c}|-E_z-\mu)^2\right\} \nonumber \\
+    &+k^2 \left[ \alpha^2\Delta^2(E_z+\mu)^2 +2\alpha^2 (E_z+\mu) \left\{E_z+\mu+|E_z-E_{z;c}|\right\}E_z\left\{(E_z-E_{z;c})-|E_z-E_{z;c}|\right\} \right. \nonumber \\
+    &\left.+\frac{1}{4} \alpha^2 \left\{ (\mu+|E_z-E_{z;c}|)^2-E_z^2\Delta^2 \right\}^2 \right. \nonumber\\
+    &\left. + \frac{1}{4}\left\{-2(E_z+\mu+|E_z-E_{z;c}|)\left(\frac{1}{2m}- \frac{\alpha^2-\frac{\mu}{m}+\frac{E_z^2\mu-m\alpha^2\mu^2}{mE_zE_{z;c}}}{2|E_z-E_{z;c}|} \right) \left((E_z-|E_z-E_{z;c}|)^2-\Delta^2-\mu^2\right)^2 \right. \right. \nonumber \\
+    &\left.\left.+2\left(-\alpha^2+\frac{\mu}{m}- \frac{\alpha^2+\frac{\mu}{m}+\frac{E_z^2\mu-m\alpha^2\mu^2}{mE_zE_{z;c}}}{|E_z-E_{z;c}|}\left(E_z-|E_z-E_{z;c}|)\right)((E_z-|E_z-E_{z;c}|)^2-E^2_{z;c}\right) \left(\Delta^2-(E_z\mu+|E_z-E_{z;c}|)^2\right) \right\}\right] + \mathcal{O}\left[k^3\right]
+\end{align}
+
+In the above form, no conclusions can be made, simplification is necessary and can be done by making the following observations,
+\begin{enumerate}
+    \item   \begin{align}
+                |E_z-E_{z;c}|-B = \begin{cases}
+                    -E_{z;c} \quad, E_z>E_{z;c} \\
+                    2E_{z}-E_{z;c} \quad, E_{z}<E_{z;c}
+                \end{cases}
+            \end{align} 
+    \item 
+    \begin{align}
+        (|E_{z}-E_{z;c}|-E_{z})^2-E_{z;c}^2 = \begin{cases}
+            0\quad, E_{z}>E_{z;c} \\
+            4E_{z}(E_{z}- E_{z;c}) \quad,E_{z}<E_{z;c} 
+        \end{cases}    
+    \end{align}
+    
+    \item \begin{align}
+        \Delta^2+(|E_{z}-E_{z;c}|-E_{z}-\mu)^2 = \begin{cases}
+             2E_{z;c}(E_{z;c}+\mu)\quad,E_{z}>E_{z;c} \\
+             \Delta^2 + (E_{z;c}-2E_{z}-\mu)^2\quad, E_{z}<E_{z;c}
+        \end{cases}
+    \end{align}
+    \item \begin{align}
+        (E_{z}-E_{z;c}) -|(E_{z}-E_{z;c})| = \begin{cases}
+            0 \quad, E_{z}>E_{z;c}\\
+            2(E_{z}-E_{z;c}) \quad, E_{z}<E_{z;c}
+        \end{cases}
+    \end{align}
+    \item \begin{align}
+        E_{z}+\mu+|E_{z}-E_{z;c}| = \begin{cases}
+            2E_{z}-E_{z;c}+\mu \quad,E_{z}>E_{z;c}\\
+            \mu+E_{z;c}\quad, E_{z}<E_{z;c}
+        \end{cases}.
+    \end{align}
+\end{enumerate}
+We restrict ourselves to the scenario when $E_{z}>E_{z;c}$. The expression for the denominator condenses to 
+\begin{align} 
+    \text{denominator} = \alpha^2k^2\left[\Delta^2(E_{z}+\mu)^2+\frac{1}{4}\left\{(\mu+E_{z}-E_{z;c})^2-E_{z}^2-\Delta^2\right\}^2\right] + \mathcal{O}(k^4).
+\end{align}
+The eigenvectors can now be condensed as  
+\begin{align}
+    d   &= \frac{ \Delta |\xi_k-E_{z}|}{\sqrt{\Delta^2(E_{z}+\mu)^2+\frac{1}{4}\left\{(\mu+E_{z}-E_{z;c})^2-E^2_{z}-\Delta^2\right\}^2}}\\
+    c &=\frac{X\Delta (ik_x+k_y)}{2\alpha\sqrt{\Delta^2(E_{z}+\mu)^2+\frac{1}{4}\left[(\mu+E_{z}-E_{z;c})^2-E^2_{z}-\Delta^2\right]^2}} \\
+    b &=-\frac{(E_{z}-E_{z;c}+\mu)^2-E^2_z-\Delta^2}{2\sqrt{\Delta^2(E_{z}+\mu)^2+\frac{1}{4}[(E_{z}-E_{z;c}+\mu)^2-E^2_z-\Delta^2]^2}}\\
+    |a|^2 &= \frac{(E-E_{z}+\xi_k)^2}{\Delta^2}|c|^2 +\frac{\alpha^2k^2}{\Delta^2} + \frac{1}{\Delta^2}\frac{Xk^2}{\sqrt{\Delta^2(E_z+\mu)^2+\frac{1}{4}((E_z+\mu-E_{z;c})^2-E^{2}_{z}-\Delta^2)^2}}
+\end{align}
+where 
+\begin{align}
+    X &= -\alpha^2+\frac{\mu}{m}-\left\{\frac{\alpha^2-\frac{\mu}{m}+\frac{E^2_z\mu-m\alpha^2\mu^2}{E_{z}B-E_{z;c}m}}{|E_{z}-E_{z;c}|} \right\} E_{z;c}
+\end{align}
+The above expressions imply that 
+\begin{align}
+    |b|^2+|d|^2 &= 1 \text{ and}\\
+    |c|^2 +|a|^2 &= \frac{(E-E_{z}+\xi_k)^2+\Delta^2}{\Delta^2} |c|^2 +\frac{\alpha^2k^2}{\Delta^2} + \frac{1}{\Delta^2}\frac{Xk^2}{\sqrt{\Delta^2(E_{z}+\mu)^2+\frac{1}{4}((E_{z}+\mu-E_{z;c})^2-E^2_z-\Delta^2)^2}}.
+\end{align}
+Now, we can analytically compute the magnetic moment expectation value ($\mu_z$) as
+\begin{align}
+    \langle \mu_z \rangle &= \left(\frac{g\mu_b}{2}\right)\frac{|a|^2-|b|^2+|c|^2-|d|^2}{|a|^2+|b|^2+|c|^2+|d|^2} \\
+    &=\left(\frac{g\mu_b}{2}\right) \left[-1 +2\frac{|a|^2+|c|^2}{|b|^2+|d|^2}\right]
+\end{align}
+leading to 
+\begin{align}
+    &\dv{\langle \mu_z \rangle}{E_{z}}=2 \left(\frac{g\mu_b}{2}\right)^2\left[\frac{k^2 (2 E_{z}-E_{z;c}+\mu ) \left(-\alpha ^2-\frac{E_{z;c} \left(\alpha ^2+\frac{E_{z}^2 \mu -\alpha ^2 \mu ^2 m}{E_{z} E_{z;c} m}-\frac{\mu }{m}\right)}{E_{z}-E_{z;c}}+\frac{\mu }{m}\right)^2}{\alpha ^2 \left(\frac{1}{4} \left(-E_{z}^2+(-E_{z}+E_{z;c}+\mu )^2-\Delta ^2\right)^2+\Delta ^2 (E_{z}+\mu )^2\right)}  \right. \nonumber\\
+    &\left.-\frac{k^2 \left(\frac{1}{2} (2 (E_{z}-E_{z;c}+\mu )-2 B) \left(-E_{z}^2+(E_{z}-E_{z;c}+\mu )^2-\Delta ^2\right)+2 \Delta ^2 (E_{z}+\mu )\right) \left(-\alpha ^2-\frac{E_{z;c} \left(\alpha ^2+\frac{E_{z}^2 \mu -\alpha ^2 \mu ^2 m}{E_{z} E_{z;c} m}-\frac{\mu }{m}\right)}{E_{z}-E_{z;c}}+\frac{\mu }{m}\right)}{2 \Delta  \left(\frac{1}{4} \left(-E_{z}^2+(E_{z}-E_{z;c}+\mu )^2-\Delta ^2\right)^2+\Delta ^2 (E_{z}+\mu )^2\right)^{3/2}} \right. \nonumber\\
+    &\left.+\frac{k^2 \left((2 E_{z}-E_{z;c}+\mu )^2+\Delta ^2\right) \left(-\alpha ^2-\frac{E_{z;c} \left(\alpha ^2+\frac{E_{z}^2 \mu -\alpha ^2 \mu ^2 m}{E_{z} E_{z;c} m}-\frac{\mu }{m}\right)}{E_{z}-E_{z;c}}+\frac{\mu }{m}\right) \left(\frac{E_{z;c} \left(\alpha ^2+\frac{E_{z}^2 \mu -\alpha ^2 \mu ^2 m}{E_{z} E_{z;c} m}-\frac{\mu }{m}\right)}{(E_{z}-E_{z;c})^2}-\frac{E_{z;c} \left(\frac{2 \mu }{E_{z;c} m}-\frac{E_{z}^2 \mu -\alpha ^2 \mu ^2 m}{E_{z}^2 E_{z;c} m}\right)}{E_{z}-E_{z;c}}\right)}{2 \alpha ^2 \left(\frac{1}{4} \left(-E_{z}^2+(-E_{z}+E_{z;c}+\mu )^2-\Delta ^2\right)^2+\Delta ^2 (E_{z}+\mu )^2\right)} \right. \nonumber\\
+    &\left. -\frac{k^2 \left((2 E_{z}-E_{z;c}+\mu )^2+\Delta ^2\right) \left(\frac{1}{2} (-2 (-E_{z}+E_{z;c}+\mu )-2 E_{z}) \left(-E_{z}^2+(-E_{z}+E_{z;c}+\mu )^2-\Delta ^2\right)+2 \Delta ^2 (E_{z}+\mu )\right) }{4 \alpha ^2 \left(\frac{1}{4} \left(-E_{z}^2+(-E_{z}+E_{z;c}+\mu )^2-\Delta ^2\right)^2+\Delta ^2 (E_{z}+\mu )^2\right)^2}\right. \nonumber\\
+    &\left. \left(-\alpha ^2-\frac{E_{z;c} \left(\alpha ^2+\frac{E^2_z \mu -\alpha ^2 \mu ^2 m}{E_{z} E_{z;c} m}-\frac{\mu }{m}\right)}{E_{z}-E_{z;c}}+\frac{\mu }{m}\right)^2 +\frac{k^2 \left(\frac{E_{z;c} \left(\alpha ^2+\frac{E_{z}^2 \mu -\alpha ^2 \mu ^2 m}{E_{z} E_{z;c} m}-\frac{\mu }{m}\right)}{(E_{z}-E_{z;c})^2}-\frac{E_{z;c} \left(\frac{2 \mu }{E_{z;c} m}-\frac{E_{z}^2 \mu -\alpha ^2 \mu ^2 m}{E_{z}^2 E_{z;c} m}\right)}{E_{z}-E_{z;c}}\right)}{\Delta  \sqrt{\frac{1}{4} \left(-E_{z}^2+(E_{z}-E_{z;c}+\mu )^2-\Delta ^2\right)^2+\Delta ^2 (E_{z}+\mu )^2}} \right]
+\end{align}
+Close to the topological transition, the dominant contributions arise from divergences of the form $1/(B-E_{z;c})^{n}$, for $n\geq 1$. The strongest divergence is due to the $n=3$ term, which is given by 
+\begin{align}
+    &\dv{\langle \mu_z \rangle}{B} \approx \left(\frac{g\mu_b}{2}\right)^2 k^2 \frac{(\Delta^2+ (2E_{z}-E_{z;c}+\mu)^2)}{2\alpha^2\left[\Delta^2(E_{z}+\mu)^2+\left\{(E_{z}+\mu-E_{z;c})^2-E_{z}^2-\Delta^2\right\}^2\right]} \frac{-E^2_{z;c}\left(\alpha^2-\frac{\mu}{m}+\frac{E_{z}^2\mu-m\alpha^2\mu^2}{E_{z}E_{z;c} m} \right)^2}{(E_{z}-E_{z;c})^3}.
+\end{align}
+The Pauli susceptibility 
+\begin{align}
+    \chi_p &= \frac{1}{2}\frac{\mu_0}{2\pi}\int^{k_\text{cut}}_{0} kdk\dv{\langle \mu_z \rangle}{B} \\
+    &\approx \frac{\mu_0}{2} \left(\frac{g\mu_b}{2}\right)^2 \frac{k^4_{\text{cut}}}{8\pi} \frac{(\Delta^2+ (2B-E_{z;c}+\mu)^2)}{2\alpha^2\left[\Delta^2(B+\mu)^2+\left\{(B+\mu-E_{z;c})^2-B^2-\Delta^2\right\}^2\right]} \frac{-B^2_c\left(\alpha^2-\frac{\mu}{m}+\frac{B^2\mu-m\alpha^2\mu^2}{BE_{z;c} m} \right)^2}{(B-E_{z;c})^3}
+\end{align}
+The behavior of the Pauli susceptibility for $E_{z}>E_{z;c}$, is thus inversely proportional to the Rashba spin-orbit coupling parameter, as seen in figure \ref{subfig:out_of_plane_2D_SC_pauli_sus_plots_final} .
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{In plane Field hamiltonian}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Hamiltonian: Eigenvalues and eigenvectors}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%%%%
+%%%%
+\begin{figure}[ht]
+    \centering
+    \begin{subfigure}{0.49\linewidth}
+        \includegraphics[width=\linewidth]{figures/NV_center_novel_probe/2D_superconductor/In_plane_field/in_plane_plot_14_3_25.pdf}
+        \caption{}
+        \label{subfig:2D_sc_in_plane_pauli_susceptibility_plot_eigenvector_method}    
+    \end{subfigure}
+    \begin{subfigure}{0.49\linewidth}
+        \includegraphics[width=\linewidth]{figures/NV_center_novel_probe/2D_superconductor/In_plane_field/in_plane_final_result.pdf}
+        \caption{}
+        \label{subfig:2D_sc_in_plane_pauli_susceptibility_plot_thermodynamic_method}    
+    \end{subfigure}
+    \caption{}
+    \label{fig:2D_sc_in_plane_pauli_susceptibility_plot}
+\end{figure}
+%%%%
+%%%%
+In the spirit of the 2D semiconductor, we now consider applying the external magnetic field such that it is in the plane of the semiconductor. This change leads to the following update to the original Hamiltonian \ref{eq:},
+\begin{align}
+     H_{perp}\rightarrow H_{par}&= \int d^2r B \Psi^{\dagger}_{\alpha^{'}} (\sigma_x )_{\alpha^{'} \beta^{'}} \Psi_{\beta^{'}} \\
+     \mathcal{H}_{par} &= \mathcal{I}_{2\times2} \otimes \sigma_x, 
+\end{align}
+where ,for simplicity, we have assumed that the magnetic field is along the x direction of the semiconductor. The complete Bloch Hamiltonian changed to
+\begin{equation}
+     \mathcal{H}= \xi_{\va{k}}\tau_z\otimes \mathcal{I}_{2\times 2} + E_z \mathcal{I}_{2\times2} \otimes \sigma_x + \tau_z \otimes \alpha( k_x\sigma_y-k_y\sigma_x) +\Delta \tau_x\otimes \mathcal{I}_{2\times2},
+\end{equation}
+where $\xi_{\va{k}} = \frac{k^2_x+k^2_y}{2m}$ and $E_{z} = \frac{g\mu_b B}{2}$. The eigenvalue equation for the Hamiltonian is then simply given by 
+\begin{align}\label{eq:2D_SC_in_plane_field_eigenvalue_equation}
+    &E^{4}-2(E^2_z +\alpha^2k^2+\Delta^2+\xi^2_{\va{k}})+8E_z\alpha k_y E+\left[E^4_z +(\alpha^2k^2+\Delta^2)^2 -2(\alpha^2k^2-\Delta^2)\xi^2_{k}+\xi^4_{k} \right.\nonumber\\
+    &\left.+2E^2_z\left\{\alpha^2(k_x^2-k_y^2)-\Delta^2-\xi^2_{\va{k}}\right\}\right] =0.
+\end{align}
+Along with the above, it is necessary to obtain the eigenvectors since we want to compute the magnetic susceptibility. To do so, we consider a general eigenstate 
+\begin{align}
+    \ket{\Psi} = \begin{bmatrix}
+        a & b & c & d
+    \end{bmatrix}^T
+\end{align}
+which satisfies the equation 
+\begin{align}
+    \mathcal{H} \ket{\Psi} &= E \ket{\Psi} 
+\end{align}
+where $E$ is the energy eigenstate. The above yield the following set of equations
+\begin{align}
+    a\xi_{\va{k}} + b\left\{E_z -\alpha(k_y+ik_x)\right\} +c\Delta &= Ea, \\
+    a\left\{E_z + \alpha(ik_x-k_y) \right\} +b\xi_{\va{k}} +d\Delta &=Eb, \\
+    a\Delta -c\xi_{\va{k}}+\left\{E_z +\alpha(ik_x+k_y) \right\}d &=Ec \text{ and}\\
+    b\Delta + \left\{E_z -\alpha(ik_x-k_y)\right\}-d\xi_{\va{k}} &= Ed .
+\end{align}
+Without loss of generality, we can choose $d=1$ and solve the remaining set of equations. Solving for $c$ using the last three equations, we obtain 
+\begin{align}
+    c  = \frac{E^2_z+E^2+2iE_z\alpha k_x-\alpha^2k^2-\Delta^2-\xi^2_{\va{k}}}{2E_zE+2\alpha(ik_x-k_y)\xi_{\va{k}}}.
+\end{align}
+Similarly, we get that 
+\begin{align}
+    b &= \frac{-E^3_z-E^2_{z}\alpha(ik_x+k_y)+\alpha(k_y-ik_x)\left\{\alpha^2k^2+\Delta^2-(E+\xi_k)^2\right\}+E_z\left\{(E+\xi_{\va{k}})^2+\Delta^2-\alpha^2(k_x+ik_y)^2 \right\}}{2\Delta\left\{EE_z+\alpha(ik_x-k_y) \xi_{\va{k}} \right\}} \\
+    a &= \frac{-\left[B+\alpha(k_y-ik_x)\right]\left[B+\alpha(k_y+ik_x)\right]\left[E-\xi_{\va{k}}\right]+\left[E+\xi_{\va{k}}\right]\left[E^{2}-\Delta^2-\xi^2_{\va{k}} \right]}{2\Delta\left\{ EE_{z}+\alpha(ik_x-k_y)\xi_{\va{k}}\right\}}
+\end{align}
+The normalize eigenvector is then given by 
+\begin{align}
+    \ket{\Psi} = \frac{1}{\sqrt{|a|^2+|b|^2+|c|^2+|d|^2}}\begin{bmatrix}
+        a \\
+        b \\
+        c \\
+        1
+    \end{bmatrix}.
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Magnetisation and Pauli susceptibility}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Following the previous sections, we remember that the magnetisation is non-zero only in the $X$ direction, i.e.\ $\langle\mu_{x}\rangle\neq0$ while $\langle\mu_{y}\rangle=\langle\mu_{z}\rangle=0$. As before, the magnetic moment in the X direction is given by $\mu_{z}= \frac{g\mu_b}{2} \sigma_{x}$. The, we get that 
+\begin{align}
+    \langle \sigma_{x} \rangle = \frac{a^{*}b+b^{*}a+c+c^{*}}{|a|^2+|b|^2 +|c|^2 +1} .
+\end{align}
+The magnetisation is then given by 
+\begin{align}
+    M = \frac{1}{4\pi^2}\int d^2{k} \sum^{4}_{i=1}\langle \mu_{x} \rangle_{E_i} \Theta(-E_{i})
+\end{align}
+The Pauli susceptibility for this procedure is shown in \ref{subfig:2D_sc_in_plane_pauli_susceptibility_plot_eigenvector_method}. The discrepancies in the Pauli susceptibility lies in the fact that the numerical integration over all space is hard to do in 2D due to the sensitive dependence of the eigenvectors on the eigenvalues, which then propagates the errors in the calculation of the eigenvalue. We also know that the magnetisation is given by  
+\begin{align}
+    \chi =\pdv[2]{E}{B}
+\end{align}
+where $\chi$ is the magnetic susceptibility, $U$ is the internal (total) energy and $B$ is the external magnetic field. For the Hamiltonian that we have, we notice that the only contribution to the magnetic susceptibility is due to the Zeeman splitting energy, which is a result of the spin. So, the above should only give the Spin (Pauli) susceptibility. Then, we get that 
+\begin{align}
+    \chi_{p}= \pdv[2]{E}{B}
+\end{align}
+\hl{Remark: Check sign here}. 
+\newline
+The energy landscape for the 2D superconductor is unbounded from above and below, and hence the total energy of all occupied states is, in principle, (negative) infinite. In principle, this would be a problem that the computer cannot handle. We get around this by imposing a ultraviolet (UV) cut-off on the energy computation and look at the variation in the Pauli susceptibility by varying this cut-off. The point where $\chi_p$ stops, changing, is one which we finally accept. The result of the same is shown in \ref{subfig:2D_sc_in_plane_pauli_susceptibility_plot_thermodynamic_method}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phase diagram}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% We now understand the phase diagram of the 2D superconductor in an in-plane external magnetic field (refer \ref{fig:2D_sc_in_plane_pauli_susceptibility_plot}). We observe a superconductor-semiconductor transition at $B = \Delta$. This is followed by a unpolarised- polarised semiconductor transition at $E_z =\mu +\frac{m\alpha^2}{2}$, which is extremely reminiscent of (and in fact same as) the 2D semiconductor scenario. So, the Pauli susceptibility clearly depicts the phase transitions, which can then be used to find the requisite physical properties. The discontinuity height, coupled with the location of the discontinuity is enough to provide us with the Spin-orbit coupling strength ($m\alpha^2$) as well as the chemical potential ($\mu$). In addition, the 0 field susceptibility also provide us a measure of ratio of the SOC strength to the induced superconducting band gap ($\Delta$). These observations strenghten our
+
+We now have a comprehensive understanding of the phase diagram for a two-dimensional superconductor subjected to an in-plane external magnetic field (see Fig.~\ref{fig:2D_sc_in_plane_pauli_susceptibility_plot}). The system exhibits a superconductor-to-semiconductor phase transition at \( B = \Delta \), followed by a transition from an unpolarized to a polarized semiconductor state at \( E_z = \mu + \frac{m\alpha^2}{2} \). Notably, this behavior closely mirrors that observed in the two-dimensional semiconductor case, and is, in fact, identical.
+
+The Pauli susceptibility serves as a clear indicator of these phase transitions and can therefore be utilized to extract relevant physical parameters. Specifically, the height and position of the discontinuity in the susceptibility allow for the determination of both the spin-orbit coupling strength (\( m\alpha^2 \)) and the chemical potential (\( \mu \)). Furthermore, the zero-field susceptibility provides a means to estimate the ratio of the spin-orbit coupling strength to the induced superconducting gap (\( \Delta \)).
+
+
+These findings further reinforce our hypothesis of the utility of NV based NMR as a probe for 2D-superconducting systems.

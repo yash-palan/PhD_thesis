@@ -1,0 +1,790 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Tangent vectors}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+One of the most important part of the whole theory for Non-Gaussian states relies on the aspect of the Tangent vectors. So, if we have a generic form for the tangent vectors based on the different types of Non-Gaussian transformations, then it will be of significant benefit in finding the equations of motion.
+\newline
+The aim is to show that the Tangent vectors $\ket{\psi_i}$ as well as the vector $H(R,C)\ket{\psi_{NGS}}$ are of the form
+\begin{align}\label{eq:form_of_tangent_vectors}
+    U_S \exp{i\sum_{j}\alpha_jn^f_j+\beta_j n^b_j+\gamma_j R_j}poly(R,C)\ket{\psi_GS}
+\end{align}
+where we assume that the Hamiltonian has the form 
+\begin{align}
+    H(R,C) = poly(R,C)
+\end{align}
+The strategy for the above is to fist find the Tangent vectors by explicitly computing the time derivative of the state $\ket{\Psi_{NGS}}$ 
+\begin{align}
+    \partial_{\tau}\ket{\Psi_{NGS}}
+\end{align}
+and the massaging the above into the form given in \eqref{eq:form_of_tangent_vectors}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Importance}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The importance of the above lies in the fact that we have 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Summary}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Tangent vectors}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+From the definition of the Non-Gaussian state, we can easily see that the time derivative is given by
+\begin{align}
+    \pardv{\tau}{\ket{\Psi_{NGS}}} = U_{S}(O+u_L) \ket{\Psi_{GS}}
+\end{align}
+where the operators $O$ and $u_L$ are the time derivatives of the Non-Gaussian transformation ($U_{S}$) and the Gaussian operator($U_{GS}$) respectively, 
+\begin{align}
+    O &= U^{-1}_S \partial_{\tau}U_S , \\
+    u_L &= \pardv{\tau}{U_{GS}} U^{-1}_{GS}.
+\end{align}
+From equations \ref{eq:bosonic_averages_time_derivative},\ref{eq:bosonic_correlation_matrix_time_derivative} and \ref{eq:fermionic_correlation_time_derivative}, we can easily see that the term $u_L= poly(R,C)$ (Since the exponential vanishes when we multiply with the inverse).  
+\newline
+So, all that we need to now consider is the function $O$. However, the exact expression of $O$ depends on the explicit transformation $U_{S}$. Here we have considered 3 specific types of $U_{S}$ for which the claim will be true. These classes are 
+\begin{enumerate}
+    \item Parity Transformation: $U_3= \frac{1}{\sqrt{\mathcal{N}}} e^{\lambda P}$
+    \item $U_4 = \exp{i C^{\dagger}\xi_f C} \exp{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}\exp{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}$
+    \item $U_{5} = e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC} e^{i R^{T}\sigma \overline{\Delta}_{R}}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R} \times \exp{i\left(\sum_{i,j}\frac{1}{2} \omega^{ff}_{i,j}:n^{f}_{i}n^{f}_{j}: + \frac{1}{2} \omega^{bb}_{i,j}:n^{b}_{i}n^{b}_{j}: +  \omega^{bf}_{i,j}n^{b}_{i}n^{f}_{j}\right)}$
+\end{enumerate}
+The above obviously look extremely intimidating and hence it is better to break down each transformation term by term. Let us first consider the operator
+\begin{enumerate}
+    \item {\bf Flux Attachment:}
+        \begin{align}
+            U_{FA} = \exp{\frac{i}{2} \sum_{i,j} \omega^{f}_{i,j} :n^{f}_{i} n^{f}_{j}:}
+        \end{align}
+        To understand this operator better, let us consider its action on the fermion $c_{j}$. Then, 
+        \begin{align}
+            U^{\dagger}_{FA} c_{j}U_{FA} = e^{i\sum_{i} \omega^{f}_{i,j} n^{f}_{i}} c_{j}.
+        \end{align}
+        The above can be understood as attaching a phase of $\omega^{f}_{i,j}$ to a particle in the orbital $j$. The above is extremely reminiscent of the Peierl's Substitution for the Wavefunction of a particle in an external, slowly varying magnetic field. In fact, we also know that the phase added to the wavefunction is equal to the flux of the magnetic field through a Plaquette (for example electrons in Graphene). So, we can effectively interpret the matrix $\omega^{f}_{i,j}$ as the {\bf FLUX} and this transformation attached the Flux and hence is called {\bf Flux Attachment}.
+        \newline
+        \newline
+        The above is extremely useful in studying Quantum Hall systems and especially FQHE systems in the spirit of Composite Fermions (In fact the above is like attaching $n_v$ vortices to a fermion to get a composite fermion).
+    \item {\bf Lang Firsov type Polaron Transformation :} 
+    Now, we consider the term 
+    \begin{align}
+        U_{Pol} = e^{\sum_{i,j} \overline{\omega}_{i,j} R_{j} n^{f}_{j}},
+    \end{align}
+    where $n^{f}_{j}$ refers to the density of the Fermions. The above is the standard transformation which is used to study {\bf electron-phonon  Physics} under the {\bf Polaron approximation} . In fact the above basically dresses a single boson with fermions and hence creates entanglement between the Phonons and the electrons giving rise to third order correlations of the form $\langle \delta R_{i}A_{j}A_k \rangle$.
+    \item {\bf Lee-Low-Pines type Polaron Transformation:}
+    Now we consider $U_5$ and the term $\omega^{bf}_{i,j}$. This term basically is inspired from the Lee-Low-Pines Polaron transformation for Bose-Fermi mixtures.
+\end{enumerate}
+Having described some physical reasons for the transformations that we choose, we can now start looking at the time derivative of the Non-Gaussian Transformation ($O$) for the three types of transformations that we have described before. Then, we can see that 
+\begin{align}
+    O_3 &=-\frac{\pardv{\tau}{\mathcal{N}}}{2\mathcal{N}}  + \pardv{\tau}{\lambda} P \\ 
+    O_4 &= \frac{i}{2} \overline{C}^{\dagger}U^{\dagger}_f \pardv{\tau}{\overline{U}_{f}} \overline{C} + \frac{i}{2}  \pardv{\tau}{\omega^{f}_{i,j}} :n^{f}_i n^{f}_j: \nonumber \\
+            &+  i\left\{\sum_{i,j}R_{i}n^{f}_{j} \pardv{\tau}{\overline{\omega}_{i,j}} +\sum_{i,j} (\overline{\omega}^{T}\sigma \pardv{\tau}{\overline{\omega}})_{i,j}  :n^{f}_{i}n^{f}_{j}: +\sum_{i} (\overline{\omega}^{T}\sigma \pardv{\tau}{\overline{\omega}})_{i,i}  n^{f}_{i}\right\}\\ 
+    O_5 & =\left[\left\{-\phi_0 + \frac{i}{2}\overline{R}^{T}\overline{S}^{T}_{b}\sigma\pardv{\tau}{\Delta_R}\right\} +\left\{ \overline{R}^{T}\overline{S}^{T}_b (\pardv{\tau}{\overline{S}_b}) \overline{R}\right\} +   \overline{C}^{\dagger} U^{\dagger}_{f}(\pardv{\tau}{\overline{U}_f})\overline{C} \right]+\pardv{\tau}{J_0} 
+\end{align}
+where 
+\begin{align}
+    J_0 = i\left(\sum_{i,j}\frac{1}{2} \omega^{ff}_{i,j}:n^{f}_{i}n^{f}_{j}: + \frac{1}{2} \omega^{bb}_{i,j}:n^{b}_{i}n^{b}_{j}: +  \omega^{bf}_{i,j}n^{b}_{i}n^{f}_{j}\right) \\
+    \overline{c}_i = e^{-\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}e^{-\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}\:\: c_{i}\:\: e^{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}e^{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}.
+\end{align}
+From the above, we can clearly see that the form of the tangents vectors is of the type given by 
+\begin{align}\label{eq:form_of_tangent_vectors}
+    U_S \exp{i\sum_{j}\alpha_jn^f_j+\beta_j n^b_j+\gamma_j R_j}poly(R,C)\ket{\psi_GS}
+\end{align}
+We can show a similar result for the action of the Hamiltonian as well. Hence, we now know the form of the Tangent vectors. We can now go forward in deriving the equations of motion for the Variational parameters. This is done in the next chapter. The next section details the explicit calculations that go into the above results.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Calculations: Tangent vectors}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now start the calculations for the tangent vectors. To start off, we first notice the fact that in the form, we need a particular ordering of the operators $U_S$ and $U_{GS}$ (i.e.\ we need {\bf $U_S$ to the {\color{red}left} of $U_{GS}$}). This is exactly what we need to focus on.
+First, we note that fact that the Non-Gaussian state ($\ket{\psi_{NGS}}$) is written as 
+\begin{align}
+    \ket{\Psi_{NGS}} = U_S U_{GS}\ket{0}
+\end{align}
+where 
+\begin{enumerate}
+    \item $\ket{0}$ is the Vacuum state with no bosons or Fermions
+    \item $U_{S}$ is the Unitary operator that performs the Rotation of the Gaussian State to a Non-Gaussian state by introducing higher order correlators.
+    \item $U_{GS}$ is the operator that creates the Gaussian state in the Vacuum state.
+\end{enumerate}
+Now, 
+\begin{align}
+    \partial_{\tau}(\ket{\psi_{NGS}}) &= \partial_{\tau}(U_S U_{GS}\ket{0}) \nonumber\\ 
+    &= \partial_{\tau}  \ket{\psi_{GS}} + U_S\left(\partial_{\tau}U_{GS}\right) \ket{0} \nonumber \\
+    &= U_S \left( \underbrace{U^{-1}_S \partial_{\tau}U_S}_{O} + \underbrace{\pardv{\tau}{U_{GS}} U^{-1}_{GS}}_{u_L} \right)\ket{\psi_{GS}} \nonumber\\
+    &= U_S \left( O + u_L \right)\ket{\psi_{GS}}
+\end{align}
+where 
+\begin{enumerate}
+    \item  $O = U^{-1}_S \partial_{\tau}U_S$
+    \item  $u_L = \pardv{\tau}{U_{GS}} U^{-1}_{GS}$
+\end{enumerate}
+Hence, we now see that we need to evaluate the terms $u_L$ and $O$ to understand the form of the Tangent vector.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Derivative of the Gaussian Operator}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To start, we remember that the Gaussian Operator $U_{GS}$ is given by 
+\begin{align}
+    U_{GS} = e^{i\theta} \exp{\frac{i}{2}\va{R}^{T}\sigma \va{\Delta}_{R}} \exp{-\frac{i}{4}\va{R}^{T}\xi_{b} \va{R}} \exp{\frac{i}{4}\va{A}^{T}\xi_{f} \va{A}}
+\end{align}
+where 
+\begin{itemize}
+    \item Symplectic matrix:  
+        $   \sigma = \begin{bmatrix}
+        0 & \mathds{1}_{N_b\times N_b}\\
+        -\mathds{1}_{N_b\times N_b} & 0
+    \end{bmatrix} $. 
+    \item Displacemnet vector: $\va{\Delta}_R\rightarrow$  Real vector 
+    \item Bosonic Correlation matrix: $\xi_b\rightarrow$  Real Symmetric matrix  
+    \item Fermionic Correlation matrix: $\xi_f\rightarrow$  Real Anti-Symmetric matrix 
+\end{itemize}
+Hence, we would need to compute derivatives of the form
+\begin{align}
+    \partial_{\tau}\left( \exp{\frac{i}{2}\va{R}^{T}\sigma \va{\Delta}_{R}}\right) , \partial_{\tau}\left( \exp{-\frac{i}{4}\va{R}^{T}\xi_{b} \va{R}} \right), \text{and}\: \partial_{\tau}\left( \exp{\frac{i}{4}\va{A}^{T}\xi_{f} \va{A}}\right) \nonumber
+\end{align}
+In addition, notice the fact that we have the form to be 
+\begin{align}
+    u_L = \pardv{\tau}{U_{GS}}U^{-1}_{GS}
+\end{align}
+So, we have the inverse on the right side of the operator. Hence, we would like the derivative to have the $U_{GS}$ on the right to cancel the inverse. 
+\newline
+So, we now compute these derivatives. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Part 1: Displacement operators}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To compute the derivative of 
+\begin{align}
+    \exp{\frac{i}{2}\va{R}^{T} \sigma \va{\Delta}_R}
+\end{align}
+Now, 
+\begin{align}
+    \va{R}^{T}\sigma \va{\Delta}_R = x^{T}\Delta_{p}-p^{T}\Delta_X
+\end{align}
+where 
+\begin{align}
+    x &= \begin{bmatrix}
+        x_1 & x_2 & \ldots & x_{N_b}
+    \end{bmatrix}^{T} \\
+    p &= \begin{bmatrix}
+        p_1 & p_2 & \ldots & p_{N_b}
+    \end{bmatrix}^{T} \\
+    \Delta_x &= \begin{bmatrix}
+        \Delta_1 & \Delta_2 & \ldots & \Delta_{N_b}
+    \end{bmatrix}^{T} \\
+    \Delta_p &= \begin{bmatrix}
+        \Delta_{N_b+1} & \Delta_{N_b+2} & \ldots & \Delta_{2N_b}
+    \end{bmatrix}^{T}
+\end{align}
+Using the BCH formula
+\begin{align}
+    e^{X}e^{Y} = e^{Z}
+\end{align}
+where 
+\begin{align}
+    Z = X+Y + \frac{1}{2} \comm{X}{Y} + \frac{1}{12} \comm{X}{\comm{X}{Y}} - \frac{1}{12} \comm{Y}{\comm{X}{Y}} + \ldots
+\end{align}
+Taking,
+\begin{align}
+    X = \frac{i}{2} x^{T} \Delta_{p} \\
+    Y = -\frac{i}{2} p^{T} \Delta_{x} 
+\end{align}
+we can easily see that 
+\begin{align}
+    \comm{X}{Y} &= -2\sum_{i,j}\delta_{i,j}\left(\Delta_{p}\right)_{i} \left(\Delta_{x}\right)_{j} \times i \times \left(\frac{i}{2}\right)^2 \nonumber \\
+    &=\frac{i}{2}\sum_{i}\left(\Delta_{p}\right)_{i} \left(\Delta_{x}\right)_{i} \nonumber \\
+    &= \frac{i}{2} \Delta^{T}_{x}\Delta_{p}
+\end{align}
+while the higher order correlators effectively become $0$.
+Hence,
+\begin{align}
+    e^{\frac{i}{2}\va{R}^{T}\sigma \va{\Delta}_R} &= \exp{\frac{i}{2} \left(x^{T}\Delta_{p}-p^{T}\Delta_X\right)} \\
+    &= e^{X}e^{Y}e^{-\frac{i}{4}\Delta^{T}_{p}\Delta_{X}}
+\end{align}
+The above result then helps us compute the derivative as 
+\begin{align}
+    \pardv{\tau}{ e^{\frac{i}{2}\va{R}^{T}\sigma \va{\Delta}_R}} &= \pardv{\tau}{e^{X}e^{Y}e^{-\frac{i}{4}\Delta^{T}_{p}\Delta_{X}}} \nonumber \\
+    &= \left[-\frac{i}{4} \pardv{\tau}{\va{\Delta}^{T}_p\va{\Delta}_x}e^{-\frac{i}{4}\va{\Delta}^{T}_{p}\va{\Delta}_{x}}e^Xe^Y +e^{-\frac{i}{4}\va{\Delta}^{T}_{p}\va{\Delta}_{x}} \pardv{\tau}{X}e^{X}e^{Y}+e^{-\frac{i}{4}\va{\Delta}^{T}_{p}\va{\Delta}_{x}}e^{X} \pardv{\tau}{Y}e^{Y}\right] \nonumber \\
+    &= \left[ -\frac{i}{4} \pardv{\tau}{\va{\Delta}^{T}_p\va{\Delta}_x} +\frac{i}{2} x^{T}\pardv{\tau}{\Delta_P}  + e^{X}\pardv{\tau}{Y}e^{-X} \right]e^{Z} \nonumber\\
+    &= \left[ -\frac{i}{4} \pardv{\tau}{\va{\Delta}^{T}_p\va{\Delta}_x} + \frac{i}{2} x^{T}\pardv{\tau}{\Delta_P} -\frac{i}{2} p^{T} \pardv{\tau}{\Delta_X} + \frac{i}{2}\Delta^{T}_{p}\pardv{\tau}{\Delta_{x}}\right]e^{Z} \nonumber \\
+    &= \left[ -\frac{i}{4} \pardv{\tau}{\va{\Delta}^{T}_p\va{\Delta}_x} + \frac{i}{2} x^{T}\pardv{\tau}{\Delta_P} -\frac{i}{2} p^{T} \pardv{\tau}{\Delta_X} + \frac{i}{2}\Delta^{T}_{p}\pardv{\tau}{\Delta_{x}}\right]e^{Z} \nonumber \\
+    &= \left[ \frac{i}{4} \left\{ \Delta^{T}_{p}\pardv{\tau}{\Delta_{x}} - \Delta^{T}_{x}\pardv{\tau}{\Delta_{p}} \right\} +\frac{i}{2}R^{T}\sigma \pardv{\tau}{\Delta_R}  \right]e^{Z} \nonumber \\
+    &= \left[ -\underbrace{\frac{i}{4} \Delta^{T}_R\sigma\pardv{\tau}{\Delta_R}}_{\phi_0} +\frac{i}{2}R^{T}\sigma \pardv{\tau}{\Delta_R}  \right]e^{Z} \label{eq:bosonic_averages_time_derivative}
+\end{align}
+where we have used the BCH formula
+\begin{align}
+    e^{X}\pardv{\tau}{Y}e^{-X} = \pardv{\tau}{Y} + \comm{X}{\pardv{\tau}{Y}} + \frac{1}{2} \comm{X}{\comm{X}{\pardv{\tau}{Y}}} + \ldots, 
+\end{align}
+\begin{align}
+    \comm{X}{\pardv{\tau}{Y}} &= \comm{\frac{i}{2}x^{T}\Delta_{p}}{-\frac{i}{2}p^{T}\partial_\tau{\Delta_{x}}} \nonumber \\
+    &= \sum_{i,j}\frac{1}{4}\left(\Delta_{p}\right)_i \pardv{\tau}{\Delta_{x}}_j \comm{x_i}{p_j}\nonumber \\
+    &= \sum_{i,j} \frac{1}{2} \left(\Delta_{p}\right)_i \pardv{\tau}{\Delta_{x}}_j i\delta_{i,j}\nonumber\\
+    &= \sum_{i} \frac{i}{2} \left(\Delta_{p}\right)_i \pardv{\tau}{\Delta_{x}}_i \nonumber \\
+    &= \frac{i}{2} \Delta^{T}_{p} \pardv{\tau}{\Delta_{x}}
+\end{align}
+and 
+\begin{align}
+    -\Delta^{T}_R\sigma\pardv{\tau}{\Delta_R} =\Delta^{T}_{p}\pardv{\tau}{\Delta_{x}} - \Delta^{T}_{x}\pardv{\tau}{\Delta_{p}}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Part 2: Bosonic Correlation operator}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now we need to compute
+\begin{align}
+    \pardv{\tau}{\exp{-\frac{i}{4}R^{T}\xi_b R}}
+\end{align}
+To be able to compute the above derivative, we use {\bf \color{red} Sneddon's formula}
+\begin{align}
+    \dv{e^{\hat{A}(t)}}{dt} = \int^{1}_{0} e^{u\hat{A}} \dv{\hat{A}}{dt} e^{(1-u)\hat{A}} du = \int^{1}_{0} e^{(1-u)\hat{A}} \dv{\hat{A}}{dt} e^{u\hat{A}} du
+\end{align}
+This means that 
+\begin{align}
+    \pardv{\tau}{\exp[{\frac{i}{2}R^{T}\xi_{b}R}]} &= \int^{1}_{0} \exp{-\frac{i}{4}uR^{T}\xi_{b}R} \left(R^{T}\pardv{\tau}{\xi_{b}}R\right) \exp{-\frac{i}{4}(1-u)R^{T}\xi_{b}R} \nonumber \\
+    &= \int^{1}_{0} \exp{-\frac{i}{4}uR^{T}\xi_{b}R} \left(R^{T}\pardv{\tau}{\xi_{b}}R\right) \exp{\frac{i}{4}uR^{T}\xi_{b}R}\exp{-\frac{i}{4}R^{T}\xi_{b}R} 
+\end{align}
+We now wish to convert the above into a simpler form by removing the $U_{GS}$ type operators. To do this, we using the identity for Gaussian states that 
+\begin{align}
+    U^{\dagger}_{GS} R_{i} U_{GS} = \left(\Delta_{R}\right)_i + \left(S_bR\right)_i 
+\end{align}
+where
+\begin{align}
+    S_b = e^{\sigma \xi'_b}.
+\end{align}
+Choosing $\xi_m=0$,$\Delta_R=0$ and $\xi'_b=-u\xi_b$, it is easy to see that the following 
+\begin{align}
+    U^{\dagger}_{GS} R_{i} U_{GS} &= \left(S_bR\right)_i \nonumber\\ 
+    \implies \exp{-\frac{i}{4}R^T\xi_{b}Ru}R_i \exp{\frac{i}{4}R^T\xi_{b}Ru}&= \left(e^{-\sigma u \xi_b}R\right)_i.
+\end{align}
+Using the above, we can simlplify the Sneddon's formula as 
+\begin{align}
+    \pardv{\tau}{\exp[{\frac{i}{2}R^{T}\xi_{b}R}]}
+    &= -\frac{i}{4}\int^{1}_{0} du  \sum_{l,m}\left(\exp{-\frac{i}{4}uR^{T}\xi_{b}R} R_l \exp{\frac{i}{4}uR^{T}\xi_{b}R}\right)^{\dagger}  \left(\pardv{\tau}{\xi_{b}}\right)_{l,m} \nonumber\\
+    &\left(\exp{-\frac{i}{4}uR^{T}\xi_{b}R} R_m \exp{\frac{i}{4}uR^{T}\xi_{b}R}\right)\exp{-\frac{i}{4}R^{T}\xi_{b}R}  \nonumber\\
+    &=-\frac{i}{4}\int^{1}_{0} du  \sum_{l,m}\left(\left(e^{-u\sigma\xi_b}R\right)_l\right)^{\dagger}  \left(\pardv{\tau}{\xi_{b}}\right)_{l,m} 
+    \left(\left(e^{-u\sigma\xi_b}R\right)_m\right)\exp{-\frac{i}{4}R^{T}\xi_{b}R} \nonumber\\
+    &= -\frac{i}{4} \int^{1}_0 du\sum_{l,m} \left(R^{T} e^{u\xi_b\sigma}\right)_l \left(\pardv{\tau}{\xi_b}\right)_{l,m}  \left(e^{-u\sigma\xi_b}R\right)_m\exp{-\frac{i}{4}R^{T}\xi_{b}R} \nonumber\\
+    &= -\frac{i}{4} \int^{1}_{0} du \:R^{T} e^{u\xi_b\sigma} \left(\pardv{\tau}{\xi_b}\right) e^{-u\sigma\xi_b} R  \exp{-\frac{i}{4}R^{T}\xi_{b}R} \nonumber\\
+    &= -\frac{i}{4} R^T \int^{1}_{0} du e^{u\xi_b\sigma} (-\sigma^2) \left(\pardv{\tau}{\xi_b}\right) e^{(1-u)\sigma\xi_b} e^{-\sigma \xi_b} R  \exp{-\frac{i}{4}R^{T}\xi_{b}R} \nonumber\\
+    &= \frac{i}{4} R^T \int^{1}_{0} \sigma e^{u\sigma\xi_b}  \left(\sigma\pardv{\tau}{\xi_b}\right) e^{(1-u)\sigma\xi_b} e^{-\sigma \xi_b} R  \exp{-\frac{i}{4}R^{T}\xi_{b}R} \nonumber\\
+    &=\frac{i}{4} R^T  \sigma   \left(\sigma\pardv{\tau}{e^{\sigma\xi_b}}\right)  e^{-\sigma \xi_b} R  \exp{-\frac{i}{4}R^{T}\xi_{b}R}\nonumber \\
+    &= \frac{i}{4} R^T  \sigma   \left(\pardv{\tau}{S_b}\right)  (S_b)^{-1}R  \exp{-\frac{i}{4}R^{T}\xi_{b}R}  \label{eq:bosonic_correlation_matrix_time_derivative}
+\end{align}
+where we have used the facts that 
+\begin{enumerate}
+    \item $e^{-u\sigma \xi_b}$ is simplectic 
+    \begin{align}
+        e^{-u\sigma \xi_b} \sigma \left(e^{-u\sigma\xi_b}\right)^{T} = \sigma =\left(e^{-u\sigma\xi_b}\right)^{T} \sigma  e^{-u\sigma \xi_b}  
+    \end{align}
+    and $\left(e^{-u\sigma\xi_b}\right)^{T}=e^{u\xi_b\sigma}$.
+    \item Sneddon's formula in the second last line to write
+    \begin{align}
+        \pardv{\tau}{S_b}=\int^{1}_{0} du e^{u\sigma \xi_b} \pardv{\tau}{\sigma \xi_b} e^{(1-u)\sigma \xi_b} 
+    \end{align}
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Part 3: Fermionic Correlation operator}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now we need to compute
+\begin{align}
+    \pardv{\tau}{\exp{\frac{i}{4}A^{T}\xi_f A}}
+\end{align}
+As done before, we use Sneddon's formula to get 
+\begin{align}
+    &= \int^{1}_{0} du \exp{\frac{i}{4} uA^{T} \xi_m A} \pardv{\tau}{\frac{i}{4}A^{T} \xi_m A} \exp{\frac{i}{4} (1-u)A^{T} \xi_m A}
+\end{align}
+As done before, by choosing $\Delta_R = 0$, $\xi_b = 0$ , $\xi'_{m}=-u\xi_m$, we get that the Gaussian state is 
+\begin{align}
+    U_{GS} &= e^{-\frac{i}{4}uA^{T}\xi_m A} \\
+    \implies U^{\dagger}_{GS} &= e^{\frac{i}{4}uA^{T}\xi_m A} 
+\end{align}
+where we have used the fact that $U_{GS}$ is an Unitary operator and hence 
+\begin{align}
+    U^{\dagger}_{GS} U_{GS} = U_{GS} U^{\dagger}_{GS} = \mathds{1}   
+\end{align}
+and hence 
+\begin{align}
+    U^{\dagger}_{GS} = \exp{\frac{i}{4}A^{T}\xi_{m}A}
+\end{align}
+As before, using the identity that 
+\begin{align}
+    U^{\dagger}_{GS} A_{i} U_{GS} &= (U_{m}A)_{i} \\
+    \implies \exp{\frac{i}{4}A^{T}\xi_{m}A} A_{i} \exp{-\frac{i}{4}A^{T}\xi_{m}A} &= \left(e^{-iu\xi_m}\right)_{i},
+\end{align}
+we can simplify the Sneddon's formula as 
+\begin{align}
+    &= \sum^{2N_b}_{i,j=1} \frac{i}{4}\int^{1}_{0} du  (e^{-ui\xi_m }A)^{\dagger}_i \left(\pardv{\tau}{ \xi_m }\right)_{i,j} (e^{-ui\xi_m }A)_j \exp{\frac{i}{4} A^{T} \xi_m A} \nonumber\\
+    &= \sum_{i,j}\frac{i}{4}\int^{1}_{0} du  (A^{T}e^{ui\xi_m })_i \left(\pardv{\tau}{ \xi_m }\right)_{i,j} (e^{-ui\xi_m }A)_j \exp{\frac{i}{4} A^{T} \xi_m A} \nonumber\\
+    &= \frac{i}{4}\int^{1}_{0} du  A^{T}e^{ui\xi_m }\left(\pardv{\tau}{ \xi_m }\right) e^{-ui\xi_m }A \exp{\frac{i}{4} A^{T} \xi_m A} \nonumber\\
+    &=\frac{i}{4}\int^{1}_{0} du  A^{T}e^{ui\xi_m }\left(\pardv{\tau}{ \xi_m }\right) e^{(1-u)i\xi_m }A^{T}e^{-i\xi_m } A \exp{\frac{i}{4} A^{T} \xi_m A} \nonumber\\
+    &= \frac{1}{4} A^{T} \pardv{\tau}{U_m} U^{T}_m e^{\frac{i}{4}A^{T}\xi_m A}  \label{eq:fermionic_correlation_time_derivative}
+\end{align}
+where we see that 
+\begin{align}
+    U^{T}_{m} = e^{-iu\xi_m}
+\end{align}
+as $\xi_m$ is a Skew symmetric matrix.
+The above completes our computation of the derivatives of the Gaussian Unitary.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Derivative of the Non-Gaussian Transformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In this subsection, we will compute the terms
+\begin{align}
+    O = U^{-1}_{S} \pardv{\tau}{U_S}
+\end{align}
+As done before, we can easily notice the fact that we have the inverse on the left and hence we will try to put all exponential terms to the left.
+\newline
+We now consider different types of Non-Gaussian transformations which might be interesting then look at the corresponding form of $O$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Type 1 - U3 }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we will consider the transformation 
+\begin{align}
+    U_S = U_3= \frac{1}{\sqrt{\mathcal{N}}} e^{\lambda P}
+\end{align}
+where $P$ is the Parity operator
+\begin{align}
+    P &= \exp{i\pi \sum_{j}b^{\dagger}_j b_j}
+\end{align}
+Then, it can easily be shown that 
+\begin{align}
+    \pardv{\tau}{U_S} &= -\frac{\pardv{\tau}{\mathcal{N}}}{2\mathcal{N}^{3/2}} e^{\lambda P} + \frac{\pardv{\tau}{\lambda}}{\sqrt{\mathcal{N}}} Pe^{\lambda P} 
+\end{align}
+Then, using the property that $\comm{P}{e^{\lambda P}}=0$, we egt that 
+\begin{align}
+    O &= U^{-1}_S\pardv{\tau}{U_S} \nonumber\\
+    &=-\frac{\pardv{\tau}{\mathcal{N}}}{2\mathcal{N}}  + \pardv{\tau}{\lambda} P
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Type 2 - U4 }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, we look at the Gaussian transformation of the form 
+\begin{align}\label{eq:definition_of_U4}
+    U_4 = \exp{i C^{\dagger}\xi_f C} \exp{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}\exp{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}
+\end{align}
+where the second exponential is just a 4 point correlator (i.e.\ it just mimics the 4 point vertex for fermions) while the third exponential has the effect of a 3 point vetex, similar to the electron-phonon vertex, and takes into account all higher orders for such a vertex. 
+\newline
+Note 
+\begin{enumerate}
+    \item  There can still be more interesting interpretations of this kind of a Unitary operator. It would be interesting to look at those interpretations as well. 
+    \item  Vishal called the second exponential {\bf Flux attachment}, so need to figure out why he wrote that.
+\end{enumerate}
+Hence, we now need to compute the derivative of the individual exponentials. 
+So, for the first exponential
+\begin{align}
+    \pardv{\tau}{\exp{\frac{i}{2}C^{\dagger}\overline{\xi}_fC}} &= \frac{i}{2} e^{\frac{i}{2} C^{\dagger}\overline{\xi}_f C} \int^{1}_0 e^{-\frac{i}{2}uC^{\dagger}\overline{\xi}_f C} C^{\dagger}\pardv{\tau}{\overline{\xi}_{f}} C e^{\frac{i}{2}uC^{\dagger}\overline{\xi}_f C} \nonumber \\
+    &=\frac{i}{2} \exp{\frac{i}{2} C^{\dagger}\overline{\xi}_f C} \int^{1}_0 C^{\dagger} e^{-i\overline{\xi}_fu}\pardv{\tau}{\overline{\xi}_f} e^{i\overline{\xi}_fu} C du \nonumber\\
+    &=\frac{i}{2} \exp{\frac{i}{2} C^{\dagger}\overline{\xi}_f C} e^{-i\overline{\xi}_f } \pardv{\tau}{e^{-i\overline{\xi}_f }} C \nonumber\\
+    &=\frac{i}{2} \exp{\frac{i}{2} C^{\dagger}\overline{\xi}_f C} \overline{U}^{\dagger}_f \pardv{\tau}{\overline{U}_f} C
+\end{align}
+where in the second line we have used the result proved in the Aside section below.
+%%%%%%
+%%%%%%
+\begin{tcolorbox}[breakable, enhanced]
+        {\bf \large Aside:}
+        \newline
+        \newline
+            Here we state some properties that we will be using.
+            Now, we can relate the Majorana opertors to the Dirac fermions by 
+            \begin{align}
+                A = W_m C,
+            \end{align}
+            where 
+            \begin{align}
+                W_m =\begin{bmatrix}
+                    \mathds{1}_{N_f} & \mathds{1}_{N_f}\\
+                    -i\mathds{1}_{N_f} & i\mathds{1}_{N_f}.
+                \end{bmatrix} 
+            \end{align}
+            Also, notice the fact that 
+            \begin{align}
+                W^{\dagger}_m W_m = 2\mathds{1} = W_m W^{\dagger}_m. 
+            \end{align}
+            So, 
+            \begin{align}
+                C^{\dagger} \overline{\xi}_f C = \frac{A^TW_m}{2}\overline{\xi}_f\frac{W^{\dagger}_m A}{2}
+            \end{align}
+            We can now define a Majorana correlation matrix $\overline{\xi}_m$ as 
+            \begin{align}
+                \overline{\xi}_{m} = \frac{W_m\overline{\xi}_{f}W^{\dagger}_m}{2}, 
+            \end{align}
+            {\color{red}(Note - The above is a claim I need to prove.)}
+            Also, demanding that  the operator $e^{\frac{i}{2}C^{\dagger}\overline{\xi}_f C}$ be unitary, we get that condition that the Fermionic correlation Matrix ($\overline{\xi}_f$) is Hermitian, i.e.\
+            \begin{align}
+                \overline{\xi}_f =  \overline{\xi}^{\dagger}_f.
+            \end{align}
+            Now, for a Gaussian state $U_{GS}=e^{\frac{i}{2} C^[\dagger]\overline{\xi}_{f}C} = e^{\frac{i}{4} A^{T}\overline{\xi}_{m}A}$, we use the property that 
+            \begin{align}
+                &U^{\dagger}_{GS} A U_{GS} = U_{m}A \nonumber\\
+                & W^{-1}_{m}U^{\dagger}_{GS} W_m C U_{GS} = W^{=1}_{m}U_{m}W_{m}C \nonumber\\
+                &U^{\dagger}_{GS} C U_{GS} = W^{=1}_{m}U_{m}W_{m}C.
+            \end{align}
+            We can commute $ W^{-1}_{m}$ and $U^{\dagger}_{GS}$ as $U^{\dagger}_{GS}$ is a scalar operator while $W^{-1}_{m}$ is a Complex Matrix and hence they act on two different vector spaces. Computing the RHS of the above equation, 
+            \begin{align}
+                W^{-1}_{m} U_{m}W_{m} &= W^{-1}_{m} e^{i\overline{\xi}_m}W_{m} \nonumber \\
+                &=  e^{iW^{-1}_{m}\overline{\xi}_mW_{m}} \nonumber \\
+                &= e^{i\overline{\xi}_f} 
+            \end{align}
+            Hence, the action of the Gaussian Unitary on the Fermionic operators is just a rotation in the space of Gaussian operators as 
+            \begin{align}
+                U^{\dagger}_{GS} C U_{GS} &= \underbrace{e^{i\overline{\xi}_f}}_{U_f} C \\
+                U^{\dagger}_{GS} C^{\dagger} U_{GS} &= C^{\dagger}e^{-i\overline{\xi}_f} 
+            \end{align}
+\end{tcolorbox}
+%%%%%%
+%%%%%%
+\hrule
+\vspace{5 pt}
+%%%%%%
+%%%%%%
+Now we look at the derivative of the second exponential in \eqref{eq:definition_of_U4}, which is 
+\begin{align}
+    \pardv{\tau}{\exp{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}} = \frac{i}{2}\sum_{i,j}\int^{1}_0 e^{\frac{i}{2}u \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}  \pardv{\tau}{\omega^{f}_{i,j}} :n^{f}_i n^{f}_j: e^{\frac{i}{2}(1-u) \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}
+\end{align}
+To be able to solve this, we need to compute the commutator
+\begin{align}
+    \comm{\sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}{\sum_{i,j}\pardv{\tau}{\omega^{f}_{i,j}} :n^{f}_i n^{f}_j:} = \sum_{i,j,i',j'} \omega^{f}_{i,j} \pardv{\tau}{\omega^{f}_{i',j'}} \comm{:n^{f}_{i}n^{f}_{j}:}{:n^{f}_{i'}n^{f}_{j'}:} 
+\end{align}
+Now using Wick's theorem,
+\begin{align}
+    n_in_j = :n_in_j: +\sum \text{Single contractions} + \sum \text{Double contractions} +\ldots 
+\end{align}
+We have shown before that 
+\begin{align}\label{eq:commutation_of_fermionic_number}
+    \comm{n_i}{n_j}=0,
+\end{align}
+hence, w.l.o.g. we can choose $i<j$, which gives us that  
+\begin{align}
+    n_in_j = :n_i n_j: + \wick{
+        \c1  c^{\dagger}_{i} \c1  c_{i}  c^{\dagger}_{j}  c^{\dagger}_{j} 
+        }
+    + \wick{
+        \c1  c^{\dagger}_{i}  c_{i} \c1 c^{\dagger}_{j}  c^{\dagger}_{j} 
+        }
+\end{align}
+Using the definition of a contaction, it is easy to show that
+\begin{align}
+    \wick{
+    \c1 c_i c_j 
+    } &=0, \nonumber \\
+    \wick{
+    \c1 c^{\dagger}_i c^{\dagger}_j 
+    } &=0, \nonumber \\
+    \wick{
+    \c1 c^{\dagger}_i c_j 
+    } &=0, \nonumber\\
+    \wick{
+    \c1 c_i c^{\dagger}_j 
+    } &= \delta_{i,j} \nonumber.
+\end{align}
+Using the above contractions, we can now simplify the commutator for normal ordered fermionic 4 point density operators as  
+\begin{align}
+    n_in_j &= :n_i n_j: + c^{\dagger}_{i}  c_{j} \delta_{i,j}  \nonumber\\
+    \implies n_in_j & =:n_i n_j: + n_i \delta_{i,j}
+\end{align}
+So, we can write
+\begin{align}
+    \comm{:n_in_j:}{:n_{i'}n_{j'}:} &= \comm{n_in_j-n_i\delta_{i,j}}{n_{i'}n_{j'}-n_{i'}\delta_{i',j'}} \nonumber \\
+    &= \comm{n_in_j}{n_{i'}n_{j'}} -\delta_{i,j} \comm{n_{i}}{n_{i'}n_{j'}}-\delta_{i',j'} \comm{n_{i}n_{j}}{n_{i'}} + \delta_{i,j}\delta_{i',j'}\comm{n_i}{n_{i'}} \\
+    &= 0
+\end{align}
+where we get the last line from \eqref{eq:commutation_of_fermionic_number}.
+Since the normal ordered products commute, we can now easily see that 
+\begin{align}
+    \pardv{\tau}{\exp{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}} = e^{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}\left(\frac{i}{2}  \pardv{\tau}{\omega^{f}_{i,j}} :n^{f}_i n^{f}_j:\right)
+\end{align}
+%%%%%%
+%%%%%%
+\hrule
+\vspace{5 pt}
+%%%%%%
+%%%%%%
+Similarly, we now need to compute the derivative
+\begin{align}
+    \pardv{\tau}{e^{i\sum_{i,j}\overline{\omega}_{i,j}R_{i}n_{j}}} &= \sum_{i,j}i\pardv{\tau}{\overline{\omega}_{i,j}} \int^{1}_{0}e^{i(1-u)\sum_{i,j}\overline{\omega}_{i,j}R_{i}n_{j}} R_{i}n_{j}e^{iu\sum_{i,j}\overline{\omega}_{i,j}R_{i}n_{j}} \nonumber\\
+    &= ie^{i(1\sum_{i,j}\overline{\omega}_{i,j}R_{i}n_{j}} \left[\sum_{i,j}R_{i}n^{f}_{j} \pardv{\tau}{\overline{\omega}_{i,j}} +\sum_{i,j,j'} (\overline{\omega}^{T}\sigma)_{j',i} \pardv{\tau}{\overline{\omega}_{i,j}} n^{f}_{j'}n^{f}_{j}  \right] \nonumber\\
+    &=ie^{i(1\sum_{i,j}\overline{\omega}_{i,j}R_{i}n_{j}} \left[\sum_{i,j}R_{i}n^{f}_{j} \pardv{\tau}{\overline{\omega}_{i,j}} +\sum_{i,j} (\overline{\omega}^{T}\sigma \pardv{\tau}{\overline{\omega}})_{i,j}  n^{f}_{i}n^{f}_{j}  \right]
+\end{align}
+where we have used the BCH identity (shown in the Aside below).
+%%
+%%
+\begin{tcolorbox}[breakable, enhanced]
+    {\bf Aside:}
+    Here we just compute the commutator of $e^{-iu\sum_{i,j}\overline{\omega}_{i,j}R_{i}n_{j}}$ and  $R_{i'}n_{j'}$. For this purpose, we use the BCH formula by conisdering
+    \begin{align}
+        A &=-iu\sum_{i,j}\overline{\omega}_{i,j}R_{i}n_{j} \\
+        B &= R_{i'}n_{j'}
+    \end{align}
+    Then, 
+    \begin{align}
+        \comm{A}{B} &= -\sum_{i,j}i\omega_{i,j} u\comm{R_{i}}{R_{i'}} n_{j}n_{j'} \nonumber \\ 
+        &= 2u\sum_{i,j}\overline{\omega}_{i,j}u \sigma_{i,i'}n_{j}n_{j'} \nonumber\\
+        &= 2\sum_{j}\left(\overline{\omega}^{T}\sigma\right)_{j,i'} \sigma_{i,i'}n_{j}n_{j'} u 
+    \end{align}
+    The above result for the commutator also tells us that any higher order commutator will be $0$ because of the fact that the fermionic densities commute.
+    Hence, we get that 
+    \begin{align}
+        e^{A}Be^{-A} = R_{i'}n^{f}_{j'}  +2\sum_{j}\left(\overline{\omega}^{T}\sigma\right)_{j,i'} \sigma_{i,i'}n_{j}n_{j'} u 
+    \end{align}
+\end{tcolorbox}
+%%
+%%
+%%%%%%
+%%%%%%
+\hrule
+\vspace{5 pt}
+%%%%%%
+%%%%%%
+Having now computed the individual derivatives, we can now go forward to computing 
+\begin{align}
+    &O = U^{-1}_{4} \pardv{\tau}{U_4} \\
+    &= U^{-1}_{4} \left[ \frac{i}{2} e^{\frac{i}{2} C^{\dagger}\overline{\xi}_f C} \overline{U}^{\dagger}_f \pardv{\tau}{\overline{U}_f} C \exp{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}\exp{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}} \right. \nonumber\\ 
+    &\left.+ e^{\frac{i}{2} C^{\dagger}\overline{\xi}_f C}  e^{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}\left(\frac{i}{2}  \pardv{\tau}{\omega^{f}_{i,j}} :n^{f}_i n^{f}_j:\right) \exp{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}} \right. \nonumber \\
+    &\left.+e^{\frac{i}{2} C^{\dagger}\overline{\xi}_f C}  e^{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}ie^{i\sum_{i,j}\overline{\omega}_{i,j}R_{i}n_{j}} i\left\{\sum_{i,j}R_{i}n^{f}_{j} \pardv{\tau}{\overline{\omega}_{i,j}} +\sum_{i,j} (\overline{\omega}^{T}\sigma \pardv{\tau}{\overline{\omega}})_{i,j}  n^{f}_{i}n^{f}_{j}  \right\}\right] \\
+    &= \frac{i}{2} \overline{C}^{\dagger}U^{\dagger}_f \pardv{\tau}{\overline{U}_{f}} \overline{C} + \frac{i}{2}  \pardv{\tau}{\omega^{f}_{i,j}} :n^{f}_i n^{f}_j:+  i\left\{\sum_{i,j}R_{i}n^{f}_{j} \pardv{\tau}{\overline{\omega}_{i,j}} +\sum_{i,j} (\overline{\omega}^{T}\sigma \pardv{\tau}{\overline{\omega}})_{i,j}  n^{f}_{i}n^{f}_{j}  \right\}
+\end{align}
+where we have made the definition
+\begin{align}
+    \overline{c}_i = e^{-\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}e^{-\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}\:\: c_{i}\:\: e^{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}e^{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}},
+\end{align}
+as well as have used the fact that
+\begin{align}
+    \comm{:n_{i}n_{j}:}{n_{i'}}=0.
+\end{align}
+Finally to reach equnation B14 in \cite{Cirac:Variational_study_with_non_gaussian_states}, we just use the Wick's theorem again to get the desired result as \newline
+{\color{blue}
+\fbox{% 
+    \begin{minipage}{\textwidth}
+        \begin{align}
+            O&= \frac{i}{2} \overline{C}^{\dagger}U^{\dagger}_f \pardv{\tau}{\overline{U}_{f}} \overline{C} + \frac{i}{2}  \pardv{\tau}{\omega^{f}_{i,j}} :n^{f}_i n^{f}_j: \nonumber \\
+            &+  i\left\{\sum_{i,j}R_{i}n^{f}_{j} \pardv{\tau}{\overline{\omega}_{i,j}} +\sum_{i,j} (\overline{\omega}^{T}\sigma \pardv{\tau}{\overline{\omega}})_{i,j}  :n^{f}_{i}n^{f}_{j}: +\sum_{i} (\overline{\omega}^{T}\sigma \pardv{\tau}{\overline{\omega}})_{i,i}  n^{f}_{i}\right\}.
+        \end{align}
+    \end{minipage}%
+}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Type 3 - U5 }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now look at a Non-Gaussian transformation that is even more general than $U_4$ and can be used to describe a mixture of Bosons and fermions. This is characterised by non-trivial quartic correlations $\langle \delta R_{i} \delta R_{j} \delta R_{k} \delta R_{l}\rangle$, $\langle A_{i} A_{j}A_{k} A_{l}\rangle$, and $\langle \delta R_{i} \delta R_{j} A_{k} A_{l}\rangle$.
+\newline
+The physical motivation comes from the Lee-Low-Pines Transformation \cite{}.
+Now, the transformation is given by 
+\begin{align}
+    U_S &= e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC} e^{i R^{T}\sigma \overline{\Delta}_{R}}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R} \times \exp{i\left(\sum_{i,j}\frac{1}{2} \omega^{ff}_{i,j}:n^{f}_{i}n^{f}_{j}: + \frac{1}{2} \omega^{bb}_{i,j}:n^{b}_{i}n^{b}_{j}: +  \omega^{bf}_{i,j}n^{b}_{i}n^{f}_{j}\right)}
+\end{align}
+Let us now make the following definition for simplicity 
+\begin{align}
+    J_0 = i\left(\sum_{i,j}\frac{1}{2} \omega^{ff}_{i,j}:n^{f}_{i}n^{f}_{j}: + \frac{1}{2} \omega^{bb}_{i,j}:n^{b}_{i}n^{b}_{j}: +  \omega^{bf}_{i,j}n^{b}_{i}n^{f}_{j}\right).
+\end{align}
+Now, noticing the fact 
+\begin{align}
+    \comm{:n^{f}_{i}n^{f}_{j}:}{:n^{f}_{k}n^{f}_{l}:} = \comm{:n^{b}_{i}n^{b}_{j}:}{:n^{b}_{k}n^{b}_{l}:} = \comm{n^{f}_{i}}{n^{f}_{k}}= \comm{n^{b}_{i}}{n^{b}_{k}}=\comm{:n^{b}_{i}n^{b}_{j}:}{n^{b}_{k}}=\comm{:n^{f}_{i}n^{f}_{j}:}{n^{f}_{k}}&= 0
+\end{align}
+Then, we clearly know that 
+\begin{align}
+    \comm{J_0}{\pardv{\tau}{J_0}} = 0
+\end{align}
+which mean s that 
+\begin{align}
+    \pardv{\tau}{e^{J_0}} = e^{J_0}\pardv{\tau}{J_0}
+\end{align}
+The above can be used to compute the operator $O$ as 
+\begin{align}
+    O &= U_{5}\pardv{\tau}{U_5} \nonumber \\
+    &= U^{-1}_{5} \left( e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC} e^{i R^{T}\sigma \overline{\Delta}_{R}}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R}  \right)e^{J_0} + \pardv{\tau}{J_0} 
+\end{align}
+From the results for the derivatives of the Gaussian operator, we can now say that 
+\begin{align}
+    \pardv{\tau}{e^{i R^{T}\sigma \overline{\Delta}_{R}}} &= e^{i R^{T}\sigma \overline{\Delta}_{R}}\left[-\phi_0 + \frac{i}{2}R^{T}\sigma\pardv{\tau}{\Delta_R}\right] \\
+    \pardv{\tau}{e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R}} &= \frac{i}{4}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R}\left[ R^{T}\overline{S}^{T}_b (\pardv{\tau}{\overline{S}_b}) R\right] \\
+    \pardv{\tau}{e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC}} &= e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC}\frac{1}{2} C^{\dagger} U^{\dagger}_{f}(\pardv{\tau}{\overline{U}_f})C
+\end{align}
+Hence, we can now write 
+\begin{align}
+    O &= U^{-1}_{5} \left[ e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC} e^{i R^{T}\sigma \overline{\Delta}_{R}}\left\{-\phi_0 + \frac{i}{2}R^{T}\sigma\pardv{\tau}{\Delta_R}\right\}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R} \right.\nonumber \\
+    &\left.+  e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC} e^{i R^{T}\sigma \overline{\Delta}_{R}}\frac{i}{4}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R}\left\{ R^{T}\overline{S}^{T}_b (\pardv{\tau}{\overline{S}_b}) R\right\} \right. \nonumber \\
+    &\left.+  e^{\frac{i}{2} C^{\dagger}\overline{\xi}_fC}\frac{1}{2} C^{\dagger} U^{\dagger}_{f}(\pardv{\tau}{\overline{U}_f})C e^{i R^{T}\sigma \overline{\Delta}_{R}}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R}\right]e^{J_0}+\pardv{\tau}{J_0} \\
+    &= e^{-J_0} \left[e^{\frac{i}{4}R^{T}\overline{\xi}_{b}R}  \left\{-\phi_0 + \frac{i}{2}R^{T}\sigma\pardv{\tau}{\Delta_R}\right\}e^{-\frac{i}{4}R^{T}\overline{\xi}_{b}R} \right.\nonumber \\
+    &\left.+\left\{ R^{T}\overline{S}^{T}_b (\pardv{\tau}{\overline{S}_b}) R\right\} +   C^{\dagger} U^{\dagger}_{f}(\pardv{\tau}{\overline{U}_f})C \right]e^{J_0}+\pardv{\tau}{J_0} \\
+    &= e^{-J_0} \left[\left\{-\phi_0 + \frac{i}{2}R^{T}\overline{S}^{T}_{b}\sigma\pardv{\tau}{\Delta_R}\right\} +\left\{ R^{T}\overline{S}^{T}_b (\pardv{\tau}{\overline{S}_b}) R\right\} +   C^{\dagger} U^{\dagger}_{f}(\pardv{\tau}{\overline{U}_f})C \right]e^{J_0}+\pardv{\tau}{J_0}
+\end{align}
+Now defining
+\begin{align}
+    \overline{R}_{i} &=  e^{-J_0} R_{i} e^{J_{0}} \\
+    \overline{C}_i &=e^{-J_0} C_{i} e^{J_{0}}
+\end{align}
+we can write the operator $O$ as 
+\begin{align}
+    O =   \left[\left\{-\phi_0 + \frac{i}{2}\overline{R}^{T}\overline{S}^{T}_{b}\sigma\pardv{\tau}{\Delta_R}\right\} +\left\{ \overline{R}^{T}\overline{S}^{T}_b (\pardv{\tau}{\overline{S}_b}) \overline{R}\right\} +   \overline{C}^{\dagger} U^{\dagger}_{f}(\pardv{\tau}{\overline{U}_f})\overline{C} \right]+\pardv{\tau}{J_0}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Calculations: Effect of Hamiltonian}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now look at the RHS of the Schrodinger's equation. So, we now need to compute 
+\begin{align}
+    \ket{\mathbf{R}_{\psi}} = H\ket{\psi_{NGS}}
+\end{align}
+Now, depending on the type of Non-Gaussian Transformation, we have different effects on the Hamiltonian. This is exactly what we are going to now understand in this part of the writeup.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Type 1: U3}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For the Non-Gaussian transformation $U_{3}$,
+
+\begin{align}\label{U_3_transformed_operators}
+H(R)\left|\Psi_{\mathrm{NGS}}\right\rangle=\frac{1}{\sqrt{\mathcal{N}}}[H(R) \cosh \lambda+P H(-R) \sinh \lambda]\left|\Psi_{\mathrm{GS}}\right\rangle
+\end{align}
+\textbf{Proof:}
+To start with this proof, let us reintroduce the operator $U_3$
+\begin{align}
+    U_3 = \frac{1}{\sqrt{\mathcal{N}}} e^{\lambda P}
+\end{align}
+where 
+\begin{align}
+    P = e^{i\pi\sum_{j}n_j}
+\end{align}
+is the {\bf Parity operator}. 
+This means that
+\begin{align}
+    e^{\lambda P} = \mathbb{I} + \lambda P + \frac{1}{2}\lambda^2 P^2 +\ldots  
+\end{align}
+Using the relation that 
+\begin{align}
+    P^2 &= \mathbb{I} \\
+    P^3 &= P,
+\end{align}
+we notice that in the exponential, all odd powers of $P$ are proportional to $P$ while all even powers are proportional to $\mathbb{I}$.  Combining above two equations, we get that 
+\begin{align}
+    e^{\lambda P} &= \left( \mathbb{I} + \frac{\lambda^2}{2!}+\frac{\lambda^2}{4!}+\ldots \right) + P \left( \mathds{\lambda} + \frac{\lambda^3}{3!}+\frac{\lambda^5}{5!}+\ldots \right) \\
+    &= \cosh({\lambda})\mathbb{I}+ \sinh({\lambda})P
+\end{align}
+Again, since $P^2 = 1$, $P^{-1}=P$. So, using that we can easily fathom that if $H$ is a polynomial in $R$, then 
+\begin{align}
+    PH(R)P = H(PRP)
+\end{align}
+By the physical definition of Parity, we expect 
+\begin{align}
+    PRP = -R
+\end{align}
+(as parity changes the sign of both the position and the momentum).
+Hence, 
+\begin{align}
+    PH(R)P &= H(PRP) = H(-R) \\
+    H(R)P &= P H(-R)
+\end{align}
+So, the action of the Hamiltonian on the Non-Gaussian state can now be easily written as 
+\begin{align}
+    H(R) \ket{\Psi_{NGS}} &= H(R) e^{\lambda P} \ket{\Psi_{GS}} \\
+    &= \frac{1}{\sqrt{\mathcal{N}}}\left[H(R)\cosh({\lambda}) + H(R) P \sinh({\lambda})\right] \ket{\Psi_{GS}}\\
+    &= \frac{1}{\sqrt{\mathcal{N}}}\left[H(R)\cosh({\lambda}) + PH(-R)  \sinh({\lambda})\right] \ket{\Psi_{GS}}
+\end{align} 
+So, for this case, we see that the Tangent vector is of the form
+\begin{align}
+    U_S poly(R,C) \ket{\psi_{GS}}.
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Type 2: U4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now consider transformations of the type given by $U_4$, $U_5$. These can be easily handled by noticing that 
+\begin{align}
+    H(R,C) \ket{\psi_{NGS}} = U_S \overline{H}(R,C)\ket{\psi_{GS}}
+\end{align}
+where we have assumed that the Hamiltonian is a polynomial of the Quadrature and Majorana operators. Clealry, the Hamiltonian in the rotating frame $\overline{H}$ is described by the transformation
+\begin{align}
+    \overline{H} &= U^{\dagger}_{S} H U_{S} \\
+    &=H(U^{\dagger}_{S} R U_{S},U^{\dagger}_{S} C U_{S})
+\end{align}
+where in the second line we have used the Unitarity of the operator $U_S$ to be able act it on the individual Majorana and Quadrature operatos.
+For 
+\begin{align}
+    U_4 = \exp{i C^{\dagger}\xi_f C} \exp{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}\exp{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}
+\end{align}
+The transformation for the Quadrature operators is given by 
+\begin{align}
+    R_{S} = R - 2\sigma\overline{\omega} n^{f} \\
+    C_{S} = \overline{U}_f \overline{C}
+\end{align}
+%%
+%%
+\begin{tcolorbox}[breakable, enhanced]
+    We first derive the transformation for the Quadrature operators. For this we use the BCH formula again and define,
+    \begin{align}
+        A &= -i\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}
+        B &= R_{i}
+    \end{align}
+    Now the first commutator is 
+    \begin{align}
+        \comm{A}{B} &= -\sum_{i',j'}\overline{\omega}_{i',j'} (2\sigma_{i',i}i) n^{f}_{j'}\\
+        &=-2\sum_{i',j'} \sigma_{i,i'}\overline{\omega}_{i',j'}n^{f}_{j'}\\
+        &=-(2\sigma\overline{\omega}n^{f})_i
+    \end{align}
+    where 
+    \begin{align}
+        n^f = \begin{bmatrix}
+            n^{f}_{1} & n^{f}_{2} &\ldots &n^{f}_{N_f}
+        \end{bmatrix}^{T}
+    \end{align}
+    So, notice that $\overline{\omega}$ is a $2N_b\times N_f$ matrix.
+    Also, now the higher order terms become $0$.
+    SO, 
+    \begin{align}
+        (R_{S})_i &= e^{A}R_{i}e^{-A} \\
+        (R_{S})_i &= R_{i} - 2\sigma\overline{\omega}n^{f}
+    \end{align}
+    \hrule 
+    \vspace{5 pt}
+
+    Now to compute the transformation for the Majorana operators, we see that 
+    \begin{align}
+        (C_S)_{i} &= U^{\dagger}_{4} C U_{4} \nonumber \\
+        &=e^{-\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}e^{-\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:} e^{-i C^{\dagger}\xi_f C}  C e^{i C^{\dagger}\xi_f C} e^{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}e^{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}} \nonumber \\
+        &= e^{-\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}}e^{-\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}  e^{i\overline{\xi}_{f}}C e^{\frac{i}{2} \sum_{i,j}\omega^{f}_{i,j}:n^{f}_{i}n^{f}_{j}:}e^{\sum_{i,j}\overline{\omega}_{i,j}R_{i}n^{f}_{i}} \nonumber\\
+        &= e^{i\overline{\xi}_f} \overline{C} \nonumber\\
+        &=\overline{U}_f \overline{C}
+    \end{align}
+    Hence, we get the desired results
+\end{tcolorbox}
+%%
+%%
+\hrule
+\vspace{5 pt}
+%%
+%%
+Similarly to $U_4$, we can now get the results for the transformation of the Majorana and Quadrature operators for $U_5$ as 
+\begin{align}
+    R_S &= \overline{S}_b \overline{R} + \overline{\Delta}_R \\
+    C_S &= \overline{U}_f \overline{C}
+\end{align}
+This concludes the understanding of this part. 
+\newline
+The only thing that remains is the arguement that the tangent vectors are of the form 
+\begin{align}
+    U_S\exp{i\sum_{j}\gamma_jR_j+\alpha_jn^f_j+\beta_jn^{b}_j}poly(R,C) \ket{\psi_{GS}}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+

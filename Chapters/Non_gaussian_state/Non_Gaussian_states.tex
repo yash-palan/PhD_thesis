@@ -1,0 +1,219 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Non Gaussian states}
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+Gaussian states are no versatile enough to describe many interesting situations. We now extend the simple Gaussian states to include a richer structure of entanglement and correlation between modes.
+\newline
+We cannot take a very general extension as we need a computationally trackable description of many body systems. The main requirement is that we can compute the following quantities efficiently
+\begin{enumerate}
+    \item Gram matrix $\mathbf{G}$
+    \item Energy $E$
+    \item $\bra{\phi_{j}}H\ket{\va{\Psi}_{\xi}}$
+    \item Normalization ($\bra{\va{\Psi}_{\xi}}\ket{\va{\Psi}_{\xi}}$)
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Fermionic systems}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For a purely Fermionic system, we define 
+\begin{align}
+    U_1 &= \tilde{U}_{GS} U_{FA} \\
+    U_{FA} &= \exp{\frac{i}{2}\sum_{i,j}\omega^{f}_{i,j} :n^{f}_{i}n^{f}_{j}:}\\
+    U_{GS} &= \exp{i\va{C}^{\dagger}_{f} \xi_{f}\va{C}_{f}}
+\end{align}
+where 
+\begin{align}
+    &:\ldots : \:\: \text{denotes Normal ordering}  \nonumber\\
+    &\xi_{f} \:\:\text{is Hermitian and} \nonumber \\
+    &\omega^{f}_{i,j} \:\: \text{is Real symmetric matrix because of Unitarity of } U_1 \nonumber
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Efficient computations FOr non Gaussian states systems}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In order to analyze the dynamics of the Non Gaussian states, we must be able to compute the Gram matrix $\bra{\phi_{i}}\ket{\phi_{j}}\equiv \mathbf{G}_{i,j}$ and $\bra{\phi_{i}}\ket{\mathbf{R}_{\Psi}}$.
+Before we move forward, we remind ourselves that a Non Gaussian state is written as 
+\begin{align}
+    \ket{\Psi_{NGS}} = U_{S} \ket{\Psi_{GS}}.
+\end{align}
+We notice that
+\begin{align}
+    \partial_{\tau}\ket{\Psi_{NGS}} = U_S[(\partial_{\tau} U_{GS})U^{-1}_{GS} +U^{-1}_{S} \partial_{\tau } U_S] U_{GS} \ket{0}
+\end{align}
+Proof 
+\begin{align}
+    \partial_{\tau}\ket{\Psi_{NGS}} &= \partial_{\tau}U_S \ket{\Psi_{GS}} +U_S  \partial_{\tau}\ket{\Psi_{GS}} \\
+    &= U_S U^{-1}_S \partial_{\tau}U_S \ket{\Psi_{GS}} +U_S \partial_{\tau} (\partial_{\tau}U_{GS}) U^{-1}_{GS} U_{GS} \ket{0} \\
+    &=   U_S[(\partial_{\tau} U_{GS})U^{-1}_{GS} +U^{-1}_{S} \partial_{\tau } U_S] \ket{\Psi_{GS}}
+\end{align}
+where we have used the fact that $\ket{\Psi_{GS})} = U_{GS}\ket{0}$.
+Let us define 
+\begin{align}
+    u_L &\equiv (\partial_{\tau} U_{GS})U^{-1}_{GS}\\
+    O &\equiv U^{-1}_{S} \partial_{\tau } U_S
+\end{align}
+We now need to compute $\partial_{\tau} U_{GS}$. Remember that 
+\begin{align}
+    U_{GS} = \exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} } \exp{-\frac{i}{4} \va{R}^{\text{T}} \xi_{b} \va{R}} \exp{\frac{i}{4} \va{A}^{\text{T}} \xi_{m} \va{A} }
+\end{align}
+Hence, we need to compute terms of the form 
+\begin{align}
+    &\partial_{\tau} \exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} } \\
+    &\partial_{\tau}  \exp{-\frac{i}{4} \va{R}^{\text{T}} \xi_{b} \va{R}} \\
+    &\partial_{\tau} \exp{\frac{i}{4} \va{A}^{\text{T}} \xi_{m} \va{A} }
+\end{align}
+Now, 
+\begin{align}
+    \partial_{\tau} \exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} }= \partial_{\tau} \exp{-\frac{i}{2} (p^{\text{T}}\Delta_{x})-x^{\text{T}}\Delta_{p}}
+\end{align}
+Using the fact that 
+\begin{align}
+    \comm{x^{\text{T}}\Delta_{p}}{p^{\text{T}}\Delta_{x}} &= \comm{\sum_{i}x_{i}\Delta_{p,i}}{\sum_{j}p_{j}\Delta_{x,j}} \\
+    &= \sum_{i,j} \Delta_{x,j}\Delta_{p,i} 2i\delta_{i,j} \\ 
+    & = 2i\sum_{i} \Delta_{x,i}\Delta_{p,i} \\
+    &= 2i \Delta^{\text{T}}_{p} \Delta_{x} =2i\Delta^{\text{T}}_{x} \Delta_{p}
+\end{align}
+Also, using the identity that 
+\begin{align}
+    \exp{O_1+O_2} = \exp{-\comm{O_1}{O_2}} \exp{O_1} \exp{O_2}
+\end{align}
+for the case when $\comm{O_1}{\comm{O_{1}}{O_2}}=\comm{O_2}{\comm{O_{1}}{O_2}}=0$, we can rewrite 
+\begin{align}
+    \exp{\frac{i}{2} (x^{\text{T}} \Delta_{p} - p^{\text{T}}\Delta_{x})} &= \exp{\frac{i}{2}x^{\text{T}} \Delta_{p} - \frac{i}{2}p^{\text{T}}\Delta_{x})} \\
+    &= \exp{-\frac{i}{4} \Delta^{\text{T}}_{x}\Delta_{p}}\exp{\frac{i}{2}x^{\text{T}} \Delta_{p}}\exp{-\frac{i}{2}p^{\text{T}}\Delta_{x}}
+\end{align}
+Hence, we can now write the derivative as 
+\begin{align}
+    \partial_{\tau} \exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} } &= \left(-\frac{i}{4} \partial_{\tau} (\Delta^{\text{T}}_{x}\Delta_{p}) \right) \exp{-\frac{i}{4} \Delta^{\text{T}}_{x}\Delta_{p}}\exp{\frac{i}{2}x^{\text{T}} \Delta_{p}}\exp{-\frac{i}{2}p^{\text{T}}\Delta_{x}} \nonumber\\ 
+    &+ \exp{-\frac{i}{4} \Delta^{\text{T}}_{x}\Delta_{p}} \left(\frac{i}{2} \partial_{\tau} (x^{\text{T}}\Delta_{p}) \right) \exp{\frac{i}{2}x^{\text{T}} \Delta_{p}}\exp{-\frac{i}{2}p^{\text{T}}\Delta_{x}}  \nonumber\\ 
+    &- \exp{-\frac{i}{4} \Delta^{\text{T}}_{x}\Delta_{p}}\exp{\frac{i}{2}x^{\text{T}} \Delta_{p}}\left(\frac{i}{2} \partial_{\tau} (p^{\text{T}}\Delta_{x}) \right)  \exp{-\frac{i}{2}p^{\text{T}}\Delta_{x}} 
+\end{align}
+Now, using the result that 
+\begin{align}
+    \exp{\frac{i}{2} x^{\text{T}} \Delta_{p} } p_{i} \exp{-\frac{i}{2} x^{\text{T}} \Delta_{p} } = p_{i} - \Delta_{p,i}
+\end{align}
+where we have used the fact that 
+\begin{align}
+    \frac{i}{2}\comm{x^{\text{T}}\Delta_{p}}{p_{i}} = -\Delta_{p,i}
+\end{align}
+to push all the exponential terms to the right, to get that 
+\begin{align}
+    \partial_{\tau} \exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} } &= \left\{-\frac{i}{4} \partial_{\tau} (\Delta^{\text{T}}_{x} \Delta_{p}) +\frac{i}{2}  x^{\text{T}} (\partial_{\tau} \Delta_{p}) -\frac{i}{4}  p^{\text{T}}(\partial_{\tau} \Delta_{x})   \right\}\exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} }.
+\end{align}
+Noticing that 
+\begin{align}
+    \frac{i}{2}x^{\text{T}} \partial_{\tau} \Delta_{p} -\frac{i}{2}p^{\text{T}} \partial_{\tau} \Delta_{x} = \frac{i}{2} \va{R}^{\text{T}} \sigma\partial_{\tau} \va{\Delta}_{R},
+\end{align}
+we can rewrite the above as
+\begin{align}
+     \partial_{\tau} \exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} } &= \left\{\frac{i}{4} \Delta^{\text{T}}_{P} \partial_{\tau} \Delta_{x} -\frac{i}{4}(\partial_{\tau}\Delta^{\text{T}}_{p} )\Delta_{x} +\frac{i}{2} \va{R}^{\text{T}}\sigma (\partial_{\tau}\va{\Delta}_{R})\right\}\exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} } \\
+     &=  \left\{\underbrace{-\frac{i}{4} \va{\Delta}^{\text{T}}_{R}\sigma (\partial_{\tau}\va{\Delta}_R)}_{\phi_{0}} +\frac{i}{2} \va{R}^{\text{T}}\sigma (\partial_{\tau}\va{\Delta}_{R]})  \right\}\exp{\frac{i}{2} \va{R}^{\text{T}} \sigma \va{\Delta}_{R} }
+\end{align}
+where we have written 
+\begin{align}
+    \va{\Delta}_{R} = (\Delta_x,\Delta_p)^{\text{T}}.
+\end{align}
+We now need to compute 
+\begin{align}
+    \partial_{\tau}  \exp{-\frac{i}{4} \va{R}^{\text{T}} \xi_{b} \va{R}}
+\end{align}
+For this purpose, we claim that for any operator $J(\tau)$, the derivative can be written as 
+\begin{align}
+    \partial_{\tau}(\exp{J(\tau)}) = \int^{1}_{0} du e^{uJ}(\partial_{\tau}J)e^{(1-u)J}    
+\end{align}
+Proof $\rightarrow$ For this, we now consider the following identity
+\begin{align}
+    e^{-tJ}\partial_{\tau}e^{tJ} = \int^{t}_{0} ds e^{-sJ}\partial_{\tau} J e^{sJ}
+\end{align}
+The above result is then obtained by setting $t=1$.
+Taking derivative on both sides, we get that 
+\begin{align}
+    \pdv{e^{-tJ}\partial_{\tau}e^{tJ}}{t} = e^{-tJ}\partial_{\tau}Je^{tJ} = \pdv{t}\left[\int^{t}_{0} ds e^{-sJ}\partial_{\tau} J e^{sJ}\right]  
+\end{align}
+which proves the above statement. 
+The only small thing that we may need to show is that 
+\begin{align}
+    \partial_{\tau}e^{tJ}&=\int^{t}_{0} ds  e^{tJ}e^{-sJ}\partial_{\tau} J e^{sJ} \\
+    &=\int^{t}_{0} ds  e^{(t-s)J}\partial_{\tau} J e^{sJ} \\
+    &=\int^{0}_{t} -du  e^{(uJ}\partial_{\tau} J e^{(t-u)J}\\
+    &=\int^{t}_{0} du  e^{(uJ}\partial_{\tau} J e^{(t-u)J}
+\end{align}
+Now, setting $t=1$, we get that 
+\begin{align}
+    \partial_{\tau}e^{J} &=\int^{1}_{0} du  e^{uJ}\partial_{\tau} J e^{(1-u)J}
+\end{align}
+This now gives us that 
+\begin{align}
+    \partial_{\tau}\exp{-\frac{i}{4}\va{R}^{\text{T}} \xi_{b} \va{R}} &= \int^{1}_{0} ds \exp{-\frac{i}{4}s\va{R}^{\text{T}} \xi_{b} \va{R} } \partial_{\tau} \left(-\frac{i}{4} \va{R}^{\text{T}}\xi_{b}\va{R} \right) \exp{-\frac{i}{4} \va{R}^{\text{T}}\xi_{b}\va{R}(1-s)} \\
+    &=-\frac{i}{4}\int^{1}_{0} ds \exp{-\frac{i}{4}s\va{R}^{\text{T}} \xi_{b} \va{R} } \va{R}^{\text{T}}\partial_{\tau} \left(\xi_{b}\right) \va{R} \exp{-\frac{i}{4} \va{R}^{\text{T}}\xi_{b}\va{R}(1-s)} 
+\end{align}
+Now, using the BCH formula, we try to evaluate 
+\begin{align}
+    \exp{\underbrace{-\frac{i}{4} s \va{R}^{\text{T}} \xi_{b} R\va{R}}_{A'}} \underbrace{\va{R}_{i}}_{B} \exp{\frac{i}{4} s \va{R}^{\text{T}} \xi_{b} R\va{R}}
+\end{align}
+So, now 
+\begin{align}
+    \comm{A'}{B} &= -\frac{i}{4}s\left\{\sum_{i',j'}(\xi_{b})_{i',j'} \comm{R_{i'}R_{j'}}{R_{i}} \right\} \\
+    &= -\frac{i}{4}s\sum_{i',j'}(\xi_{b})_{i',j'} \left\{R_{i'}\comm{R_{j'}}{R_{i}} + \comm{R_{i'}}{R_{i}}R_{j'} \right\} \\
+    &=-\frac{i}{4}s\sum_{i',j'}(\xi_{b})_{i',j'} \left\{2iR_{i'} (\delta_{j'+N_b,i}-\delta_{j',i+N_{b}}) + 2iR_{j'} (\delta_{i'+N_b,i}-\delta_{i',i+N_{b}}) \right\} \\
+    &= s\sum_{i',j'}(\xi_{b})_{i',j'} \left\{R_{i'} (\delta_{j'+N_b,i}-\delta_{j',i+N_{b}}) \right\} \:\: \text{,where we have used the fact that}\:\xi_{b}=\xi^{\text{T}}_{b} \\
+    &=-s\sum_{i',j'} (\xi_{b})_{i',j'} R_{i'} \sigma_{i,j'} \\
+    &=-s\sum_{i',j'} \sigma_{i,j'} (\xi_{b})_{j',i'} R_{i'} \\
+    &=-(s\sigma \xi_{b}\va{R})_{i}
+\end{align}
+Similarly,
+\begin{align}
+    \comm{A'}{\comm{A'}{B}} &=  \comm{-\frac{i}{4}s\va{R}^{\text{T}}\xi_{b}\va{R}}{-(s\sigma\xi_{b}\va{R})_i} \\
+    &=  ((-1)^2 s^2\sigma \xi_{b}\sigma\xi_{b}R )_i \\
+    &=  ((-1 s\sigma \xi_{b})^2 R)_i
+\end{align}
+Hence, we get that 
+\begin{align}
+    \exp{-\frac{i}{4} s \va{R}^{\text{T}} \xi_{b} R\va{R}} \va{R}_{i} \exp{\frac{i}{4} s \va{R}^{\text{T}} \xi_{b} R\va{R}} &= (\exp(-s\sigma\xi_{b})R)_{i} \\
+    \exp{-\frac{i}{4} s \va{R}^{\text{T}} \xi_{b} R\va{R}} \va{R}\exp{\frac{i}{4} s \va{R}^{\text{T}} \xi_{b} R\va{R}} &= \exp(-s\sigma\xi_{b})R
+\end{align}
+This now gives us that 
+\begin{align}
+     \partial_{\tau}\exp{-\frac{i}{4}\va{R}^{\text{T}} \xi_{b} \va{R}} &= -\frac{i}{4} \int^{1}_{0} ds \left\{\va{R}^{\text{T}} e^{s\xi_{b}\sigma} (\partial_{\tau}\xi_b)e^{-s\sigma\xi_{b]}}\va{R}\right\}\exp{-\frac{i}{4}\va{R}^{\text{T}}\xi_{b}\va{R}}
+\end{align}
+where we have used the fact that $\sigma^{\text{T}}=-\sigma$. Remember that 
+\begin{align}
+    &\exp{s\xi_{b}\sigma} \sigma\exp{-u\sigma\xi_{b}} =\sigma \\
+    \implies&\exp{u\xi_{b}\sigma} = -\sigma \exp{u\sigma\xi_{b}} \sigma 
+\end{align}
+So, we get that 
+\begin{align}
+    \partial_{\tau}\left(\exp{-\frac{i}{4}\va{R}} \right)  
+\end{align}
+This now gives us that 
+\begin{align}
+    \partial_{\tau} \left(\exp{-\frac{i}{4}\va{R}^{\text{T}} \xi_{b} \va{R}}\right) &= -\frac{i}{4} \int^{1}_{0} du \va{R}^{\text{T}} -\sigma \exp{u\sigma\xi_{b}} \sigma\partial_{\tau} \xi_{b} \exp{-u\sigma\xi_{b}}\va{R} \exp{-\frac{i}{4}\va{R}^{\text{T}}\xi_{b}\va{R}} \\
+    &= \frac{i}{4} \va{R}^{\text{T}} \sigma \int^{1}_{0} e^{u\sigma\xi_{b}} \partial(\sigma\xi_{b}) e^{-u\sigma\xi_{b}} \exp{-\frac{i}{4} \va{R}^{\text{T}} \xi_{b}\va{R}  } \\
+    &= \frac{i}{4} \va{R}^{\text{T}} \sigma \partial_{\tau}(e^{\sigma\xi_{b}})e^{-\sigma\xi_{b}} \exp{-\frac{i}{4} \va{R}^{\text{T}} \xi_{b}\va{R}  }\\
+    &=  \frac{i}{4} \va{R}^{\text{T}} \sigma \partial_{\tau}(S_{b})S^{-1}_{b} \exp{-\frac{i}{4} \va{R}^{\text{T}} \xi_{b}\va{R}  }
+\end{align}
+where $S_b=e^{\sigma \xi_{b}}$.
+Now we discuss the same for the Fermionic operator. Performing the same analysis as for the bosonic case, we can get that 
+\begin{align}
+    \partial_{\tau} \left(\exp{\frac{i}{4}A^{\text{T}}\xi_{m}\va{A} }\right) &= \int^{1}_{0} du \exp{\frac{i}{4}s\va{a}^{\text{T}}\xi_{m}\va{A}} \va{A}^{\text{T}} (\partial_{\tau}\xi_{m})\va{A} \exp{\frac{i}{4} (1-s)\va{A}^{\text{T}}\xi_{m}\va{A} } \\
+    &= \frac{1}{4} \va{A}^{\text{T}} (\partial_{\tau}U_m) U^{\text{T}}_{m} \va{A} \exp{\frac{i}{4} \va{A}^{\text{T}}\xi_{m}\va{A}}
+\end{align}
+where we have used the fact that 
+\begin{align}
+    \exp{\frac{i}{4} s\va{A}^{\text{T}}\xi_{m}\va{A}} \va{A} \exp{-\frac{i}{4} s\va{A}^{\text{T}}\xi_{m}\va{A}} = \exp{-is\xi_{m}\va{A}}\va{A}
+\end{align}
+which is just a simple application of the BCH identity (as done in the bosonic case).
+\newline
+\newline
+We can now finally conclude that the term
+\begin{align}
+    u_{L} =(\partial_{\tau}U_{GS})U^{-1}_{GS} 
+\end{align}
+contains constant, linear and Quadratic terms in $\va{R}$ and $\va{A}$.
+
+We now can go for ward for the evaluation of the other term called $O$. This now depends explicitly on the transformation $U_S$ and needs to be dealt accordingly.

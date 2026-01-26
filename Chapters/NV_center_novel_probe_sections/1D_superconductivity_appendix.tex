@@ -1,0 +1,61 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{1D superconducting wire with Rashba SOC}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Out of plane magnetic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{In plane magnetic field}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Critical points for bands}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we find the critical points $A$, $B$ and $C$, shown in figure \ref{subfig:1D_superconductor_in_plane_energy_bands}. Notice that we obtain $B$ for free once we know $C$. Hence, our task is reduced to just finding $A$ and $C$. To get $A$ and $C$, we need to find the extremum points of the band $E_{-,-}$, which we do by 
+\begin{align}
+    &\pdv{E_{-,-}}{k_x} = 0\\
+    &\frac{\xi_k-\alpha k_x}{\sqrt{\Delta^2+(\xi_k-\alpha k_x)^2}}\left(\frac{k_x}{m}-\alpha\right) = 0,
+\end{align}
+which has the following solutions 
+\begin{align}
+    k_x = m\alpha, m\alpha \pm \sqrt{2m\left(\frac{m\alpha^2}{2}+\mu\right)}.
+\end{align}
+% The second derivative is given by 
+% \begin{align}
+%     \pdv[2]{E_{+,-}}{k_x}&=\left[-(k_x+\alpha  m)^2 \left(\left(k_x^2+2 \alpha  k_x m-2 \mu  m\right)^2+4 \Delta ^2 m^2\right) -\frac{1}{2} \left(k_x^2+2 \alpha  k_x m-2 \mu  m\right) \right.\nonumber \\
+%     &\left.\left(\left(k^2+2 \alpha  k_x m-2 \mu  m\right)^2+4 \Delta ^2 m^2\right)
+%     +(k_x+\alpha  m)^2 \left(k_x^2+2 \alpha  k_x m-2 \mu  m\right)^2\right]\\
+%     &\times \frac{1}{4 m^4} \left(\Delta ^2+\left(\frac{k^2}{2 m}+\alpha  k_x-\mu \right)^2\right)^{-3/2}.
+% \end{align}
+The second derivative, when evaluated at the extremum points is
+\begin{align}
+     &\left.\pdv[2]{E_{-,-}}{k_x}\right|_{k_x=m\alpha \pm \sqrt{2m\left(\frac{m\alpha^2}{2}+\mu\right)}}=-\frac{2 \mu +m\alpha ^2 }{\Delta  m} \\
+     &\left.\pdv[2]{E_{-,-}}{k_x}\right|_{k_x=m\alpha}=\frac{2 \mu +m\alpha ^2 }{m \sqrt{4 \Delta ^2+\left(2 \mu +m\alpha ^2\right)^2}},
+\end{align}
+indicating that the points $k_x=m\alpha \pm \sqrt{2m\left(\frac{m\alpha^2}{2}+\mu\right)}$ are local maximas, while $k_x=m\alpha$ is a local minima. From the band structure, we then can claim that $A$ is the point associated with the momentum $k_x = k_x=m\alpha - \sqrt{2m\left(\frac{m\alpha^2}{2}+\mu\right)}$, while $C$ is associated with $k_x = m\alpha$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phase transitions}\label{app:1D_SC_in_plane_field_phase_transition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In this section of the appendix we mathematically derive the phase transitions. To do so, we use physical insight from band theory. The energy spectrum for the same is shown in figure \ref{subfig:1D_superconductor_in_plane_energy_bands}. The first transition occurs when the energy band $E_{+,-}(C)$ first crosses the line $E=0$. This simply means that 
+\begin{align}
+    \left.E_{-,-}\right|_{k_x\to \sqrt{2 m \left(\mu +\frac{\alpha ^2 m}{2}\right)}+m\alpha } = E_{z}-\Delta &= 0 \\
+    E_z &= \Delta.
+\end{align}
+So, we see that the critical magnetic field is given by the condition $E_{z,c}=\Delta$ (which fits with the understanding of s-wave superconductivity \ref{}).
+\newline
+Similarly, the second phase transition is a result of the lowest point of the electronic part of the band $E_{+,-}(A) $ crossing the $E=0$ line i.e.
+\begin{align}
+    E_{-,-}(kx=m\alpha) = B-\sqrt{\Delta ^2+\left(\mu +\frac{m\alpha ^2 }{2}\right)^2} =0
+\end{align}
+The critical field is then easily found out to be 
+\begin{align}
+    E_{z,c} = \sqrt{\Delta^2 +\left(\mu +\frac{m\alpha ^2 }{2}\right)^2},
+\end{align}
+which reduces the familiar $\frac{m\alpha^2}{2} +\mu$ for the case of $\Delta=0$. This is the new phase transition point for the unpolarized-polarized spin transition in the semiconductor in the presence of an promitized superconductor.   

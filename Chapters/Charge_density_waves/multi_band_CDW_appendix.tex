@@ -1,0 +1,423 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Multi band CDW appendix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Completeness of Amplitude and Phase mode propagators for system description} \label{app:completeness_of_amplitude_and_phase_mode_propagators}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+During the computation of the phonon Green's function for the incommensurate CDW state, the claim was made that the amplitude and phase mode propagators are sufficient to describe the dynamics of the system, despite ignoring the scattering branches $-\rightarrow -$ ($D_{-,-}$) and $+\rightarrow -$ ($D_{+,-}$). Here we prove this statement. The way to prove this is by proving that 
+\begin{align}
+    A_{\pm}(-q,-i\omega_n) = D_{-,-}(q,i\omega_n)\pm D_{+,-}(q,i\omega_n).
+\end{align}
+For this, let us define the propagators 
+\begin{align}
+    \tilde{A}_{\pm}(q,i\omega_n) =D_{-,-}(q,i\omega_n)\pm D_{+,-}(q,i\omega_n).
+\end{align}
+\begin{equation}
+    D_{i,j} = D_{0} \delta_{i,j} - \frac{2a g^2}{2\pi\beta} \int dk \sum_{i\nu_n,l} D_{0}(q,i\omega_n)  G_{i,l}(k+q,i\nu_n+i\omega_n) G_{-l,-i}(k,i\nu_n) D_{l,j}(q,i\omega_n)
+\end{equation}
+The respective Dyson equations are 
+\begin{align}
+    D_{-,-}(q,i\omega_n) &= D_{0}(q,i\omega_n) -\frac{2ag^2}{2\pi\beta} \int dk \sum_{i\nu_n} D_{0}(q,i\omega_n)\left[ G_{-,-}(k+q,i\omega_n+i\nu_n)    G_{+,+}(k,i\nu_n)D_{-,-}(q,i\omega_n) \right. \nonumber\\
+    &\left.+ G_{-,+}(k+q,i\omega_n+i\nu_n) G_{-,+}(k,i\nu_n)D_{+,-}(q,i\omega_n) \right]  \\
+    D_{+,-}(q,i\omega_n) &= -\frac{2ag^2}{2\pi\beta} \int dk \sum_{i\nu_n} D_{0}(q,i\omega_n)\left[ G_{+,+}(k+q,i\omega_n+i\nu_n) G_{-,-}(k,i\nu_n)D_{+,-}(q,i\omega_n) \right. \nonumber\\
+    &\left.+ G_{+,-}(k+q,i\omega_n+i\nu_n) G_{+,-}(k,i\nu_n)D_{-,-}(q,i\omega_n) \right]
+\end{align}
+In a similar fashion to the main text, we can solve for $\tilde{A}_{\pm}(q,i\omega_n)$ to obtain
+\begin{align}
+    \tilde{A}_{\pm}(q,i\omega_n) &= \frac{D_0(q,i\omega_n)}{1+\frac{2ag^2D_0}{2\pi\beta}\int dk \sum_{i\nu_n} [G_{-,-}(k+q,i\nu_n+i\omega_n)G_{+,+}(k,i\nu_n)\pm G_{-,+}(k+q,i\nu_n+i\omega_n)G_{+,-}(k,i\nu_n)]} \\
+    \tilde{A}(-q,-i\omega_n)&= \frac{D_0(-q,-i\omega_n)}{1+\frac{2ag^2D_0}{2\pi\beta}\int dk \sum_{i\nu_n} [G_{+,+}(k+q,i\nu_n+i\omega_n)G_{-,-}(k,i\nu_n)\pm G_{+,-}(k+q,i\nu_n+i\omega_n)G_{-,+}(k,i\nu_n)]}.
+\end{align}
+Using the fact that $D_{0}(q,i\omega_n)=D_{0}(-q,-\omega_n)$, we see that 
+\begin{align}
+    \tilde{A}_{\pm}(-q,-i\omega_n)&=\frac{D_0(q,i\omega_n)}{1+\frac{2ag^2D_0}{2\pi\beta}\int dk \sum_{i\nu_n} [G_{+,+}(k+q,i\nu_n+i\omega_n)G_{-,-}(k,i\nu_n)\pm G_{+,-}(k+q,i\nu_n+i\omega_n)G_{-,+}(k,i\nu_n)]}\\
+    &= A_{\pm}(q,i\omega_n),
+\end{align}
+which indicates that the only information needed to understand the system are the propagators $A_{\pm}(q,i\omega_n)$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Equivalence of the diagram for computation of $\Pi$ for the no impurity case}\label{app:}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we prove the claim that the self energy for the CDW in the case when we have a clean system is given by the Feynman diagram shown in figure \ref{fig:Pi_without_impurity_case}. 
+In principle, it is enough to show that 
+\begin{align}
+	\int\Tr{\sigma_i G(p,\omega)\sigma_i G(p+q,\omega+\nu)} \frac{dpd\nu}{(2\pi)^2} &= \int \frac{d\nu dp}{(2\pi)^2} G_{11}(p,\nu)G_{22}(p+q,\nu+\omega)\nonumber \\
+	&\quad +(-1)^{i-1}G_{12}(p,\nu)G_{12}(p+q,\nu+\omega),\text{ where }i=1,2.
+\end{align}
+The above is written for the self energy at $T=0$, however the results carry on for finite temperatures as well.\\
+\par
+We first prove the above for the phase mode, i.e. $i=2$. The LHS is then simply given by  
+\begin{equation}
+	\Tr{\sigma_2\overline{G}(p,\omega)\sigma_2\overline{G}(p+q,\omega+\nu)} = \frac{1}{2}\left[G_{11}(p+q,\nu+\omega)G_{22}(p,\nu)+G_{22}(p+q,\nu+\omega)G_{11}(p,\nu)\right] -G_{12}(p+q,\nu+\omega)G_{12}(p,\nu),
+\end{equation}
+\begin{align}
+	I &=  \int \frac{d\nu dp}{(2\pi)^2}G_{11}(p+q,\nu+\omega)G_{22}(p,\nu)+G_{22}(p+q,\nu+\omega)G_{11}(p,\nu) \\
+	&=\int\int\frac{d\nu dp}{(2\pi)^2} G_{11}\left(p+\frac{q}{2},\nu+\frac{\omega}{2}\right) G_{22}\left(p-\frac{q}{2},\nu-\frac{\omega}{2}\right) + G_{22}\left(p+\frac{q}{2},\nu+\frac{\omega}{2}\right) G_{11}\left(p-\frac{q}{2},\nu-\frac{\omega}{2}\right)\\
+	&= \int\int \frac{d\nu' dp'}{(2\pi)^2} G_{11}\left[ \left(-p'+\frac{q}{2},-\nu'+\frac{\omega}{2}\right) G_{22}\left(-p'-\frac{q}{2},-\nu'-\frac{\omega}{2}\right)\right. \nonumber\\ 
+	&\left.\quad \quad \quad +G_{22}\left(p'+\frac{q}{2},\nu'+\frac{\omega}{2}\right) G_{11}\left(p'-\frac{q}{2},\nu'-\frac{\omega}{2}\right)\right]. \\
+	&= 2\int\int \frac{d\nu' dp'}{(2\pi)^2}G_{22}(p'+q/2,\nu'+\omega/2)G_{11}(p'-q/2,\nu'-\omega/2) \\
+	&= 2\int \int \frac{d\nu dp}{(2\pi)^2}G_{22}(p+q,\nu+\omega)G_{11}(p,\nu)
+\end{align}
+where the following property of the Green's function is used
+\begin{align}
+	G_{11}(k,\epsilon) = \epsilon-v_F k=-G_{11}(-k,-\epsilon) \\
+	G_{22}(k,\epsilon) = \epsilon+v_F k = -G_{22}(-k,-\epsilon).
+\end{align}
+Hence, we have proven that
+\begin{equation}
+	\Tr{\sigma_2\overline{G}(p,\omega)\sigma_2\overline{G}(p+q,\omega+\nu)} =  \int\int \frac{d\nu dp}{(2\pi)^2}G_{22}(p+q,\nu+\omega)G_{11}(p,\nu)-G_{12}(p+q,\nu+\omega)G_{12}(p,\nu),
+\end{equation}
+The above arguments also hold true for the amplitude mode without any change, proving the claim.
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Momentum dependence of Amplitude and phase modes}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+A major assumption in the derivation of the impurity broadened amplitude and phase mode green's function relies on the momentum dependence of the clean limit green's function of the modes. It is thus essential to first know the form the momentum dependence. This is exactly what will be done in this appendix. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Phase mode} \label{app:A_minus_for_no_impurity_case}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Here, we only try to find the dependence of $A_{-}(q,\omega)$ for the No impurity scenario at $T=0$K. Remember that the only dependence on $q$ comes from the Self energy term $\Pi$. Also
+%\begin{equation}
+%	\Pi = \frac{-2ag^2}{2\pi} \alpha_{-}(q,\omega)
+%\end{equation}
+%where 
+%\begin{equation}
+%	\alpha_{-}(q,\omega) = \lim_{i\omega_n\rightarrow \omega} \int \frac{1}{\beta} \sum_{i\nu_n} F(q,k;i\nu_n,i\omega_n) = \int^{\infty}_{0}dk \frac{(s_1+s_3)(v^2_Fq^2-\omega^2)}{2s_1s_3((s_1+s_3)^2-\omega^2)}
+%\end{equation}
+%with $s_1 = \sqrt{\Delta^2+v^2_F(k-q/2)^2}$ and $s_3 = \sqrt{\Delta^2+v^2_F(k+q/2)^2}$. Since, we are only interested in keeping terms upto second order in $q$, we can set $q=0$ in $s_1$ and $s_3$,
+%which then gives us that 
+%\begin{equation}
+%	I =     \int^{\infty}_{0}dk \frac{(s_1+s_3)}{2s_1s_3((s_1+s_3)^2-\omega^2)} = \int^{\infty}_{0}dk \frac{1}{s(4s^2-\omega^2)} = \frac{\arcsin{(\frac{\omega}{2\Delta})}}{2v_F\omega\sqrt{\Delta^2-\omega^2/4}}
+%\end{equation}
+%with $s = \sqrt{\Delta^@+v^2_Fk^2}$.
+%The above just implies that 
+%\begin{equation}
+%	\alpha_{-}(q,\omega) = \frac{(v^2_Fq^2-\omega^2)\arcsin{(\frac{\omega}{2\Delta})}}{2v_F\omega\sqrt{\Delta^2-\omega^2/4}}
+%\end{equation}
+%For $\omega\ll\Delta$, we ontain that 
+%\begin{equation}
+%	\alpha_{-} \approx \frac{v^2_Fq^2-\omega^2}{4v_F\Delta^2}.
+%\end{equation}
+%We finally see that 
+%\begin{equation}
+%	\Pi = \frac{-ag^2}{4\pi v_F\Delta^2} (v^2_Fq^2-\omega^2)
+%\end{equation}
+%and 
+%\begin{equation}
+%	A_{-}(q,\omega)^{-1} = D_0(q,\omega)^{-1} + \frac{N(0)g^2}{2\lambda} +\frac{ag^2}{\pi v_F}\times \frac{\omega^2-v^2_Fq^2}{4\Delta^2}
+%\end{equation}
+%Notice that the above is similar to what we obatain in the SPM model.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+First, we tackle the easy one, namely the phase mode. Remember that to extract the phase mode green's functions, we needed to compute the function $\alpha_{-}(q,\omega)$ defined by equation \ref{eq:alpha_pm_defn}.We computed the residues, 
+\begin{subequations}
+	\begin{align}
+		R_1 &= \frac{(v_Fq+i\omega_n)(v_F(k+q/2)-z_1-i\omega_n)}{(z_1-z_2)(z_1-z_3)(z_1-z_4)} \times n_F(z_1)\\
+		R_2 &= \frac{(v_Fq+i\omega_n)(v_F(k+q/2)-z_2-i\omega_n)}{(z_2-z_1)(z_2-z_3)(z_2-z_4)} \times (1-n_F(z_1))\\
+		R_3 &= \frac{(v_Fq+i\omega_n)(v_F(k+q/2)-z_3-i\omega_n)}{(z_3-z_1)(z_3-z_2)(z_3-z_4)} \times n_F(z_3) \\
+		R_4 &= \frac{(v_Fq+i\omega_n)(v_F(k+q/2)-z_4-i\omega_n)}{(z_4-z_1)(z_4-z_2)(z_4-z_3)} \times (1-n_F(z_3))
+	\end{align}
+\end{subequations}
+where the poles $z_{i},i=1,2,3,4$ were defined by 
+\begin{subequations}
+	\begin{align}
+		z_1 &= \sqrt{\Delta^2+v^2_F(k-q/2)^2} \equiv s_1 \\
+		z_2 &= -\sqrt{\Delta^2+v^2_F(k-q/2)^2} \equiv -s_1 \\
+		z_3 &= -i\omega_n + \sqrt{\Delta^2+v^2_F(k+q/2)^2} \equiv -i\omega_n+ s_3 \\
+		z_4 &= -i\omega_n-\sqrt{\Delta^2+v^2_F(k+q/2)^2} \equiv -i\omega_n- s_3
+	\end{align}
+\end{subequations}
+To compute $\alpha_-(q,\omega)$, we needed to compute 
+\begin{align}
+	I = \int dk C_i n_{F}(z_i) = \int^{\infty}_{-\infty} dk \left[(C_1-C_2)n_F(s_1) + (C_3-C_4)n_F(s_3) + (C_2+C_4)\right]
+\end{align}
+Initially, let us focus on the term
+\begin{equation}
+	R'(k) = (C_1-C_2)n_F(s_1) + (C_3-C_4)n_F(s_3). 
+\end{equation}
+Simple manipulation of the integral limits shows that we can rewrite  
+\begin{align}
+	\int^{\infty}_{-\infty} dk R'(k) &=  \int^{\infty}_{0} dk (R'(k)+R'(-k)) \\
+	&=\int^{\infty}_{0} dk \frac{(v^2_fq^2-(i\omega_n)^2)[s_3(s^2_1-s^2_3+(i\omega_n)^2)n_F(s_1)+s_1(s^2_3-s^2_1+(i\omega_n)^2)n_F(s_3)]}{s_1s_3(s_1-s_3-i\omega_n)(s_1+s_3-i\omega_n)(s_1-s_3+i\omega_n)(s_1+s_3+i\omega_n)} 
+\end{align}
+The lowest order in momentum and energy is $\mathcal{O}(q^2),\mathcal{O}(\omega^2)$. Expanding upto the above order shows that 
+\begin{equation}
+	\alpha_{-}(q,\omega) = (v^2_Fq^2-\omega^2)\int^{\infty}_{0} \frac{1-2n_F(s)}{s(4s^2-\omega^2)}. 
+\end{equation}
+where $s$ is defined as usual by $s=\sqrt{\Delta^2+v^2_Fk^2}$. The complete phase mode green's functions is then simply
+\begin{align}
+	A^{-1}_{-}(q,\omega) &= D^{-1}_{0}(q,\omega) + \frac{N(0)g^2}{2\lambda} -\frac{ag^2}{\pi} \alpha_{-}(q,\omega) \\
+	&=D^{-1}_{0}(q,\omega) + \frac{N(0)g^2}{2\lambda}-\frac{ag^2}{\pi}(v^2_Fq^2-\omega^2)\int^{\infty}_{0} \frac{1-2n_F(s)}{s(4s^2-\omega^2)}. \label{eq:phase_mode_clean_limit_momentum_dependence_greens_function}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Amplitude mode} \label{app:A_plus_for_no_impurity_case_T_not_0}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We now turn to the computation of the amplitude mode.
+As before, the residues for the computation of $\alpha_{+}(q,\omega)$ are  
+\begin{subequations}
+	\begin{align}
+		R_1 &= \frac{2\Delta^2+(v_Fq+i\omega_n)(v_F(k+q/2)-z_1-i\omega_n)}{(z_1-z_2)(z_1-z_3)(z_1-z_4)} \times n_F(z_1) \label{eq:amp_mode_R_1_defn} \\
+		R_2 &= \frac{2\Delta^2+(v_Fq+i\omega_n)(v_F(k+q/2)-z_2-i\omega_n)}{(z_2-z_1)(z_2-z_3)(z_2-z_4)} \times (1-n_F(z_1)) 	\label{eq:amp_mode_R_2_defn} \\
+		R_3 &= \frac{2\Delta^2+(v_Fq+i\omega_n)(v_F(k+q/2)-z_3-i\omega_n)}{(z_3-z_1)(z_3-z_2)(z_3-z_4)} \times n_F(z_3) 	\label{eq:amp_mode_R_3_defn} \\
+		R_4 &= \frac{2\Delta^2+(v_Fq+i\omega_n)(v_F(k+q/2)-z_4-i\omega_n)}{(z_4-z_1)(z_4-z_2)(z_4-z_3)} \times (1-n_F(z_3)).\label{eq:amp_mode_R_4_defn}
+	\end{align}
+\end{subequations}
+As done for the $q=0$ calculations, we note that the second term in the numerator has been addressed in the phase mode calculation. The present focus will be the first term in the numerator, namely proportional to $2\Delta^2$. From this point on (for this section of the appendix), whenever we mention $R_i$, we refer to the first term in the numerator. Remember that we are interested in 
+%\begin{equation}
+%	I = \int^{\infty}_{-\infty} R dk = \frac{1}{2} \left[\int^{\infty}_{-\infty} R dk+\int^{\infty}_{-\infty} R dk \right] 
+%\end{equation}
+\begin{align}
+	I &= \int^{\infty}_{-\infty} (C_2(k)+C_4(k) +(C_1(k)-C_2(k))n_F(s_1)+(C_3(k)-C_4(k))n_F(s_3)) dk \\
+	&= \frac{1}{2}\int^{\infty}_{-\infty} \left[\{C_2+C_4\} + \{C_1-C_2\}n_F(s_1)+\{C_3-C_4\}n_F(s_3) \right.\\
+	&\left.+ \{C_2 (-k)+C_4(-k)\} +\{C_1(-k)-C_2(-k)\}n_F(s_3)+ \{C_3(-k)-C_4(-k)\}n_F(s_1)\right] dk 
+\end{align}
+where, as in the previous section, we define $C_i = R_i/n_F(z_i)$. In the last line, note that the substitution of $k\rightarrow -k$ leads to the transformation $s_{1}\leftrightarrow s_3$. Note that $s_1, s_3$ are defined as in eq. \ref{eq:defn_of_s1_and_s3} For simplicity, we define
+\begin{equation}
+	R'' = (C_1(k)-C_2(k)+C_3(-k)-C_4(-k))n_F(s_1) + (C_3(k)-C_4(k)+C_1(-k)-C_2(-k))n_F(s_3)
+\end{equation}
+Performing the shift $k\rightarrow k-q/2$, leads us to the result that 
+\begin{align}
+	s_1 &\rightarrow \sqrt{v^2_Fk^2+\Delta^2} \\ 
+	s_3 &\rightarrow \sqrt{v^2_F(k+q)^2+\Delta^2} \\
+	R'' &= 4\Delta^2\left[\frac{(2kqv^2_F+q^2v^2_F
+		+\omega^2)n_F(s_3)}{s_3((s_1+s_3)^2-\omega^2)((s_3-s_1)^2-\omega^2)} - \frac{(2kqv^2_F+q^2v^2_F-\omega^2)n_F(s_1)}{s_1((s_1+s_3)^2-\omega^2)((s_3-s_1)^2-\omega^2)}    \right] \\
+\end{align}
+where I have already taken the analytical continuation $i\omega_n \rightarrow \omega$.
+
+Following the procedure used for the phase mode, the expansion is carried out up to second order in energy, corresponding to terms of order $\mathcal{O}(v_F^2 q^2), \mathcal{O}(\omega^2)$. To do so, we first collect the appropriate terms. Hence, we define
+\begin{align}
+	R''_1 &= \frac{4\Delta^2(2kv_Fq)(s_1n_F(s_3)-s_3n_F(s_1))}{s_3s_1((s_3+s_1)^2-\omega^2)((s_1-s_3)^2-\omega^2)}, \\
+	R''_2 &= \underbrace{ \frac{4\Delta^2\{v^2_Fq^2(s_1n_F(s_3)-s_3n_F(s_1)) \}}{s_3s_1((s_3+s_1)^2-\omega^2)((s_1-s_3)^2-\omega^2)}}_{R''_{2a}} + \underbrace{\frac{4\Delta^2\{\omega^2(s_1n_F(s_3)+s_3n_F(s_1))\}}{s_3s_1((s_3+s_1)^2-\omega^2)((s_1-s_3)^2-\omega^2)}}_{R''_{2b}} ,\\
+	\text{ where } R'' &= R''_{1} + R''_{2}.
+\end{align}
+%Now, we remember that 
+%\begin{equation}
+%	I'' = \frac{1}{2}\int^{\infty}_{-\infty} dk R'' =  \underbrace{\frac{1}{2}\int^{\infty}_{-\infty} dk R''_1}_{I''_1} +\underbrace{\frac{1}{2}\int^{\infty}_{-\infty} dk R''_2}_{I''_2}
+%\end{equation}
+It is important to note that 
+\begin{equation}
+	I''_{2a} = \frac{1}{2}\int dk \frac{4\Delta^2\{v^2_Fq^2(s_1n_F(s_3)-s_3n_F(s_1))\}}{s_3s_1((s_3+s_1)^2-\omega^2)((s_1-s_3)^2-\omega^2)}=0.
+\end{equation}
+The above statement can be proven by simply undoing the previous transformation by making the substitution $k\rightarrow k+q/2$, which reverts back to scenario when $s_1$ and $s_3$ are symmetric under inversion (refer eq. \ref{eq:defn_of_s1_and_s3}), while the form of $I''_{2a}$ remains unchanged. Splitting up the numerator into two terms, and making the substitution $k\rightarrow -k$ for the second term gives us the final result. Performing the same set of steps for $I''_{2b}$ results in 
+\begin{equation}
+	I''_{2b} = \int dk \frac{4\Delta^2\omega^2n_F(s_1)}{s_1((s_3+s_1)^2-\omega^2)((s_1-s_3)^2-\omega^2)},
+\end{equation}
+where $s_1 = \sqrt{\Delta^2+v^2_F(k-q/2)^2}$ and $s_3 = \sqrt{\Delta^2+v^2_F(k+q/2)^2}$. To avoid expanding the Fermi function, we make the shift $k\rightarrow k-q/2$ so that $s_1$ is independent of $q$, without changing the form of $I''_{2b}$, as written before. We can now expand 
+\begin{align}
+	\frac{\omega^2}{s_1((s_1+s_3)^2-\omega^2)((s_1-s_3)^2-\omega^2)} \approx &\frac{1}{ s \left(4 s^2-\omega ^2\right)} \nonumber \\
+	&-\frac{2 q^2 v^2 \left(-4 \Delta ^2 \omega ^2+8 k^4 v^4+2 k^2 v^2 \left(4 \Delta ^2+\omega ^2\right)+\omega ^4\right)}{\omega^2 s \left(4s^2-\omega ^2\right)^3} \\
+	\approx & -\frac{1}{4\omega^2s_1^3} - \frac{v^4_Fk^2q^2}{4\omega^2s^5}
+\end{align}
+where the term proportional to $v_Fq$ goes has been excluded since it is odd in $k$ and hence evaluates to $0$ on the $k$ integration. To obtain the last line, I have expanded upto second order in $\omega$ and $v_Fq$, as well as making the approximation that $\omega\ll 2\Delta$, leading to the intense simplification.
+I finally note that I have defined $s\equiv \sqrt{\Delta^2+v^2_{F}k^2}$. Combining all the results provides us that  
+\begin{equation}
+	I''_{2} \approx -4\Delta^2\int^{\infty}_{-\infty} dk \frac{n_F(s)}{4s^3} \left[1+\frac{v^4_Fk^2q^2}{s^2\omega^2}\right].
+\end{equation}
+Having dealt with one of the terms, we can now handle the second term, namely
+\begin{equation}
+	I''_1 = \frac{1}{2}\int  \frac{4\Delta^2(2kv^2_Fq)(s_1n_F(s_3)-s_3n_F(s_1))}{s_3s_1((s_3+s_1)^2-\omega^2)((s_1-s_3)^2-\omega^2)} dk
+\end{equation}
+As before, the expansion of $R''_1$ upto second order in $v_Fq$ is
+\begin{align}
+	R''_1 &\approx \frac{4\Delta^2 (2v^4_Fk^2q^2)n_F(s)(s\beta e^{\beta s}n_F(s)+1)}{s^3(4s^2-\omega^2)\omega^2}\approx \frac{4\Delta^2 (2v^4_Fk^2q^2)n_F(s)(s\beta e^{\beta s}n_F(s)+1)}{4s^5\omega^2}.
+\end{align}
+We can finally conclude that 
+\begin{align}
+	I'' &= I''_1+I''_2 \\ \nonumber 
+	&= \frac{1}{\cancel{2}}\int \frac{4\Delta^2 (\cancel{2}v^4_Fk^2q^2)n_F(s)(s\beta e^{\beta s}n_F(s)+1)}{4s^5\omega^2}\:dk -4\Delta^2\int^{\infty}_{-\infty} dk \frac{n_F(s)}{4s^3} \left[1+\frac{v^4_Fk^2q^2}{s^2\omega^2}\right] \\
+	&= (-4\Delta^2)\int^{\infty}_{-\infty}dk \frac{n_F(s)}{4s^3}\left[1-\frac{s\beta e^{\beta s}(v^4_Fk^2q^2)n_F(s)}{s^2\omega^2}\right]
+\end{align}
+Finally, all that is left is the computation of $C_2+C_4$. Recall that the definition of 
+
+\begin{align}
+	C_2 &=\frac{2\Delta^2}{-2s_1(-s_1-s_3+i\omega_n)(-s_1+s_3+i\omega_n)} \text{ and } \\
+	C_4 &=\frac{2\Delta^2}{(-i\omega_n-s_3-s_1)(-i\omega_n-s_3+s_1)(-2s_3)}, \text{ implying that } \\
+	C_2+C_4 &= \frac{\Delta^2(s_1+s_3)}{s_1s_3((s_1+s_3)^2-\omega^2)}
+\end{align}
+	where we have already taken the limit $i\omega_n\rightarrow\omega$.
+	Expanding the above in terms of $v_Fq$, we get that 
+	\begin{align}
+		&C_2+C_4 \approx -\frac{\Delta ^2 k q v^2 \left(12 \Delta ^2+12 k^2 v^2-\omega ^2\right)}{\left(\Delta ^2+k^2 v^2\right)^{3/2} \left(4 \Delta ^2+4 k^2 v^2-\omega ^2\right)^2}+\frac{2 \Delta ^2}{\sqrt{\Delta ^2+k^2 v^2} \left(4 \Delta ^2+4 k^2 v^2-\omega ^2\right)} \\ 
+		&-\frac{\Delta ^2 q^2 \left(-112 k^6 v^8-176 \Delta ^2 k^4 v^6+20 k^4 v^6 \omega ^2-16 \Delta ^4 k^2 v^4+4 \Delta ^2 k^2 v^4 \omega ^2-2 k^2 v^4 \omega ^4+48 \Delta ^6 v^2-16 \Delta ^4 v^2 \omega ^2+\Delta ^2 v^2 \omega ^4\right)}{2 \left(\Delta ^2+k^2 v^2\right)^{5/2} \left(4 \Delta ^2+4 k^2 v^2-\omega ^2\right)^3} \nonumber
+	\end{align}
+	
+	The term proportional to $q$ cancels out in the integration w.r.t.\ k(as it is also proportional to $k$) and hence we neglect that term.
+	Now assuming that $\omega^2\ll \Delta^2$
+	\begin{align}
+		C_2+C_4\approx \frac{2 \Delta ^2}{\sqrt{\Delta ^2+k^2 v^2} \left(4 \Delta ^2+4 k^2 v^2\right)}-\frac{\Delta ^2 q^2 \left(-112 k^6 v^8-176 \Delta ^2 k^4 v^6-16 \Delta ^4 k^2 v^4+48 \Delta ^6 v^2\right)}{2 \left(\Delta ^2+k^2 v^2\right)^{5/2} \left(4 \Delta ^2+4 k^2 v^2\right)^3}
+	\end{align}
+	
+	So, we finally obtain that 
+	\begin{equation}
+		\int^{\infty}_{\infty}(C_2+C_4) dk = \frac{6 \Delta ^2-q^2 v_F^2}{6 \Delta ^2 v_F} = \frac{1}{v_F} - \frac{v^2_Fq^2}{6\Delta^2v_F}
+	\end{equation}
+	If we expand in $\omega$ till second order, then the final result changes as
+	\begin{equation}\label{eq:C_2_plus_C_4_expansion_in_second_order_in_omega}
+		\int^{\infty}_{\infty}(C_2+C_4) dk=  \frac{1}{v_F} + \frac{\omega^2-v^2_Fq^2}{6\Delta^2v_F}
+	\end{equation}
+
+Remembering that 
+\begin{align}
+	I = \int^{\infty}_{-\infty}(C_2+C_4)dk + I'' \nonumber
+	&= \frac{1}{v_F} -\frac{v^2_Fq^2}{6\Delta^2v_F} - 4\Delta^2\left[\int dk\frac{n_F(s)}{4s^3}+\int dk\frac{s\beta e^{\beta s}v^4_Fk^2q^2(n_F(s))^2}{4s^5\omega^2}\right]\\
+	&=\left[\frac{1}{v_F}- 4\Delta^2\int dk\frac{n_F(s)}{4s^3}\right] - v^2_Fq^2\left[\frac{1}{6\Delta^2v_F}-\int dk\frac{4\Delta^2s\beta e^{\beta s}v^2_Fk^2(n_F(s))^2}{4s^5\omega^2}\right]
+\end{align}
+Hence,
+\begin{align}
+	I_{tot} &= \left[\frac{1}{v_F}- 4\Delta^2\int dk\frac{n_F(s)}{4s^3}\right] -\omega^2\left[\int^{\infty}_{0} dk \frac{1-2n_F(s)}{s(4s^2-\omega^2)}\right] \\ 
+	&+ v^2_Fq^2\left[\int^{\infty}_{0} dk \frac{1-2n_F(s)}{s(4s^2-\omega^2)}-\frac{1}{6\Delta^2v_F}+\int^{\infty}_{-\infty} dk\frac{4\Delta^2s\beta e^{\beta s}v^2_Fk^2(n_F(s))^2}{4s^5\omega^2}\right] \nonumber \\
+	&=\frac{1}{v_F}\left\{\left[1-4\Delta^2\int dk\frac{v_Fn_F(s)}{4s^3}\right] -\omega^2\left[\int^{\infty}_{0} dk \frac{v_F(1-2n_F(s))}{4s^3}\right] \right. \\ 
+	&\left. + v^2_Fq^2\left[\frac{1}{12\Delta^2}-\int^{\infty}_{0} dk \frac{2v_Fn_F(s)}{4s^3}\left(1-\frac{4\Delta^2s\beta e^{\beta s}v^2_Fk^2(n_F(s))}{s^2\omega^2}\right)\right]\right\} \nonumber
+\end{align}
+Now, we can redefine the quantities 
+\begin{subequations}
+	\begin{equation}\label{eq:v_tilde_trial_2}
+		\widetilde{V}(\omega,T) = v_F\sqrt{\left[\frac{1}{12\Delta^2}-\int^{\infty}_{0} dk \frac{2v_Fn_F(s)}{4s^3}\left(1-\frac{4\Delta^2s\beta e^{\beta s}v^2_Fk^2(n_F(s))}{s^2\omega^2}\right)\right]}     
+	\end{equation}
+	\begin{equation}\label{eq:t_1_trial_2}
+		t_1(T) =  \left[1-4\Delta^2\int dk\frac{v_Fn_F(s)}{4s^3}\right]
+	\end{equation}
+	\begin{equation}\label{eq:t_2_trial_2}
+		t_2(\omega,T) = \omega^2\int^{\infty}_{0} dk \frac{v_F(1-2n_F(s))}{4s^3} \equiv \omega^2 \widetilde{t}_2(T) 
+	\end{equation}
+\end{subequations}
+to finally get that 
+\begin{equation}
+	A_{+}(q,\omega) = \left[D_0(q,\omega)-\frac{N(0)g^2}{2\lambda}-\frac{ag^2}{\pi v_F}(t_1(T)-t_2(\omega,T)+\widetilde{V}(\omega,T)^2q^2)\right]^{-1}
+\end{equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Computation of impurity scattering vertex $\Gamma$} \label{app:CDW_impurity_scattering_vertex_calc}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+We now restrict ourselves to the Phase mode computations. The Phase mode Green's function is defined as 
+\begin{equation}
+	D(q,\omega) = -i\int dt\: e^{i\omega t} \langle T[\phi_2(q,t)\phi^{\dagger}_2(-q,0)]\rangle.
+\end{equation}
+where $T[...]$ represents the time ordering operator, while $\langle...\rangle$ represents the thermal average at T=0K over the ground state.
+\newline
+The corresponding Green's function for the pure system is given by 
+\begin{equation}
+	D_{0}(q,\omega) = \frac{2\omega_0 \mu}{(\mu+1)\omega^2-v^2_Fq^2}
+\end{equation}
+where 
+\begin{equation}
+	\mu = \frac{4\Delta^2}{\lambda\omega^2_0}
+\end{equation}
+represents the reduced mass. $\lambda = \frac{2\gamma^2N(0)}{\omega_0}$ is the dimensionless $e^-$-ph coupling constant, and $\Delta = $. 
+\newline
+In Rice, Lee and Anderson, the lowest order contribution was computed for the re-normalisation of $\Pi$, where $\Pi$ is defined by the equatuon
+\begin{equation}
+	D^{-1}(q,\omega) = D^{-1}_0(q,\omega)-\Pi(q,\omega). 
+\end{equation}
+The above led them to predict pinning effect in the impure system.
+So, we need to renormalise the phase mode, but there is no assurance that multiple scatterings are unimportant. In fact, multiple scatterings of all orders are required. The Dyson equation is given by \fref{fig:Dyson_equation}
+We first try to compute $\Gamma$, where $\Gamma$ is defined in . So, from the diagram, we can see that
+\begin{equation}
+	\Gamma = \Gamma_1+\Gamma_2
+\end{equation}
+where
+\begin{equation}
+	\Gamma_2 = \int\frac{d\epsilon}{2i\pi} \sum_p \Tr{\frac{\gamma}{\sqrt{2}} \sigma_2 G_0(p,\epsilon)J u(k)G_0(p-k,\epsilon) \frac{\gamma}{\sqrt{2}}\sigma_2G_0(p-q,\epsilon-\omega) } \times 2
+\end{equation}
+and 
+\begin{equation}
+	\Gamma_1 = \int\frac{d\epsilon}{2i\pi} \sum_p \Tr{\frac{\gamma}{\sqrt{2}} \sigma_2 G_0(p,\epsilon)J u(k)G_0(p-q+k,,\epsilon-\omega) \frac{\gamma}{\sqrt{2}}\sigma_2G_0(p-q,\epsilon-\omega) }
+\end{equation}
+where 
+\begin{subequations}
+	\begin{equation}
+		G^{-1}_0(p,\epsilon) = \epsilon - \xi_p \sigma_3-\Delta\sigma_1.
+	\end{equation}
+	The above just implies that
+	\begin{equation}
+		G_0(p,\epsilon) = \frac{\epsilon + \xi_p \sigma_3+\Delta\sigma_1}{\epsilon^2-E^2_p+i\delta}
+	\end{equation}
+	where $E_p = \sqrt{\Delta^2+\xi^2_p}$.
+\end{subequations}
+Let us now consider $\Gamma_2$. We can write it as
+
+\begin{subequations}
+	\begin{equation}
+		\Gamma_2=\frac{u(k)\gamma^2}{2}\sum_p\int \frac{d\epsilon}{2i\pi}
+		\frac{\Tr{t_a}}{(\epsilon^2-E^2_{p-k}+i\delta^{+})(\epsilon^2-E^2_{p}+i\delta^{+})(\epsilon^2-E^2_{p-q}+i\delta^{+})}
+	\end{equation}
+	where 
+	\begin{equation}
+		t_a = \Tr{J(\epsilon+\Delta\sigma_1+\xi_{p=k}\sigma_3)\sigma_2(\epsilon+\Delta\sigma_1+\xi_{p-q}\sigma_3)\sigma_2(\epsilon+\Delta\sigma_1+\xi_{p}\sigma_3)}.
+	\end{equation}
+	Now, expanding $t_a$
+	\begin{align}
+		\frac{t_a}{\Delta^3}=& \alpha+\alpha^* + \frac{p^2v^2_F\alpha}{\Delta^2} -\frac{2pqv^2_F\alpha}{\Delta^2}+\frac{q^2v^2_F\alpha^*}{\Delta^2}+\frac{p^2v^2_F\alpha^*}{\Delta^2}-\frac{2pqv^2_F\alpha^*}{\Delta^2}+\frac{q^2v^2_F\alpha^*}{\Delta^2}+\frac{2p^2v^2_F\epsilon}{\Delta^3}-\frac{4pqv^2_F\epsilon}{\Delta^3}\\ &
+		+\frac{2q^2v^2_F\epsilon}{\Delta^3} +\frac{2\epsilon}{\Delta} - \frac{(\alpha+\alpha^*)\epsilon}{\Delta^2}-\frac{2\epsilon^3}{\Delta^3}+\frac{2p^2v^2_F\omega}{\Delta^3}-\frac{2pqv^2_F\omega}{\Delta^3}+\frac{qv_\alpha\omega}{\Delta^2}-\frac{qv_F\alpha^*\omega}{\Delta^2}+\frac{2\omega}{\Delta}+\frac{2\alpha\epsilon\omega}{\Delta^2}+\frac{2\alpha^*\epsilon\omega}{\Delta^2}+\frac{2\epsilon^2\omega}{\Delta^3} \nonumber.
+	\end{align}
+	Obviously, we cannot solve the above for generic values of $q,k$ and $\omega$. So we make the following assumptions
+	\begin{itemize}
+		\item $|v_Fq|\ll \Delta$. This basically means that the energy of the phonon is far smaller than the band gap itself. In fact, we are interested in momenta close to $0$, which makes it the perfect limit.
+		\item $v_Fk\ll\Delta$ and $v_Fk\sim v_Fq$. The logic behind this is assumption is as follows. Assume that $q\ll k$. In this case, if we just look at the full phonon propogator (without impurities), which is given as 
+		\begin{equation}
+			A_{-}(q,\omega) =  \frac{2\omega_Q\mu}{(\mu+1)\omega^2-v^2_Fq^2}
+		\end{equation}
+		we notice that for a fixed incoming energy $\omega$, the Phase mode propagator $A_{-}(k-q,\omega)$ becomes very small compared to the case when $k\sim q$. We can expect a similar behaviour for $D(q-k,\omega)$ also. What this means physically is that the impurity cannot absorb a huge amount of momentum from the electron in the scattering process. 
+		\item The above argument can also be applied for multiple scatterings. Consider $n$ scatterings each taking momentum of order $\sim k$. Then, the outgoing phonon has momentum $q-kn$, which for $n$ large, leads to a situation as described in the previous point. In some sense, what is being said is that the major contribution is from the scenario of single scattering and due to the fact that $D(q-nk,\omega)$ is a decreasing function with respect to $n$. This is the reason we have assumed only single scattering events. 
+	\end{itemize}
+	Keeping the above assumptions in mind, we can now rewrite $t_a$ as 
+	\begin{equation}
+		t_a = \frac{2\epsilon+\Delta(\alpha+\alpha^*)}{\Delta^3} (E^2_p -\epsilon^2).
+	\end{equation}
+	Hence, the equation for $\Gamma_2$ now becomes
+	\begin{equation}
+		\Gamma_2 = \frac{u(k)\gamma^2}{2}\sum_p\int\frac{d\epsilon}{2i\pi} -\frac{2\epsilon+\Delta(\alpha+\alpha^*)}{(\epsilon^2-E^2_{p-k})((\epsilon-\omega)^2-E^2_{p-q})}
+	\end{equation}
+	Now, following from the previous assumptions, we see that $E^2_{p-k}\approx E^2_{p-q}\approx E^2_{p}$ and $(\epsilon-\omega)^2 - E^2_{p-q}\approx \epsilon^2-E^2_{p}$. We finally obtain that 
+	\begin{equation}
+		\Gamma_2 = -\frac{u(k)\gamma^2}{2}\int\frac{adp}{2\pi}\int\frac{d\epsilon}{2i\pi} \frac{2\epsilon+\Delta(\alpha+\alpha^*)}{(\epsilon^2-E^2_{p})^2}
+	\end{equation}
+	with $a$ being the lattice spacing. Making the substitution $\xi_p = v_Fp$, we obtain the following
+	\begin{equation}
+		\Gamma_2 = -\frac{u(k)\gamma^2}{2v_F}\int\frac{ad\xi_p}{2\pi}\int\frac{d\epsilon}{2i\pi} \frac{2\epsilon+\Delta(\alpha+\alpha^*)}{(\epsilon^2-\Delta^2-\xi^2_{p})^2}
+	\end{equation}
+\end{subequations}
+Now, we notice that 
+\begin{equation}
+	\int^{\infty}_{\infty} \frac{d\epsilon}{2i\pi} \frac{2\epsilon+\Delta(\alpha+\alpha^*)}{(\epsilon^2-\Delta^2-\xi^2_{p})^2} = \frac{\Delta(\alpha+\alpha^*)}{4\pi a^2i} \frac{i\pi}{a} = \frac{\Delta(\alpha+\alpha^*)}{4a^3}.
+\end{equation}
+where $a^2 = \xi^2_p+\Delta^2$. Now, we obtain that
+\begin{equation}
+	\Gamma_2 = -\frac{u(k)\gamma^2}{2v_F}\int\frac{ad\xi_p}{2\pi} \frac{\Delta(\alpha+\alpha^*)}{4(\xi^2_p+\Delta^2)^{3/2}} = \frac{-u(k)\gamma^2(\alpha+\alpha^*)a}{8v_F\Delta\pi}
+\end{equation}
+Similarly, we can show that
+\begin{equation}
+	\Gamma_1 = \frac{-u(k)\gamma^2(\alpha+\alpha^*)a}{8v_F\Delta\pi}
+\end{equation}
+Hence,
+\begin{equation}\label{eq:soln_of_gamma}
+	\boxed{
+		\Gamma = -\frac{u(k)\gamma^2(\alpha+\alpha^*)a}{4v_F\Delta\pi}= \frac{-u(\alpha+\alpha^*)\lambda\omega_0}{2\Delta}
+	}.
+\end{equation}
+where we have used the facts that 
+\begin{subequations}
+	\begin{equation}
+		\lambda = \frac{\gamma^2\nu}{\omega_0 \epsilon_F},
+	\end{equation}
+	\begin{equation}
+		\epsilon_F = v_F k_f ,   
+	\end{equation}
+	and
+	\begin{equation}
+		\nu = \frac{2k_Fa}{\pi}.
+	\end{equation}
+\end{subequations}
+

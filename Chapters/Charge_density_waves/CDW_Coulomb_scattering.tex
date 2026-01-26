@@ -1,0 +1,2085 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Long range Coulomb interaction}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Introduction}
+	In this writeup we deal include the Coulomb interaction for a CDW.
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Equation for Phase mode including Coulomb interactions}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{General expression}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	Here, we try to compute the generic expression from the given equations in the paper by Maki and Viroztek. To start off, we notice that 
+	\begin{subequations}
+		\begin{equation}
+			D_{\phi}(q,\omega) = \frac{D_0}{1-g^2D_0\langle[\Delta_2,\Delta_2]\rangle}
+		\end{equation}
+		which can be rewritten as 
+		\begin{equation}\label{eq:general_eqn_for_phase_mode_coulomb_interactions}
+			D_{\phi}(q,\omega) = \frac{1}{D^{-1}_0-g^2\langle[\Delta_2,\Delta_2]\rangle}
+		\end{equation}
+		with
+		\begin{equation}
+			\langle[\Delta_2,\Delta_2]\rangle = N_0 \left(\frac{1}{\lambda} +\frac{f}{(2\Delta)^2}\left[\omega^2-v^2_Fq^2-\frac{\omega^2_p f}{1-\frac{\omega^2_p(1-f)}{\omega^2-v^2_Fq^2}}\right]\right)  
+		\end{equation}
+		with $\lambda = g^2N_0$ where $N_0$ is the density of states per spin. 
+		Hence, we get that 
+		\begin{equation}
+			D_{\phi}(q,\omega) = \left[D^{-1}_0-g^2N_0 \left(\frac{1}{\lambda} +\frac{f}{(2\Delta)^2}\left[\omega^2-v^2_Fq^2-\frac{\omega^2_p f}{1-\frac{\omega^2_p(1-f)}{\omega^2-v^2_Fq^2}}\right]\right)  \right]^{-1}
+		\end{equation}
+		In the limit that $\omega_p\rightarrow \infty$, we get that 
+		\begin{equation}
+			D_{\phi}(q,\omega) = \left[D^{-1}_0-\frac{g^2 N_0}{\lambda} -\frac{g^2N_0f}{(2\Delta)^2}\left[\omega^2-v^2_Fq^2-\frac{\omega^2-v^2_Fq^2 f}{\omega^2_p(1-f)}\right]  \right]^{-1}
+		\end{equation}
+		\begin{equation}
+			D_{\phi}(q,\omega) = \left[D^{-1}_0-1  -\frac{g^2N_0(\omega^2-v^2_Fq^2)}{(2\Delta)^2}\frac{f}{1-f}  \right]^{-1}
+		\end{equation}
+		For the case when $q=0$,
+		\begin{equation}
+			D_{\phi}(q,\omega) = \left[D^{-1}_0-1  -\frac{g^2N_0\omega^2}{(2\Delta)^2}\frac{f}{1-f}  \right]^{-1}
+		\end{equation}
+		with 
+		\begin{equation}
+			f = \int^{\infty}_{-\infty}\frac{0.5\tanh{\left(\frac{1}{2}\beta \Delta\cosh{(\phi)}\right)} d\phi}{\left[\cosh^2{(\phi)}-\frac{\omega^2}{(2\Delta)^2}\right]}
+		\end{equation}
+	\end{subequations}
+	The first thing that we notice is that the dimensionality of the term
+	\begin{equation}
+		\frac{g^2N_0\omega^2}{(2\Delta)^2}\frac{f}{1-f} 
+	\end{equation}
+	is incorrect as it is NOT dimensionless (Since, $g^2N_0$ has dimensions of $\omega_Q$ which is basically dimensions of energy $E$). This is the first inconsistency of the equations given by Maki in the paper. 
+	\newline
+	
+	Seceondly note that the above equation look extremely similar to the Multi phonon case when we expand for small $\omega$ (the finite temperature case, where we can show that $f=\int^{\infty}_{0}\frac{dk(1-2n_F(s))}{s(4s^2-\omega^2)}$ )
+	We can see this by simply noticing that 
+	\begin{subequations}
+		\begin{align}
+			\int^{\infty}_{0}\frac{dk(1-2n_F(s))}{s(4s^2-\omega^2)} &= 0.5 \int^{\infty}_{-\infty}dk\frac{e^{\beta s}-1}{e^{\beta s}+1}\frac{1}{s(4s^2-\omega^2)}
+		\end{align}
+		Now making the substitution $x= \sqrt{\Delta^2+v^2_Fk^2}=s$, we get that 
+		\begin{equation}
+			\int^{\infty}_{0}\frac{dk(1-2n_F(s))}{s(4s^2-\omega^2)} = 0.5 \int^{\infty}_{-\infty}dx\frac{\tanh{(\beta x)}}{\sqrt{x^2-\Delta^2}}\frac{1}{(4x^2-\omega^2)}
+		\end{equation}
+		Now, making the substitution, $x=\Delta\cosh(\phi)$. we get that 
+		\begin{equation}
+			\int^{\infty}_{0}\frac{dk(1-2n_F(s))}{s(4s^2-\omega^2)} = 0.5 \int^{\infty}_{-\infty}d\phi\tanh{(\beta x)}\frac{1}{(4\Delta^2\cosh{(\phi)}^2-\omega^2)} = \frac{0.5}{4\Delta^2} \int^{\infty}_{-\infty}d\phi\tanh{(\beta \cosh(\phi))}\frac{1}{(\cosh{(\phi)}^2-\omega^2/4\Delta^2)} \sim f
+		\end{equation}
+	\end{subequations}
+	which is exactly the form that we have for $f$ (apart from the $\frac{1}{2}$ factor inside the $\tanh$ function).
+	Hence, we also have to keep in mind that we cannot have  a $-\frac{1}{\Lambda}$ term. In fact, this should be $+\frac{1}{\lambda}$. This can most likely be attributed to a typo in the paper.
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Single Phonon band case}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	Now consider the case when we have just a single phonon band. Then, we notice that 
+	\begin{equation}
+		D_0 = \frac{\omega^2_Q}{\omega^2-\omega^2_Q}
+	\end{equation}
+	But remembering our dimensionalty arguement before, we notice that $D^{-1}_0$ must have the dimensionality of energy. This can only happen if 
+	\begin{equation}
+		D_0 = \frac{\omega_Q}{\omega^2-\omega^2_Q}
+	\end{equation}
+	Notice the fact that there is no factor of $2$. This is because of the way $N(0)$ is defined, you do NOT have any factor of $2$ in it (basically it has already been factored out).  
+	In this case, we have been told that $\lambda = g^2N_0$. So, making thec necessary changes we get that 
+	\begin{equation}
+		D_{\phi}(q,\omega) = \left[D^{-1}_0+\omega_Q  +\frac{g^2N_0\omega^2}{(2\Delta)^2}\frac{f}{1-f}  \right]^{-1}= g^2N_0 d
+	\end{equation}
+	where 
+	\begin{equation}\label{eq:Single_phonon_coulomb_eqn}
+		d^{-1} = \left[d^{-1}_0+\frac{1}{\Lambda} +\frac{g^2N_0\omega^2}{(2\Delta)^2}\frac{f}{1-f}\right]^{-1}
+	\end{equation}
+	with 
+	\begin{equation}
+		d_0 = \frac{\Lambda\omega^2_Q}{\omega^2-\omega^2_Q}
+	\end{equation}
+	with $\Lambda = \frac{g^2N_0}{\omega_Q}$ being the correct dimensionless coupling constant. The spectral functions corresponding to the multi phonon case has been shown in figures \ref{fig:Spectral_function_variation_single_band_coulomb} and \ref{fig:Spectral_function_variation_single_band_coulomb_log_plot}.
+	% The equation for the phase mode for the case when we have a single phonon band is given by 
+	% \begin{equation}
+		%     D_{\phi}(q,\omega) = -\frac{(2\Delta)^2(1-f)}{\lambda f}\left[\left(\frac{m^*}{m}(1-f)+f\right)\omega^2-v^2_Fq^2\right]  
+		% \end{equation}
+	% where
+	% \begin{subequations}
+		% \begin{equation}
+			%     f = \frac{1}{2}\int d\phi \tanh{(\frac{1}{2}\beta \Delta \cosh{\phi})}\left[\cosh{(\phi-\phi_0)}+\frac{(v^2_Fq^2-\omega^2)}{2\Delta}^2\right]^{-1}, \:\: \frac{\omega}{v_Fq}\geq1    
+			% \end{equation}
+		% which is the scenario that we are interested in as we want to take the limit $q\xrightarrow 0$.
+		% \begin{equation}
+			%     \frac{m^*}{m} = 1+\frac{(2\Delta)^2}{\lambda \Omega^2 f}
+			% \end{equation}
+		% $\lambda$ the dimensionless coupling constant and 
+		% \end{subequations}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Multi phonon band case}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We now try to extend the single phonon case to the multi phonon scenario. 
+	Equation \ref{eq:Single_phonon_coulomb_eqn} can be clearly extended to the Multi phonon case by just rewriting
+	\begin{equation}
+		d^{-1}_0 = \sum^{N}_{n=1} \frac{\lambda_n\omega^2_n}{\omega^2-\omega^2_n}
+	\end{equation}
+	where $\lambda_n = \frac{N_0g^2_n}{\omega_n}$ being the dimensionless coupling constant for each phonon mode and $\omega_n$ represents the bare phonon frequencies.
+	The spectral functions corresponding to the multi phonon case has been shown in figures \ref{fig:Spectral_function_variation_multi_band_coulomb} and \ref{fig:Spectral_function_variation_multi_band_coulomb_log_plot}.
+	% The most straightforward/ "naive" way to do it is to notice that
+	% \begin{subequations}
+		% \begin{equation}
+			%     D_{\phi} = \frac{1}{D^{-1}_0 -g^2\langle[\Delta_2,\Delta_2]\rangle}
+			% \end{equation}
+		% which just gives us that 
+		% \begin{equation}
+			%      D_{\phi} = \left[D^{-1}_0 - g^2 [-\frac{1}{\lambda} +\frac{f}{(2\Delta)^2}\left\{\omega^2-v^2_Fq^2-\omega^2_p f \left(1-\frac{\omega^2_P(1-f)}{\omega^2-v^2_Fq^2}\right)^{-1}\right\}\right]^{-1}
+			% \end{equation}
+		% where $\omega_P=\left(\frac{4\pi e^2n}{m}\right)^{1/2}$ is the Plasma frequency. In the limit$\omega_P\xrightarrow \infty$ adn $q\xrightarrow0$, we get that 
+		% \begin{equation}
+			%     d_{\phi} = \left[d^{-1}_0+\frac{1}{\lambda}-\frac{f}{1-f}\times\frac{\omega^2}{(2\Delta)^2}\right]^{-1} = D_{\phi}/(g^2N(0))
+			% \end{equation}
+		% where 
+		% \begin{equation}
+			%     f = \frac{1}{2}\int^{\infty}_{-\infty} d\phi \tanh{\left(\frac{1}{2}\cosh{\phi}\right)} \left[\cosh^2(\phi)-\frac{\omega^2}{4\Delta^2}\right]^{-1}
+			% \end{equation}
+		% \begin{equation}
+			%     d_{0} = \sum_{n} \lambda_n \frac{\Omega_n}{\omega^2-\Omega_n}
+			% \end{equation}
+		% \end{subequations}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Comments regarding figure \ref{fig:Spectral_function_for_coulomb_interactions}}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We notice that the log plot for the Single phonon case (fig \ref{fig:Spectral_function_variation_single_band_coulomb_log_plot}) is exactly like the one that Dr. Mark Thomson has in his PPT for the Coulomb case. Hence, we can say that we have the correct equation.
+	\newline
+	Having said that, we now look at figures \ref{fig:Spectral_function_variation_multi_band_coulomb} and  \ref{fig:Spectral_function_variation_multi_band_coulomb_log_plot}.
+	We firstly notice the fact that as in the Single band case, the phason breaks up into two parts, namely the phason itself as well as a finite mode. 
+	\newline
+	\newline
+	The reasoning for the same is as follows. The $\omega =0 $ mode is basically a deformation of the metallic lattice. Now, obviously we here neglect the effect of on the electronic density due to the change in lattice structure (especially the fact that the electrons have been displaced from their equilibrium position, which will lead to an energy cost). Including long range Coulomb interaction now makes us consider the effect on the electronic density. Effectively, the electronic condensate tries to restructure itself so as to counter this overall displacement. This restructuring of the density now leads to a the translational symmetry to be broken, which causes the Goldstone mode (i.e.\ the phason) to become massive. (Note that this is how i understand things are happening physically from the equations, and need NOT BE REALITY)
+	\newline
+	\newline
+	At higher temperatures, the response of the condensate is not complete (because of the presence of thermal electrons, which no longer participate in the above process), leading to a partial reaction, which leads to the Goldstone mode surviving at higher temperatures. To some degree, the above does not get affected if we have a non Goldstone mode. Hence, we can see in the multi phonon case that only the phason and the corresponding broken phase mode are the ones which are getting affected (like increasing peak value or decreasing broadeing), while the other phase modes do not get affected as strongly at all (almost negligible increase in broadening despite a good shift in the peaks, which is a result of the level repulsion (figure \ref{})(PS:Again speculation)).  
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Understanding equation \ref{eq:general_eqn_for_phase_mode_coulomb_interactions}}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{figure}
+		\centering
+		\includegraphics[width=\textwidth]{feynman_diagram_for_coulomb_interaction.jpg}
+		\caption{Feynman diagrams for the diagrammatic understanding of equation \ref{eq:general_eqn_for_phase_mode_coulomb_interactions}.}
+		\label{fig:feynman_diagram_for_coulomb_interaction}
+	\end{figure}
+	We now try to give a Feynman diagrammatic understanding of equation \ref{eq:general_eqn_for_phase_mode_coulomb_interactions}. For the same consider the diagrams shown in figure \ref{fig:feynman_diagram_for_coulomb_interaction} (for the case when we take the Random Phase Approximation (RPA)). Note that $A_{-}(q,\omega)$ denotes the phonon propogator for the Phase mode (without COulomb interactions). For the time being, ignore the $\sigma_0$ in the diagrams. The diagrams can be rewritten as 
+	\begin{subequations}
+		\begin{equation}
+			\overline{V}_q = \frac{V_q}{1-V_q\Pi_{00}(q,\omega)}
+		\end{equation}
+		where $V_q =\frac{4\pi e^2}{q^2}$ and $\Pi(q,\omega)$ is the Self energy in the RPA. 
+		\begin{equation}
+			D(q,\omega) = A_{-}(q,\omega) +\frac{V_q D_{0}(q,\omega) \Pi_{20}(q,\omega) \Pi_{02}(q,\omega) D_{0}(q,\omega)}{1-V_q\Pi_{00}(q,\omega)} 
+		\end{equation}
+	\end{subequations}
+	(the above has been taken from Takada and Wong).
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{figure}
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Spectral_function_variation_single_band_coulomb.jpg}
+			\caption{}
+			\label{fig:Spectral_function_variation_single_band_coulomb}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Spectral_function_variation_single_band_coulomb_log_plot.jpg}
+			\caption{}
+			\label{fig:Spectral_function_variation_single_band_coulomb_log_plot}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Spectral_function_variation_multi_band_coulomb.jpg}
+			\caption{}
+			\label{fig:Spectral_function_variation_multi_band_coulomb}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Spectral_function_variation_multi_band_coulomb_log_plot.jpg}
+			\caption{}
+			\label{fig:Spectral_function_variation_multi_band_coulomb_log_plot}
+		\end{subfigure}
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Level repulsion check graph.jpg}
+			\caption{}
+			\label{fig:Level_repulsion_check_graph}
+		\end{subfigure}
+		\caption{Spectral function for the phase mode for the case when we have (1) single phonon band (fig (a) and (b)) (2)Multiple phonon bands (fig (c) and (d)) (3 phonon bands with bare phonon frequencies $\Omega_1 = 0.1$, $\Omega_2 = 0.2$ and $\Omega_3 = 0.3$ where $\Delta_0 = 1$ ). (e)Shows the comparison of the spectral function for the case when we have 3 phonon bands (yellow) vs when we have 4 (blue). We can see that the addition of the phonon mode shifts the Broken goldstone mode to the right while it does not affect one of the phase modes at all. This does show that level repulsion is at play in the motion of the phase modes here.}
+		\label{fig:Spectral_function_for_coulomb_interactions}
+	\end{figure}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Link between paper by Nakane, Takada, Wong and Maki }
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{figure}
+		\centering
+		\includegraphics[width=\textwidth]{Feynman diagrams/feynman_diagram_dyson_eqn.jpg}
+		\caption{Caption}
+		\label{fig:feynman_diagram_dyson_eqn}
+	\end{figure}
+	\begin{figure}
+		\centering
+		\includegraphics[width=\textwidth]{Feynman diagrams/feynman_diagram_RPA.jpg}
+		\caption{Caption}
+		\label{fig:feynman_diagram_RPA}
+	\end{figure}
+	\begin{figure}
+		\centering
+		\includegraphics[width=\textwidth]{Feynman diagrams/Feynman_diagram_equivalence.jpg}
+		\caption{Caption}
+		\label{fig:Feynman_diagram_equivalence}
+	\end{figure}
+	
+	In this section we establish the connection bet ween the papers by \cite{nakane_takada} , \cite{Wong_takada} and \cite{maki_virosztek}. For this, first consider the Feynman diagrams shown in \ref{fig:feynman_diagram_dyson_eqn} \cite{nakane_takada}. The diagrams written in Matrix form can be rewritten as
+	\begin{align}
+		&\overline{D} = \overline{D}_0 - \overline{D}_0 \overline{\alpha}\overline{H}\\
+		&\overline{H} = \overline{\Pi} \overline{\alpha}\overline{D} - \overline{\Pi} \overline{V}\overline{H}
+	\end{align}
+	where 
+	\begin{align}
+		&\overline{D}_{ij}(q,i\omega_n) = -\int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\phi_i(q,t)\phi_j^{\dagger}(-q,0)]\rangle \\  
+		&\overline{H}_{ij}(q,i\omega_n) = \int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\rho_i(q,t)\phi_j^{\dagger}(-q,0)]\rangle \\
+		&\overline{\Pi}_{ij}(q,i\omega_n) = -\int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\rho_i(q,t)\rho_j^{\dagger}(-q,0)]\rangle \\
+		&\overline{\alpha}= \begin{bmatrix}
+			\alpha_0 && 0 \\
+			0 && \alpha_2
+		\end{bmatrix} \\
+		&\overline{V} = \begin{bmatrix}
+			V_0 && 0 \\
+			0 && V_2
+		\end{bmatrix}
+	\end{align}
+	with 
+	\begin{equation}
+		\rho_i(q) = \sum_k C^{\dagger}_i(k+q)\sigma_i C_i(k)
+	\end{equation}
+	and $\alpha_2$,$V_2$ being the phase mode (frohlich) interaction strength and long range coulomb interaction while $\alpha_0$,$V_0$ is the phonon interaction strength and the normal Coulomb interaction. In the end, $\alpha_0$ is set to $0$ to look at only the effect due to Long range Coulomb interactions. 
+	Notice the fact that we DO NOT have a -ve sign in front of $\overline{H}$, which results in the -ve sign in the above equations. 
+	\newline
+	\newline
+	In the RPA we notice that we can replace the Self energy as sho\ref{fig:feynman_diagram_RPA} and hence we also obtain the Dyson equation as shown in figure \ref{fig:Feynman_diagram_equivalence}.
+	
+	Hence, following the arguments given in figure \ref{fig:Feynman_diagram_equivalence}, we notice the fact that upto first order, the calculations done by Maki and Viroztek (mean Field calculations) are in line with the ones done by Wong and Takada. The above connects \cite{nakane_takada},\cite{Wong_takada},\cite{maki_virosztek}, and hence we can safely go forward with the extension that we have done for the SPM to the MPM case. 
+	\newline
+	\newline
+	One argument for stopping at only first order diagrams is that we notice the fact that 
+	\begin{equation}
+		V'_q = \frac{V_q}{1+V_q\overline{\Pi}_{00} }
+	\end{equation}
+	so that 
+	\begin{equation}
+		\Pi_{02}V'_q = \frac{\Pi_{02}V_q}{1+V_q\overline{\Pi}_{00} } <1 
+	\end{equation}
+	(where we have assumed that $\Pi_{02}<\Pi_{00}$ which is a safe assumption based on the structure that we see when do the traces.)
+	\newline
+	\newline
+	Having now extended the above for the Multi Phonon case, we notice that Only the broadening of the phason get affected while the other (non-zero) phase modes are themselves unaffected. This clearly states now that Long Range Coulomb interactions DO NOT have a significant effect on the temperature dependence of the resonance frequencies of the Phase modes in a CDW (the Amplitude modes are effectively unaffected).
+	\newline
+	\newline
+	Remark :  Based on what Maki says in the paper though, it seems to be a good explanation for the velocity of the phase mode. This is a little surprising. the resolution to the above might be in the experiments that they consider (Neutron scattering experiments ), since in the neutron scattering they most likely use the Dynamic limit ($v_F q \gg \omega$) while in the Infrared Spectroscopy experiments we use the Static limit ($$v_F q \ll \omega$$). So, we need to be careful since based on the limit the reaction of the CDW changes drastically and one of the other effect starts to dominate. Though, atleast for the static case, Long range Coulomb interaction DO NOT play a significant role. 
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Inclusion of screening due to Free charge carriers}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{figure}
+		\centering
+		\includegraphics[width=\textwidth]{Feynman diagrams/Feynman_diagram_free_charge_carriers_vertex.jpg}
+		\caption{Caption}
+		\label{fig:Feynman_diagram_free_charge_carriers_vertex}
+	\end{figure}
+	
+	Here we now try to take into account the effect of Free charge carriers in the CDW state. BY free charge carriers we refer to the electrons that are not Condensed (i.e.\ part of the thermal cloud since these are the only ones who can be considered as free carriers). For this we consider the Yukawa potential as a starting point given by  
+	\begin{equation}
+		V^{TF}(\va{r}) = \frac{e^2}{4\pi\epsilon_0 r}e^{-k_s r}
+	\end{equation}
+	where $k_s$ is the Screening length of the  
+	
+	We now try to relate this to an effective impurity ansatz. So, we basically write the ansatz
+	\begin{equation}
+		V_{ansatz}= u_{ansatz}\delta(\va{r}-\va{r}_i)
+	\end{equation}
+	where $\va{r}_i$ denotes the location of the free charge carriers. Now, to obtain $u_{ansatz}$ by integrating the Yukawa Potential in all space
+	\begin{subequations}
+		\begin{align}
+			u_{ansatz} &= \int V^{TF}(\va{r})d\va{r}\\
+			&= \int r^2dr  4\pi \frac{e^2}{4\pi\epsilon_0 r}e^{-k_s r} \\
+			&= \int^{\infty}_{0} dr  \frac{re^2}{\epsilon_0}e^{-k_s r} \\
+			&= \frac{e^2}{\epsilon_0k^2_s} \Gamma(2) \\
+			&= \frac{2e^2}{\epsilon_0k^2_s}
+		\end{align}
+	\end{subequations}
+	For low enough $T$, we have the density of free carriers to be small enough (since by free carriers we mean the charges that are NOT part of the condensate). Hence, we can now reuse the whole calculation that we did for the impurity scenario. So, we get that 
+	\begin{equation}
+		\Pi^{free} = \sum_{n} \Pi^{free}_{2n}
+	\end{equation}
+	where $\Pi^{free}_n$ is given by the diagram shown in figure \ref{fig:Feynman_diagram_free_charge_carriers_vertex}, and the vertex is defined in figure \ref{fig:Feynman_diagram_free_charge_carriers_vertex}. When we also have actual impurities, we get that 
+	\begin{equation}
+		\Pi = \Pi^{imp}+\Pi^{free}
+	\end{equation}
+	where now 
+	\begin{equation}
+		\Pi^{imp} = \frac{cg^2\chi(\omega)i}{\pi \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{u_{imp}a\eta}{v_F\chi(\omega)}\right)^2}}\right]
+	\end{equation}
+	
+	\begin{equation}
+		\Pi^{free} = \frac{n_{free}g^2\chi(\omega)i}{\pi \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{u_{free}a\eta}{v_F\chi(\omega)}\right)^2}}\right]
+	\end{equation}
+	Hence, the recursion equation for $\chi(\omega)$ gets modified to 
+	\begin{align}
+		d^{-1}_0(q,\omega) +\frac{1}{\lambda} -v_F\alpha_{-}(0,\omega;T)-\chi(\omega)^2 &= \frac{cv_F\chi(\omega)i}{a \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{u_{imp}a\eta}{v_F\chi(\omega)}\right)^2}}\right] \\
+		&+ \frac{n_{free}v_F\chi(\omega)i}{a \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{u_{free}a\eta}{v_F\chi(\omega)}\right)^2}}\right]
+	\end{align}
+	
+	Remark: Remember that for free charge carriers, we have that 
+	\begin{itemize}
+		\item $n_{free}=n_{free}(T)$ 
+		\item $u_{free}=u_{free}(T)= \frac{2e^2}{\epsilon_0(k_s(T))^2}$ 
+	\end{itemize}
+	We now need to be able to find the relative strengths of the impurity potential as well as the free charge carrier density to be able to determine which one is indeed stronger. 
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Inclusion of Quasiparticle screening effects in the Coulombic model}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%
+	%%%
+	\begin{figure}
+		\centering
+		\includegraphics[width=\textwidth]{contour_diagrams/Feynman_diagrams_colomb_renormalzed_Case.jpg}
+		\caption{The above figure depicts the Feynman diagrams which we take into account for the case when we include electron scattering from bare phonons, amplitude and phase modes to renormalise the Coulomb interactions.}
+		\label{fig:Feynman_diagrams_colomb_renormalzed_Case}
+	\end{figure}
+	%%%
+	%%%
+	In this section, we wish to include the effect of quasiparticle screening to the electronic mode in the Charge density wave. This is simply done by noticing that 
+	\begin{equation}
+		D^{-1}_{\phi}(q,i\omega_n) = [D^{0}_{\phi}(q,i\omega_n)]^{-1} - \frac{g^2}{2} \Pi_{22}(q,i\omega_n) 
+	\end{equation}
+	which is what we compute below. To the above, we just need to add the self energy term given by the diagram \ref{fig:Feynman_diagrams_colomb_renormalzed_Case} (i) where the Coulomb interaction $\tilde{V}$ is defined by the diagram \ref{fig:Feynman_diagrams_colomb_renormalzed_Case} (ii) and the vertex $\Lambda_{00}$ is given by \ref{fig:Feynman_diagrams_colomb_renormalzed_Case} (iii). Since we have included the ladder diagrams, we modify the electron's Green's function as shown in figure \ref{fig:Feynman_diagrams_colomb_renormalzed_Case} (iv).
+	\newline
+	{\color{red}Note that for diagram \ref{fig:Feynman_diagrams_colomb_renormalzed_Case} (iii) we have to be careful because we also need to include all the N phonon mode into our system for $\sigma_0$. So effectively, we get that 
+		\begin{align}\label{eq:Multi_phonon_change_for_this_case}
+			D_{0}(q,i\omega_n) = \sum^{N}_{n=1} \frac{2\Omega_{0;n}g^2_n}{(i\omega_n)^2-\Omega^2_{0;n}}
+		\end{align}
+		This is simply because for each phonon mode we will get  a propogator $D_{0;j}(q,i\omega_n)$, each of which would be multiplied by $\sigma_0$ and then added up. So, effectively, the NET propogator is just the sum of the individual ones, which is what we have described above.
+	}
+	\newline
+	\newline
+	We now notice the fact that we can write the self energy $\Pi_{00}$ in terms of the vertex as 
+	\begin{equation}
+		\Pi_{00} = \frac{1}{N} \sum_{k_+,k_-} \Tr{\Lambda_{00}(k_+,k_-)G(k_+)G(k_-)}
+	\end{equation}
+	where 
+	\begin{align}
+		k_{+} = (k+q/2,i\nu_n+i\omega_n)\\
+		k_{-} = (k-q/2,i\nu_n)\\
+	\end{align}
+	The corrected vertex $\Lambda_{00}$ is given by 
+	\begin{align}
+		\Lambda_{00}(k_+,k_-) &= \sigma_0 - \frac{1}{\beta N} \sum^{2}_{j=1,q',i\omega'_n} G(k-q/2+q',i\nu_n+i\omega'_n)\sigma_j\lambda_{00}(k+q/2-q',i\nu_n+i\omega_n-i\omega'_n;k-q/2+q';i\nu_n+i\omega'_n) \nonumber\\ 
+		&\times\sigma_j G(k+q/2-q',i\nu_n i\omega_n/2-i\omega'_n) D_j(q',i\omega'_n)g^2_j \\
+		&= \sigma_0 -\frac{1}{\beta N} \sum_{k_2} \sigma_j G(k_{2,-}) \Lambda_{00}(k_{2,+},k_{2,-})  G(k_{2,+}) \sigma_j D_j(k_2-k) g^2_j
+	\end{align}
+	where 
+	\begin{align}
+		k_{2,-} = (k-q/2+q',i\nu_n+i\omega'_n) \\
+		k_{2,+} = (k+q/2-q',i\nu_n-i\omega'_n+i\omega_n) \\ 
+		k_2 = (k+q',i\nu_n+i\omega'_n)
+	\end{align}
+	and $g_j$ is the interaction strength of the $\text{j}^{\text{th}}$ term, with $g_0=1$ (because of the way we define $D_0$). Having defined the dressed vertex, we can now write the equation for motion of the effective Coulomb interaction as 
+	\begin{equation}
+		\tilde{V}(q,i\omega_n) = \frac{V(q)}{\epsilon(q,i\omega_n)}
+	\end{equation}
+	where 
+	\begin{equation}
+		\epsilon(q,i\omega_n) = 1+V(q)\Pi_{00}(q,i\omega_n)
+	\end{equation}
+	is the Dielectric Constant. So, we can now say that the Total Green's Function is given by 
+	\begin{equation}
+		D^{-1}_{\phi}(q,i\omega_n) = [D^{\text{LRA}}_{2}(q,i\omega_n)]^{-1} +g^2_2\sigma_{2} \Pi_{20}(q)\sigma_0\tilde{V}(q,i\omega_n)\sigma_0\Pi_{02}(q)
+	\end{equation}
+	Claim : The Ladder diagrams for the Phase density bubble $\Pi_{20}$ are of Secondary importance and hence we can expand it upto $0^{\text{th}}$ order in $\omega/\Delta$ and $v_Fq/\Delta$. So, we get that 
+	\begin{equation}
+		\Pi_{20} = \frac{iv_Fq}{\Delta} + O\left(\frac{\omega}{\Delta}\right)
+	\end{equation}
+	Hence, we now need to be able to calculate the Dielectric constant $\epsilon(q,i\omega_n)$. To be able to do this, it turns out that we would need to map the Green's function to transport equation and then solve the transport equations.
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Derivation of the Transport equation}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	Notice that 
+	\begin{equation}
+		[\Lambda_{00}(k_+,k_-)]_{\alpha \beta} = \sigma_{\alpha \beta} - \frac{1}{\beta N} \sum^2_{k_{2},j=1} D(k_2-k)g^2_j [\sigma_j G(k_{2;-})\Lambda_{00}(k_{2;+},k_{2;-})G(k_{2;+}\sigma_j)]_{\alpha\beta}
+	\end{equation}
+	We now notice that 
+	\begin{align}
+		[\sigma_j G(k_{2;-})\Lambda_{00}(k_{2;+},k_{2;-})G(k_{2;+}\sigma_j)]_{\alpha\beta} &= [\sigma_j]_{\alpha\beta}[G(k_{2,-})]_{\gamma\delta} [\Lambda_{00}(k_{2,+},k_{2,-}]_{\delta\epsilon} [G(k_{2,+})]_{\epsilon\sigma}[\sigma_j]_{\sigma\beta} \\
+		&= [\sigma_j\otimes\sigma^{t}_j]_{\alpha\beta,\gamma\sigma} [G(k_{2,+})\otimes G^{t}(k_{2,-})]_{\gamma\sigma,\delta\epsilon} [\Lambda_{00}(k_{2,+},k_{2,-})]_{\delta\epsilon} \\
+		&= [\sigma_j\otimes\sigma^{t}_j]\cdot[G(k_{2,+})\otimes G^{t}(k_{2,-})]\cdot\Lambda_{00}(k_{2,+},k_{2,-})
+	\end{align}
+	Using the property that 
+	\begin{equation}
+		G^{t}(k_{2,+},k_{2,-}) = G(k_{2,+},k_{2,-})
+	\end{equation}
+	we get that 
+	\begin{align}
+		[\sigma_j G(k_{2;-})\Lambda_{00}(k_{2;+},k_{2;-})G(k_{2;+}\sigma_j)]_{\alpha\beta} &=[\sigma_j\otimes\sigma^{t}_j]\cdot[G(k_{2,+})\otimes G(k_{2,-})]\cdot\Lambda_{00}(k_{2,+},k_{2,-})
+	\end{align}
+	where $(...)^{t}$ denotes matrix Transpose. Now we define the Distribution Function $\phi_{0}(k_{2;+},k_{2;-})$ defined by the matrix eqn
+	\begin{equation}\label{eq:definition_of_distribution_function}
+		i\Lambda_{00}(k_{2;+},k_{2;-}) = [G^{-1}(k_{2;+})\ominus G^{-1}(k_{2;-})]\phi_0(k_{2,+},k_{2,-})
+	\end{equation}
+	where we define 
+	\begin{align}
+		A\oplus B = A\otimes Id + Id\otimes B\\ 
+		A\ominus B = A\otimes Id - Id\otimes B 
+	\end{align}
+	Hence, we can simplify the equation as 
+	\begin{align}
+		-i[G^{-1}(k_+)\ominus G^{-1}(k_-)]\phi_{0}(k_{+},k_{-}) &= \sigma_0 + \frac{i}{\beta N} \sum_{k_2,j} D_j(k_2-k)g^2_j [\sigma_j\otimes\sigma^{t}_j]\cdot[G(k_{2,+})\otimes G(k_{2,-})]\cdot G^{-1}(k_{2,+})\ominus G^{-1}(k_{2,-})]\nonumber \\
+		& \times\phi_{0}(k_{2,+},k_{2,-}) \\
+		-i[G^{-1}(k_+)\ominus G^{-1}(k_-)]\phi_{0}(k_{+},k_{-}) &= \sigma_0 + \frac{i}{\beta N} \sum_{k_2,j} D_j(k_2-k)g^2_j [\sigma_j\otimes\sigma^{t}_j]\cdot[G(k_{2,+})\otimes G(k_{2,-})]\cdot [G^{-1}(k_{2,+})\ominus G^{-1}(k_{2,-})]\nonumber \\
+		&\times\phi_{0}(k_{2,+},k_{2,-}) \\
+		-i[G^{-1}(k_+)\ominus G^{-1}(k_-)]\phi_{0}(k_{+},k_{-}) &= \sigma_0 - \frac{i}{\beta N} \sum_{k_2,j} D_j(k_2-k)g^2_j [\sigma_j\otimes\sigma^{t}_j]\cdot[G(k_{2,+})\otimes Id -  Id\otimes G(k_{2,-})]\nonumber \\
+		&\times\phi_{0}(k_{2,+},k_{2,-}) \\
+		-i[G^{-1}(k_+)\ominus G^{-1}(k_-)]\phi_{0}(k_{+},k_{-}) &= \sigma_0 - \frac{i}{\beta N} \sum_{k_2,j} D_j(k_2-k)g^2_j [\sigma_j \otimes \sigma^{t}_j]\cdot[G(k_{2,+})\ominus G(k_{2,-})]\nonumber \\
+		&\times\phi_{0}(k_{2,+},k_{2,-}) \\
+	\end{align}
+	Using figure \ref{fig:Feynman_diagrams_colomb_renormalzed_Case} (iv), we get that 
+	\begin{equation}
+		G^{-1}(k) = [G^{0}(k)]^{-1} -\Sigma(k)
+	\end{equation}
+	where 
+	\begin{equation}
+		\Sigma(k) = \frac{1}{\beta N} \sum_{q,i\omega_n} \sigma_i G(k-q,i\nu_n-i\omega_n)\sigma_i D_i(q,i\omega_n)g^2_i
+	\end{equation}
+	So, we get that the equation now simplifies to 
+	\begin{align}
+		&-i[(G^{0}(k_+))^{-1}\ominus (G^{0}(k_-))^{-1}]\phi_{0}(k_{+},k_{-}) = \sigma_0 - \frac{i}{\beta N} \sum_{k_2,j} D_j(k_2-k)g^2_j [\sigma_j\otimes\sigma^{t}_j]\cdot[G(k_{2,+})\ominus G(k_{2,-})]\nonumber \\
+		&\times\phi_{0}(k_{2,+},k_{2,-})-\frac{i}{\beta N} \sum_{j,k_2} g^2_j\{[\sigma_jG(k_{2,+}\sigma_jD_j(k_2-k))]\ominus [\sigma_jG(k_{2,-})\sigma_j D_{j}(k_2-k)]\}\phi_0(k_{+},k_{-})
+	\end{align}
+	We now notice that 
+	\begin{align}
+		(\sigma_jG(k_{2,+})\sigma_j) \otimes I &=  (\sigma_jG(k_{2,+})\sigma_j) \otimes (\sigma{t}_j\cdot\sigma^{t}_j) \\
+		&=(\sigma_jG(k_{2,+}) \otimes\sigma^{t}_j) \cdot(\sigma_j\otimes\sigma^{t}_j)\\
+		&= (\sigma_j \otimes \sigma^{t}_j)\cdot ( G(k_{2,+}) \otimes I) \cdot(\sigma_j\otimes\sigma^{t}_j)
+	\end{align}
+	Using the above we can simplify the equation of motion as 
+	\begin{align}
+		-i[(G^{0}(k_+))^{-1}\ominus (G^{0}(k_-))^{-1}]\phi_{0}(k_{+},k_{-}) &= \sigma_0 - \frac{i}{\beta N} \sum_{k_2,j} D_j(k_2-k)g^2_j [\sigma_j\otimes\sigma^{t}_j]\cdot[G(k_{2,+})\ominus G(k_{2,-})]\nonumber \\
+		&\times[\phi_{0}(k_{2,+},k_{2,-})-(\sigma_k\otimes\sigma^{t}_j)\phi_{0}(k_+,k_-)]
+	\end{align}
+	Let us first define
+	\begin{equation}
+		P_{j}\equiv\frac{1}{\beta}\sum_{i\omega'_n} D_{j}(k_2-k) g^2_j (\sigma_j\otimes\sigma^t_j)\{G(k_{2;+})\ominus G(k_{2;-})\} \{\phi_{0}(k_{2,+},k_{2,-})-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} 
+	\end{equation}
+	We now need to perform the Matsubara summation. Remember that 
+	\begin{align}
+		& k_{2;+} = (k+q'+q/2,i\nu_n+i\omega_n+i\omega'_n) \\
+		& k_{2;-} = (k+q'-q/2,i\nu_n+i\omega'_n) \\
+		& k_{2} = (\underbrace{k+q'}_{\va{k}_2},\underbrace{i\nu_n+i\omega'_n}_{i\nu'_n})
+	\end{align}
+	%%%
+	%%%
+	\begin{figure}
+		\centering
+		\includegraphics[width=\textwidth]{contour_diagrams/Contour_for_vertex_matsubara_summation.jpg}
+		\caption{This is the contour which we take for the matsubara summation for the Transport equation.}
+		\label{fig:contour_for_vertex_matsubara_summation}
+	\end{figure}
+	%%%
+	%%%
+	We first consider the contour of the form shown in figure \ref{fig:contour_for_vertex_matsubara_summation}. Then we clearly get that 
+	\begin{align}
+		P_{j} &= \int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon)-D^{A}_{j}(\epsilon)\} (\sigma_j\otimes\sigma^t_j)\{G(i\nu_n+i\omega_n+\epsilon)\ominus G(i\nu_n+\epsilon)\}\{\phi_{0}(i\nu_n+i\omega_n+\epsilon,i\nu_n+\epsilon)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} n_B(\epsilon) \nonumber \\
+		&+\int^{\infty}_{-\infty} \{D_{j}(\epsilon-i\nu_n)\} (\sigma_j\otimes\sigma^t_j)\{G(i\omega_n+\epsilon)\ominus G^{R}(\epsilon)-G(i\omega_n+\epsilon)\ominus G^{A}(\epsilon)\}\{\phi_{0}(i\omega_n+\epsilon,\epsilon)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} (-n_F(\epsilon)) \nonumber\\ 
+		&+\int^{\infty}_{-\infty} \{D_{j}(\epsilon-i\nu_n-i\omega_n)\} (\sigma_j\otimes\sigma^t_j)\{G^{R}(\epsilon)\ominus G(\epsilon-i\omega_n)-G^{A}(\epsilon)\ominus G(\epsilon-i\omega_n)\}\{\phi_{0}(\epsilon,\epsilon-i\omega_n)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} -n_F(\epsilon)
+	\end{align}
+	Taking the Analytic continuation to the real line as 
+	\begin{align}
+		&i\nu_n+i\omega_n \rightarrow z_1+\omega+i\delta \\
+		&i\nu_n \rightarrow z_1-i\delta
+	\end{align}
+	we see that we get 
+	\begin{align}
+		P_{j} &= \int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon)-D^{A}_{j}(\epsilon)\} (\sigma_j\otimes\sigma^t_j)\{G(z_1+\omega+\epsilon+i\delta)\ominus G(z_1-i\delta+\epsilon)\}\{\phi_{0}(z_1+\omega+\epsilon+i\delta,z_1-i\delta+\epsilon)\\
+		&-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} n_B(\epsilon) \nonumber \\
+		&+\int^{\infty}_{-\infty} \{D_{j}(\epsilon-z_1+i\delta)\} (\sigma_j\otimes\sigma^t_j)\{G(\epsilon+\omega+i\delta)\ominus G^{R}(\epsilon)\}\{\phi_{0}(\omega_n+\epsilon+i\delta,\epsilon+i\delta)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} (-n_F(\epsilon)) \nonumber\\ 
+		&-\int^{\infty}_{-\infty} \{D_{j}(\epsilon-z_1+i\delta)\} (\sigma_j\otimes\sigma^t_j) \{G(\omega+\epsilon+i\delta)\ominus G^{A}(\epsilon)\}\{\phi_{0}(\omega_n+\epsilon+i\delta,\epsilon-i\delta)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} (-n_F(\epsilon))\nonumber \\
+		&+\int^{\infty}_{-\infty} \{D_{j}(\epsilon-z_1-\omega-i\delta)\} (\sigma_j\otimes\sigma^t_j)\{G^{R}(\epsilon)\ominus G(\epsilon-\omega-i\delta)\}\{\phi_{0}(\epsilon+i\delta,\epsilon-\omega-i\delta)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} -n_F(\epsilon) \\
+		&-\int^{\infty}_{-\infty} \{D_{j}(\epsilon-z_1-\omega_n-i\delta)\} (\sigma_j\otimes\sigma^t_j)\{G^{A}(\epsilon)\ominus G(\epsilon-\omega-i\delta)\}\{\phi_{0}(\epsilon-i\delta,\epsilon-\omega-i\delta)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(k_{+},k_{-})\} -n_F(\epsilon)
+	\end{align}
+	which can be rewritten as
+	\begin{align}
+		P_{j} &= \int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon)-D^{A}_{j}(\epsilon)\} (\sigma_j\otimes\sigma^t_j)\{G^{R}(z_1+\omega+\epsilon)\ominus G^{A}(z_1+\epsilon)\}\{\phi^{RA}_{0}(z_1+\omega+\epsilon,z_1+\epsilon)
+		\\&-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_1+\omega,z_1)\} n_B(\epsilon) \nonumber \\
+		&+\int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon-z_1)\} (\sigma_j\otimes\sigma^t_j)\{G^{R}(\epsilon+\omega)\ominus G^{R}(\epsilon)\}\{\phi^{RR}_{0}(\omega_n+\epsilon,\epsilon)-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_1+\omega,z_1)\} (-n_F(\epsilon)) \nonumber\\ 
+		&-\int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon-z_1)\} (\sigma_j\otimes\sigma^t_j) \{G^{R}(\omega+\epsilon)\ominus G^{A}(\epsilon)\}\{\phi^{RA}_{0}(\omega_n+\epsilon,\epsilon)-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_1+\omega,z_1)\} (-n_F(\epsilon))\nonumber \\
+		&+\int^{\infty}_{-\infty} \{D^{A}_{j}(\epsilon-z_1-\omega)\} (\sigma_j\otimes\sigma^t_j)\{G^{R}(\epsilon)\ominus G^{A}(\epsilon-\omega)\}\{\phi^{RA}_{0}(\epsilon,\epsilon-\omega)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(z_1+\omega,z_1)\} (-n_F(\epsilon)) \\
+		&-\int^{\infty}_{-\infty} \{D^{A}_{j}(\epsilon-z_1-\omega)\} (\sigma_j\otimes\sigma^t_j)\{G^{A}(\epsilon)\ominus G^{A}(\epsilon-\omega)\}\{\phi^{AA}_{0}(\epsilon,\epsilon-\omega)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(z_1+\omega,z_1)\} (-n_F(\epsilon))
+	\end{align}
+	Since we are interested only in the Retarded-Advanced Green's functions, we choose only those terms. So, we now get that 
+	\begin{align}
+		P^{RA}_{j} &= \int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon)-D^{A}_{j}(\epsilon)\} (\sigma_j\otimes\sigma^t_j)\{G^{R}(z_1+\omega+\epsilon)\ominus G^{A}(z_1+\epsilon)\}\{\phi^{RA}_{0}(z_1+\omega+\epsilon,z_1+\epsilon) \nonumber\\
+		&-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_1+\omega,z_1)\} n_B(\epsilon) \nonumber \\
+		&-\int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon-z_1)\} (\sigma_j\otimes\sigma^t_j) \{G^{R}(\omega+\epsilon)\ominus G^{A}(\epsilon)\}\{\phi^{RA}_{0}(\omega_n+\epsilon,\epsilon)-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_1+\omega,z_1)\} (-n_F(\epsilon))\nonumber \\
+		&+\int^{\infty}_{-\infty} \{D^{A}_{j}(\epsilon-z_1-\omega)\} (\sigma_j\otimes\sigma^t_j)\{G^{R}(\epsilon)\ominus G^{A}(\epsilon-\omega)\}\{\phi^{RA}_{0}(\epsilon,\epsilon-\omega)-(\sigma_j\otimes\sigma^t_j)\phi_{0}(z_1+\omega,z_1)\} (-n_F(\epsilon)) \\
+		&=  \int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon)-D^{A}_{j}(\epsilon)\} (\sigma_j\otimes\sigma^t_j)\{G^{R}(z_1+\omega+\epsilon)\ominus G^{A}(z_1+\epsilon)\}\{\phi^{RA}_{0}(z_1+\omega+\epsilon,z_1+\epsilon)\nonumber \\
+		&-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_1+\omega,z_1)\} n_B(\epsilon) d\epsilon \nonumber \\
+		&+\int^{\infty}_{-\infty} \{D^{R}_{j}(\epsilon)-D^{A}_{j}(\epsilon)\} (\sigma_j\otimes\sigma^t_j) \{G^{R}(\omega+\epsilon+z_1)\ominus G^{A}(\epsilon+z_1)\}\{\phi^{RA}_{0}(\omega+\epsilon+z_1,\epsilon+z_1)\nonumber \\
+		&-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_1+\omega,z_1)\} n_F(\epsilon+z_1) d\epsilon
+	\end{align}
+	As done in the paper, defining 
+	\begin{align}
+		&z_2 \equiv \epsilon+z_1 \\
+		&z_{2,+} \equiv \epsilon+z_1+\omega/2 \\
+		&z_{2,-} \equiv \epsilon+z_1-\omega/2 \\
+		&z_3 \equiv z_2-z_1 
+	\end{align}
+	we get that 
+	\begin{align}
+		P^{RA}_{j} &=  \int^{\infty}_{-\infty}dz_2\{ n_F(z_2)+n_{B}(z_3)\} \{D^{R}_{j}(\epsilon)-D^{A}_{j}(\epsilon)\} (\sigma_j\otimes\sigma^t_j) \{G^{R}(z_{2,+})\ominus G^{A}(z_{2,-})\}\{\phi^{RA}_{0}(z_{2,+},z_{2,-})\nonumber \\
+		&-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_{+},z_{-})\} 
+	\end{align}
+	Writing it in terms of the paper, we get that 
+	\begin{align}
+		P^{RA}_{j} &=  \int^{\infty}_{-\infty}dz_2\{ n_F(z_2)+n_{B}(z_3)\} \{D^{R}_{j}(\epsilon)-D^{A}_{j}(\epsilon)\} (\sigma_j\otimes\sigma^t_j) \{G^{R}(z_{2,+})\ominus G^{A}(z_{2,-})\}\{\phi^{AR}_{0}(z_{2,-},z_{2,+})\nonumber \\
+		&-(\sigma_j\otimes\sigma^t_j)\phi^{RA}_{0}(z_{-},z_{+})\} 
+	\end{align}
+	which is exactly as the paper. 
+	Remember that  
+	\begin{align}
+		&D^{R}_{j}(z_3) = \frac{2\Omega_j}{(z_3+i\delta)^2-\omega^2_{j3}}\\
+		&D^{A}_{j}(z_3) = \frac{2\Omega_j}{(z_3-i\delta)^2-\omega^2_{j3}}
+	\end{align}
+	where $\omega_{j,3}\equiv \omega_{j}(\va{k}_2-\va{k})$ and $\omega_{j}(\va{k})$ is the pole of the Phonon's Green's function (where $j=0,1,2$ represents the bare (multi mode coupled bare in our case), Amplitude and Phase modes). 
+	Using the property that 
+	\begin{equation}
+		\lim_{\delta\rightarrow 0} \frac{1}{\omega+i\delta} = \mathcal{P}\left(\frac{1}{\omega}\right)+i\pi \delta(\omega) 
+	\end{equation}
+	we get that 
+	\begin{align}
+		D^{R}_{j}(z_3)-D^{A}_{j}(z_3) &= \left\{\mathcal{P}\left(\frac{1}{z_3^2-\omega_{j3}^2}\right)-i\pi \delta(z_3^2-\omega_{j3}^2) \right\} 2\Omega_j - 2\Omega_j\left\{\mathcal{P}\left(\frac{1}{z_3^2-\omega_{j3}^2}\right)+i\pi \delta(z_3^2-\omega_{j3}^2) \right\} \\
+		&= -2i\pi\times\delta(z^2_3-\omega^2_{j3})\times 2\Omega_j \\
+		&= -(2i\pi) 2\Omega_j \frac{1}{2\omega_{j3}} \{\delta(z_3-\Omega_j)+\delta(z_3+\Omega_j)\} \\
+		&= -(2i\pi) \frac{\Omega_j}{\omega_{j3}} \{\delta(z_3-\Omega_j)+\delta(z_3+\Omega_j)\}\\
+		&= -2\pi i\sum_{m_1=\pm}\frac{\Omega_j}{\omega_{j3}} \delta(z_3-m_1\omega_{j3})
+	\end{align}
+	Similarly for the electron's Green's function case, 
+	\begin{equation}
+		G^{R}(k,\epsilon) = \lim_{\delta\rightarrow 0} [(\epsilon+i\delta) \sigma_0+\xi \sigma_3+\Delta \sigma_1] \times\frac{1}{\epsilon^2-\xi^2-\Delta^2-\delta^2+2i\delta\epsilon}
+	\end{equation}
+	where $\xi=v_F k$. So, using the previous identity, we get that,
+	\begin{equation}
+		G^{R}(k,\epsilon) = (\epsilon \sigma_0+\xi \sigma_3+\Delta \sigma_1) \left\{\mathcal{P}\left(\frac{1}{\epsilon^2-\xi^2-\Delta^2}\right)-i\pi\delta(\epsilon^2-\xi^2-\Delta^2)\right\}
+	\end{equation}
+	and
+	\begin{equation}
+		G^{A}(k,\epsilon) = (\epsilon \sigma_0+\xi \sigma_3+\Delta \sigma_1) \left\{\mathcal{P}\left(\frac{1}{\epsilon^2-\xi^2-\Delta^2}\right)+i\pi\delta(\epsilon^2-\xi^2-\Delta^2)\right\}
+	\end{equation}
+	we get that 
+	\begin{align}
+		&G^{R}(\va{k}_{2,+},z_2+\omega/2) \ominus G^{A}(\va{k}_{2,-},z_2-\omega/2) \nonumber\\
+		&= (z_{2;+} \sigma_0\otimes \sigma_0+\xi_{2,+} \sigma_3\otimes \sigma_0+\Delta \sigma_1\otimes \sigma_0) \left\{\mathcal{P}\left(\frac{1}{\epsilon^2-\xi^2-\Delta^2}\right)-i\pi\delta(\epsilon^2-\xi^2-\Delta^2)\right\}  \nonumber  \\ 
+		& -(z_{2;-} \sigma_0\otimes\sigma_0+\xi_{2,-} \sigma_0\otimes\sigma_3+\Delta \sigma_0\otimes\sigma_1) \left\{\mathcal{P}\left(\frac{1}{\epsilon^2-\xi^2-\Delta^2}\right)+i\pi\delta(\epsilon^2-\xi^2-\Delta^2)\right\}  
+	\end{align}
+	For $\omega$ small enough (i.e.\ $\omega\ll\Delta$), we get that 
+	\begin{align}
+		&G^{R}(\va{k}_{2,+},z_2+\omega/2) \ominus G^{A}(\va{k}_{2,-},z_2-\omega/2) \nonumber\\
+		&\approx \xi_2 (\sigma_3\ominus\sigma_3)\mathcal{P}\left(\frac{1}{z^2_2-E^2_2}\right) + \Delta (\sigma_1\ominus\sigma_1)\mathcal{P}\left(\frac{1}{z^2_2-E^2_2}\right) -i\pi\{z_2(\sigma_0\oplus\sigma_0)+\xi_2(\sigma_3\oplus\sigma_3)+\Delta(\sigma_1\oplus\sigma_1)\} \nonumber \\
+		&\sum_{m_2=\pm} \frac{1}{2E_2} \delta(z_2-m_2E_2)
+	\end{align}
+	where $E_2=\sqrt{\xi_2^2+\Delta^2}$. Hence, we get that
+	\begin{align}
+		\mathcal{C}&=-\frac{1}{N}\sum_{k_2,j,m_1,m_2} \int^{\infty}_{-\infty} dz_2 \pi (n_B(z_3)+n_F(z_2))g^2_i \frac{\Omega_j}{m_3\omega_{j3}}\frac{\delta(z_2-m_2E_2)}{2m_2E_2} (\sigma_j\otimes\sigma^{t}_j) \{z_2 (\sigma_0\oplus\sigma_0)+\xi_2 (\sigma_3\oplus\sigma_3) +\Delta (\sigma_1\oplus \sigma_1)\}\\
+		&\{ \phi^{AR}_0(k_{2,-},k_{2,+})-(\sigma_j\otimes\sigma^t_{j}) \phi^{AR}_{0}(k_-,k_+)\}
+	\end{align}
+	where we have discarded $\mathcal{P}\left(\frac{1}{z^2_2-E^2_2}\right)$ as all the functions in the integrand are slowly varying compared to $\mathcal{P}\left(\frac{1}{z^2_2-E^2_2}\right)$. We are interested in the case when $z_1=m_1E_1$ with $m_1=\pm1$ and (because that is exactly where we have the poles). Then, the major contribution comes from $m_2=m_1$ giving us 
+	\begin{align}
+		\mathcal{C} &= \frac{-\pi}{N}\sum_{j,\va{k}_2} [\{n_B(\omega_{j3})+n_F(E_2)\} \delta(E_2-E_1-\omega_{j3})+ \{n_B(\omega_{j3}+1-n_F(E_2))\}\delta(-E_2-E_1-\omega_{j3})] \frac{g^2_j\Omega_j}{\omega_{j3}} (\sigma_j\otimes\sigma^{t}_j) \nonumber \\
+		&\left[\sigma_0\oplus\sigma_0+\frac{\xi_2}{m_1E_2}\sigma_{3}\oplus\sigma_3+\frac{\Delta}{m_1E_2}\sigma_1\oplus\sigma_1\right](\phi_0(\va{k}_2)-(\sigma_j\otimes\sigma^t_j)\phi_0(\va{k}_1))
+	\end{align}
+	where 
+	\begin{equation}
+		\phi_0(\va{k}_1) = \phi^{AR}_2(q_{1,-},m_1E_1-\omega/2,m_1E_1+\omega/2)
+	\end{equation}
+	Now, taking the elastic collision approximation which is $E_1\approx E_2$ and $\va{k}_1\approx -\va{k}_2$, we can simplify the result as 
+	\begin{align}
+		\mathcal{C} &= \sum_{j} \frac{\tau^{-1}_{j}(\va{k}_1)}{8}  (\sigma_j\otimes\sigma^{t}_j)
+		\left[\sigma_0\oplus\sigma_0-\frac{\xi_1}{m_1E_2}\sigma_{3}\oplus\sigma_3+\frac{\Delta}{m_1E_2}\sigma_1\oplus\sigma_1\right](\phi_0(-\va{k}_1)-(\sigma_j\otimes\sigma^t_j)\phi_0(\va{k}_1))
+	\end{align}
+	where 
+	\begin{equation}\label{eq:definition_of_tau_i}
+		\tau^{-1}_{j}(\va{k}_1)=\frac{4\pi}{N}\sum_{\va{q}_3}[\{n_B(\omega_{j3})+n_F(E_2)\} \delta(E_2-E_1-\omega_{j3})+ \{n_B(\omega_{j3}+1-n_F(E_2))\}\delta(-E_2+E_1-\omega_{j3})] \frac{g^2_j\Omega_j}{\omega_{j3}}
+	\end{equation}
+	This gives us that the equation of motion is now given by 
+	\begin{align}\label{eq:equation_of_motion_of_the_distribution_function}
+		-i[(G^{0}(k_+))^{-1}\ominus (G^{0}(k_-))^{-1}]\phi_{0}(k_{+},k_{-}) &= \sigma_0+ \sum_{j} \frac{\tau^{-1}_{j}(\va{k}_1)}{8}  (\sigma_j\otimes\sigma^{t}_j)
+		\left[\sigma_0\oplus\sigma_0-\frac{\xi_1}{m_1E_2}\sigma_{3}\oplus\sigma_3+\frac{\Delta}{m_1E_2}\sigma_1\oplus\sigma_1\right] \nonumber\\
+		&\times(\phi_0(-\va{k}_1)-(\sigma_j\otimes\sigma^t_j)\phi_0(\va{k}_1))
+	\end{align}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Solution of the Transport equation}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We now need to solve \ref{eq:equation_of_motion_of_the_distribution_function}. Before we move forward, we break $\phi_{0}(\va{k}_1)$ into even and odd parts, namely
+	\begin{equation}
+		\phi_{0}(\va{k}_1) = \phi_{g}(\va{k}_1)+ \phi_{u}(\va{k}_1) 
+	\end{equation}
+	where 
+	\begin{align}
+		\phi_{g}(-\va{k}_1) &= \phi_{g}(\va{k}_1)\\
+		\text{and}\:\:\phi_{u}(-\va{k}_1) &= -\phi_{u}(\va{k}_1)
+	\end{align}
+	Hence, we get that 
+	\begin{align}
+		\phi_g(\va{k}) = \frac{1}{2}\{\phi_{0}{\va{k}}+\phi_{0}{-\va{k}}\}\\
+		\phi_u(\va{k}) = \frac{1}{2}\{\phi_{0}{\va{k}}-\phi_{0}{-\va{k}}\}
+	\end{align}
+	Also, we introduce scalars $\phi_k$ ($k=0,1,2,3$), so we can write
+	\begin{equation}
+		\phi_{0}(\va{k})=\sum^{3}_{i=1}\phi_i \sigma_i
+	\end{equation}
+	Now, to solve the equation, we multiply equation \ref{eq:equation_of_motion_of_the_distribution_function} with $\sigma_{i}\otimes \sigma_0$ for $i=0,1,2,3$.
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Case 1- $i=0$ (i.e.\ $\sigma_i=\sigma_0$)}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	Before we move forward, we just need to know the property that 
+	\begin{equation}
+		[A\otimes B]\Lambda = A\Lambda B^t
+	\end{equation}
+	where $A,B,\Lambda \in M(2,2)$. So we get that 
+	\begin{align}
+		LHS &=-i[(G^{0}(k_+))^{-1}\ominus (G^{0}(k_-))^{-1}]\phi_{0}(k_{+},k_{-}) \\
+		&=-i[(G^{0}(k_+))^{-1}\otimes\sigma_0 -\sigma_0\otimes (G^{0}(k_-))^{-1}]\phi_{0}(k_{+},k_{-}) 
+	\end{align}
+	For our case 
+	\begin{equation}
+		(G^{0}(k_+))^{-1}(k) = \epsilon \sigma_0 -\xi \sigma_3 -\Delta \sigma_1.
+	\end{equation}
+	This gives us that 
+	\begin{align}
+		LHS &= -i \{\epsilon_{+}(\sigma_0\otimes \sigma_0)-\xi_{1,+} (\sigma_3\otimes\sigma_{0})-\Delta(\sigma_1\otimes\sigma_0)-\epsilon_{-}(\sigma_0\otimes \sigma_0)+\xi_{1,-} (\sigma_3\otimes\sigma_{0})+\Delta(\sigma_1\otimes\sigma_0)\}\phi_{0}(\va{k})\\
+		&= -i\{\epsilon_{+}\sigma_0\phi_0(\va{k}) - \xi_{1,+}\sigma_3\phi_0(\va{k}) -\Delta\sigma\phi_{0}(\va{k}) -\epsilon_{-}\phi_0(\va{k}) + \xi_{-}\phi_0(\va{k}) \sigma^{t}_3+\Delta\phi_{0}(\va{k})\sigma^{t}_1\}
+	\end{align}
+	Taking the Trace on the LHS, we get that 
+	\begin{align}
+		\Tr[LHS] &= -2i[\epsilon_{+}\phi_0]-\xi_{1,+}\phi_3-\Delta\phi_1 -\epsilon_{-}\phi_0+\xi_{1,-}\phi_3+\Delta\phi_1] \\
+		&= -2i[\omega\phi_0-v_Fq\phi_3]
+	\end{align}
+	Similarly RHS is given by 
+	\begin{align}
+		RHS =\sigma_0+ \sum_{j} \frac{\tau^{-1}_{j}(\va{k}_1)}{8}  (\sigma_j\otimes\sigma^{t}_j)
+		\left[\sigma_0\oplus\sigma_0-\frac{\xi_1}{m_1E_2}\sigma_{3}\oplus\sigma_3+\frac{\Delta}{m_1E_2}\sigma_1\oplus\sigma_1\right][\phi_0(-\va{k}_1)-(\sigma_j\otimes\sigma^t_j)\phi_0(\va{k}_1)]
+	\end{align}
+	So, 
+	\begin{align}
+		\Tr[RHS] &= 2 + \frac{\tau^{-1}_2}{2}\left[\phi_{0}(-k_1)-\phi_{0}(k_1)+\frac{\Delta}{m_1E_1}(\phi_1(-k_1)+\phi_1(k_1))-\frac{v_Fk}{m_1E_1}(\phi_{3}(k_1)+\phi_3(-k_1)) \right] \nonumber\\
+		&+\frac{\tau^{-1}_1}{2}\left[\phi_{0}(-k_1)-\phi_0(k_1) +\frac{\Delta}{m_1E_1}\{\phi_{1}(-k_1)-\phi_1(k_1)\}-\frac{v_Fk}{m_1E_1}\{\phi_3(-k_1)+\phi_3(k_1)\}\right] \nonumber\\
+		&+\frac{\tau^{-1}_0}{2}\left[\phi_{0}(-k_1)-\phi_0(k_1) +\frac{\Delta}{m_1E_1}\{\phi_{1}(-k_1)-\phi_1(k_1)\}-\frac{v_Fk}{m_1E_1}\{\phi_3(-k_1)-\phi_3(k_1)\}\right] \\
+		\Tr[RHS] &= 2 -\tau^{-1}_2\underbrace{\left[\phi_{u0}(k_1)-\frac{m_1\Delta}{E_1}\phi_{g1}(k_1)+\frac{m_1v_Fk}{E_1}\phi_{g3}(k_1) \right]}_{t_2} \nonumber\\
+		&- \tau^{-1}_1\underbrace{\left[\phi_{u0}(k_1)+\frac{m_1\Delta}{E_1}\phi_{u1}(k_1)+\frac{m_1v_Fk}{E_1}\phi_{g3}(k_1) \right]}_{t_1}  \nonumber\\
+		&-\tau^{-1}_0\underbrace{\left[\phi_{u0}(k_1)+\frac{m_1\Delta}{E_1}\phi_{u1}(k_1)-\frac{m_1v_Fk}{E_1}\phi_{u3}(k_1) \right]}_{t_0}
+	\end{align}
+	Hence, the equation of motion is given by 
+	\begin{equation}\label{eq:equation_of_motion_case_1}
+		-i\omega \phi_0 +iv_Fq\phi_3 =1 -\frac{\tau^{-1}_2}{2}t_2- \frac{\tau^{-1}_1}{2}t_1 -\frac{\tau^{-1}_0}{2}t_0
+	\end{equation}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Case 2- $i=1$ (i.e.\ $\sigma_i=\sigma_1$)}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	Now, we do not explicitly write the $\Tr$ on the LHS and RHS and make it implicit. This now gives us
+	\begin{equation}
+		LHS = 4v_Fk\phi_2-2i\omega\phi_1 = 2(-i\omega\phi_1+2v_Fk\phi_2)
+	\end{equation}
+	and 
+	\begin{align}
+		RHS &= \frac{\tau^{-1}_0}{2}\left[\phi_1(-k_1)-\phi_1(k_1)+\frac{\Delta}{m_1E_1}\{\phi_0(-k_1)-\phi_{0}(k_1)\}\right] \nonumber\\
+		&+\frac{\tau^{-1}_1}{2}\left[ \{\phi_1(-k_1)-\phi_1(k_1)\}+\frac{\Delta}{m_1E_1}\{\phi_0(-k_1)-\phi_0(k_1)\}\right] \nonumber \\
+		&-\frac{\tau^{-1}_2}{2}\left[ \{\phi_1(-k_1)+\phi_1(k_1)\}-\frac{\Delta}{m_1E_1}\phi_{u0}(k_1)\right] \\
+		&= -\tau^{-1}_0\underbrace{\left[\phi_{1u}(k_1)+\frac{\Delta}{m_1E_1}\phi_{0u}(k_1)\right]}_{t_{11}}-\tau^{-1}_1\underbrace{\left[ \phi_{1u}(k_1)+\frac{\Delta}{m_1E_1}\phi_{0u}(k_1)\right]}_{t_{21}} \nonumber \\
+		&-\tau^{-1}_2\underbrace{\left[\phi_{1g}(k_1)-\frac{\Delta}{m_1E_1}\phi_{u0}(k_1)\right]}_{t_{31}}
+	\end{align}
+	Hence, the equation of motion is now
+	\begin{equation}\label{eq:equation_of_motion_case_2}
+		-i\omega \phi_{1}(k_1) +2v_Fk\phi_{2}(k_2) = -\frac{\tau^{-1}_0}{2}t_{11} -\frac{\tau^{-1}_1}{2}t_{21} -\frac{\tau^{-1}_2}{2}t_{31}
+	\end{equation}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Case 3- $i=2$ (i.e.\ $\sigma_i=\sigma_2$)}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{equation}
+		LHS = -4v_Fk \phi_{1} +4\Delta\phi_{3} -2i\omega\phi_2 = 2(-i\omega\phi_2-2v_Fk\phi_1+2\Delta\phi_3)
+	\end{equation}
+	\begin{align}
+		RHS &= \frac{\tau^{-1}_0}{2}[\phi_2(-k_1)-\phi_2(k_1)] +\frac{\tau^{-1}_2}{2}[\phi_2(-k_1)-\phi_2(k_1)]-\frac{\tau^{-1}_1}{2}[\phi_2(-k_1)+\phi_2(k_1)] \\ 
+		&= -\frac{\tau^{-1}_0}{2}\phi_{u2}(k_1) -\frac{\tau^{-1}_2}{2}\phi_{u2}(k_1)-\frac{\tau^{-1}_1}{2}\phi_{g2}(k_1)
+	\end{align}
+	So, the equation of motion is 
+	\begin{equation}\label{eq:equation_of_motion_case_3}
+		-i\omega\phi_2-2v_Fk\phi_1+2\Delta\phi_3 = -\frac{\tau^{-1}_0}{4}\phi_{u2}(k_1) -\frac{\tau^{-1}_2}{4}\phi_{u2}(k_1)-\frac{\tau^{-1}_1}{4}\phi_{g2}(k_1)
+	\end{equation}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Case 4- $i=3$ (i.e.\ $\sigma_i=\sigma_3$)}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{equation}
+		LHS = 2(iv_Fq\phi_0-2\Delta\phi_2 -i\omega\phi_3)
+	\end{equation}
+	\begin{align}
+		RHS &= \frac{\tau^{-1}_0}{2}\left[\{\phi_3(-k_1)-\phi_3(k_1)\} +\frac{v_Fk}{m_1E_1}\{\phi_0(k_1)-\phi_0(-k_1)\}\right] \\
+		&-\frac{\tau^{-1}_1}{2}\left[\{\phi_3(-k_1)+\phi_3(k_1)\} +\frac{v_Fk}{m_1E_1}\{\phi_0(k_1)-\phi_0(-k_1)\}\right] \nonumber \\
+		&-\frac{\tau^{-1}_2}{2}\left[\{\phi_3(-k_1)+\phi_3(k_1)\}+\frac{v_Fk}{m_1E_1}\{\phi_0(k_1)-\phi_0(-k_!)\}\right] \\ 
+		&= -\frac{\tau^{-1}_0}{2}\underbrace{\left[\phi_{u3}(k_1)-\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]}_{t_{13}} -\frac{\tau^{-1}_1}{2}\underbrace{\left[\phi_{g3}(k_1)+\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]}_{t_{23}}-\frac{\tau^{-1}_2}{2}\underbrace{\left[\phi_{g3}(k_1)-\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]}_{t_{33}}
+	\end{align}
+	So, the equation of motion is given by 
+	\begin{align}\label{eq:equation_of_motion_case_4}
+		&iv_Fq\phi_0-2\Delta\phi_2 -i\omega\phi_3) =  \nonumber \\
+		&-\frac{\tau^{-1}_0}{2}\left[\phi_{u3}(k_1)-\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right] -\frac{\tau^{-1}_1}{2}\left[\phi_{g3}(k_1)+\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]-\frac{\tau^{-1}_2}{2}\left[\phi_{g3}(k_1)-\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]    
+	\end{align}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Solving the equation of motion}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	To be able to solve the set of equations, we notice the fact that $\tau^{-1}_j$ is of the order of $T$. 
+	\newline
+	\newline
+	{\color{red}Assumption - Thus we take the case when $\tau^{-1}_{j}\ll\Delta$.}
+	\newline
+	\newline
+	Then, we notice that in equation \ref{eq:equation_of_motion_case_3}
+	\begin{align}
+		&-i\omega \phi_2 -2\xi_1\phi_1+2\Delta\phi_3 = -\frac{\tau^{-1}_{0}}{2}\phi_{u2}-\frac{\tau^{-1}_{1}}{2}\phi_{g2}-\frac{\tau^{-1}_{2}}{2}\phi_{u2} \nonumber\\
+		\implies&-i\omega \phi_2 -2\xi_1\phi_1+2\Delta\phi_3 \approx 0 \nonumber \\
+		\implies&-2\xi_1\phi_1+2\Delta\phi_3 \approx 0 \nonumber \\
+		\implies&\phi_3 \approx \frac{v_Fk}{\Delta} \phi_1 
+	\end{align}
+	Eliminating $\phi_2$ from \ref{eq:equation_of_motion_case_2} and \ref{eq:equation_of_motion_case_4}, by doing the operation $\Delta\times$ eq. \ref{eq:equation_of_motion_case_2} $+v_Fk\times$ eq.\ref{eq:equation_of_motion_case_4}, we find
+	\begin{align}
+		-i\omega \Delta\phi_{1} +iv^2_F kq\phi_0-\frac{i\omega }{\Delta}v^2_Fk^2\phi_3 = -\frac{\tau^{-1}_0}{2}(t_{11}\Delta+v_Fkt_{13})-\frac{\tau^{-1}_1}{2}(t_{21}\Delta+v_Fkt_{23})-\frac{\tau^{-1}_0}{2}(t_{11}\Delta+v_Fkt_{13})
+	\end{align}
+	where we have replaced 
+	\begin{align}
+		\phi_{3u} &=\frac{v_Fk}{\Delta} \phi_{1g}\\
+		\phi_{3g} &=\frac{v_Fk}{\Delta} \phi_{1u}.
+	\end{align}
+	Remark - We get the conversion of u$\rightarrow$g and vice versa because of the $v_F k$ factor in the numerator. Simplifying, we now get that 
+	\begin{align}
+		&-i\omega\frac{E_1}{\Delta}\phi_1 +\frac{iv^2_Fkq}{E_1}\phi_0 =
+		-\frac{\tau^{-1}_2}{2}\left[-\phi_{0u}m_1\left\{\left(\frac{\Delta}{E_1}\right)^2-\left(\frac{v_FE_1}{E_1}\right)^2 \right\}+\frac{\Delta}{E_1}\phi_{1g}+\left(\frac{v_Fk}{E_1}\right)^2\left(\frac{\Delta}{E_1}\right)\phi_{1u}\right]    \nonumber\\
+		&-\frac{\tau^{-1}_{1}}{2}\left[\phi_{0u}m_1+\phi_{1u}\frac{E_1}{\Delta} \right] -\frac{\tau^{-1}_0}{2}\left[\phi_{0u}m_1\left\{\left(\frac{\Delta}{E_1}\right)^2-\left(\frac{v_Fk}{E_1}\right)^2\right\}+\phi_{1g}\left(\frac{v_Fk}{E_1}\right)^2\left(\frac{E_1}{\Delta}\right)+\phi_{1u}\left(\frac{\Delta}{E_1}\right)\right]
+	\end{align}
+	Also, rewriting \ref{eq:equation_of_motion_case_1}, we get that
+	\begin{align}
+		-i\omega\phi_{0}+iv_Fq\frac{v_Fk}{\Delta}\phi_1 &=    -\frac{\tau^{-1}_{0}}{2}\left[\phi_{0u}+m_1\left(\frac{v^2_Fk^2}{E_1\Delta}\right)\phi_{1u}-m_1\frac{\Delta}{E_1}\phi_{1g}\right]-\frac{\tau^{-1}_{2}}{2}\left[\phi_{0u}-m_1\left(\frac{v^2_Fk^2}{E_1\Delta}\right)\phi_{1g}+m_1\frac{\Delta}{E_1}\phi_{1u}\right] \nonumber\\
+		&-\frac{\tau^{-1}_{1}}{2}\left[\phi_{0u}+m_1\left(\frac{E_1}{\Delta}\right)\phi_{1u}\right]+1\nonumber\\
+	\end{align}
+	Defining 
+	\begin{equation}
+		\theta = \phi_0 +\frac{m_1E_1}{\Delta}\phi_1
+	\end{equation}
+	So, we get that 
+	\begin{align}
+		-i\omega \theta + \frac{im_1v^2_Fkq}{E_1}\theta = 1-\left[\tau^{-1}_{0} \frac{\Delta^2}{E^2_1}\tau^{-1}_{0}+\tau^{-1}_{1}+\tau^{-1}_{2}\frac{\xi^2_1}{E^2_1}\right]\theta_{u}
+	\end{align}
+	where $\xi_1 = v_Fk$. Defining 
+	\begin{equation}
+		\tau^{-1}_{QP} =\left[\frac{\Delta^2}{E^2_1}\tau^{-1}_{0}+\tau^{-1}_{1}+\tau^{-1}_{2}\frac{\xi^2_1}{E^2_1}\right].
+	\end{equation}
+	Separating the even and odd parts (in $k$), we get that
+	\begin{align}
+		&-i\omega\theta_{g}+\frac{im_1v^2_Fkq}{E_1}\theta_u=1  \\
+		&(-i\omega+\tau^{-1}_{QP})\theta_u +\frac{im_1v^2_Fkq}{E_1}\theta_g=0 
+	\end{align}
+	Solving the above set of equations, we an finally say that 
+	\begin{align}
+		\theta_u &= \frac{\frac{-iv^2_Fkq}{E_1}}{\left(\frac{v^2_Fkq}{E_1}\right)^2-\omega^2-i\omega\tau^{-1}_{QP}} \label{eq:equation_theta_u}\\
+		\theta_g &= \frac{-i\omega+\tau^{-1}_{QP}}{\left(\frac{v^2_Fkq}{E_1}\right)^2-\omega^2-i\omega\tau^{-1}_{QP}} \label{eq:equation_theta_g}
+	\end{align}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Explanation in terms of Quasiparticle excitations}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	It turns out that the above is basically the expression for quasiparticle transport relaxation rate in the elastic collision. To see this let us define the quasiparticle operators as
+	\begin{align}
+		\alpha_{k} &= u_kc_{+}(k)+v_{k}c_{-}(k) \\
+		\beta _{k} &= -v_kc^{\dagger}_{+}(k)+u_{k}c^{\dagger}_{-}(k)
+	\end{align}
+	with 
+	\begin{subequations}
+		\begin{equation}
+			u_k = \sqrt{1+\frac{\xi_k}{E_k}}
+		\end{equation}
+		\begin{equation}
+			v_k = \sqrt{1-\frac{\xi_k}{E_k}}
+		\end{equation}
+		with $\xi_k = v_Fk$ and $E_k = \sqrt{\xi^2_k+\Delta^2}$.
+	\end{subequations}
+	Now let us just consider the electron-ph interaction term of the Hamiltonian
+	\begin{equation}
+		H_{e-ph} = \frac{1}{\sqrt{N}}\sum_{j,\va{k}} \gamma_{j,\va{q}} c^{\dagger}_{\va{k}+\va{q}} \sigma_j c_{\va{k}} \phi_{j,\va{q}}
+	\end{equation}
+	We notice that 
+	\begin{subequations}
+		\begin{equation}
+			\begin{bmatrix}
+				\alpha_k \\ \beta^{\dagger}_k
+			\end{bmatrix} = 
+			\begin{bmatrix}
+				u_k && v_k \\ -v_k && u_k
+			\end{bmatrix}
+			\begin{bmatrix}
+				c_{+}(k) \\ c_{-}(k)
+			\end{bmatrix}
+		\end{equation}
+		\begin{equation}
+			\implies
+			\begin{bmatrix}
+				c_{+}(k) \\ c_{-}(k)
+			\end{bmatrix}
+			=\begin{bmatrix}
+				u_k && -v_k \\ v_k && u_k
+			\end{bmatrix}
+			\begin{bmatrix}
+				\alpha_k \\ \beta^{\dagger}_k
+			\end{bmatrix} 
+		\end{equation}
+	\end{subequations}
+	Now consider the term with $\sigma_1$ in the Hamiltonian, we get that 
+	\begin{align}
+		\sum_{k_1} \gamma_{1} C^{\dagger}(k+q)\sigma_1 C(k+q) \phi_{1,q} &= \sum_{\va{k}} \gamma_1 \begin{bmatrix}
+			\alpha^{\dagger}_{k_2} && \beta_{k_2} 
+		\end{bmatrix} 
+		\begin{bmatrix}
+			u_k && v_k \\ -v_k && u_k
+		\end{bmatrix}
+		\sigma_1
+		\begin{bmatrix}
+			u_k && -v_k \\ v_k && u_k
+		\end{bmatrix}
+		\begin{bmatrix}
+			\alpha_k \\ \beta^{\dagger}_k
+		\end{bmatrix}  \phi_{k_2-k_1}
+		\\
+		&=\sum_{k} \gamma_1 \begin{bmatrix}
+			\alpha^{\dagger}_{k_2} && \beta_{k_2} 
+		\end{bmatrix} 
+		\begin{bmatrix}
+			u_{k_2}v_{k_1} + u_{k_2}v_{k_1} && u_{k_1}u_{k_2}-v_{k_1}v_{k_2}\\ u_{k_1}u_{k_2}-v_{k_1}v_{k_2} && -u_{k_2}v_{k_1} - u_{k_2}v_{k_1}
+		\end{bmatrix}
+		\begin{bmatrix}
+			\alpha_k \\ \beta^{\dagger}_k
+		\end{bmatrix}   \phi_{k_2-k_1}
+	\end{align}
+	Under the elastic approximation, where $k_2=-k_1$ and $E_1=E_2$, we get that 
+	\begin{align}
+		\sum_{k_1} \gamma_{1} C^{\dagger}(k+q)\sigma_1 C(k+q) \phi_{1,q}  &\approx \sum_{k} \gamma_1 \begin{bmatrix}
+			\alpha^{\dagger}_{k_2} && \beta_{k_2} 
+		\end{bmatrix} 
+		\begin{bmatrix}
+			1 && 0\\ 0 && -1
+		\end{bmatrix}
+		\begin{bmatrix}
+			\alpha_k \\ \beta^{\dagger}_k
+		\end{bmatrix}  \phi_{-2k_1}
+	\end{align}
+	where we have used the property that 
+	\begin{equation}
+		|u_k|^2+|v_k|^2 =1
+	\end{equation}
+	\begin{align}
+		\sum_{k_1} \gamma_{1} C^{\dagger}(k+q)\sigma_1 C(k+q) \phi_{1,q}  &\approx \sum_{k} \gamma_1 (\alpha{\dagger}_{k_1}\alpha_{k_1}-\beta_{k_1}\beta^{\dagger}_{k_1})\phi_{-2k_1}
+	\end{align}
+	We notice the fact that the contribution of these terms to the Quasiparticle relaxation rate is indeed given by $\gamma_1$, which is also the coefficient in the diagonal basis of the quasiparticles. 
+	\newline
+	Similarly for $\sigma_i=\sigma_0$, we get that 
+	\begin{align}
+		\sum_{k_1} \gamma_{0} C^{\dagger}(k+q) C(k+q) \phi_{1,q} &= \sum_{\va{k}} \gamma_1 \begin{bmatrix}
+			\alpha^{\dagger}_{k_2} && \beta_{k_2} 
+		\end{bmatrix} 
+		\begin{bmatrix}
+			u_k && v_k \\ -v_k && u_k
+		\end{bmatrix}
+		\begin{bmatrix}
+			u_k && -v_k \\ v_k && u_k
+		\end{bmatrix}
+		\begin{bmatrix}
+			\alpha_k \\ \beta^{\dagger}_k
+		\end{bmatrix}
+		\\
+		&\approx \gamma_0 \frac{\Delta}{E_1} \alpha{\dagger}_{k_1}\alpha_{k_1}+\beta_{k_1}\beta^{\dagger}_{k_1})
+	\end{align}
+	This can also be shown for $\sigma_i=\sigma_2$ (though for some reason I don't really get it).
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Correlation function $\Pi_{00}$}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.8\textwidth]{contour_diagrams/Contour_for_Pi_00_matsubara_summation.jpg}
+		\caption{This is the contour which we take for the matsubara summation for the computation of $\Pi_{00}$.}
+		\label{fig:contour_for_Pi_00_matsubara_summation}
+	\end{figure}
+	We can see from the diagram that $\Pi_{00}$ is given by 
+	\begin{align}
+		\Pi_{00} &= \frac{1}{N\beta} \sum_{k} \Tr[G(k_{-})\sigma_0 G(k_{+}) \Lambda_{0}(k_{-},k_{+})] \\
+		&= \frac{1}{N\beta} \sum_{k} \Tr[G(k_{+})\otimes G(k_{-}) \Lambda_{0}(k_{-},k_{+})]
+	\end{align}
+	Using the equation \ref{eq:definition_of_distribution_function}, we can now rewrite
+	\begin{align}
+		\Pi_{00} &= \frac{i}{N\beta}\sum_{k} \Tr [G(k_{+})\ominus G(k_{-})\Phi_{0}(k_{-},k_{+})] 
+	\end{align}
+	We now do the Matsubara summation. We just compute the Advanced-Retarded part of $\Pi_{00}$. So, we get that 
+	\begin{align}
+		\Pi_{00}&=-\frac{i}{N}\sum_{k}\Tr\left[\int d\epsilon  n_F(\epsilon) [G(\epsilon+i\delta+i\omega_n)\ominus G(\epsilon+i\delta)] \Phi_{0}(\epsilon+i\delta,\epsilon+i\delta+i\omega_n)\nonumber \right.  
+		\\
+		&\left.- \int d\epsilon n_F(\epsilon)[G(\epsilon-i\delta+i\omega_n)\ominus G(\epsilon-i\delta)]\Phi_0(\epsilon-i\delta,\epsilon-i\delta+i\omega_n) \nonumber \right.
+		\\
+		&\left.+ \int d\epsilon n_F(\epsilon) [G(\epsilon+i\delta)\ominus G(\epsilon+i\delta-i\omega_n)] \Phi_0(\epsilon+i\delta-i\omega_n,\epsilon+i\delta) \nonumber \right.
+		\\
+		&\left.- \int d\epsilon n_F(\epsilon) [G(\epsilon-i\delta)\ominus G(\epsilon-i\delta-i\omega_n)] \Phi_0(\epsilon-i\delta-i\omega_n,\epsilon-i\delta)
+		\right]
+	\end{align}
+	Taking the analytic continuation $i\omega_n\rightarrow \omega+i\delta'$ and considering the case $i\delta'-i\delta>0$, we get that 
+	\begin{align}
+		\Pi_{00}&=-\frac{i}{N}\sum_{k}\Tr\left[\int\frac{d\epsilon}{2\pi} \:\: n_F(\epsilon) [G^{R}(\epsilon+\omega)\ominus G^{R}(\epsilon)] \Phi^{RR}_{0}(\epsilon,\epsilon+\omega)\nonumber \right.  
+		\\
+		&\left.- \int \frac{d\epsilon}{2\pi}\:\: n_F(\epsilon)[G^{R}(\epsilon+\omega)\ominus G^{A}(\epsilon)]\Phi^{AR}_0(\epsilon,\epsilon+\omega) \nonumber \right.
+		\\
+		&\left.+ \int \frac{d\epsilon}{2\pi}\:\: n_F(\epsilon) [G^{R}(\epsilon)\ominus G^{A}(\epsilon-\omega)] \Phi^{AR}_0(\epsilon-\omega,\epsilon) \nonumber \right.
+		\\
+		&\left.- \int \frac{d\epsilon}{2\pi}\:\: n_F(\epsilon) [G^{A}(\epsilon)\ominus G^{A}(\epsilon-\omega)] \Phi^{AA}_0(\epsilon-\omega,\epsilon)
+		\right]
+	\end{align}
+	We now see that the Self energy has advanced retarded parts as well as retarded-retarded and advanced-advanced parts. For the time being, we focus only on the advanced-retarded part. So, we now can write that 
+	\begin{align}
+		\Pi^{AR}_{00}&=-\frac{i}{N}\sum_{k}\Tr\left[- \int \frac{d\epsilon}{2\pi}\:\: n_F(\epsilon)[G^{R}(\epsilon+\omega)\ominus G^{A}(\epsilon)]\Phi^{AR}_0(\epsilon,\epsilon+\omega)  + \int \frac{d\epsilon}{2\pi}\:\: n_F(\epsilon) [G^{R}(\epsilon)\ominus G^{A}(\epsilon-\omega)] \Phi^{AR}_0(\epsilon-\omega,\epsilon)  \right] \\
+		&=-\frac{i}{N}\Tr\left[\sum_{k}\int\{n_F(\epsilon+\omega/2)-n_F(\epsilon-\omega/2)\}\{G^{R}(\epsilon+\omega/2)\ominus G^{A}(\epsilon-\omega/2) \} \Phi^{AR}_{0}(\epsilon-\omega/2,\epsilon+\omega/2)\frac{d\epsilon}{2\pi} \right] \\
+		&=-\frac{i}{N}\Tr\left[\sum_{k}\int\{n_F(\epsilon+\omega/2)-n_F(\epsilon-\omega/2)\}\{G^{R}(k_{1;+})\ominus G^{A}(k_{1;-}) \} \Phi^{AR}_{0}(k_{1;-},k_{1;+}) \right]\frac{d\epsilon}{2\pi}
+	\end{align}
+	We now take the approximation 
+	\begin{align}
+		G^{R}(k_+)\ominus G^{A}(k_-) &=\xi_1 \mathcal{P}\left(\frac{1}{\epsilon^2-E^2_1}\right) \sigma_3\ominus\sigma_3+ \Delta \mathcal{P}\left(\frac{1}{\epsilon^2-E^2_1}\right) \sigma_1\ominus\sigma_1  \nonumber
+		\\&- [\epsilon\sigma_0\oplus \sigma_0-\xi_1 \sigma_3\oplus\sigma_3 +\Delta \sigma_1\oplus\sigma_1]i\pi \sum_{m_1=\pm} \frac{\delta(z_1 - m_1E_1)}{2m_1E_1}
+	\end{align}
+	where we use the terms $k_{+}$ and $k_{1,+}$, and $k_{-}$ and $k_{1,-}$ interchangeably. We then can rewrite $\Pi^{AR}_{00}$
+	\begin{align}
+		\Pi^{AR}_{00}(q,\omega) = \frac{i}{4N}\sum_{m_1,\va{k}_1} \Tr [\{n_F(E_1+\omega)-n_F(E_1)\}\{\sigma_0\oplus\sigma_0 -\frac{\xi_1}{m_1E_1}\sigma_3\oplus\sigma_3+\frac{\Delta}{m_1E_1}\sigma_1\oplus\sigma_1 \} \Phi_{0}(\va{k}_1,m_1E_1)] 
+	\end{align}
+	Now, we get that 
+	\begin{align}
+		\Tr [\{\sigma_0\oplus\sigma_0 -\frac{\xi_1}{m_1E_1}\sigma_3\oplus\sigma_3+\frac{\Delta}{m_1E_1}\sigma_1\oplus\sigma_1 \} \Phi_{0}(\va{k}_1,m_1E_1)] &= 4\left[\phi_0+\frac{\Delta\phi_1}{m_1E_1}-\frac{v_F\phi_3}{m_1E_1}\right] \nonumber \\
+		&=4\left[\phi_0+\frac{E_1}{m_1\Delta}\phi_1\right] \nonumber \\
+		&=4\theta
+	\end{align}
+	For an integration from $-\infty$ to $\infty$, we only get the even part, i.e.\ $\theta_g$. Notice that $\Theta_g$ does not depend on $m_1$. So, the summation over $m_1$ just gives us a factor of $2$. 
+	In the limit $\omega\rightarrow 0$, we can write
+	\begin{align}
+		\Pi^{AR}_{00}(\va{q},\omega+i\delta) &= -\frac{i\omega}{N}\sum_{\va{k}_1}2 \left(-\pdv{n_F(E_1)}{E_1}\right) \theta_g \\
+		&= -\frac{1}{N}\sum_{\va{k}} 2\left(-\pdv{n_F(E_1)}{E_1}\right)\frac{-i\omega\tau^{-1}_{QP}-\omega^2}{\xi^2\frac{\xi^2_1}{E^2_1}-i\omega\tau^2_{QP}-\omega^2}
+	\end{align}
+	We now evaluate the Retarded-Retarded component of $\Pi_{00}$. To be able to do that we now notice that 
+	\begin{equation}
+		\Lambda_0(z_{1,-}+i\delta,z_{1,+}+i\delta) = \sigma_0 + \mathcal{O}\left(\frac{\tau^{-1}}{\Delta}\right) = \Lambda_0(z_{1,-}-i\delta,z_{1,+}-i\delta)
+	\end{equation}
+	(Note - This needs to be proven). Using the above we get that the remaining part $\Pi^{AA+RR}_{00}$ is given by 
+	\begin{align}
+		\Pi^{AA+RR}_{00} &= -\frac{1}{N} \sum_{\va{k}} \Tr \left[\int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi i} G(\epsilon+i\delta)\Lambda_{0}(\epsilon+i\delta,\epsilon+i\delta+i\omega_n)G(\epsilon+i\delta+i\omega_n) n_F(\epsilon) \right. \nonumber \\ 
+		&\left. - \int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi i} G(\epsilon-i\delta)\Lambda_{0}(\epsilon-i\delta,\epsilon-i\delta-i\omega_n)G(\epsilon-i\delta-i\omega_n) n_F(\epsilon)\right] \\
+		&= -\frac{1}{N} \sum_{\va{k}} \Tr \left[\int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi i} G^{R}(\epsilon)\Lambda^{RR}_{0}(\epsilon,\epsilon+\omega)G^{R}(\epsilon+\omega) n_F(\epsilon) \right. \nonumber \\ 
+		&\left. - \int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi i} G^{A}(\epsilon)\Lambda^{AA}_{0}(\epsilon,\epsilon-\omega)G^{A}(\epsilon-\omega) n_F(\epsilon)\right] \\
+		&= -\frac{1}{N} \sum_{\va{k}} \Tr \left[\int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi i} \left\{G^{R}(\epsilon)\Lambda^{RR}_{0}(\epsilon,\epsilon+\omega)G^{R}(\epsilon+\omega) n_F(\epsilon) - G^{A}(\epsilon+\omega)\Lambda^{AA}_{0}(\epsilon+\omega,\epsilon)G^{A}(\epsilon)n_F(\epsilon+\omega)\right\}\right]
+	\end{align}
+	Now remember that 
+	\begin{align}
+		G^{R}(\epsilon) &= \Re[G^{R}] + i\Im[G^{R}] \\ 
+		G^{A}(\epsilon) &= \Re[G^{A}] - i\Im[G^{A}] \\
+		\Re [G^{R}(\epsilon)G^{R}(\epsilon+\omega)] &= \Re [G^{A}(\epsilon)G^{A}(\epsilon+\omega)] \\ 
+		\Im [G^{R}(\epsilon)G^{R}(\epsilon+\omega)] &= -\Im [G^{A}(\epsilon)G^{A}(\epsilon+\omega)]
+	\end{align}
+	In addition, we notice that $\Re[G^{R}(\epsilon)]\propto \mathcal{P}\left( \frac{1}{z^2-E^2_1}\right)$ and this under the previous approximation can be ignored.Also,  $\Im[G^{R}(\epsilon)]\propto \delta$, so $(\Im[G^{R}])^2\propto \delta^2$ can be ignored. This means that we can simplify as 
+	\newline
+	\newline
+	{\color{red}Note - We can only use the above argument since upto lowest order, $\lambda_{00} = \sigma_0$.}
+	\begin{align}
+		\Pi^{AA+RR}_{00} &= -\frac{1}{N} \sum_{\va{k}} \Tr \left[\int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi} \{n_F(\epsilon)+n_F(\epsilon+\omega)\}\Im[G^{R}(\epsilon)\Lambda^{RR}_{0}(\epsilon,\epsilon+\omega)G^{R}(\epsilon+\omega)] \right] \\
+		&= -\frac{1}{N} \sum_{\va{k}} \Tr \left[\int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi} \{n_F(\epsilon)+n_F(\epsilon+\omega)\}
+		\Im \left[ \frac{2(\xi_{1;+}+\xi_{1;-}+\Delta^2+\epsilon_{1;+}\epsilon_{1;-})}{(\epsilon^2_{1;}+2i\delta\epsilon_{1;+}-E^2_{1;+})(\epsilon^2_{1;-}+2i\delta\epsilon_{1;+}-E^2_{1;-})}
+		\right] \right]
+	\end{align}
+	Making the approximation 
+	\begin{align}
+		&\frac{1}{(z^2_{1;+}-E^2_{1;+}+2i\delta z_{1;+}) (z^2_{1;-}-E^2_{1;-}+2i\delta z_{1;-})} = \sum_{m=\pm}\frac{\pi}{4E^2_1} \left[\frac{\delta(z_1-m_1E_1)}{m_1E_1} +\delta'(z_1-m_1E_1) \right] \\ 
+		&- \frac{\pi z^2}{32E^2_{1;+}}\left[\frac{3\delta(z_1-m_1E_1)}{m_1E_1}+3\delta'(z_1-m_1E_1) + m_1E_1\delta''(z_1-m_1E_1) \right] \\
+		&+\frac{\pi \xi^2\xi^2_{1}}{32E^6_1}\left[\frac{5\delta(z_1-m_1E_1)}{m_1E_1}+5\delta'(z_1-m_1E_1) + 5m_1E_1\delta''(z_1-m_1E_1) + \frac{1}{3}E^2_1\delta'''(z_1-m_1E_1)  \right]
+	\end{align}
+	{\color{red} Remark - Note that the second term on the RHS is dimensionally incorrect. Also, I am not sure of how this approximation is being made. This is not at all clear.}
+	\newline
+	In addition, assuming that eqn A39 of the paper is correct (because of the dimensionality issue, going from the previous line to A39 is non trivial, and checking is not so easy.)
+	The, we get that
+	\begin{align}
+		\Pi^{AA+RR}_{00} = -\frac{1}{N}\sum_{\va{k}} -2\pdv{n_F{E_1}}{E_1} +\frac{\xi^2}{4E^2_1}\left(\frac{1-2n_F(E_1)}{E_1}\frac{\Delta^2}{E^2_1}+2\pdv{n_F(E_1)}{E_1}\frac{\Delta^2}{E^2_1} - \frac{\Delta^2}{E^2_1}E_1\pdv[2]{n_F(E_1)}{E_1} + \frac{\xi^2_1}{3}\pdv[3]{n_F(E_1)}{E_1}  \right)    
+	\end{align}
+	The above can be approximated as 
+	\begin{equation}
+		\Pi^{AA+RR}_{00} = -\frac{1}{N}\sum_{\va{k}} -2\pdv{n_F{E_1}}{E_1} +\frac{\xi^2}{4E^2_1}\left(\frac{1-2n_F(E_1)}{E_1}\frac{\Delta^2}{E^2_1}\right)
+	\end{equation}
+	Hence, 
+	\begin{equation}\label{eq:Pi_00_final_equation}
+		\Pi_{00} = \Pi^{AR}_{00} + \Pi^{AA+RR}_{00} = -\frac{1}{N}\sum_{k_1} -2\pdv{n_F(E_1)}{E_1} \frac{\xi^2_1\xi^2/E^2_1}{(\xi^2_1\xi^2/E^2_1)-\omega^2-i\omega\tau^{-1}_{QP}}-\frac{1}{N} \sum_{k} \frac{\xi^2}{4E^{5}_1} (1-2n_F(E_1))\Delta^2
+	\end{equation}
+	The dielectric constant can now be computed as
+	\begin{equation}
+		\epsilon(q,\omega) = 1-\Pi_{00}V(q)
+	\end{equation}
+	So,
+	\begin{align}
+		D^{-1}_{2} &= [D^{LRA}_{2}]^{-1} -\frac{g^2}{2}\Pi_{20}\tilde{V}(q) \Pi_{02} \\
+		&=[D^{LRA}_{2}]^{-1} - g^2 \frac{v^2_F}{\Delta^2} (N(0))^2 \frac{2 e^2 \pi}{1-\frac{4\pi e^2}{q^2}\Pi_{00}(q,\omega)} 
+	\end{align}
+	This finally gives us the solution. The place where the Single phonon scenario changed into the Multi phonon one is at equation \ref{eq:Multi_phonon_change_for_this_case}, which lead to a change in the values of the peaks for $\omega_{3j}$ that we need for the computation the quasiparticle relaxation rates $\tau_{j}\:\: j=0,1,2$. This is where we should see the effect of the Multiband scenario. 
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Calculation of $\Pi_{11}$}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	As before, the Feynman diagrams for the $\Pi_11$ vertex are given by Fig \ref{fig:}. The above Feynman diagrams change the vertex eqn toi 
+	\begin{align}\label{eq:equation_of_motion_of_the_distribution_function}
+		-i[(G^{0}(k_+))^{-1}\ominus (G^{0}(k_-))^{-1}]\phi_{0}(k_{+},k_{-}) &= \sigma_1+ \sum_{j} \frac{\tau^{-1}_{j}(\va{k}_1)}{8}  (\sigma_j\otimes\sigma^{t}_j)
+		\left[\sigma_0\oplus\sigma_0-\frac{\xi_1}{m_1E_2}\sigma_{3}\oplus\sigma_3+\frac{\Delta}{m_1E_2}\sigma_1\oplus\sigma_1\right] \nonumber\\
+		&\times(\phi_0(-\va{k}_1)-(\sigma_j\otimes\sigma^t_j)\phi_0(\va{k}_1))
+	\end{align}    
+	We now get that the Transport eqn changes as the follows
+	\begin{subequations}
+		\begin{equation}\label{eq:equation_of_motion_pi_11_case_1}
+			-i\omega \phi_0 +iv_Fq\phi_3 = -\frac{\tau^{-1}_2}{2}t_2- \frac{\tau^{-1}_1}{2}t_1 -\frac{\tau^{-1}_0}{2}t_0
+		\end{equation}
+		\begin{equation}\label{eq:equation_of_motion_pi_11__case_2}
+			-i\omega \phi_{1}(k_1) +2v_Fk\phi_{2}(k_2) =1 -\frac{\tau^{-1}_0}{2}t_{11} -\frac{\tau^{-1}_1}{2}t_{21} -\frac{\tau^{-1}_2}{2}t_{31}
+		\end{equation}
+		\begin{equation}\label{eq:equation_of_motion_pi_11__case_3}
+			-i\omega\phi_2-2v_Fk\phi_1+2\Delta\phi_3 = -\frac{\tau^{-1}_0}{4}\phi_{u2}(k_1) -\frac{\tau^{-1}_2}{4}\phi_{u2}(k_1)-\frac{\tau^{-1}_1}{4}\phi_{g2}(k_1)
+		\end{equation}
+		\begin{align}\label{eq:equation_of_motion_pi_11__case_4}
+			&iv_Fq\phi_0-2\Delta\phi_2 -i\omega\phi_3) =  \nonumber \\
+			&-\frac{\tau^{-1}_0}{2}\left[\phi_{u3}(k_1)-\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right] -\frac{\tau^{-1}_1}{2}\left[\phi_{g3}(k_1)+\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]-\frac{\tau^{-1}_2}{2}\left[\phi_{g3}(k_1)-\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]    
+		\end{align}
+	\end{subequations}
+	The vertex equation is completely solved in Appendix \ref{ap:vertex_eqn_Pi_11_soln}, with the solutions being given by,
+	\begin{align}
+		&\phi_{0u} = \phi_{1u} = \phi_{2g} = \phi_{3g} =0 \\
+		&\phi_{0g} = \frac{8m_1\Delta\xi_1^2\tau^{-1}_{0}}{E_1\omega(-8i\xi^2_1\tau^{-1}_{0}-16\Delta^2\omega-16\xi^2_1\omega-(\tau^{-1}_{0})^{2}\omega+4i\tau^{-1}_{0}\omega^2+4\omega^3)} \\
+		&\phi_{1g} = -\frac{(16i\Delta^2+i(\tau^{-1}_{0})^2+4\tau^{-1}_{0}\omega-4i\omega^2)}{(-8i\xi^2_1\tau^{-1}_{0}-16E^2_1\omega-i(\tau^{-1}_{0})^2\omega+4\tau^{-1}_{0}\omega^2+4\omega^3)} \\
+		&\phi_{2u} =\frac{4\xi_1(\tau^{-1}_{0}-2i\omega)}{8\xi^2_1\tau^{-1}_{0}-16\Delta^2\omega-16i\xi^2_{1}\omega-i(\tau^{-1}_{0})^2\omega-4\tau^{-1}_{0}\omega^2+4i\omega^3}\\
+		&\phi_{3u} =\frac{16i\Delta\xi_1}{(8i\tau^{-1}_{0}\xi^2_1+16\Delta^2\omega+16\xi^2_1\omega+(\tau^{-1}_{0})^{2}\omega-4i\tau^{-1}_{0}\omega^2-4\omega^3)}
+	\end{align}
+	for the case when $\xi\rightarrow 0$, which is the case we are interested in.
+	In foresight, we also do the following computation
+	\begin{align}
+		\left(\phi_{0g}+\frac{m_1E_1}{\Delta}\phi_{1g}\right)\times\frac{4\Delta}{m_1E_1} = \frac{4i\{E^2_1(\tau^{-1}_[0]-2i\omega)^2\omega+8\Delta^2(i\xi^2_1\tau^{-1}_{0}+2E^2_1\omega)\}}{E^2_1\omega\{(16\Delta^2+(\tau^{-1}_{0}-2i\omega)^2)\omega+8\xi^2_1(i\tau^{-1}_{0}+2\omega)\}}
+	\end{align}
+	We have now solved the vertex equation for the Advanced Retarded terms. Now, we calculate the total correlation function $\Pi_{11}$.
+	Similarly as before, we get that 
+	\begin{align}
+		\Pi_{11} = \frac{1}{\beta N} \sum_{k_1,i\nu_n} \Tr{[G(k_-)\sigma_1G(k_+)\Lambda(k_{-},k_{+})]} \\
+		\Pi_{11} = \frac{1}{\beta N} \sum_{k_1,i\nu_n} \Tr{[\sigma_1G(k_+)\Lambda(k_{-},k_{+})G(k_-)]} \\
+		\Pi_{11} = \frac{1}{\beta N} \sum_{k_1,i\nu_n} \Tr{(\sigma_1\otimes \sigma_0)(G(k_+)\otimes G(k_-)) \Lambda(k_{-},k_{+})}\\
+		\Pi_{11} = \frac{1}{\beta N} \sum_{k_1,i\nu_n} \Tr{i(\sigma_1\otimes \sigma_0)(G(k_+)\ominus G(k_-)) \Phi_0(k_{-},k_{+})}
+	\end{align}
+	AS done for $\Pi_{00}$ we can write that 
+	\begin{align}
+		\Pi^{AR}_{11} =  \frac{i}{N} \sum_{k} \Tr{(\sigma_{1}\otimes \sigma_{0})\left[\int d\epsilon (n_F(\epsilon_{+})-n_F(\epsilon_{-}))(G^{R}(\epsilon_{+}-G^{A}(\epsilon_{-}))\Phi_{0}(k_-,k_+)\right]   }
+	\end{align}
+	Taking the approximation eqn 171,
+	we get that 
+	\begin{align}
+		\Pi^{AR}_{11} =  -\frac{i}{2N} \sum_{k} \Tr{(\sigma_{1}\otimes \sigma_{0})\left[ (n_F(m_1E_1+\omega/2)-n_F(m_1E_1-\omega/2))
+			(\sigma_0\oplus\sigma_0 -\frac{\xi_1}{m_1E_1}\sigma_3\oplus\sigma_3 +\frac{\Delta}{m_1E_1}\sigma_1\oplus\sigma_1 )
+			\Phi_{0}(k_-,k_+)\right]   }
+	\end{align}
+	and
+	\begin{equation}
+		n_F(m_1E_1+\omega/2)-n_F(m_1E_1-\omega/2) = \pdv{n_F(E_1)}{E_1} \omega
+	\end{equation}
+	Now, taking the trace on the RHS, we get that 
+	\begin{align}
+		RHS &= \frac{4\Delta}{E_1m_1}\phi_0 + 4\phi_1\\
+		&=\frac{4\Delta}{E_1m_1} \Theta
+	\end{align}
+	In addition, for an even function $f(k)$, 
+	\begin{align}
+		\sum^{\infty}_{k=-\infty} \Theta(k)f(k) = \sum^{\infty}_{k=-\infty} \Theta_g(k)f(k) 
+	\end{align}
+	This now gives us that 
+	\begin{align}
+		\Pi^{AR}_{11} &= -\frac{i\omega}{2N}\sum_{k_1} \left(\pdv{n_F(E_1)}{E_1}\right) \left(\phi_{0g}+\frac{m_1E_1}{\Delta}\phi_{1g}\right)\times\frac{4\Delta}{m_1E_1} \\
+		&= -\frac{i\omega}{2N}\sum_{k_1} \left(\pdv{n_F(E_1)}{E_1}\right) \times \frac{4i\{E^2_1(\tau^{-1}_{0}-2i\omega)^2\omega+8\Delta^2(i\xi^2_1\tau^{-1}_{0}+2E^2_1\omega)\}}{E^2_1\omega\{(16\Delta^2+(\tau^{-1}_{0}-2i\omega)^2)\omega+8\xi^2_1(i\tau^{-1}_{0}+2\omega)\}}\\
+		&=-\frac{1}{N}\sum_{k_1} 2\left(-\pdv{n_F(E_1)}{E_1}\right) \frac{\{E^2_1(\tau^{-1}_{0}-2i\omega)^2\omega+8\Delta^2(i\xi^2_1\tau^{-1}_{0}+2E^2_1\omega)\}}{E^2_1\{(16\Delta^2+(\tau^{-1}_{0}-2i\omega)^2)\omega+8\xi^2_1(i\tau^{-1}_{0}+2\omega)\}}
+	\end{align}
+	Now we evaluate the Advanced-Advanced+ Retarded-Retarded components of $\Pi_{11}$. As done for the $\Pi_{00}$ case we see that 
+	\begin{align}
+		\Pi^{AA+RR}_{11} = -\frac{1}{N}\sum_{k_1} \Tr\left[\sigma_1\int^{\infty}_{\infty} \frac{d\epsilon}{2\pi} (n_F(\epsilon-\omega/2)+n_F(\epsilon-\omega/2))\Im[G^{R}(\epsilon-\omega/2)\Lambda^{RR}_1 G^{R}(\epsilon+\omega/2)]\right]
+	\end{align}
+	Claim: 
+	\begin{equation}
+		\Lambda_1(z_{1;-}+i\delta,z_{1;+}+i\delta)= \sigma_{1}+\mathcal{O}\left(\frac{\tau^{-1}}{\Delta}\right)
+	\end{equation}
+	This gives us that 
+	\begin{align}
+		\Pi^{AA+RR}_{11} = -\frac{1}{N} \sum_{k_1}\Tr{\int \frac{d\epsilon}{2\pi}(n_F(\epsilon_{-})+n_F(\epsilon_{+}))\Im[\sigma_1 G^{R}(\epsilon_{-})\sigma_1G^{R}(\epsilon_{+})]}
+	\end{align}
+	Now, notice the fact that 
+	\begin{align}
+		\sigma_1 G^{R}(k,\epsilon)\sigma_1 = (\epsilon \sigma_0-\xi_1\sigma_3+\Delta\sigma_1)\left[\mathcal{P}\left(\frac{1}{\epsilon^2-\xi_1^2-
+			\Delta^2}\right) -i\pi\delta(\epsilon^2-\xi_1^2-\Delta^2) \right] 
+	\end{align}
+	Then, we get that 
+	\begin{align}
+		\Im[\Tr[\sigma_1 G(\epsilon_{-})\sigma_1G(\epsilon_{+})]] = \Im\left[\frac{2(-\xi_{1;+}\xi_{1;-}+\Delta^2+\epsilon_{1;-}\epsilon_{1;+})}{(\epsilon^2_{1;+}-E^2_{1;+}+2i\delta \epsilon_{1;+})(\epsilon^2_{1;-}-E^2_{1;-}+2i\delta \epsilon_{1;-})}\right]
+	\end{align}
+	Expanding in second order in $\omega$ and $\xi=v_Fq$, we can then make the approximation that 
+	\begin{align}\label{eq:approximation_of_denom_derived_by_us}
+		&\Im\left[\frac{1}{(z^2_{1;+}-E^2_{1;+}+2i\delta z_{1;+})(z^2_{1;-}-E^2_{1;-}+2i\delta \epsilon_{1;-})}\right] = \sum_{m_1=\pm} \frac{\pi}{4E^2_{1}} \left[\frac{\delta(z-m_1E_1)}{m_1E_1}+\delta'(z-m_1E_1)\right] \nonumber \\
+		&+\frac{\omega^2\pi}{32E^4_1}\left[\frac{2\delta(z-m_1E_1)}{m_1E_1}+2\delta'(z-m_1E_1) + m_1E_1\delta^{''}(z-m_1E_1)+\frac{E^2_1}{3}\delta^{'''}(z-m_1E_1)\right] \\
+		&+ \frac{\xi^2\pi}{32E^{6}_1}\left[(2\xi^2_1-3\Delta^2) \frac{\delta(z-m_1E_1)}{m_1E_1} +(2\xi^2_1-3\Delta^2) \delta^{'}(z-m_1E_1) +m_1E_1(\xi^2_1-\Delta^2)\delta''+\frac{E^2_1}{3}\xi^2_1\delta'''\right]
+	\end{align}
+	where $z_{1;+} = z+\omega/2$ and $z_{1;-} = z-\omega/2$.
+	Now using this, we try to simply the integral for $\Pi_{11}$. We finally get that,
+	
+	So, we get that 
+	\begin{align}
+		\Pi^{AA+RR}_{11}(0,\omega) &= -\frac{1}{N}\sum_{k_1}\left[\frac{1-2n_F(E_1)}{E_1} -\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1}  \right. \nonumber  \\
+		&\left.+\frac{\omega^2\xi^2_1}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right] \\
+		&= -\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1\left[\frac{1-2n_F(E_1)}{E_1} -\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1} \right.\nonumber\\
+		&\left.+\frac{\omega^2\xi^2_1}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right]\\
+		&= -\frac{N(0)g^2}{2\lambda} -\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1\left[-\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1} \right.\nonumber\\
+		&\left.+\frac{\omega^2\xi^2_1}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right]
+	\end{align}
+	
+	
+	\begin{align}
+		\Pi(0,\omega)_{11} &= \Pi^{AR}(0,\omega) +\Pi^{AA+RR}(0,\omega) \\
+		&=-\frac{1}{N}\sum_{k_1} 2\left(-\pdv{n_F(E_1)}{E_1}\right) \frac{\{E^2_1(\tau^{-1}_{0}-2i\omega)^2\omega+8\Delta^2(i\xi^2_1\tau^{-1}_{0}+2E^2_1\omega)\}}{E^2_1\{(16\Delta^2+(\tau^{-1}_{0}-2i\omega)^2)\omega+8\xi^2_1(i\tau^{-1}_{0}+2\omega)\}} \nonumber \\
+		&-\frac{N(0)}{2\lambda} -\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1\left[-\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1} \right.\nonumber\\
+		&\left.+\frac{\omega^2\xi^2_1}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right] \\
+		&=-\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1 2\left(-\pdv{n_F(E_1)}{E_1}\right) \frac{\{E^2_1(\tau^{-1}_{0}-2i\omega)^2\omega+8\Delta^2(i\xi^2_1\tau^{-1}_{0}+2E^2_1\omega)\}}{E^2_1\{(16\Delta^2+(\tau^{-1}_{0}-2i\omega)^2)\omega+8\xi^2_1(i\tau^{-1}_{0}+2\omega)\}} \nonumber \\
+		&-\frac{N(0)}{2\lambda} -\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1\left[-\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1} \right.\nonumber\\
+		&\left.+\frac{\omega^2\xi^2_1}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right] 
+	\end{align}
+	Hence, the final for the Amplitude mode is given by 
+	\begin{align}
+		D^{-1}_{11}(0,\omega) &= [D^{0}(0,\omega)]^{-1}-2\times\frac{g^2}{2} \Pi_{11}(0,\omega)\\ 
+		=& [D^{0}(0,\omega)]^{-1}+g^2\left[\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1 2\left(-\pdv{n_F(E_1)}{E_1}\right) \frac{\{E^2_1(\tau^{-1}_{0}-2i\omega)^2\omega+8\Delta^2(i\xi^2_1\tau^{-1}_{0}+2E^2_1\omega)\}}{E^2_1\{(16\Delta^2+(\tau^{-1}_{0}-2i\omega)^2)\omega+8\xi^2_1(i\tau^{-1}_{0}+2\omega)\}} \right. \nonumber \\
+		&\left.+\frac{N(0)}{2\lambda} +\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1\left[-\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1} \right. \right.\nonumber\\
+		&\left. \left.+\frac{\omega^2\xi^2_1}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right] \right]
+	\end{align}
+	For small $T$, ignoring derivatives which are 2nd order and above, we get that 
+	\begin{align}
+		D^{-1}_{11}(0,\omega) &=  [D^{0}(0,\omega)]^{-1}+g^2\left[\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1 2\left(-\pdv{n_F(E_1)}{E_1}\right) \frac{\{E^2_1(\tau^{-1}_{0}-2i\omega)^2\omega+8\Delta^2(i\xi^2_1\tau^{-1}_{0}+2E^2_1\omega)\}}{E^2_1\{(16\Delta^2+(\tau^{-1}_{0}-2i\omega)^2)\omega+8\xi^2_1(i\tau^{-1}_{0}+2\omega)\}} \right. \nonumber \\
+		&\left.+\frac{N(0)}{2\lambda} +\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1\left[-\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1} \right. \right.\nonumber\\
+		&\left. \left.+\frac{\omega^2\xi^2_1}{2E^4_1}n'_F(E_1)\right] \right]
+	\end{align}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Numerics for the Damping aspect}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We now show the results of the numerics for the case when we take into account the damping of the Coulombic potential in presence of the phonons modes as done in the previous sub-sections. 
+	\newline
+	We now notice that the phonon mode is given by 
+	\begin{align}
+		D^{-1}_{2} &= [D^{LRA}_{2}]^{-1} -\frac{g^2}{2}\Pi_{20}\tilde{V}(q) \Pi_{02} \\
+		&=[D^{LRA}_{2}]^{-1} - g^2 \frac{v^2_F}{\Delta^2} (N(0))^2 \frac{2 e^2 \pi}{1-\frac{4\pi e^2}{q^2}\Pi_{00}(q,\omega)} 
+	\end{align}
+	where 
+	$\Pi_{00}$ is given by \ref{eq:Pi_00_final_equation} and 
+	\begin{align}
+		[D^{LRA}_2]^{-1}(0,\omega) =  D^{-1}_{0}(0,\omega) +\frac{N(0)g^2}{2\lambda} - \frac{ag^2}{\pi} \alpha_{-}(0,\omega)
+	\end{align}
+	where
+	\begin{equation}
+		\alpha_{-}(0,\omega) = -\omega^2\int^{\infty}_{0} \left[1-2\frac{1}{e^{\beta s}+1} \right] \frac{1}{s(4s^2-\omega^2)} dk
+	\end{equation}
+	with $s=\sqrt{v^2_Fk^2+\Delta^2}$ and 
+	\begin{equation}
+		D_{0}(0,\omega) = \sum^{N}_{n=1}\frac{g^2_n}{g^2}\frac{ 2\Omega_n }{\Omega^2_n-\omega^2}
+	\end{equation}.
+	Now, taking the limit $q\rightarrow 0 $, we can simplify the equation for $D^{-1}_2$ as 
+	\begin{align}
+		\text{denom}_1 \equiv\frac{4\pi e^2}{q^2}\Pi_{00} &= -4\pi e^2 N(0) \frac{v^2_F}{3\Delta^2} -2e^2a \int dk 2 \left[-\pdv{n_F(E_1)}{E_1}\right]\frac{-v^4_Fk^2E^2_1}{\omega^2+i\omega\tau^{-1}_{QP}} \\ 
+		&= -4\pi e^2 N(0) \frac{v^2_F}{3\Delta^2} +2e^2a \int dk 2 \left[-\pdv{n_F(E_1)}{E_1}\right]\frac{v^4_Fk^2E^2_1}{\omega^2+i\omega\tau^{-1}_{QP}}
+	\end{align}
+	This simplifies the expression for $D_2$ as 
+	\begin{align}
+		\lim_{q\rightarrow 0 }D^{-1}_{2} &=[D^{LRA}_{2}]^{-1}(0,\omega) - \frac{2\pi^2 e^2 v^2_F g^2 (N(0))^2 }{\Delta^2(1-\text{denom}_1)} \\
+		&=D^{-1}_{0}(0,\omega) +\frac{N(0)g^2}{2\lambda} - \frac{ag^2}{\pi} \alpha_{-}(0,\omega)- \frac{2\pi^2 e^2 v^2_F g^2 (N(0))^2 }{\Delta^2(1-\text{denom}_1)}
+	\end{align}
+	we now realize that we need to compute $\tau_{i}$ for $i=0,1,2$. For the multi mode case, computation of $\tau_1$ and $\tau_2$ is difficult since we need the poles of the phase and amplitude modes as a function of the mode momentum $q$, which for $N>2$ does not have a closed form solution. Hence, that can not be evaluated (even numerically). Though, we will note that we can indeed evaluate $\tau_0$ since all we need are the bare modes. 
+	\newline
+	We now evaluate $\tau_0$.
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Evaluation of $\tau_0$}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	Remember that 
+	\begin{align}
+		\tau^{-1}_0 &= \frac{4\pi}{N}\sum_{k_2} \sum^{G}_{j=1} \left[\{n_B(\Omega_j)+n_F(E_2)\} \delta(E_2-E_1-\Omega_j) + \{n_B(\Omega_j)+1-n_F(E_2)\} \delta(E_2-E_1+\Omega_j)\}\right]g^2_j  
+	\end{align}
+	We now try to evaluate the $\delta$ functions in the equations. To know that we note that the solutions of the equation 
+	\begin{align}
+		&E_2=E_1+\Omega_j \\
+		&\implies k_2 = \pm \underbrace{\frac{1}{v_F}\sqrt{(E_1+\Omega_j)^2-\Delta^2}}_{k'}
+	\end{align}
+	and
+	\begin{align}
+		&E_2=E_1-\Omega_j \\
+		&\implies k_2 = \pm \underbrace{ \frac{1}{v_F}\sqrt{(E_1-\Omega_j)^2-\Delta^2}}_{k''}
+	\end{align}
+	so we get that
+	This now means that 
+	\begin{align}
+		\tau^{-1}_0 &= \sum^{G}_{j=1}2ag^2_j\int dk_2 \left[
+		\{n_B(\Omega_j)+n_F(E_2)\}  \left\{\frac{\delta(k_2-k_1')}{\left|\pdv{E_2}{k_2}\right|_{k_2=k_1'}}+
+		\frac{\delta(k_2+k_1')}{\left|\pdv{E_2}{k_2}\right|_{k_2=-k_1'}}\right\}\right. \nonumber \\ 
+		&\left.+\{n_B(\Omega_j)+1-n_F(E_2)\} \left\{\frac{\delta(k_2-k_1'')}{\left|\pdv{E_2}{k_2}\right|_{k_2=k_1''}}+
+		\frac{\delta(k_2+k_1'')}{\left|\pdv{E_2}{k_2}\right|_{k_2=-k_1''}}\right\}\right]
+	\end{align}
+	Evaluating the partial derivatives at the points, we see that 
+	\begin{align}
+		\left|\pdv{E_2}{k_2}\right|_{k_2=k_1'} = \left|\pdv{E_2}{k_2}\right|_{k_2=-k_1'} = v_F\frac{\sqrt{(E_1+\Omega_j)^2-\Delta^2}}{E_1+\Omega_j}\\
+		\left|\pdv{E_2}{k_2}\right|_{k_2=k_1''} = \left|\pdv{E_2}{k_2}\right|_{k_2=-k_1''} = v_F\frac{\sqrt{(E_1-\Omega_j)^2-\Delta^2}}{E_1-\Omega_j}
+	\end{align}
+	
+	\begin{align}
+		&\tau^{-1}_0 =\sum^{G}_{j=1}\frac{2ag^2_j}{v_F}\int dk_2 \left[
+		\{n_B(\Omega_j)+n_F(E_2)\} \frac{E_1+\Omega_j}{\sqrt{(E_1+\Omega_j)^2-\Delta^2}} \{\delta(k_2-k_1')+\delta(k_2+k_1')\}\right. \nonumber\\ &\left.+\{n_B(\Omega_j)+1-n_F(E_2)\} \{\delta(k_2-k_1'')+\delta(k_2+k_1'')\}\frac{E_1-\Omega_j}{\sqrt{(E_1-\Omega_j)^2-\Delta^2}} \Theta((E_1-\Omega_j)^2-\Delta^2)\right] \\
+		&= \sum^{G}_{j=1}\frac{4ag^2_j}{v_F} \left[
+		\{n_B(\Omega_j)+n_F(E_1+\Omega_j)\} \frac{E_1+\Omega_j}{\sqrt{(E_1+\Omega_j)^2-\Delta^2}} +\{n_B(\Omega_j)+1-n_F(E_1-\Omega_j)\} \frac{E_1-\Omega_j}{\sqrt{(E_1-\Omega_j)^2-\Delta^2}}\right]
+	\end{align}
+	{\color{red}where the above is valid for $k_1''>0$ which means that $E_1>\Omega_j+\Delta$. In case $E_1<\Omega_j+\Delta$, then we ignore the $E_1-\Omega_j$ term.} 
+	\newline
+	The above is exactly what is written in the code for the numerics for calculation of $\tau^{-1}_{0}$. 
+	\newline
+	\newline
+	Having evaluated $\tau_{0}$, since we are ignoring $\tau_1$ and $\tau_2$, we get that 
+	\begin{equation}
+		\boxed{
+			\tau^{-1}_{QP} = \frac{\Delta^2}{E^2_1}\tau^{-1}_{0}.
+		}
+	\end{equation}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Temperature variation of the Spectra}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	
+	
+	%%%
+	%%%
+	\begin{figure}
+		\begin{subfigure}[b]{0.99\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Damping simulation images/spectral_function_phase_modes_coulomb_and_damping_.jpg}
+			\caption{}
+			\label{fig:spectral_function_phase_modes_coulomb_and_damping}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.99\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Damping simulation images/spectral_function_phase_modes_coulomb_and_damping_coulombic_force_variation.jpg}
+			\caption{}
+			\label{fig:spectral_function_phase_modes_coulomb_and_damping_coulombic_force_variation}
+		\end{subfigure}
+		\caption{(a) depicts the variation of the Spectral function with temperature. (b) depicts the variation of the spectral function when we vary the Coulomb interactions.}
+		\label{fig:Spectral_function_for_coulomb_interactions}
+	\end{figure}
+	%%%
+	%%%
+	
+	%%%
+	%%%
+	\begin{figure}
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Damping simulation images/Phase_mode_peak_variation_data_e_0.169257.jpg}
+			\caption{}
+			\label{fig:Phase_mode_peak_variation_data_e_0p169257}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Damping simulation images/Phase_mode_peak_variation_e_0.0282095.jpg}
+			\caption{}
+			\label{fig:Phase_mode_peak_variation_e_0p0282095}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Damping simulation images/Phase_mode_brodening_variation_e_0.169257_plot.jpg}
+			\caption{}
+			\label{fig:Phase_mode_brodening_variation_e_0p169257_plot}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{Damping simulation images/Phase_mode_brodening_variation_e_0.0282095_plot.jpg}
+			\caption{}
+			\label{fig:Phase_mode_brodening_variation_e_0p0282095_plot}
+		\end{subfigure}
+		\caption{(a) and (b) depicts the variation of the lowest mode when with temperature for the case when $e=0.169257 =1/\sqrt{4\pi})\times0.6$ and $e=0.0282095= 1/\sqrt{4\pi}\times0.1$ respectively. (c) and (d) depicts the variation of the broadening for the lowest mode when with temperature for the case when $e=0.169257 =1/\sqrt{4\pi})\times0.6$ and $e=0.0282095= 1/\sqrt{4\pi}\times0.1$ respectively.}
+		\label{fig:Spectral_function_for_coulomb_interactions}
+	\end{figure}
+	%%%
+	%%%
+	
+	The temperature variation of the Spectral function is shown in figure \ref{fig:spectral_function_phase_modes_coulomb_and_damping}.
+	
+	The value of the constants considered for this scenario (for the code) is now given below 
+	\begin{align}
+		&a=1 \\
+		&\text{$\Delta ...$0}=1 \\
+		&e=\sqrt{\frac{1}{4 \pi }} 0.5\\ 
+		&\text{T$...$crit}=0.6 \\
+		&\text{v$...$F}=1\\
+		&\text{$\omega ...$end}=0.4\\
+		&\text{$\omega ...$start}=0.01\\ 
+		&\text{$\omega ...$step}=0.001\\
+		& k_B=1\\ 
+		&\text{$\omega ...$step$...$spectral$...$function$...$data}=\frac{\text{$\omega ...$step}}{10}\\
+		&\text{density$...$of$...$states}=\frac{2 a}{\pi  \text{v$...$F}}\\
+		&\Omega =\{0.1,0.2,0.3\} \\
+		&\Delta =\text{$\Delta ...$0} \tanh ^{0.55}\left(\sqrt{1.5 \left(\frac{\text{T$...$crit}}{T}-1\right)}\right);\\
+		&\beta =\frac{1}{T k_B}\\ 
+		& \lambda =\{1,1,1\}\\
+		&\Gamma =\{0.01,0.01,0.01\}\\
+		&g=\text{Table}\left[\sqrt{\frac{\lambda [[i]] \Omega [[i]]}{\text{density$...$of$...$states}}},\{i,1,\text{Length}[\Omega ],1\}\right]\\
+		&\Lambda =\sum _{i=1}^{\text{Length}[\lambda ]} \lambda [[i]];\\
+		&G=\sum _{i=1}^{\text{Length}[\lambda ]} g[[i]];
+	\end{align}
+	The mathematica file used for this is named "Spectral function for Pi\_00\_try\_5". 
+	\newline
+	We notice in the figure that the Goldstone mode becomes massive at low temperatures and gives rise to a new mode a=near $\sim 0.1$, while at higher values, we see it resurface again. Unlike for the previous case, when we just introduced the lowest order Feynman diagram in the Dyson equation without the Damping terms, we have now introduced all higher order terms in teh Dyson equation to the phonon propogator which makes the Goldstone broken peak to be inbetween the intiailly first phase mode.  
+	\newline
+	As the temperature increases, we notice the fact that the Goldstone mode (we will now call the "massive Goldstone mode" as the "Goldstone mode") shift to higher values of frequency. In addition, the boradening for the lowest mode increases extremely sharply when contrasted to the other (higher modes/ peaks) at the same Temperature. 
+	\newline
+	This now gives us a good hope that we have exactly what we need. The only issue with Coulomb interaction is that it is now predicting that the higher peaks get pushed to the right. This might just be a result of the fact that I have not really chosen a value of $e$ which is realistic. This is exactly what we will now be focusing our efforts on. Obviopus;y, one important point on the argument is the question if the peak truly is just a massive Goldstone mode. This is exactly what we show in the next subsection.
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Spectral function when we vary the Coulomb interaction}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	Here we discuss the variation of the Spectral function when we vary the Coulomb interaction (shown in figure \ref{fig:spectral_function_phase_modes_coulomb_and_damping_coulombic_force_variation}).
+	\begin{align}
+		&a=1 \\
+		&\text{$\Delta ...$0}=1 \\
+		&\text{T$...$crit}=0.6 \\
+		&\text{v$...$F}=1\\
+		&\text{$\omega ...$end}=0.4\\
+		&\text{$\omega ...$start}=0.01\\ 
+		&\text{$\omega ...$step}=0.001\\
+		& k_B=1\\ 
+		&\text{$\omega ...$step$...$spectral$...$function$...$data}=\frac{\text{$\omega ...$step}}{10}\\
+		&\text{density$...$of$...$states}=\frac{2 a}{\pi  \text{v$...$F}}\\
+		&\Omega =\{0.1,0.2,0.3\} \\
+		&T=0.05\\
+		&\Delta =\text{$\Delta ...$0} \tanh ^{0.55}\left(\sqrt{1.5 \left(\frac{\text{T$...$crit}}{T}-1\right)}\right);\\
+		&\beta =\frac{1}{T k_B}\\ 
+		& \lambda =\{1,1,1\};\\
+		&\Gamma =\{0.01,0.01,0.01\};\\
+		&g=\text{Table}\left[\sqrt{\frac{\lambda [[i]] \Omega [[i]]}{\text{density$...$of$...$states}}},\{i,1,\text{Length}[\Omega ],1\}\right]\\
+		&\Lambda =\sum _{i=1}^{\text{Length}[\lambda ]} \lambda [[i]];\\
+		&G=\sum _{i=1}^{\text{Length}[\lambda ]} g[[i]];
+	\end{align}
+	In \ref{fig:spectral_function_phase_modes_coulomb_and_damping_coulombic_force_variation}, we can clearly see that the first peak seems to start at $\omega=0$ (which it would if $e=0$) and shifts to a finite frequency as $e$ increases. This shows that the above mode is indeed a broken Goldstone mode.
+	\newline
+	The shift in the other 2 peaks is just a result of "level repulsion" between the modes.
+	\newline
+	\newline
+	From the above 2 figure. we can clearly see that we have the effect that we are behind and the qualitative aspects do indeed match what the experiment has. This leads us to believe that we have indeed found a way to explain the experimental scenario. 
+	The only caveat in this is the fact that we have used natural units (i.e.\ $\hbar=1$, $k_b=1$ , and $\Delta=1$), though for the modes we have renormalised them in accordance to the rescaling with $\Delta$. The only real free parameter is $e$ which we need to fix theoretically. 
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Some important issues with regards to the Coulomb potential}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Dimensionality issue}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	What we discuss here is some important dimensional analysis that we had not performed before for the Coulomb potential that we used.
+	\newline
+	\newline
+	For a start, we consider the Fourier transformed Coulomb potential $V(q)$,
+	\begin{equation}
+		V(q) = \frac{4\pi e^2}{\va{q}^2}
+	\end{equation}
+	where $\va{q}$ is a 3D vector. Notice that the dimensions of the Fourier transform (in Natural units) is $\frac{1}{E^2}$, where $E$ here means energy. For a purely 1D FOurier transform, the dimension of the Fourier transform should have been $1$.
+	This clearly indicates some issue with the FOurier transform that we have considered. 
+	\newline
+	\newline
+	In fact, this is another aspect which has been also answered in the write up by Dr. Kopietz. Note that in \cite{}, they have shown that the 3D Coulomb potential can be written as effectively 1D by assuming a Gaussian wavefunction in 2 perpendicular directions, which modifies the 3D potential as
+	\begin{equation}
+		\frac{4\pi e^2}{q^2} \rightarrow \frac{4 \pi e^2}{(a_{\bot}q)^2}
+	\end{equation}
+	where $a_{\bot}$ is the distance of the lattice in the remaining 2 dimensions. 
+	\newline
+	\newline
+	Notice that this resolves some of the issue that we had before with respect to the dimensionality. Though, this does not completely resolve our issue. 
+	To clearly see this, just consider the dielectric function
+	\begin{equation}
+		\epsilon = 1 - \Pi_{00} V(q) 
+	\end{equation}
+	where $\Pi_{00}$ is the self energy without internal phonon damping.
+	Then, 
+	\begin{equation}
+		\epsilon = 1+ \frac{4 \pi e^2 N(0)v^2_F}{3\Delta^2 a^2_{\bot}}
+	\end{equation}
+	Now consider the dimensions of 
+	\begin{equation}
+		\frac{4 \pi e^2 N(0)v^2_F}{3\Delta^2 a^2_{\bot}}
+	\end{equation}
+	In natural units, the dimension of $e=1$, and $v_F=1$, $N(0)= 1/[E]$, $a_{\perp} = \frac{1}{[E]}$, $\Delta = [E]$. So, we get that 
+	\begin{equation}
+		\left[\frac{4 \pi e^2 N(0)v^2_F}{3\Delta^2 a^2_{\bot}}\right] = \frac{1}{[E]}.
+	\end{equation}
+	On the other hand, we need the above term to be dimensionless. In fact, if we notice, the above is just the dimension of length. This can be seen by noticing that the Hamiltonian is written as 
+	\begin{equation}
+		H_C = \frac{1}{L} \sum_{q} V(q) \rho_{e}(q) \rho_{e}(-q)
+	\end{equation}
+	where $L = a\times N$, where $a$ is the lattice length while $N$ is the number of points, and $V(q) = \frac{4 \pi e^2}{(a_{\bot}q)^2}$. So, effectively, $V(q)$ must have the dimensions of energy, which is resolved by the $\frac{1}{a}$ factor. So, effectively, we now get that 
+	\begin{equation}
+		\frac{4 \pi e^2}{(a_{\bot}q)^2} \rightarrow \frac{4 \pi e^2}{a(a_{\bot}q)^2},
+	\end{equation}
+	which now will resolve the dimensionality issue that we have. The above will now change our equations as 
+	\begin{equation}
+		\epsilon(q,\omega) =  1 + \frac{4 e^2 v_F}{3\Delta^2 a^2_{\bot}},
+	\end{equation}
+	\begin{equation}
+		D^{-1}_2 = [A^{-1}_{2}]^{LRA} - \frac{g^2v_F N(0)}{\Delta^2 a^2_{\bot}} \frac{2e^2}{1 + \frac{4  e^2 v_F}{3\Delta^2 a^2_{\bot}}}
+	\end{equation}
+	Note that the above does not yet include the correction term from Dr. Kopietz. Turns out they also have a dimensionality issue which needs some resolution.
+	\newline
+	\newline
+	Note regarding previous results: The previous simulations still hold true due to the fact that we have assumed $a=1$, $v_F=1$ and $N(0) = 2/\pi$ (and assuming we have $a_{\bot}$ then that would also be taken as $1$). 
+	\newline
+	\newline
+	In addition, we should also consider the additional term that Dr. Kopietz has added into the Coulomb interactions. We notice the fact that inherently (by definition, $\alpha = z \sqrt{n_i/M}|\va{q}|$) is a 3D quantity (as $n_i = N_e/V$, where V is 3D volume (only then do the dimensions match?)). This is why using the 3D version of the Coulomb interaction gives them a dimensionless term.
+	\newline
+	\newline
+	Just another side note, it turns out that we have a small factor of 2 wrong in the denominator. So, in principle, we get that 
+	\begin{equation}
+		D^{-1}_2 = [A^{-1}_{2}]^{LRA} - \frac{g^2v_F N(0)}{2\Delta^2 a^2_{\bot}} \frac{e^2}{1 + \frac{2  e^2 v_F}{3\Delta^2 a^2_{\bot}}}
+	\end{equation}
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsubsection{Temperature variation versions}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	The temperature variation version of $\Pi_{00}$ (without phonon damping) is given by the following
+	\begin{align}
+		\Pi_{00}(q,\omega) &=-\frac{a}{2\pi} \int \frac{v^2_Fq^2\Delta^2}{4(v^2_Fk^2+\Delta^2)^{\frac{5}{2}}} [1-2n_F(\beta \sqrt{\Delta^2+v^2_Fk^2})]dk \\
+		&=  -\frac{a}{\pi} \int^{\infty}_{0} \frac{v^2_Fq^2\Delta^2}{4(v^2_Fk^2+\Delta^2)^{\frac{5}{2}}} [1-2n_F(\beta \sqrt{\Delta^2+v^2_Fk^2})]dk
+	\end{align}
+	Making the substitution $x= \frac{v_F k }{\Delta}$, we get that 
+	\begin{align}
+		\Pi_{00}(q,\omega) &=-\frac{av_Fq^2}{4\pi\Delta^2} \int^{\infty}_{0}\frac{1-2n_F(\beta\Delta s')}{(s')^{\frac{5}{2}}}
+	\end{align}
+	which now gives us that 
+	\begin{align}
+		\Pi_{00}(q,\omega) &= \frac{4\pi e^2}{a(a_{\bot}q)^2} \times -\frac{av_Fq^2}{4\pi\Delta^2} \int^{\infty}_{0}\frac{1-2n_F(\beta\Delta s')}{(s')^{\frac{5}{2}}} dx \\
+		&=-\frac{e^2 v_F}{a^2_{\bot}\Delta^2} \int^{\infty}_{0}\frac{1-2n_F(\beta\Delta s')}{(s')^{5}} dx
+	\end{align}
+	where $s' = \sqrt{1+x^2}$.
+	so, we get that the final equation for $\epsilon$ is given by 
+	\begin{equation}
+		\boxed{
+			\epsilon(0,\omega) = 1+ \frac{e^2 v_F}{a^2_{\bot}\Delta^2} \int^{\infty}_{0}\frac{1-2n_F(\beta\Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{5}{2}}}dx
+		}
+	\end{equation}
+	The temperature variation version of $\Pi_{20}$ is given 
+	\begin{align}
+		\Pi_{20} = -\frac{a}{2\pi}\int\frac{i \Delta  q v_F}{2 \left(\Delta ^2+k^2 v_F^2\right)^{3/2}}
+	\end{align}
+	Using the same substitution as before, we get that 
+	\begin{align}
+		\Pi_{20} = -\frac{iaq}{2\pi v_F}\int^{\infty}_{0} \frac{1-2n_F(\beta \Delta \sqrt{1+x^2})}{(1+x^2)^{\frac{3}{2}}} dx
+	\end{align}
+	Using the fact that 
+	\begin{equation}
+		\Pi_{20} = -\Pi_{02}
+	\end{equation}
+	we get that 
+	\begin{align}
+		\Pi_{20}V_q  \Pi_{02} = \frac{e^2a}{\pi \Delta^2a^2_{\bot}} \left[\int^{\infty}_{0} \frac{1-2n_F(\beta\Delta s')}{(1+x^2)^{\frac{3}{2}}}dx\right]^2
+	\end{align}
+	So, we get the final result as 
+	\begin{align}
+		\boxed{
+			D^{-1}_2 = [A^{-1}_{2}]^{LRA} -\frac{g^2}{2} \frac{e^2a}{\pi \Delta^2a^2_{\bot}} \left[\int^{\infty}_{0} \frac{1-2n_F(\beta\Delta s')}{(1+x^2)^{\frac{3}{2}}}dx\right]^2 \times \left[1+ \frac{e^2 v_F}{a^2_{\bot}\Delta^2} \int^{\infty}_{0}\frac{1-2n_F(\beta\Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{5}{2}}}dx\right]^{-1}
+		}
+	\end{align}
+	So defining $N(0) = \frac{a}{\pi v_F}$ (Density of states per spin) , we can simplify the above expression as 
+	\begin{align}
+		D^{-1}_2 = [A^{-1}_{2}]^{LRA} -\frac{g^2}{2} \frac{e^2v_FN(0)}{\pi \Delta^2a^2_{\bot}} \left[\int^{\infty}_{0} \frac{1-2n_F(\beta\Delta s')}{(1+x^2)^{\frac{3}{2}}}dx\right]^2 \times \left[1+ \frac{e^2 v_F}{a^2_{\bot}\Delta^2} \int^{\infty}_{0}\frac{1-2n_F(\beta\Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{5}{2}}}dx\right]^{-1}
+	\end{align}
+	where 
+	\begin{equation}
+		[A^{-1}_{-}]^{LRA}(0,\omega) = g^2N(0) \times \left[\frac{1}{\sum_{n} \lambda_n \frac{\Omega^2_n}{\omega^2-\Omega^2_n}}+\frac{1}{\lambda} + \frac{\omega^2}{4\Delta^2}\int^{\infty}_{0} \left\{1 - \frac{2}{\exp({\Delta\beta s'})+1}\right\} \frac{dx}{s'\left(s'^2-\frac{\omega^2}{4\Delta^2}\right)} \right] 
+	\end{equation}
+	Note the fact that this is a little bit different from the previous way we have written $A_{-}$ and this is simply because of the fact that we had defined $N(0) = \frac{2a}{\pi v_F}$. So, effectively, we get that 
+	{\color{red}
+		\begin{empheq}[box=\fbox]{align}
+			D^{-1}_2(0,\omega) = g^2N(0) \times \left[\frac{1}{\sum_{n} \lambda_n \frac{\Omega^2_n}{\omega^2-\Omega^2_n}}+\frac{1}{\lambda} + \frac{\omega^2}{4\Delta^2}\int^{\infty}_{0} \left\{1 - \frac{2}{\exp({\Delta\beta s'})+1}\right\} \frac{dx}{s'\left(s'^2-\frac{\omega^2}{4\Delta^2}\right)} \right. \nonumber \\
+			\left.  - \frac{e^2v_F}{2\pi \Delta^2a^2_{\bot}} \left\{\int^{\infty}_{0} \frac{1-2n_F(\beta\Delta s')}{(1+x^2)^{\frac{3}{2}}}dx\right\}^2 \times \left\{1+ \frac{e^2 v_F}{a^2_{\bot}\Delta^2} \int^{\infty}_{0}\frac{1-2n_F(\beta\Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{5}{2}}}dx\right\}^{-1} \right]
+		\end{empheq}
+	}
+	where 
+	\begin{equation}
+		n_F(\Delta \beta s') = \frac{1}{1+\exp({\Delta\beta \sqrt{1+x^2}})}.
+	\end{equation}
+	This finally gives us the phase mode propagator including the Coulomb interactions (but without Damping).
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\appendix
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Derivation of the approximation \ref{eq:approximation_of_denom_derived_by_us} }
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We now derive the approximation \ref{eq:approximation_of_denom_derived_by_us}. For this, we expand the denominator for small $\omega$ and $\xi$ as 
+	\begin{align}
+		\frac{1}{(z^2_{1;+}-E^2_{1;+})(z^2_{1;-}-E^2_{1;-})} \approx \frac{1}{(z^2-E^2_1)^2} -\frac{2z\xi\xi_1\omega}{(z^2-E^2_1)^4} +\frac{\xi^2(z^2-\Delta^2+\xi^2_1)}{2(z^2-E^2_1)^4} + \frac{\omega^2(z^2+E^2_1)}{2(z^2-E^2_1)^4}
+	\end{align}
+	We note the fact that the term  
+	\begin{equation}
+		-\frac{2z\xi\xi_1\omega}{(z^2-E^2_1)^4}
+	\end{equation}
+	sums up to $0$ because of the summation of $\xi_1$  from $-\infty$ to $\infty$. Hence, we ignore that term. 
+	\newline
+	\begin{align}
+		\frac{1}{(z^2-E^2_1)^2} = \frac{1}{4E^2_1} \left\{\frac{1}{E_1}\left(\frac{1}{z+E_1} - \frac{1}{z-E_1}\right)+ \left(\frac{1}{(z+E_1)^2} + \frac{1}{(z-E_1)^2}\right)\right\}
+	\end{align}
+	We now note that 
+	\begin{align}
+		\frac{1}{(z+E_1)^2} = -\pdv{z}\left(\frac{1}{z+E_1}\right) \\
+		\frac{1}{(z-E_1)^2} = -\pdv{z}\left(\frac{1}{z-E_1}\right)
+	\end{align}
+	So, we now get that 
+	\begin{align}
+		\Im\left[\frac{1}{(z^2-E^2_1)^2}\right] &= \frac{1}{4E^2_1} \left[\frac{-\pi}{E_1}\left\{\delta(z+E_1) - \delta(z-E_1)\right\} -(-\pi)\{\delta(z-E_1) +\delta(z+E_1) \}\right] \\
+		&= \frac{\pi}{4E^2_1} \left[\frac{1}{E_1}\left\{ \delta(z-E_1)-\delta(z+E_1)\right\} +\{\delta(z-E_1) +\delta(z+E_1) \}\right]\\
+		&= \sum_{m_1=\pm} \frac{\pi}{4E^2_1} \left[\frac{\delta(z-m_1E_1)}{m_1E_1} +\delta(z-m_1E_1) \right]
+	\end{align}
+	Now we consider the term 
+	\begin{equation}
+		\frac{\omega^2(z^2+E^2_1)}{2(z^2-E^2_1)^4}
+	\end{equation}
+	To be able to beak this down, we consider the identities
+	\begin{align}
+		\frac{1}{z-E_1}-\frac{1}{z+E_1} = \frac{2E_1}{(z^2-E^2_1)} \equiv T_1 \\
+		\frac{1}{(z-E_1)^2}+\frac{1}{(z+E_1)^2} = \frac{2(z^2+E^2_1)}{(z^2-E^2_1)^2} \equiv T_2 \\
+		\frac{1}{(z-E_1)^3}-\frac{1}{(z+E_1)^3} = \frac{2E^3_1+6E_1z^2_1}{(z^2-E^2_1)^3} \equiv -T_3\\
+		\frac{1}{(z-E_1)^4}+\frac{1}{(z+E_1)^4} = \frac{2E^4_1+12E^2_1z^2_1+2z^4}{(z^2-E^2_1)^4} \equiv T_4
+	\end{align}
+	So, basically ,we need to solve the equation 
+	\begin{equation}
+		AT_1+BT_2+CT_3+DT_4 =\frac{(^2+E^2_1)}{(z^2-E^2_1)^4}
+	\end{equation}
+	This now gives us 
+	\begin{align}
+		&A'(-2E^7_1+6E^5_1z^2-6E^3_1z^4+2E_1z^6) \\
+		&+B'(2E^6_1-2E^4_1z^2-2E^2_1z^4+2z^6) \\
+		&+C'(2E^5_1+4E^3_1z^2-6E_1z^4)\\
+		&+D'(2E^4_1+12E^2_1z^2+2z^4) = z^2+E^2_1
+	\end{align}
+	To make things a bit easier, we instead solve for the equation 
+	\begin{align}
+		&A(-2E^7_1+6E^5_1z^2-6E^3_1z^4+2E_1z^6) \\
+		&+B(2E^6_1-2E^4_1z^2-2E^2_1z^4+2z^6) \\
+		&+C(2E^5_1+4E^3_1z^2-6E_1z^4)\\
+		&+D(2E^4_1+12E^2_1z^2+2z^4) = E^4_1(z^2+E^2_1)
+	\end{align}
+	where $A' = A/E^4$, $B' = B/E^4$,$C' = C/E^4$ and $D' = D/E^4$. Writing 
+	\begin{align}
+		A=\frac{a}{E_1}\\
+		B = b\\
+		C = E_1 c\\
+		D = E^2_1 d
+	\end{align}
+	we get that 
+	\begin{align}
+		&a(-2E^6_1+6E^4_1z^2-6E^2_1z^4+2z^6) \\
+		&+b(2E^6_1-2E^4_1z^2-2E^2_1z^4+2z^6) \\
+		&+c(2E^6_1+4E^4_1z^2-6E_2z^4)\\
+		&+d(2E^6_1+12E^4_1z^2+2E^2_1z^4) = E^4_1(z^2+E^2_1)
+	\end{align}
+	The above gives us the set of equations 
+	\begin{align}
+		-2a+2b+2c+2d = 1 \\
+		6a-2b+4c+12d = 1 \\
+		-6a-2b-6c+2d = 0 \\
+		2a+2b=0
+	\end{align}
+	On solving the above set of equations, we get that 
+	\begin{align}
+		a=b=c=d=\frac{1}{8}
+	\end{align}
+	This now gives us that 
+	\begin{align}
+		\frac{\omega^2(z^2+E^2_1)}{2(z^2-E^2_1)^4}
+		&= \frac{\omega^2}{16E^4_1}\left[ -\frac{1}{E_1}\left(\frac{1}{z-E_1}-\frac{1}{z+E_1}\right)\right.+\left(\frac{1}{(z-E_1)^2}+\frac{1}{(z+E_1)^2}  \right) \nonumber \\
+		&\left.E_1\left(\frac{1}{(z-E_1)^3}-\frac{1}{(z+E_1)^3} \right) + E^2_1\left(\frac{1}{(z-E_1)^4}+\frac{1}{(z+E_1)^4} \right)\right]
+		\\
+		&=\frac{\omega^2}{16E^4_1}\left[ -\frac{1}{E_1}\left(\frac{1}{z-E_1}-\frac{1}{z+E_1}\right)\right.- \dv{z}\left(\frac{1}{z-E_1}+\frac{1}{z+E_1}  \right) \nonumber \\
+		&\left.\frac{E_1}{2}\dv[2]{z}\left(\frac{1}{z-E_1}-\frac{1}{z+E_1} \right) - \frac{E^2_1}{6}\dv[3]{z}\left(\frac{1}{z-E_1}+\frac{1}{z+E_1} \right)\right]
+	\end{align}
+	So, we get that 
+	\begin{align}
+		\Im \left[ \frac{\omega^2(z^2+E^2_1)}{2(z^2-E^2_1)^4}\right]
+		&=\frac{\omega^2}{16E^4_1}\left[ -\frac{-\pi}{E_1}\left(\delta(z-E_1)-\delta(z+E_1)\right)\right.-(-\pi) \dv{z}\left(\delta(z-E_1)+\delta(z+E_1)  \right) \nonumber \\
+		&\left.(-\pi)\frac{E_1}{2}\dv[2]{z}\left(\delta(z-E_1)-\delta(z+E_1) \right) - (-\pi) \frac{E^2_1}{6}\dv[3]{z}\left(\delta(z-E_1)+
+		\delta(z+E_1) \right)\right] \\
+		&=\sum_{m_1=\pm}\frac{\omega^2\pi}{32E^4_1}\left[ 2\frac{\delta(z-E_1)}{m_1E_1}+ 2\delta'(z-m_1E_1) +m_1E_1\delta''(z-m_1E_1) +\frac{E_1}{3}\delta'''(z-m_1E_1) \right]
+	\end{align}
+	{\color{red}Note- We should note here that the calculation done in the section for $\Pi^{AA+RR}_{11}$ was NOT done with the factor of $2$ for $\delta$ and $\delta'$. }
+	\newline
+	Now, we deal with the final term
+	\begin{align}
+		\frac{\xi^2}{2}\frac{z^2-\Delta^2+\xi^2_1}{(z^2-E^2_1)^2} &= \frac{\xi^2}{2}\frac{z^2+E^2_1-2\Delta^2}{(z^2-\Delta^2-\xi^2_1)^4}\\
+		&=\frac{\xi^2}{2} \left[ \frac{z^2-E^2_1}{(z^2-E^2_1)^4} - \frac{2\Delta^2}{(z^2-E^2_1)^4} \right]
+	\end{align}
+	Now, we have already done the calculation for the first term. We now need to find the same for the second term 
+	\begin{equation}
+		\frac{1}{(z^2-E^2_1)^4} = \frac{1}{E^6_1} \frac{E^6_1}{(z^2-E^2_1)^4}
+	\end{equation}
+	So, then as before, we get that the equations become
+	\begin{align}
+		-2a+2b+2c+2d = 1 \\
+		6a-2b+4c+12d = 0 \\
+		-6a-2b-6c+2d = 0 \\
+		2a+2b=0
+	\end{align}
+	Then, we get that 
+	\begin{align}
+		&a= -\frac{5}{32} \\
+		&b= \frac{5}{32} \\
+		&c= \frac{1}{8} \\
+		&d= -\frac{1}{16} 
+	\end{align}
+	So, then we get that
+	\begin{align}
+		\frac{1}{(z^2-E^2)^4} = \frac{1}{E^6_1} \left[ -\frac{5}{32}\frac{T_1}{E_1} +\frac{5}{32}T_2 +\frac{1}{8} E_1 T_3 + \frac{1}{16}E^2_1T_4 \right]
+	\end{align}
+	This now gives us that 
+	\begin{align}
+		\frac{z^2+E^2_1}{(z^2-E^2_1)^2} - \frac{2\Delta^2}{(z^2-E^2_1)^2} = \frac{1}{8E^6_1} \left[-\frac{T_1}{2E_1}(2\xi^2_1-3\Delta^2) + \frac{T_2}{2}(2\xi^2_1-3\Delta^2) + T_3E_1 (\xi^2_1-\Delta^2) +T_4E^2_1\xi^2_1\right]
+	\end{align}
+	This effectively gives us that 
+	\begin{align}
+		\Im\left[\frac{\xi^2_1}{2}\times\frac{z^2-\Delta^2-\xi^2_1}{(z^2-E^2_1)^2}\right] = \sum_{m_1=\pm} \frac{\xi^2\pi}{32E^2_1}\left[(2\xi^2_1-3\Delta^2)\frac{\delta}{m_1E_1}+ (2\xi^2_1-3\Delta^2)\delta' + (\xi^2_1-\Delta^2) m_1E_1\delta'' +\frac{E^2_1}{3} \xi^2_1\delta'''\right]
+	\end{align}
+	The sum of the three equations gives us the final result.
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Calculation of $\Pi^{AA+RR}_{00}$ using approximation \ref{eq:approximation_of_denom_derived_by_us}}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We now try to apply the approximation \ref{eq:approximation_of_denom_derived_by_us} for finding $\Pi^{AA+RR}_{00}$. So, we now consider the integral
+	\begin{align}
+		I &= \int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi} (n_F(\epsilon-\omega/2)+n_F(\epsilon+\omega/2)) \times 2(\epsilon_{1;+}\epsilon_{1;-}+\xi_{1;+}\xi_{1;-}+\Delta^2) \nonumber \\
+		&\sum_{m_1=\pm} \left[\frac{\pi}{4E^2_1}\left\{\frac{\delta(\epsilon-m_1E_1)}{m_1E_1} + \delta'(\epsilon-m_1E_1)\right\} +\frac{\omega^2\pi}{32E^4_1}\left\{\frac{2\delta}{m_1 E_1} + 2\delta'+E_1m_1\delta'' +\frac{E^2_1}{3}\delta'''  \right\}  \right. \nonumber\\
+		&\left.+\frac{\xi^2\pi}{32E^6_1}\left\{\frac{2\xi^2_1-3\Delta^2}{m_1E_1}\delta +(2\xi^2_1-3\Delta^2)\delta' +(\xi^2_1-\Delta^2)m_1E_1\delta'' + \frac{\xi^2_1E^2_1}{3}\delta''' \right\} \right]
+	\end{align}
+	where $\delta\equiv \delta(\epsilon-m_1E_1)$. Now taking the approximation 
+	\begin{equation}
+		n_F(\epsilon+\omega/2)+n_F(\epsilon-\omega/2) \approx 2n_F(\epsilon) 
+	\end{equation}
+	and defining 
+	\begin{equation}
+		g(\epsilon) = \left(\epsilon^2-\frac{\omega^2}{4}+\Delta^2 +\xi^2_1 -\frac{\xi^2}{4}\right)
+	\end{equation}
+	So, we now get that the integral becomes 
+	\begin{align}
+		I &= \int^{\infty}_{-\infty} d\epsilon  \times 2n_F(\epsilon) \delta(\epsilon-m_1E_1)  \nonumber \\
+		&\sum_{m_1=\pm} \left[\frac{1}{4E^2_1}\left\{\frac{g(\epsilon)}{m_1E_1} + g'(\epsilon)\right\} +\frac{\omega^2}{32E^4_1}\left\{\frac{2g(\epsilon)}{m_1 E_1} + 2g'(\epsilon)+E_1m_1g''(\epsilon) +\frac{E^2_1}{3}g'''(\epsilon)  \right\}  \right. \nonumber\\
+		&\left.+\frac{\xi^2}{32E^6_1}\left\{\frac{2\xi^2_1-3\Delta^2}{m_1E_1}g(\epsilon) +(2\xi^2_1-3\Delta^2)g'(\epsilon) +(\xi^2_1-\Delta^2)g''(\epsilon)m_1E_1 + \frac{\xi^2_1E^2_1}{3}g'''(\epsilon) \right\} \right] \\
+		&= 2\sum_{m_1=\pm} n_F(m_1E_1) \left[\frac{1}{4E^2_1}\left\{\frac{g(m_1E_1)}{m_1E_1} + g'(m_1E_1)\right\} +\frac{\omega^2}{32E^4_1}\left\{\frac{2g(m_1E_1)}{m_1 E_1} + 2g'(m_1E_1)+E_1m_1g''(m_1E_1) +\frac{E^2_1}{3}g'''(m_1E_1)  \right\}  \right. \nonumber\\
+		&\left.+\frac{\xi^2}{32E^6_1}\left\{\frac{2\xi^2_1-3\Delta^2}{m_1E_1}g(m_1E_1) +(2\xi^2_1-3\Delta^2)g'(m_1E_1) +(\xi^2_1-\Delta^2)m_1E_1g''(m_1E_1) + \frac{\xi^2_1E^2_1}{3}g'''(m_1E_1) \right\} \right] \\
+		&= 2\sum_{m_1=\pm} \frac{\{8E^4_1+\xi^2(2\xi^2_1-3\Delta^2)+2E^2_1\omega^2\}g(m_1E_1)}{32m_1E^7_1} -\frac{(8E^4_1+\xi^2(2\xi^2_1-3\Delta^2)+2E^2_1\omega^2)g'(m_1E_1)}{32E^6_1} \nonumber \\
+		&+m_1\frac{(E^2_1\omega^2+\xi^2\xi^2_1-\Delta^2\xi^2_1)g''(m_1E_1)}{32E^5_1}-\frac{(\xi^2\xi^2_1+\omega^2E^2_1)g'''(m_1E_1)}{96E^4_1}
+	\end{align}
+	Using the fact that 
+	\begin{align}
+		&g(\epsilon) = \left(\epsilon^2+\Delta^2+\xi^2_1-\frac{\omega^2}{4}-\frac{\epsilon^2}{4}\right)n_F(\epsilon) \\
+		&g'(m_1E_1) = 2(m_1E_1) n_F(m_1E_1)+ \left(\epsilon^2+\Delta^2+\xi^2_1-\frac{\omega^2}{4}-\frac{\epsilon^2}{4}\right)n'_F(\epsilon) \\
+		&g''(m_1E_1) = 2E_1 n_F(m_1E_1)+ 4(m_1E_1)n'_F(m_1E_1)+\left(\epsilon^2+\Delta^2+\xi^2_1-\frac{\omega^2}{4}-\frac{\epsilon^2}{4}\right)n''_F(\epsilon) \\
+		&g'''(m_1E_1) = 6 n'_F(m_1E_1)+ 6(m_1E_1)n''_F(m_1E_1)+\left(\epsilon^2+\Delta^2+\xi^2_1-\frac{\omega^2}{4}-\frac{\epsilon^2}{4}\right)n'''_F(\epsilon)
+	\end{align}
+	We now consider terms $\propto n'''_F(m_1E_1)$. We get that 
+	\begin{align}
+		-\sum_{m_1=\pm} \frac{(E^2_1+\Delta^2+\xi^2_1-\omega^2/4-\xi^2/4)(\xi^2\xi^2_1+E^2_1\omega^2)n'''_F(m_1E_1)}{96E^4_1}
+	\end{align}
+	To simplify the upcoming expressions, we use the following identities
+	\begin{align}
+		n'''_F(E_1) = n'''_F(-E_1) = n'''_F(m_1E_1) \\
+		n''_F(E_1) = -n''_F(-E_1) = m_1n''_F(m_1E_1)\\
+		n'_F(E_1) = n'_F(-E_1) = n'_F(m_1E_1)\\
+		n_F(-E_1) = 1-n_F(E_1)
+	\end{align}
+	Then we get that 
+	\begin{align}
+		-\frac{(E^2_1+\Delta^2+\xi^2_1-\omega^2/4-\xi^2/4)(\xi^2\xi^2_1+E^2_1\omega^2)n'''_F(m_1E_1)}{48E^4_1}
+	\end{align}
+	Keeping terms upto $\mathcal{O}(\omega^2)$ and $\mathcal{O}(\xi^2)$ (NOT $\mathcal{O}(\omega^2\xi^2)$) 
+	\begin{align}
+		=\frac{\xi^2\xi^2_1+E^2_1\omega^2}{24E^2_1} n'''_F(E_1)
+	\end{align}
+	Now we consider terms $\propto n''_F(E_1)$ which is given by 
+	\begin{align}
+		=\sum_{m_1=\pm} \left\{-6E^4_1(\xi^2\xi^2_1+E^2_1\omega^2)+3E^2_1\left(E^2_1+\Delta^2+\xi^2_1-\frac{\xi^2}{4}-\frac{\omega^2}{4}\right)(E^2_1\omega^2-\Delta^2\xi^2+\xi^2\xi^2_1)\right\} \times \frac{m_1n''_F(m_1E_1)}{96E^7_1} \\ 
+		=\left\{-6E^4_1(\xi^2\xi^2_1+E^2_1\omega^2)+3E^2_1\left(E^2_1+\Delta^2+\xi^2_1-\frac{\xi^2}{4}-\frac{\omega^2}{4}\right)(E^2_1\omega^2-\Delta^2\xi^2+\xi^2\xi^2_1)\right\} \times \frac{m_1n''_F(m_1E_1)}{96E^7_1}
+	\end{align}
+	As before, keeping terms upto $\mathcal{O}(\omega^2)$ and $\mathcal{O}(\xi^2)$ in the numerator, we get 
+	\begin{align}
+		\approx \xi^2(-6\Delta^6+12\Delta^2\xi^2-6\Delta^2\xi^4_1)\frac{n''_F(E_1)}{48E^7_1} = \frac{-\xi^2_1\Delta^2}{8E^3_1} n''_F(E_1)
+	\end{align}
+	Next we consider the terms $\propto n'_F(E_1)$, which are given by 
+	\begin{align}
+		\sum_{m_1=\pm }\left\{-6E^3_1(\xi^2_1\xi^2+E^2_1\omega^2)+12E^3_1(-\Delta^2\xi^2+\xi^2\xi^2_1+E^2_1\omega^2) -3E_1\left(2E^2_1-\frac{\xi^2}{4}-\frac{\omega^2}{4}\right)(8E^4_1+\xi^2(2\xi^2_1-3\Delta^2)+2E^2_1\omega^2) \right\} \nonumber \\
+		\times \frac{n'_F(E_1)}{48E^7_1}
+	\end{align}
+	Keeping terms upto $\mathcal{O}(\omega^2)$ and $\mathcal{O}(\xi^2)$, we get 
+	that the numerator becomes
+	\begin{align}
+		\text{Numerator} \approx (-48E^7_1+12\Delta^2\xi^2E^3_1)n'_F(E_1)
+	\end{align}
+	So, the terms is 
+	\begin{align}
+		\approx -n'_F(E_1) + \frac{\Delta^2\xi^2}{4E^4_1} n'_F(E_1)
+	\end{align}
+	We finally consider terms $\propto n_F(m_1E_1)$, we now get that 
+	\begin{align}
+		&=\sum_{m_1=\pm} \left[6E^2_1m_1(-\Delta^2\xi^2+\xi^2\xi^2_1+E^2_1\omega^2)-6E^2_1m_1\{8E^4_1+\xi^2(-3\Delta^2+2\xi^2_1)+2E^2_1\omega^2\} \right. \nonumber
+		\\
+		&\left.+\frac{3}{m_1}\left(2E^2_1-\frac{\omega^2}{4}-\frac{\xi^2}{4}\right)\{8E^4_1+\xi^2(2\xi^2_1-3\Delta^2)+2E^2_1\omega^2\}\right]\times\frac{n_F(m_1E_1)}{96E^7_1}\\
+		&= -[32E^6_1-8E^4_1(4\Delta^2-\xi^2+4\xi^2_1-\omega^2)-\xi^2(3\Delta^2-2\xi^2_1)(\xi^2+\omega^2-4E^2_1)+2E^2_1\{\omega^2(\xi^2-4\xi^2_1+\omega^2)-2\Delta^2(\xi^2+2\omega^2)\}] \nonumber \\ 
+		&\times\frac{2n_F(E_1)-1}{128E^7_1}
+	\end{align}
+	Now consider the numerator. Keeping terms upto $\mathcal{O}(\omega^2)$ and $\mathcal{O}(\xi^2)$, we get 
+	\begin{align}
+		&\approx 4(8E^6_1-8E^4_1\Delta^2-8E^4_1\xi^2) + 4\xi^2(2E^4_1-E^2_1\Delta^2+3\Delta^4+\Delta^2\xi^2_1-2\xi^4_1) + 4(2E^4_1-2E^2_1\Delta^2-2E^2_1\xi^2_1)\omega^2\\
+		&= 16\Delta^2\xi^2(\Delta^2+\xi^2_1)\\ 
+		&= 16\Delta^2\xi^2E^2_1
+	\end{align}
+	So the total term is now 
+	\begin{align}
+		=\frac{\Delta^2\xi^2}{8E^5_1}(1-2n_F(E_1))
+	\end{align}
+	Hence, we find that 
+	\begin{align}
+		I &= \frac{\Delta^2\xi^2}{4E^5_1}(1-2n_F(E_1)) -2n'_F(E_1) +\frac{\Delta^2\xi^2}{2E^4_1}n'_F(E_1) - \frac{\xi^2\Delta^2}{4E^3_1} n''_F(E_1) +\frac{\xi^2\xi^2_1+E^2_1\omega^2}{12E^2_1}n'''_F(E_1) \\
+		&= -2n'_F(E_1)+\frac{\xi^2}{4E^2_1} \left[\frac{(1-2n_F(E_1))}{E_1}\left(\frac{\Delta}{E_1}\right)^2+2\left(\frac{\Delta}{E_1}\right)^2n'_F(E_1)-E_1\left(\frac{\Delta}{E_1}\right)^2n''_F(E_1)+\frac{\xi^2_1}{3} n'''_F(E_1)\right] \nonumber\\ 
+		&+\frac{\omega^2}{12} n'''_F(E_1)
+	\end{align}
+	Notice that the above is exact;y equation (A39) of Wong and Takada. So, the approximation that we have is correct.
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Solution of equation of motion for $\Pi^{AA+RR}_{11}$} \label{ap:vertex_eqn_Pi_11_soln}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We now solve the equation of motion completely. Rewriting the equation of motion
+	\begin{subequations}
+		\begin{equation}\label{eq:equation_of_motion_pi_11_case_1_2}
+			-i\omega \phi_0 +iv_Fq\phi_3 = -\frac{\tau^{-1}_2}{2}t_2- \frac{\tau^{-1}_1}{2}t_1 -\frac{\tau^{-1}_0}{2}t_0
+		\end{equation}
+		\begin{equation}\label{eq:equation_of_motion_pi_11__case_2_2}
+			-i\omega \phi_{1}(k_1) +2v_Fk\phi_{2}(k_2) =1 -\frac{\tau^{-1}_0}{2}t_{11} -\frac{\tau^{-1}_1}{2}t_{21} -\frac{\tau^{-1}_2}{2}t_{31}
+		\end{equation}
+		\begin{equation}\label{eq:equation_of_motion_pi_11__case_3_2}
+			-i\omega\phi_2-2v_Fk\phi_1+2\Delta\phi_3 = -\frac{\tau^{-1}_0}{4}\phi_{u2}(k_1) -\frac{\tau^{-1}_2}{4}\phi_{u2}(k_1)-\frac{\tau^{-1}_1}{4}\phi_{g2}(k_1)
+		\end{equation}
+		\begin{align}\label{eq:equation_of_motion_pi_11__case_4_2}
+			&iv_Fq\phi_0-2\Delta\phi_2 -i\omega\phi_3) =  \nonumber \\
+			&-\frac{\tau^{-1}_0}{2}\left[\phi_{u3}(k_1)-\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right] -\frac{\tau^{-1}_1}{2}\left[\phi_{g3}(k_1)+\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]-\frac{\tau^{-1}_2}{2}\left[\phi_{g3}(k_1)-\frac{v_Fk_1}{m_1E_1}\phi_{u0}(k_1)\right]    
+		\end{align}
+	\end{subequations}
+	where 
+	\begin{align}
+		\phi(k)=\phi_{g}(k) + \phi_{u}(k)\\
+		\phi(-k)=\phi_{g}(k) - \phi_{u}(k).
+	\end{align}
+	So, we get that 
+	\begin{align}
+		\phi_{g}(k) =\frac{1}{2} [\phi(k)+\phi(-k)] \\
+		\phi_{u}(k) =\frac{1}{2} [\phi(k)-\phi(-k)].
+	\end{align}
+	To be able to solve the equations of motion completely, we extract the even part of the equation. To be able to do that, consider equation \ref{eq:equation_of_motion_pi_11_case_1_2}.
+	Adding equation \ref{eq:equation_of_motion_pi_11_case_1_2}(k) and equation \ref{eq:equation_of_motion_pi_11_case_1_2}(-k), we get that 
+	\begin{align}
+		&2i\xi \phi_{3g} -2i\omega\phi_{0g} = -\tau^{-1}_0\left[-m_1\frac{\xi_1}{E_1} \phi_{3u}\right] \\
+		\implies &i\xi \phi_{3g} -i\omega\phi_{0g} -\frac{\tau^{-1}_0}{2}\left[m_1\frac{\xi_1}{E_1} \phi_{3u}\right] = 0
+	\end{align}
+	Similarly, extracting the odd part of \ref{eq:equation_of_motion_pi_11_case_1_2}
+	\begin{align}
+		i\xi\phi_{3u} + \left[\frac{\tau^{-1}_{0}}{2}-i\omega\right]\phi_{0u} + \frac{\tau^{-1}_{0}}{2}\frac{m_1\Delta}{E_1}\phi_{1u} = 0
+	\end{align}
+	Extracting the even and odd parts of equation \ref{eq:equation_of_motion_pi_11__case_2_2}, we get 
+	\begin{align}
+		&-i\omega \phi_{1g}+2\xi_1 \phi_{2u} = 1 \\
+		&-i\omega\phi_{1u}+2\xi_1\phi_{2g} +\frac{\tau^{-1}_{0}}{2}\left[\phi_{1u}+\frac{m_1\Delta}{E_1}\phi_{0u}\right]=0
+	\end{align}
+	Similarly for equation \ref{eq:equation_of_motion_pi_11__case_3_2}, we get 
+	\begin{align}
+		&-i\omega\phi_{2g}-2\xi_1\phi_{1u} +2\Delta\phi_{3g} = 0\\
+		&-i\omega\phi_{2u} - 2\xi_{1}\phi_{1g}+2\Delta \phi_{3u} = -\frac{\tau^{-1}_{0}}{2}\phi_{2u}
+	\end{align}
+	Similarly for equation \ref{eq:equation_of_motion_pi_11__case_4_2}, we get
+	\begin{align}
+		&-i\omega\phi_{3g}+i\xi\phi_{0g}-2\Delta \phi_{2g} = -\frac{\tau^{-1}_{0}}{2} \frac{m_1\xi_1}{E_1}\phi_{0u}\\
+		&-i\omega\phi_{3u}+i\xi\phi_{0u}-2\Delta\phi_{2u} = -\frac{\tau^{-1}_{0}}{2} \phi_{3u}
+	\end{align}
+	For our case, we only consider $\xi\rightarrow 0$. Hence, the set of equations are now given by 
+	\begin{align}\label{eq:euqations_to_solev_for_\Pi_11_AA_plus+RR}
+		&-i\omega \phi_{0g} -\frac{\tau^{-1}_{0}}{2}\frac{m_1\xi_1}{E_1} \phi_{3u} =0 \\
+		&\left[\frac{\tau^{-1}_{0}}{2}-i\omega\right] \phi_{0u} +\frac{\tau^{-1}_{0}}{2}\frac{m_1\Delta}{E_1}\phi_{1u}=0 \\
+		&-i\omega \phi_{1g} +2\xi_1\phi_{2u} = 1 \\
+		&-\frac{m_1\Delta}{E_1}\phi_{0u} +\left[\frac{\tau^{-1}_{0}}{2}-i\omega\right] \phi_{1u} +2\xi_1 \phi_{2g} = 0 \\
+		&-2\xi_1\phi_{1u} -i\omega \phi_{2u} +2\Delta\phi_{3g} = 0 \\
+		& -2\xi_1\phi_{1g} +\left[\frac{\tau^{-1}_0}{2}-i\omega\right] \phi_{2g} +2\Delta\phi_{3u}= 0 \\ 
+		& \frac{\tau^{-1}_{0}}{2} \frac{m_1\xi_1}{E_1}\phi_{0u} -2\Delta \phi_{2g} -2i\omega\phi_{3g} = 0 \\
+		& -2\Delta \phi_{2u} + \left[\frac{\tau^{-1}_{0}}{2}-i\omega\right]\phi_{3u} = 0
+	\end{align}
+	So, we get a set of 8 equations in 8 variables. Using Mathematica to solve this set of equations for us, we finally arrive at the solution as 
+	\begin{align}
+		&\phi_{0u} = \phi_{1u} = \phi_{2g} = \phi_{3g} =0 \\
+		&\phi_{0g} = \frac{8m_1\Delta\xi_1^2\tau^{-1}_{0}}{E_1\omega(-8i\xi^2_1\tau^{-1}_{0}-16\Delta^2\omega-16\xi^2_1\omega-(\tau^{-1}_{0})^{2}\omega+4i\tau^{-1}_{0}\omega^2+4\omega^3)} \\
+		&\phi_{1g} = -\frac{(16i\Delta^2+i(\tau^{-1}_{0})^2+4\tau^{-1}_{0}\omega-4i\omega^2)}{(-8i\xi^2_1\tau^{-1}_{0}-16E^2_1\omega-i(\tau^{-1}_{0})^2\omega+4\tau^{-1}_{0}\omega^2+4\omega^3)} \\
+		&\phi_{2u} =\frac{4\xi_1(\tau^{-1}_{0}-2i\omega)}{8\xi^2_1\tau^{-1}_{0}-16\Delta^2\omega-16i\xi^2_{1}\omega-i(\tau^{-1}_{0})^2\omega-4\tau^{-1}_{0}\omega^2+4i\omega^3}\\
+		&\phi_{3u} =\frac{16i\Delta\xi_1}{(8i\tau^{-1}_{0}\xi^2_1+16\Delta^2\omega+16\xi^2_1\omega+(\tau^{-1}_{0})^{2}\omega-4i\tau^{-1}_{0}\omega^2-4\omega^3)}
+	\end{align}
+	This then gives us that 
+	\begin{align}
+		\left(\phi_{0g}+\frac{m_1E_1}{\Delta}\phi_{1g}\right)\times\frac{4\Delta}{m_1E_1} = \frac{4i\{E^2_1(\tau^{-1}_[0]-2i\omega)^2\omega+8\Delta^2(i\xi^2_1\tau^{-1}_{0}+2E^2_1\omega)\}}{E^2_1\omega\{(16\Delta^2+(\tau^{-1}_{0}-2i\omega)^2)\omega+8\xi^2_1(i\tau^{-1}_{0}+2\omega)\}}
+	\end{align}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Calculation of $\Pi^{AA+RR}_{11}$ using approximation \ref{eq:approximation_of_denom_derived_by_us}}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We now repeat the calculation fo $\Pi^{AA+RR}_{11}$. As before, we get that  
+	\begin{align}
+		I &= \int^{\infty}_{-\infty} \frac{d\epsilon}{2\pi} (n_F(\epsilon-\omega/2)+n_F(\epsilon+\omega/2)) \times 2(\epsilon_{1;+}\epsilon_{1;-}-\xi_{1;+}\xi_{1;-}+\Delta^2) \nonumber \\
+		&\sum_{m_1=\pm} \left[\frac{\pi}{4E^2_1}\left\{\frac{\delta(\epsilon-m_1E_1)}{m_1E_1} + \delta'(\epsilon-m_1E_1)\right\} +\frac{\omega^2\pi}{32E^4_1}\left\{\frac{2\delta}{m_1 E_1} + 2\delta'+E_1m_1\delta'' +\frac{E^2_1}{3}\delta'''  \right\}  \right. \nonumber\\
+		&\left.+\frac{\xi^2\pi}{32E^6_1}\left\{\frac{2\xi^2_1-3\Delta^2}{m_1E_1}\delta +(2\xi^2_1-3\Delta^2)\delta' +(\xi^2_1-\Delta^2)m_1E_1\delta'' + \frac{\xi^2_1E^2_1}{3}\delta''' \right\} \right]
+	\end{align}
+	where $\delta\equiv \delta(\epsilon-m_1E_1)$. Now taking the approximation 
+	\begin{equation}
+		n_F(\epsilon+\omega/2)+n_F(\epsilon-\omega/2) \approx 2n_F(\epsilon) 
+	\end{equation}
+	and defining 
+	\begin{equation}
+		g(\epsilon) = \left(\epsilon^2-\frac{\omega^2}{4}+\Delta^2 -\xi^2_1 +\frac{\xi^2}{4}\right)
+	\end{equation}
+	We are interested in the case when $\xi\rightarrow 0$. Then, we get that the integral becomes
+	\begin{align}
+		I &=2\int^{\infty}_{-\infty} d\epsilon  g(\epsilon) 
+		\sum_{m_1=\pm} \left[\frac{1}{4E^2_1}\left\{\frac{\delta(\epsilon-m_1E_1)}{m_1E_1} + \delta'(\epsilon-m_1E_1)\right\} +\frac{\omega^2}{32E^4_1}\left\{\frac{2\delta}{m_1 E_1} + 2\delta'+E_1m_1\delta'' +\frac{E^2_1}{3}\delta'''  \right\}  \right]
+	\end{align}
+	which can be simplified to be 
+	\begin{align}
+		I &=2 \sum_{m_1=\pm} g(m_1E_1) 
+		\left[\frac{1}{4E^2_1}\left\{\frac{g(m_1E_1)}{m_1E_1} + g'(m_1E_1)\right\} +\frac{\omega^2}{32E^4_1}\left\{\frac{2g(m_1E_1)}{m_1 E_1} + 2g'(m_1E_1)+E_1m_1g''(m_1E_1) +\frac{E^2_1}{3}g'''(m_1E_1)  \right\}  \right] \\
+		&= 2\sum_{m_1=\pm} \left[\frac{(4E^2_1+\omega^2)g(m_1E_1)}{16m_!E^5_1} - \frac{(4E^2_1+\omega^2)g'(m_1E_1)}{16m_!E^4_1} + \frac{m_1\omega^2g''(m_!E_1)}{32E^3_1}-\frac{\omega^2g'''(m_!E_1)}{96E^2_1}\right] 
+	\end{align}
+	Now using the identities,
+	\begin{align}
+		g(\epsilon) &= (2\Delta^2-\frac{\omega^2}{4})n_F(m_1E_1)\\
+		g'(\epsilon) &= 2m_1E_1n_F(m_1E_1) + (2\Delta^2-\frac{\omega^2}{4})n'_F(m_1E_1) \\
+		g''(\epsilon) &= 2n_F(m_1E_1) + +4m_1E_1n'_F(m_1E_1)+(2\Delta^2-\frac{\omega^2}{4})n''_F(m_1E_1) \\
+		g''(\epsilon) &= 6n'_F(m_1E_1) + +6m_1E_1n''_F(m_1E_1)+(2\Delta^2-\frac{\omega^2}{4})n'''_F(m_1E_1)
+	\end{align}
+	Using the above identities, we get that 
+	\begin{align}
+		I &= 2\sum_{m=\pm} \left[-\frac{32E^4_1-8\Delta^2\omega^2+4E^2_{1}(8\Delta^2+2\omega^2)}{64E^5_1m_1} n_F(m_1E_1) - \frac{8\Delta^2\omega^2-\omega^4+8E^2_1(4\Delta^2-\omega^2)}{64E^4_1}n'_F(m_1E_1) \right. \nonumber\\
+		&\left. -\frac{\omega^2(8E^2_1-8\Delta^2+\omega^2)}{128E^3_1} m_1n''_F(m_1E_1)  +\frac{\omega^2(-8\Delta^2+\omega^2)}{384E^2_1}n'''_F(m_1E_1)
+		\right]
+	\end{align}
+	Keeping terms upto $\mathcal{O}(\omega^2)$ and $\mathcal{O}(\xi^2_1)$, we get that 
+	\begin{align}
+		I &= \frac{1-2n_F(E_1)}{E_1} -\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^3_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1}+\frac{\omega^2\xi^2}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}
+	\end{align}
+	Now remember that the {\bf Gap equation} is given by 
+	\begin{align}
+		\frac{N(0)}{2\lambda} = -\frac{a}{\pi}\int \frac{dk}{\beta}\sum_{i\nu_n} \frac{G_{-+}}{\Delta } = \frac{a}{\pi}\int \frac{dk}{\beta}\sum_{i\nu_n} \frac{1}{(i\nu_n)^2-\Delta^2-v^2_Fk^2} 
+	\end{align}
+	Performing the Matsubara summation over the Fermionic frequency $i\nu_n$ , we get that 
+	\begin{equation}
+		\frac{N(0)}{\lambda} = \frac{a}{\pi} \int dk_1 \frac{1-2n_F(E_1)}{E_1}
+	\end{equation}
+	where $E_1=\sqrt{\Delta^2+v^2_Fk^2_1}$.
+	So, we get that 
+	\begin{align}
+		\Pi^{AA+RR}_{11}(0,\omega) &= -\frac{1}{N}\sum_{k_1}\left[\frac{1-2n_F(E_1)}{E_1} -\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1}  \right. \nonumber  \\
+		&\left.+\frac{\omega^2\xi^2}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right] \\
+		&= -\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1\left[\frac{1-2n_F(E_1)}{E_1} -\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1} \right.\nonumber\\
+		&\left.+\frac{\omega^2\xi^2}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right]\\
+		&= -\frac{N(0)}{\lambda} -\frac{a}{2\pi}\int^{\infty}_{-\infty} dk_1\left[-\frac{(1-2n_F(E_1))(4E^2_1\Delta^2-\omega^2\xi^2_1)}{4E^5_1} - 2n'_F(E_1)\frac{\Delta^2}{E^2_1} \right.\nonumber\\
+		&\left.+\frac{\omega^2\xi^2}{2E^4_1}n'_F(E_1)-\frac{\omega^2\xi^2_1n''_F(E_1)}{4E^3_1} -\frac{\Delta^2\omega^2n'''_F(E_1)}{12E^2_1}\right]
+	\end{align}
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Beyond the approximation $\omega\ll 2\Delta$}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	We now try to derive an approximation for the expression 
+	\begin{equation}
+		\frac{1}{(z^2_{1,+}-E^2_{1,+}+2i\delta z_{1,+})(z^2_{1,-}-E^2_{1,-}+2i\delta z_{1,-})} 
+	\end{equation}
+	Expanding for small $\xi$ ($v_F q$), we get that   
+	\begin{align}
+		&\frac{1}{(z^2_{1,+}-E^2_{1,+})(z^2_{1,-}-E^2_{1,-})}  \approx \frac{1}{(z^2_{1,+}-E^2_{1})(z^2_{1,-}-E^2_{1})} +\frac{2z \xi_1\xi \omega}{(z^2_{1,+}-E^2_{1})^2(z^2_{1,-}-E^2_{1})^2} \nonumber \\
+		&+\xi^2\left[-\frac{E^2_1-\Delta^2}{(z^2_{1,+}-E^2_{1})^2(z^2_{1,-}-E^2_{1})^2}+\frac{(z^2_{1,+}-E^2_1)^2(3E^2_1+z^2_{1,+}-4\Delta^2)+(z^2_{1,-}-E^2_1)(3E^2_1+z^2_{1,+}-4\Delta^2)}{4(z^2_{1,+}-E^2_{1})^3(z^2_{1,-}-E^2_{1})^3}  \right]
+	\end{align}
+	Remembering the fact that the
+	\begin{align}
+		&\frac{1}{(z-E_1)^2} = -\pdv{z}\left[\frac{1}{z-E_1}\right] \\
+		&\frac{1}{(z+E_1)^2} = -\pdv{z}\left[\frac{1}{z+E_1}\right] \\
+		&\frac{1}{(z-E_1)^3} = \frac{1}{2}\pdv[2]{z}\left[\frac{1}{z-E_1}\right] \\
+		&\frac{1}{(z-E_1)^3} = \frac{1}{2}\pdv[2]{z}\left[\frac{1}{z+E_1}\right] 
+	\end{align}
+	We can thus write 
+	\begin{align}\label{eq:new_approx}
+		&\Im\left[ \frac{1}{(z^2_{1,+}-E^2_{1,+}+2i\delta z_{1,+})(z^2_{1,-}-E^2_{1,-}+2i\delta z_{1,-})}\right] = -\pi \left[a_1\delta(z_{1,+}+E_1)+b_1\delta(z_{1,+}-E_1)+c_1\delta(z_{1,-}+E_1) \right. \nonumber\\
+		&\left.+d_1\delta(z_{1,-}-E_1) +\xi^2\left\{ a'_2\delta(z_{1,+}+E_1)-b'_2\pdv{\delta(z_{1,+}+E_1)}{z}+ c'_2\delta(z_{1,+}-E_1)-d'_2\pdv{\delta(z_{1,+}-E_1)}{z} +e'_2\delta(z_{1,-}+E_1) \right.\right. \nonumber \\
+		&\left.\left.-f'_2\pdv{\delta(z_{1,-}+E_1)}{z}+g'_2\delta(z_{1,-}-E_1)-h'_2\pdv{\delta(z_{1,-}-E_1)}{z}+ \frac{a_3}{2}\pdv[2]{\delta(z_{1,-}+E_1)}{z}+ \frac{b_3}{2}\pdv[2]{\delta(z_{1,-}-E_1)}{z}+\frac{c_3}{2}\pdv[2]{\delta(z_{1,+}-E_1)}{z} \right.\right.\nonumber\\
+		&\left.\left. +\frac{d_3}{2}\pdv[2]{\delta(z_{1,+}+E_1)}{z} -e_3 \pdv{\delta(z_{1,-}+E_{1})}{z}-f_3 \pdv{\delta(z_{1,+}-E_{1})}{z}-g_3 \pdv{\delta(z_{1,-}-E_{1})}{z}-h_3 \pdv{\delta(z_{1,+}+E_{1})}{z}+ i_3\delta(z_{1,-}-E_1) \right.\right.\nonumber\\
+		&\left.\left.+j_3\delta(z_{1,-}+E_1)+k_3\delta(z_{1,+}-E_1)+l_3\delta(z_{1,+}+E_1)\right\}\right]
+	\end{align}
+	where 
+	\begin{align}
+		&a_{1} = -\frac{(2E_1-\omega)}{\omega E_1 (8E^2_1-\omega)} \\
+		&b_{1} = -\frac{(2E_1+\omega)}{\omega E_1 (8E^2_1-\omega)} \\
+		&c_{1} = \frac{(2E_1+\omega)}{\omega E_1 (8E^2_1-\omega)} \\
+		&d_{1} = \frac{(2E_1-\omega)}{\omega E_1 (8E^2_1-\omega)} \\
+	\end{align}
+	\begin{align}
+		& a'_2 = a_2+E_1 \\
+		& b'_2 = b_2+E_1a_2 \\
+		& c'_2 = c_1-E_1 \\
+		& d'_2 = d_2+E_1c_2 \\
+		& e'_2 = e_1+E_1 \\
+		& f'_2 = f_2-E_1e_2 \\
+		& g'_2 = g_1-E_1 \\
+		& h'_2 = h_2+E_1g_2
+	\end{align}
+	\begin{align}
+		&a_2 =  -\frac{\left(\text{E1}^2-\Delta ^2\right) \left(4 \text{E1}^2-6 \text{E1} \omega +\omega ^2\right)}{4 \text{E1}^3 \omega ^3 (2 \text{E1}-\omega )^3}\\
+		&b_2 =\frac{\left(\text{E1}^2-\Delta ^2\right) \left(2 \text{E1}^2-4 \text{E1} \omega +\omega ^2\right)}{2 \text{E1}^2 \omega ^3 (2 \text{E1}-\omega )^3} \\
+		&c_2 = -\frac{\left(\text{E1}^2-\Delta ^2\right) \left(4 \text{E1}^2+6 \text{E1} \omega +\omega ^2\right)}{4 \text{E1}^3 \omega ^3 (2 \text{E1}+\omega )^3}\\
+		&d_2 = -\frac{\left(\text{E1}^2-\Delta ^2\right) \left(2 \text{E1}^2+4 \text{E1} \omega +\omega ^2\right)}{2 \text{E1}^2 \omega ^3 (2 \text{E1}+\omega )^3}\\
+		&e_2 = \frac{\left(\text{E1}^2-\Delta ^2\right) \left(4 \text{E1}^2+6 \text{E1} \omega +\omega ^2\right)}{4 \text{E1}^3 \omega ^3 (2 \text{E1}+\omega )^3}\\
+	\end{align}
+	\begin{align}
+		&f_2 = -\frac{\left(\text{E1}^2-\Delta ^2\right) \left(2 \text{E1}^2+4 \text{E1} \omega +\omega ^2\right)}{2 \text{E1}^2 \omega ^3 (2 \text{E1}+\omega )^3}\\
+		&g_2 = \frac{\left(\text{E1}^2-\Delta ^2\right) \left(4 \text{E1}^2-6 \text{E1} \omega +\omega ^2\right)}{4 \text{E1}^3 \omega ^3 (2 \text{E1}-\omega )^3}\\
+		&h_2 = \frac{\left(\text{E1}^2-\Delta ^2\right) \left(2 \text{E1}^2-4 \text{E1} \omega +\omega ^2\right)}{2 \text{E1}^2 \omega ^3 (2 \text{E1}-\omega )^3}\\
+	\end{align}
+	\begin{align}
+		&a_3 =  \frac{\text{E1}^2-\Delta ^2}{8\text{E1}^3 \omega  (2 \text{E1}-\omega )}\\
+		&b_3 =\frac{\text{E1}^2-\Delta ^2}{8\text{E1}^3 \omega  (2 \text{E1}+\omega ) } \\
+		&c_3 = \frac{\Delta ^2-\text{E1}^2}{8\text{E1}^3 \omega  (2 \text{E1}-\omega ) }\\
+		&d_3 = \frac{\Delta ^2-\text{E1}^2}{8\text{E1}^3 \omega  (2 \text{E1}+\omega ) }\\
+	\end{align}
+	\begin{align}
+		&e_3 =\frac{3 \Delta ^2 \omega ^2-4 \text{E1}^4+8 \text{E1}^3 \omega +4 \Delta ^2 \text{E1}^2-2 \text{E1}^2 \omega ^2-10 \Delta ^2 \text{E1} \omega }{16 \text{E1}^4 \omega ^2 (2 \text{E1}-\omega )^2 }\\
+		&f_3 = \frac{3 \Delta ^2 \omega ^2-4 \text{E1}^4+8 \text{E1}^3 \omega +4 \Delta ^2 \text{E1}^2-2 \text{E1}^2 \omega ^2-10 \Delta ^2 \text{E1} \omega }{16 \text{E1}^4 \omega ^2 (2 \text{E1}-\omega )^2 }\\
+		&g_3 =\frac{3 \Delta ^2 \omega ^2-4 \text{E1}^4-8 \text{E1}^3 \omega +4 \Delta ^2 \text{E1}^2-2 \text{E1}^2 \omega ^2+10 \Delta ^2 \text{E1} \omega }{16 \text{E1}^4 \omega ^2 (2 \text{E1}+\omega )^2 }\\
+		&h_3 = \frac{3 \Delta ^2 \omega ^2-4 \text{E1}^4-8 \text{E1}^3 \omega +4 \Delta ^2 \text{E1}^2-2 \text{E1}^2 \omega ^2+10 \Delta ^2 \text{E1} \omega }{16 \text{E1}^4 \omega ^2 (2 \text{E1}+\omega )^2}\\
+	\end{align}
+	\begin{align}
+		&i_3 =\frac{-3 \Delta ^2 \omega ^4+16 \text{E1}^6+24 \text{E1}^5 \omega -16 \Delta ^2 \text{E1}^4+28 \text{E1}^4 \omega ^2-24 \Delta ^2 \text{E1}^3 \omega +12 \text{E1}^3 \omega ^3-36 \Delta ^2 \text{E1}^2 \omega ^2+2 \text{E1}^2 \omega ^4-18 \Delta ^2 \text{E1} \omega ^3}{16 \text{E1}^5 \omega ^3 (2 \text{E1}+\omega )^3} \\
+		&j_3 = \frac{-3 \Delta ^2 \omega ^4+16 \text{E1}^6-24 \text{E1}^5 \omega -16 \Delta ^2 \text{E1}^4+28 \text{E1}^4 \omega ^2+24 \Delta ^2 \text{E1}^3 \omega -12 \text{E1}^3 \omega ^3-36 \Delta ^2 \text{E1}^2 \omega ^2+2 \text{E1}^2 \omega ^4+18 \Delta ^2 \text{E1} \omega ^3}{16 \text{E1}^5 \omega ^3 (2 \text{E1}-\omega )^3 }\\
+		&k_3 = \frac{3 \Delta ^2 \omega ^4-16 \text{E1}^6+24 \text{E1}^5 \omega +16 \Delta ^2 \text{E1}^4-28 \text{E1}^4 \omega ^2-24 \Delta ^2 \text{E1}^3 \omega +12 \text{E1}^3 \omega ^3+36 \Delta ^2 \text{E1}^2 \omega ^2-2 \text{E1}^2 \omega ^4-18 \Delta ^2 \text{E1} \omega ^3}{16 \text{E1}^5 \omega ^3 (2 \text{E1}-\omega )^3 }\\
+		&l_3 =\frac{3 \Delta ^2 \omega ^4-16 \text{E1}^6-24 \text{E1}^5 \omega +16 \Delta ^2 \text{E1}^4-28 \text{E1}^4 \omega ^2+24 \Delta ^2 \text{E1}^3 \omega -12 \text{E1}^3 \omega ^3+36 \Delta ^2 \text{E1}^2 \omega ^2-2 \text{E1}^2 \omega ^4+18 \Delta ^2 \text{E1} \omega ^3}{16 \text{E1}^5 \omega ^3 (2 \text{E1}+\omega )^3 } 
+	\end{align}
+	We now need to evaluate the function
+	\begin{equation}
+		I = \int^{\infty}_{\infty}dz_{1} 2(\xi_{1,+}\xi_{1,-}+\Delta^2+z_{1,+}z_{1,-]})(n_F(\beta z_{1,+})n_F(\beta z_{1,-})) \times ]\text{Terms}
+	\end{equation}
+	where $\text{Terms}$ is given by \ref{eq:new_approx}. Now, using the fact that 
+	\begin{align}
+		n_F(-E_1) = 1-n_F(E_1) \\
+		n'_F(-E_1) = n'_F(E_1) \\
+		n''_F(-E_1) = -n''_F(E_1)
+	\end{align}
+	we can finally say that 
+	\begin{align}
+		\frac{I}{-\pi} &= 4a_3\xi^2 +4d_3 \xi^2 +4 (a_1+(a'_2+l_3)\xi^2) (\Delta^2+\xi_{1,-}\xi_{1,+}+E_1(E_1+\omega)) + 8(b'_2+h_3)\xi^2\left(-E_1-\frac{\omega}{2}\right)\nonumber \\
+		&+8(a_3+f'_2)\xi^2\left(-E_1+\frac{\omega}{2}\right) +4(c_1+(e'_2+j_3)\xi^2)(\Delta^2+\xi_{1,-}\xi_{1,+}+E_1(E_1-\omega)) \nonumber\\
+		&+\left[-2a_3\xi^2+2b_3\xi^2 +2c_3\xi^2-2d_3\xi^2-2(a_1+(a'_2+l_3)\xi^2)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1+\omega))+2(b_1+(c'_2+k_3)\xi^2) \right. \nonumber\\
+		&\left. (\Delta^2+\xi_{1,+})\xi_{1,-}+E_1(E_1-\omega)+4(b'_2+h_3)\xi^2(E_1+\frac{\omega}{2})+4(d'_2+f_3)\xi^2(E_1-\frac{\omega}{2})-4(e_3+f'_2)\xi^2(-E_1+\frac{\omega}{2}) \right.\nonumber\\
+		&\left.+4(g_3+h'_2)\xi^2(E_1+\frac{\omega}{2})-2(c_1+(e'_2+j_3)\xi^2)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega))+2(d_1+(g'_2+i_3)\xi^2) \right.\nonumber\\ 
+		& \left.(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega))\right] n_F(E_1) \nonumber\\
+		&+\left[-2a_3\xi^2+2c_3\xi^2+2(b_1+(c'_2+k_3)\xi^2)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega)) +4(d'_2+f_3)\xi^2 (E_1-\frac{\omega}{2}) \right. \nonumber\\
+		&\left.-4(e_1+f'_2)\xi^2(-E_1+\frac{\omega}{2})-2(c_1+(e'_2+j_3)\xi^2)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega)) \right]n_F(E_1-\omega) \nonumber\\
+		&+\left[2b_3\xi^2-2d_3\xi^2-2(a_1+(a'_2+l_3)\xi^2)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1+\omega))+4(b'_2+h_3)\xi^2(E_1+\frac{\omega}{2})+4(g_3+h'_2)\xi^2(E_1+\frac{\omega}{2})\right. \nonumber \\ &\left.+2(d_1+(g'_2+i_3)\xi^2)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega))\right] n_F(E_1+\omega) \nonumber\\
+		&+\xi^2\left[ 2(b'_2+h_3)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1+\omega)) +2(d'_2+f_3) (\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega)) +8d_3(-E_1-\frac{\omega}{2})\right. \nonumber \\
+		&\left.+8c_3(E_1-\frac{\omega}{2}+8a_3 (-E_1-\frac{\omega}{2})+8b_3(E_1+\frac{\omega}{2}))+2(g_3+h'_2)(\Delta^2+\xi_{1,-}\xi_{1,+}+E_1(E_1+\omega)) \right]n'_F(E_1) \nonumber\\
+		&+\xi^2\left[2(d'_2+f_3)(\Delta^2+\xi_{1,-}\xi_{1,+}+E_1(E_1-\omega)) +8c_3(E_1-\frac{\omega}{2}+8a_3(-E_1+\frac{\omega}{2})+2(e_3+f'_2)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega)) \right. \nonumber\\
+		&\left.\right] n'_F(E_1-\omega) \nonumber\\
+		&+\left[ 2(b'_2+h_3) (\Delta^2+\xi_{1,-}\xi_{1,+}+E_1(E_1+\omega))-8d_3(E_1+\frac{\omega}{2})+8b_3(E_1+\frac{\omega}{2}) +2 (g_3+h'_2)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1+\omega))\right] \nonumber\\
+		&n'_F(E_1+\omega) \nonumber\\
+		&+\xi^2\left[2(b_3-d_3) (\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1+\omega)) +2(c_3-a_3)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega))   \right]n''_F(E_1) \nonumber\\
+		&+\xi^2\left[2(c_3-a_3)(\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1-\omega))\right]n''_F(E_1-\omega) \nonumber\\
+		&+\xi^2\left[2(b_3-d_3) (\Delta^2+\xi_{1,+}\xi_{1,-}+E_1(E_1+\omega)) \right]n''_F(E_1+\omega) \nonumber\\
+	\end{align}
+	This is then integrated over $k_1$ to finally get the answer. This is far too complicated to actually compute and hence we stop here and say that this computation is too complicated for any analytics or even numerics to be done and give a sensible solution.
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,1197 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Derivation of equations of motion: Paper version}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we now look at Appendix E of the paper \cite{Cirac:Variational_study_with_non_gaussian_states}, where the generalised equations of motion have been derived for a Non-Gaussian state. The point of this chapter is mainly to understand this calculation so that we can understand how the equations of motion for the Variational parameters can be found. 
+\newline
+\newline
+Here we take the approach that was taken in the paper and hence only derive the equations of motion when 
+\begin{align}
+    \overline{\Delta}_R = \overline{\xi}_b = \overline{\xi}_f = 0
+\end{align}
+then, we get that the Tangent vector is of the form $U_{S}poly(R,C)\ket{\psi_{GS}}$. Having seen that the Tangent vectors are Polynomials, we now construct the Orthogonal vectors explicitly in the Tangent space, such that the Gram matrix becomes diagonal. 
+\newline
+\newline
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Idea for derivation of the equation of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The point here is that we wish to derive the equations of motion for the bosonic averages ($\Delta_R$), bosonic COvariance matrix ($\Gamma_{b}$) and the Majorana Covariance matrix ($\Gamma_{m}$). The point that is still unclear is how to do this exactly. This is what we will try to understand in this section. 
+\newline
+\newline
+So, as a starter, we start with the Schrodinger equation for the Non Gaussian state 
+\begin{align}
+    \pardv{\tau}{\ket{\Psi_{NGS}}} = H \pardv{\tau}{\ket{\Psi_{NGS}}}
+\end{align}
+We have chosed the Real time equation for simplicity.
+However, we know that it is not possible for us to solve the above equation in the Current frame of reference. However, if we go to the "Rotating Frame of reference of the Non Gaussian Transformation", then the equation can indeed simplify. What this means is that if we consider the Hamiltonian 
+\begin{align}
+    H_{rot} = e^{-S} H e^{S}
+\end{align}
+and look at states in this scenario, maybe things may simplify. This is easily obtained by noticing that  
+\begin{align}
+    e^{-S}\pardv{\tau}{\ket{\Psi_{NGS}}} = H_{rot} \ket{\Psi_{GS} }
+\end{align}
+However, the above equation still does not necessarily help us a lot since we still have the Non-Gaussian state on the LHS. The point is that we wish for an equation in terms of the Gaussian state on both sides of the equation. To be able to achieve that we notice that 
+\begin{align}
+    e^{-S}\pardv{\tau}{\ket{\Psi_{NGS}}} = e^{-S}\pardv{\tau}{U_SU_{GS}} U^{\dagger}_{GS}\ket{\Psi_{GS}}
+\end{align}
+where all we did was multiply $U_{GS}U^{\dagger}_{GS}=\mathds{1}$ in the equation
+\begin{align}
+    e^{-S}\pardv{\tau}{U_SU_{GS}}\ket{0}
+\end{align}
+since $\ket{\Psi_{NGS}}= U_SU_{GS}\ket{0} $.
+Then, what we have now obtained effectively is an equation of motion for the Gaussian subspace, with an effective rotation of the time evolution operator and the Hamiltonian, to give us 
+\begin{align}
+    e^{-S}\pardv{\tau}{U_SU_{GS}} U^{\dagger}_{GS}\ket{\Psi_{GS}} = H_{rot} \ket{\Psi_{GS} }
+\end{align}
+The above is something that we, in principle, know how to solve. However, the actual solution is still a problem. To tackle that, all we notice is that we, using WIck's theorem, expand an operator $U^{\dagger}_{GS} \Sigma U_{GS}$ in terms of Normal ordered Products of the Fermionic and Bosonic operators as 
+\begin{align}
+    u^{\dagger}_{GS} \Sigma U_{GS} = \langle \Sigma \rangle_{GS} + \sum_{l} \pdv{ \langle \Sigma \rangle_{GS}}{(\Delta_{R})_l} (S_{b} R)_{l}+ \sum_{k,l} \pdv{ \langle \Sigma \rangle_{GS}}{(\Gamma_{b})_{k,l}} :(S_{b} R)_{k}(S_{b} R)_{l}: + + \sum_{k,l} \pdv{ \langle \Sigma \rangle_{GS}}{(\Gamma_{m})_{k,l}} :(O_{m} A)_{k}(O_{m} A)_{l}:
+\end{align}
+Hence, we can easily see that 
+\begin{align}
+    \left[U^{\dagger}_{GS}\left(e^{-S}\pardv{\tau}{U_SU_{GS}} U^{\dagger}_{GS}\right) U_{GS}\right]\ket{0} =\left(U^{\dagger} H_{rot} U_{GS} \right)\ket{0 }
+\end{align}
+The action of normal ordering on the vacuum state $\ket{0}$ breaks up the Hilbert space into spaces with varying number of excitations /particles. We use exactly this property to extract out the equations of motion. 
+\newline
+The subspace with only 1 excitation, is the one which gives us the equation of motion for the averages, while the one with 2 bosonic (fermionic) excitations gives us the equation of motion for the bosonic (fermionic) Covariance Matrix.
+\newline
+The above is a short summary of the idea of how we get the equations of motion. Inherently, the number of excitations in the vacuum state gives us information about the nature of the state and that is exactly the physical insight that we have used in this proof.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Summary of the equations of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Imaginary time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+However, before we delve into the actual calculation, we recap the final results here. For the case of imaginary time evolution, the equation of motion is given by 
+\begin{align}
+    \pardv{\tau}{\Delta_{R} } &= -\Gamma_b h_{\Delta} -i\sigma O_{\Delta}\\
+    \pardv{\tau}{\Gamma_b } &= \sigma^{T} h_{b}\sigma - \Gamma_bh_b\Gamma_b +i\Gamma_b O_{b} \sigma-i \sigma O_{b}\Gamma_b \\
+    \pardv{\tau}{\Gamma_m } &= -h_m -\Gamma_m h_m \Gamma_{m} + i \comm{\Gamma_m}{O_m} \\
+    \pardv{\tau}{\Gamma_f } &= \acomm{\Gamma_f}{h_f} -2\Gamma_f h_f\Gamma_f +\comm{\Gamma_f}{O_f}
+\end{align}
+where
+\begin{align}
+    \Sigma_{\Delta } &=  2 \pdv{\langle \Sigma \rangle}{\Delta_{R}} \\
+    \Sigma_{b } &=  4 \pdv{\langle \Sigma \rangle}{\Gamma_b} \\
+    \Sigma_{m } &=  4 \pdv{\langle \Sigma \rangle}{\Gamma_m} \\
+    \Sigma_f &= \frac{i}{2} W^{\dagger}_{m}\Sigma_{m} W_{m} 
+\end{align}
+where $\Sigma$ can be the operator $O$ or $H$. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Real time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Similarly, the results for the real Time evolution are 
+\begin{align}
+    \pardv{\tau}{\Delta_{R} } &=\sigma h^{t}_{\Delta}\\
+    \pardv{\tau}{\Gamma_b } &= \sigma h^{t}_b \Gamma_b -\Gamma_b h^{t}_{b} \sigma  \\
+    \pardv{\tau}{\Gamma_m } &= \comm{h^{t}_{m}}{\Gamma_m} \\
+    \pardv{\tau}{\Gamma_f } &= i\comm{\Gamma_f}{h^{t}_{f}}
+\end{align}
+where 
+\begin{align}
+    h^{t}_{\Delta} &= h_{\Delta}-iO_{\Delta} \\
+    h^{t}_{b} &= h_{b}-iO_{b} \\
+    h^{t}_{m} &= h_{m}-iO_{m} \\
+    h^{t}_{f} &= h_{f}-iO_{f}
+\end{align}
+Hence, we can now use the above equations to find the Ground state as well as real time evolution of the system. The exact calculation of the equations of motion is given the following sections.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Finding Orthogonal Tangent vectors in derivative space}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To orthogonalise the tangent vectors, we move the $U_s$ and $U_{GS}$ to the left most side to get that 
+\begin{align}
+    \pardv{\tau}{\psi_{NGS}} = U_S U_GS U_L\ket{0}
+\end{align}
+where 
+\begin{align}
+    U_{L} &= U^{-1}_{GS} u_L U_{GS} + U^{-1}_{GS} O U_{GS} \\
+    u_L &= \pardv{\tau}{U_{GS}} U^{-1}_{GS} \\
+    O &= U^{-1}_S \pardv{\tau}{U_{S}} 
+\end{align}
+Now, from the calculation done in Appendix B of the paper, we can easily see that 
+\begin{align}
+    U^{-1}_{GS} u_L U_{GS} &=  U^{-1}_{GS}\pardv{\tau}{U_{GS}} \\
+    &= -\phi_{0} +\frac{i}{2} R^{T}S^{T}_{b} \sigma \pardv{\tau}{\Delta_R} + \frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R +\frac{1}{4}A^{T} U^{T}_{m} \pardv{\tau}{U_m} A
+\end{align}
+Using the above, we can see that 
+\begin{align}
+    U_L = -\phi_{0} +\frac{i}{2} R^{T}S^{T}_{b} \sigma \pardv{\tau}{\Delta_R} + \frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R +\frac{1}{4}A^{T} U^{T}_{m} \pardv{\tau}{U_m} A + U^{-1}_{GS} O U_{GS} 
+\end{align}
+Using Wick's theorem we can now write 
+\begin{align}
+    \frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R &= :\frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R: +\sum_{i,j} \frac{i}{4}\wick{\c1 R_i (S^{T}_{b}\sigma \pardv{\tau}{S_b})_{i,j} \c1 R_j} \nonumber \\
+    &=:\frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R: +\sum_{i,j} \frac{i}{4}(S^{T}_{b}\sigma \pardv{\tau}{S_b})_{i,j} \alpha_{i,j} \nonumber \\
+    &=:\frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R: +\sum_{i} \frac{i}{4}(S^{T}_{b}\sigma \pardv{\tau}{S_b}\alpha^{T})_{i,i} \nonumber \\
+    &=:\frac{i}{4}R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R: + \frac{i}{4}\Tr{S^{T}_{b}\sigma \pardv{\tau}{S_b}\alpha^{T}}
+\end{align}
+Similarly, we can also show that 
+\begin{align}
+    \frac{1}{4}A^{T} U^{T}_{m} \pardv{\tau}{U_m} A &=:\frac{1}{4}A^{T} U^{T}_{m} \pardv{\tau}{U_m} A: + \frac{1}{4}\Tr{U^{T}_{m} \pardv{\tau}{U_m}\alpha^{T}}
+\end{align}
+These two results can now help us rewrite the operator $U_L$ as 
+\begin{align}
+    U_L = \Tilde{\phi} +\frac{i}{2} R^{T}S^{T}_{b} \sigma \pardv{\tau}{\Delta_R} +\frac{1}{4}:R^{T} S^{T}_{b}\sigma \pardv{\tau}{S_b} R: + \frac{i}{4}:A^{T} U^{T}_{m} \pardv{\tau}{U_m} A: -\langle O\rangle_{GS}
+\end{align}
+where \begin{align}
+    \Tilde{\phi} = -\phi_0 +\frac{i}{4}\Tr{S^{T}_{b}\sigma \pardv{\tau}{S_b}\alpha^{T}} + \frac{i}{4}\Tr{U^{T}_{m} \pardv{\tau}{U_m}\alpha^{T}}.
+\end{align}
+{\bf Theorem/ Claim: For any arbitrary operator $\Sigma$,
+\begin{align}
+    U^{\dagger}_{GS} \Sigma U_{GS} = \langle\Sigma \rangle + \frac{1}{2} R^{T}S^{T}_{b}\Sigma_{\Delta} + \frac{1}{4} :R^{T}S^{T}_{b}\Sigma_{b}S_{b}R:+ \frac{i}{4} :A^{T}U^{T}_{m}\Sigma_{m}U_{m}A: + \delta\Sigma
+\end{align}
+where 
+\begin{align}
+    \Sigma_b &= \frac{\delta\langle\Sigma\rangle}{\delta\Gamma_b} \\
+    \Sigma_m &= \frac{\delta\langle\Sigma\rangle}{\delta\Gamma_m} \\
+    \Sigma_{\Delta} &= \frac{\delta\langle\Sigma\rangle}{\delta\Delta}
+\end{align}
+}
+Using the above theorem for the operator $O$, we get that 
+\begin{align}
+    U^{\dagger}_{GS} O U_{GS} = \langle O \rangle + \frac{1}{2} R^{T}S^{T}_{b}O_{\Delta} + \frac{1}{4} :R^{T}S^{T}_{b}O_{b}S_{b}R:+ \frac{i}{4} :A^{T}U^{T}_{m}O_{m}U_{m}A: + \delta O
+\end{align}
+Looking again at the equation for the Tangent vectors
+\begin{align}
+    U_L \ket{0} &= \sum^2_{n=0} \ket{L_n}
+\end{align}
+where we define
+\begin{subequations}
+    \begin{align} 
+        \ket{L_0} &= \Tilde{\phi}\ket{0} \label{eq:constant_term} \\
+        \ket{L_1} &= \left\{\frac{i}{2}R^{T}S^T_{b}\sigma \pardv{\tau}{\Delta_R} +\frac{1}{2} R^{T}S^{T}_b O_{\Delta} \right\} \nonumber \\
+        &= \frac{1}{2}R^{T}S^{T}_b (O_{\Delta} + i\sigma \pardv{\tau}{\Delta_R})\ket{0} \label{eq:Linear_term}\\
+        \ket{L_2} &= \left[\frac{1}{4}:R^{T}S^{T}_b (O_bS_b+i\sigma\pardv{\tau}{S_b})R: + \frac{1}{4}:A^{T}U^{T}_m (iO_mU_m+\pardv{\tau}{U_m})A:\right]\ket{0} \label{eq:quadratic_term}
+    \end{align} \label{eq:orthogonal_vectors_in_Tangent_space}    
+\end{subequations}
+
+Now, the reason we can even consider why the above three vectors are orthogonal is because they have different number of Fermions/Bosons in the states that they create. In fact, the state $L_{i}$ has a total number of $i$ particles in it (bosons or fermions, NOT both. In principle one could split the vector $L_2$ into parts, one Bosonic while other Fermionic and both these parts have total number of 2 particles). The reason this is true is because all the operators are Normal ordered, hence allowing different particle numbers.
+\newline
+The above now gives us an orthogonal set of basis vectors in the Tangent space. 
+%%%%
+%%%%
+\begin{tcolorbox}[breakable,enhanced]
+    {\bf \large  Aside - Wick's Contraction for Quadrature operators}
+    \newline
+    \par Here the goal is to be able to compute 
+    \begin{align}
+        \wick{\c1 R_i \c1 R_j}
+    \end{align}
+    To do this, we consider different cases, i.e.
+    Case 1 - $1\leq i\leq N_b$,$1\leq j\leq N_b$
+    Then, $R_i = b^{\dagger}_i+b_i$ and $R_j = b^{\dagger}_j+b_j$. 
+    So, 
+    \begin{align}
+        \wick{\c1 R_i \c1 R_j} &= R_{i}R_{j}-:R_{i}R_{j}: \nonumber\\
+        &= (b^{\dagger}_i+b_i)(b^{\dagger}_j+b_j) -:(b^{\dagger}_i+b_i)(b^{\dagger}_j+b_j): \nonumber\\
+        &= (b^{\dagger}_{i}b^{\dagger}_{j} + b_{i}b_{j} + b^{\dagger}_{i}b_{j} + b_{i}b^{\dagger}_{j})-:(b^{\dagger}_{i}b^{\dagger}_{j} + b_{i}b_{j} + b^{\dagger}_{i}b_{j} + b_{i}b^{\dagger}_{j}) : \nonumber \\
+        &= \comm{b_i}{b^{\dagger}_j} \nonumber\\
+        &= \delta_{i,j}
+    \end{align}
+    where, Without loss of generality, we have assumed that $i\leq j$.
+    Similarly, we can look at the other scenarios 
+    %%%%
+    %%%%
+    \vspace{5 pt}
+    \hrule
+    \vspace{5 pt}
+    %%%%
+    %%%%    
+    Case 2 - $1\leq i\leq N_b$,$N_F < j\leq 2N_b$
+    Then, $R_i = b^{\dagger}_i+b_i$ and $R_j = i(b^{\dagger}_{j'}-b_{j'})$, where $j'=j-N_f$. 
+    So, 
+    \begin{align}
+        \wick{\c1 R_i \c1 R_j} &= R_{i}R_{j}-:R_{i}R_{j}: \nonumber\\
+        &= i(b^{\dagger}_i+b_i)(b^{\dagger}_{j'}-b_{j'}) -i:(b^{\dagger}_i+b_i)(b^{\dagger}_{j'}-b_{j'}): \nonumber\\
+        &= i(b^{\dagger}_{i}b^{\dagger}_{j'} - b_{i}b_{j'} - b^{\dagger}_{i}b_{j'} + b_{i}b^{\dagger}_{j'}) -:i(b^{\dagger}_{i}b^{\dagger}_{j'} - b_{i}b_{j'} - b^{\dagger}_{i}b_{j'} + b_{i}b^{\dagger}_{j'}) : \nonumber \\
+        &=i\delta_{i,j'}
+    \end{align}
+    where, Without loss of generality, we have assumed that $i\leq j'$.
+    %%%%
+    %%%%
+    \vspace{5 pt}
+    \hrule
+    \vspace{5 pt}
+    %%%%
+    %%%%
+    Case 3 - $N_F < i\leq 2N_b$,$1\leq j\leq N_b$
+    Now, $R_i = i(b^{\dagger}_{i'}-b_{i'})$ and $R_j = b^{\dagger}_j+b_j$, where $i'=i-N_f$. 
+    So, as done before, 
+    \begin{align}
+        \wick{\c1 R_i \c1 R_j} &= R_{i}R_{j}-:R_{i}R_{j}: \nonumber\\
+        &= -i\delta_{i,j}
+    \end{align}
+    %%%%
+    %%%%
+    \vspace{5 pt}
+    \hrule
+    \vspace{5 pt}
+    %%%%
+    %%%%
+    Case 4 - $N_F < i\leq 2N_b$,$N_F < j\leq 2N_b$
+
+    Then, $R_i = i(b^{\dagger}_{i'}-b_{i'})$ and $R_j = i(b^{\dagger}_{j'}-b_{j'})$,where $i'=i-N_f$ and $j'=j-N_f$. 
+    So, 
+    \begin{align}
+        \wick{\c1 R_i \c1 R_j} &= R_{i}R_{j}-:R_{i}R_{j}: \nonumber\\
+        &= \delta_{i',j'}
+    \end{align}
+    %%%%
+    %%%%
+    \vspace{5 pt}
+    \hrule
+    \vspace{5 pt}
+    %%%%
+    %%%%
+    So, we get that 
+    \begin{align}
+        \wick{\c1 R_{i} \c1 R_{j}} = \alpha_{i,j}
+    \end{align}
+    where 
+    \begin{align}
+        \alpha = \begin{bmatrix}
+            \mathds{1}_{N_b} & i\mathds{1}_{N_b} \\
+            -i\mathds{1}_{N_b} & \mathds{1}_{N_b}
+        \end{bmatrix} = \mathds{1}_{2N_b} + i\sigma
+    \end{align}
+\end{tcolorbox}
+%%%%
+%%%%
+\begin{tcolorbox}[breakable,enhanced]
+    {\bf \large Aside - Wick's Contraction for Majorana operators}
+    \newline
+    \newline
+    To do this, we consider different cases, i.e.
+    Case 1 - $1\leq i\leq N_b$,$1\leq j\leq N_b$
+    Then, $A_i = c^{\dagger}_i+c_i$ and $A_j = c^{\dagger}_j+c_j$. 
+    So, 
+    \begin{align}
+        \wick{\c1 A_i \c1 A_j} &= A_{i}A_{j}-:A_{i}A_{j}: \nonumber\\
+        &= (c^{\dagger}_i+c_i)(c^{\dagger}_j+c_j) -:(c^{\dagger}_i+c_i)(c^{\dagger}_j+c_j): \nonumber\\
+        &= (c^{\dagger}_{i}c^{\dagger}_{j} + c_{i}c_{j} + c^{\dagger}_{i}c_{j} + c_{i}c^{\dagger}_{j})-:(c^{\dagger}_{i}c^{\dagger}_{j} + c_{i}c_{j} + c^{\dagger}_{i}c_{j} + c_{i}c^{\dagger}_{j}) : \nonumber \\
+        &= \acomm{c_i}{c^{\dagger}_j} \nonumber\\
+        &= \delta_{i,j}
+    \end{align}
+    where, Without loss of generality, we have assumed that $i\leq j$.
+    Similarly, we can look at the other scenarios 
+    %%%%
+    %%%%
+    \vspace{5 pt}
+    \hrule
+    \vspace{5 pt}
+    %%%%
+    %%%%    
+    Case 2 - $1\leq i\leq N_b$,$N_F < j\leq 2N_b$
+    Then, $R_i = c^{\dagger}_i+c_i$ and $R_j = i(c^{\dagger}_{j'}-c_{j'})$, where $j'=j-N_f$. 
+    So, 
+    \begin{align}
+        \wick{\c1 A_i \c1 A_j} &= A_{i}A_{j}-:A_{i}A_{j}: \nonumber\\
+        &= i(c^{\dagger}_i+c_i)(c^{\dagger}_{j'}-c_{j'}) -i:(c^{\dagger}_i+c_i)(c^{\dagger}_{j'}-c_{j'}): \nonumber\\
+        &= i(c^{\dagger}_{i}c^{\dagger}_{j'} - c_{i}c_{j'} - c^{\dagger}_{i}c_{j'} + c_{i}c^{\dagger}_{j'}) -:i(c^{\dagger}_{i}c^{\dagger}_{j'} - c_{i}c_{j'} - c^{\dagger}_{i}c_{j'} + c_{i}c^{\dagger}_{j'}) : \nonumber \\
+        &=i\delta_{i,j'}
+    \end{align}
+    where, Without loss of generality, we have assumed that $i\leq j'$.
+    %%%%
+    %%%%
+    \vspace{5 pt}
+    \hrule
+    \vspace{5 pt}
+    %%%%
+    %%%%
+    Case 3 - $N_F < i\leq 2N_b$,$1\leq j\leq N_b$
+    Now, $A_i = i(c^{\dagger}_{i'}-c_{i'})$ and $A_j = c^{\dagger}_j+c_j$, where $i'=i-N_f$. 
+    So, as done before, 
+    \begin{align}
+        \wick{\c1 A_i \c1 A_j} &= A_{i}A_{j}-:A_{i}A_{j}: \nonumber\\
+        &= -i\delta_{i,j}
+    \end{align}
+    %%%%
+    %%%%
+    \vspace{5 pt}
+    \hrule
+    \vspace{5 pt}
+    %%%%
+    %%%%
+    Case 4 - $N_F < i\leq 2N_b$,$N_F < j\leq 2N_b$
+
+    Then, $A_i = i(c^{\dagger}_{i'}-c_{i'})$ and $A_j = i(c^{\dagger}_{j'}-c_{j'})$,where $i'=i-N_f$ and $j'=j-N_f$. 
+    So, 
+    \begin{align}
+        \wick{\c1 A_i \c1 A_j} &= A_{i}A_{j}-:A_{i}A_{j}: \nonumber\\
+        &= \delta_{i',j'}
+    \end{align}
+    %%%%
+    %%%%
+    \vspace{5 pt}
+    \hrule
+    \vspace{5 pt}
+    %%%%
+    %%%%
+    So, we get that 
+    \begin{align}
+        \wick{\c1 R_{i} \c1 R_{j}} = \alpha_{i,j}
+    \end{align}
+    where 
+    \begin{align}
+        \alpha = \begin{bmatrix}
+            \mathds{1}_{N_b} & i\mathds{1}_{N_b} \\
+            -i\mathds{1}_{N_b} & \mathds{1}_{N_b}
+        \end{bmatrix} = \mathds{1}_{2N_b} + i\sigma
+    \end{align}
+\end{tcolorbox}
+%%%%
+%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Finding Orthogonal Tangent vectors: Hamiltonian action}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Having found the orthogonal vectors in the Tangent space, we now look at the action of the Hamiltonian on the Non-Gaussian state and try to find the corresponding orthogonal vectors as done in \eqref{eq:orthogonal_vectors_in_Tangent_space}. Obviously, for the effect of the Hamiltonian, we will be considering the two cases of Real time evolution as well as Imaginary time evolution, we depending on the type of evolution, the equations will change. Now, the action of the Hamiltonian on the NGS state is given by  
+\newline
+So, 
+\begin{align}
+    \ket{R_{\psi}}=\begin{cases}
+        -i H \ket{\Psi_{NGS}} \:\: ; \:\: \text{for Real time}\\
+        - (H-\langle H \rangle)\ket{\Psi_{NGS}} \:\: ; \:\: \text{for Imaginary time}
+    \end{cases}
+\end{align}
+Defining the vector $\ket{\phi}$ as 
+\begin{align}
+    \ket{\phi} = H U_S U_{GS}\ket{0}
+\end{align}
+for simplicity, we can massage the above equation to get that 
+\begin{align}
+    \ket{\phi} = U_S U_{GS} \ket{\psi_{R}}
+\end{align}
+with 
+\begin{align}
+    \ket{\psi_{R}} = \underbrace{U^{\dagger}_{GS} U^{\dagger}_{S} H U_{S} U_{GS}}_{U_R}\ket{0}
+\end{align}
+To understand what is happening here, we look at 
+\begin{align}
+    \overline{H} &= U^{\dagger}_S H U_{S} \\
+    U_R &= U^{\dagger}_{GS} \overline{H} U_{GS}.
+\end{align}
+Here $\overline{H}$ represents the Hamiltonian in the rotating frame of reference. In addition, 
+\begin{align}
+    \langle H\rangle &=  \bra{\psi_{NGS}} H \ket{\psi_{NGS}}\\
+    &= \bra{\psi_{GS}} U^{\dagger}_{S} H U_{S} \ket{\psi_{GS}} \\
+    &= \langle H \rangle_{GS}
+\end{align}
+The above two expressions clearly indicate that the effect of the Non-Gaussian state is just a rotation in of the state in the Hilbert space and hence all we have to do is to analyze this new Hamiltonian in this rotating frame under the Gaussian approximation. Keeping the above insight, we can rewrite 
+\begin{align}
+    \ket{R_{\psi}}=\begin{cases}
+        -i U_R \ket{0} \:\: ; \:\: \text{for Real time}\\
+        - (U_R-\langle \overline{H} \rangle)\ket{0} \:\: ; \:\: \text{for Imaginary time}
+    \end{cases}    
+\end{align}
+As before, we can expand the operator $U_R$ using the Theorem \ref{eq:} 
+\begin{align}
+    U_R = \langle\overline{H} \rangle_{GS} + \frac{1}{2}R^{T}S^{T}_{b} h_{\Delta}  + \frac{1}{4}:R^{T}S^{T}_{b} h_{b} S_{b} R : + \frac{i}{4}:A^{T}U^{T}_{m} h_{m} U_{m} A : + \delta \overline{H}
+\end{align}
+where 
+\begin{align}
+    h_{\Delta} &= \frac{\delta \langle \overline{H} \rangle_{GS}}{\delta \Delta_R} \\
+    h_{b} &= \frac{\delta \langle \overline{H} \rangle_{GS}}{\delta \Gamma_b} \\
+    h_{m} &= \frac{\delta \langle \overline{H} \rangle_{GS}}{\delta \Gamma_m}
+\end{align}
+As done for the Tangent vectors, we can also decompose the action of $U_R$ on the vacuum state into orthogonal vectors as 
+\begin{align}
+    U_R\ket{0} = \sum^{2}_{i=0} \ket{\tilde{L}_i}
+\end{align}
+with the orthogonal vectors $\tilde{L}_i$ being defined as 
+\begin{subequations}
+    \begin{align}
+        \ket{\tilde{L}_0} &= \langle\overline{H} \rangle_{GS}\ket{0} \\ 
+        \ket{\tilde{L}_1} &= \frac{1}{2}R^{T}S^{T}_{b} h_{\Delta}\ket{0} \\
+        \ket{\tilde{L}_2} &= \frac{1}{4}:R^{T}S^{T}_{b} h_{b} S_{b} R : + \frac{i}{4}:A^{T}U^{T}_{m} h_{m} U_{m} A :\ket{0}
+    \end{align}    
+\end{subequations}
+The above vectors are orthogonal again as the total number of particles/ excitations are different in each state $\ket{\tilde{L}_i}$.
+\newline
+Now we proceed to finding the equations of motion for the different types of time evolutions
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Equations of motion: Calculations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Imaginary Time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, using the Schrodinger's equation for Imaginary time evolution,
+\begin{align}
+    \partial_{\tau}\ket{\psi_{NGS}} &= \ket{R_{\psi}}  \\
+    \sum^2_{n=0} \ket{L_{n}} &= -(\sum^{2}_{n=0} \ket{\tilde{L}_i} -\langle\overline{H}\rangle \ket{0})
+\end{align}
+and using the orthogonality of the vectors $\ket{L_{i}}$ and $\ket{\tilde{L}_i}$, we get that 
+\begin{align}
+    \ket{L_{1/2}} = -\ket{\tilde{L}_{1/2}}
+\end{align}
+The above gives us the equations of motion as 
+\begin{align}\label{eq:bosonic_averages_eqn_of_motion}
+    R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0} = -R^{T}S^{T}_{b} h_{\Delta} \ket{0}
+\end{align}
+and 
+\begin{align}
+    &\left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b})S_b) S_{b}R: +: A^{T}U^{T}_{m} (\pardv{\tau}{U_{m}}+iO_{m})U_m) U_{m}A:\right]\ket{0} \nonumber \\
+    &= -(:R^{T}S^{T}_{b}h_{b}S_{b}R:+i:A^{T}U^{T}_{m}h_{m}U_{m}A:) \ket{0}
+\end{align}
+Comparing the bosonic and Fermionic parts, we get that
+\begin{align}
+    \left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b})S_b) S_{b}R:\right]\ket{0} &= -(:R^{T}S^{T}_{b}h_{b}S_{b}R:) \ket{0} \label{eq:bosonic_corerlation_matrix_eqn_of_motion}\\
+    \left[: A^{T}U^{T}_{m} (\pardv{\tau}{U_{m}}+iO_{m})U_m) U_{m}A:\right]\ket{0} &= -i:A^{T}U^{T}_{m}h_{m}U_{m}A: \ket{0} \label{eq:fermionic_corerlation_matrix_eqn_of_motion}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation for Bosonic Averages}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, looking at \ref{eq:bosonic_averages_eqn_of_motion}, we can easily notice that the terms are Normally ordered and hence only the Creation operators will survive. This means that 
+\begin{align}
+    R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0} &= \sum_{i} R_{i} \{S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right)\}_{i} \ket{0} 
+\end{align}
+Since, 
+\begin{align}
+    R_{i} &= \begin{cases}
+        b^{\dagger}_{i} + b_{i} \:\: , \:\: 1\leq i\leq N_F \\
+        i(b^{\dagger}_{i-N_F} - b_{i-N_F}) \:\: , \:\: N_F< i\leq 2N_F 
+    \end{cases}\\
+    R_{i}\ket{0} &= \begin{cases}
+        b^{\dagger}_{i}\ket{0} \:\: , \:\: 1\leq i\leq N_F \\
+        ib^{\dagger}_{i-N_F}\ket{0} \:\: , \:\: N_F< i\leq 2N_F 
+    \end{cases}
+\end{align}
+Defining 
+\begin{align}
+    b^{\dagger} = \begin{bmatrix}
+        b^{\dagger}_{1} & b^{\dagger}_{2} & \ldots & b^{\dagger}_{N_f} 
+    \end{bmatrix}
+\end{align}
+Then, 
+\begin{align}
+      R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0}&= (b^{\dagger},ib^{\dagger}) S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0}
+\end{align}
+Using the fact that $S_b$ is a Symplectic matrix, we can express $S^{T}_{b} = -\sigma S^{-1}_{b} \sigma$. in addition noting that 
+\begin{align}
+    (b^{\dagger},ib^{\dagger}) \sigma = -i (b^{\dagger},ib^{\dagger})
+\end{align}, we can simplify the above equation as 
+\begin{align}
+    R^{T} S^{T}_{b} \left( i\sigma \pardv{\tau}{\Delta_R} + O_{\Delta} \right) \ket{0}&= (b^{\dagger},ib^{\dagger}) S^{-1}_{b} \left( \pardv{\tau}{\Delta_R} + i\sigma O_{\Delta} \right) \ket{0}
+\end{align}
+Siimilarly, we can show that 
+\begin{align}
+    -R^{T}S^{T}_{b}h_{\Delta}\ket{0} &= -(b^{\dagger},ib^{\dagger})S^{T}_{b} h_{\Delta} \ket{0} \nonumber \\
+    &= -i(b^{\dagger},ib^{\dagger})S^{-1}_{b} \sigma h_{\Delta} \ket{0}
+\end{align}
+Taking the inner product with the vector $\bra{0}b_{j}$, we can simplify the above equation as
+\begin{align}
+    &\left(S^{-1}_{b} \pardv{\tau}{\Delta_R}\right)_{j} + i \left(S^{-1}_{b} \sigma O_{\Delta} \right)_j + i\left(S^{-1}_{b} \pardv{\tau}{\Delta_R}\right)_{j+N_f} - \left(S^{-1}_{b} \sigma O_{\Delta} \right)_{j+N_f} \nonumber \\ 
+    &= (S^{T}_{b}h_{\Delta})_{j} + i(S^{T}_{b}h_{\Delta})_{j+N_f}
+\end{align}
+We then can obtain two equations by equating the IMaginary and Real parts of the above equation. However, to be able to do so, we need to know which Matrices are Real and which are completely Imaginary. To do this, we look at the case $U_S = U_4$, then, we know that the operator $O$ is given by 
+\begin{align}
+    O = i\left[ \sum_{i} \left(\overline{\omega}\sigma \pardv{\tau}{\overline{\omega}}\right)_{i,i} n^{f}_{i,i} + \sum_{i,j} (\pardv{\tau}{\overline{\omega}})_{i,j}R_{i}n^{f}_{j} + \sum_{i,j}\frac{1}{2} (\pardv{\tau}{\omega^{f}}+ \overline{\omega}\sigma\pardv{\tau}{\overline{\omega}}):n^{f}_{i}n^{f}_{j}: \right]
+\end{align}
+with $\overline{\omega}$ and $\omega^{f}$ being Real matrices. This implies that $\langle O \rangle_{GS}$ is Imaginary as the expectation values of $:n^{f}_{i}n^{f}_{j}:$, $n^{f}_{i}$ and $R_{i}n^{f}_{j}$ are all Real values. 
+Similarly for $U_S=U_5$ we can see that $O$ is completely Imaginary. 
+Hence, all the partial derivatives $\fdv{O}{\Delta_R}$,$\fdv{O}{\Gamma_b}$,$\fdv{O}{\Gamma_m}$ are all Imaginary numbers.
+\newline
+\newline
+On the other hand, we notice that $\overline{H}$ describes the Hamiltonian in a rotating frame, and hence $\langle \overline{H}\rangle$ is a Real quantity. This means that $h_{\Delta}$, $h_{m}$ and $h_{b}$ are all Real Matrices/vectors. 
+\newline
+Hence, equating the real parts, we get 
+\begin{align}
+    \left[S^{-1}_{b}\left(\pardv{\tau}{\Delta_{R}}+ i\sigma O_{\Delta}\right)\right]_i = -\left(S^{T}_{b}h_{\Delta}\right)_{i} \:\: ,\:\: 1\leq i \leq N_F,
+\end{align}
+while equating the Imaginary parts, we get 
+\begin{align}
+    \left[S^{-1}_{b}\left(\pardv{\tau}{\Delta_{R}}+ i\sigma O_{\Delta}\right)\right]_{i-N_b} = -\left(S^{T}_{b}h_{\Delta}\right)_{i-N_b} \:\: ,\:\: 1\leq i \leq N_F.
+\end{align}
+The above two equations clearly imply that
+\begin{align}
+    \left[S^{-1}_{b}\left(\pardv{\tau}{\Delta_{R}}+ i\sigma O_{\Delta}\right)\right] &= -\left(S^{T}_{b}h_{\Delta}\right) \\
+    \pardv{\tau}{\Delta_{R}} &= -\Gamma_{b}h_{\Delta} -i\sigma O_{\Delta}
+\end{align}
+Hence, the equation of motion for the bosonic averages is given by 
+{\color{blue}
+\begin{align}\label{eq:equation_of_motion_for_bosonic_averages}
+\boxed{
+    \pardv{\tau}{\Delta_{R}} = -\Gamma_{b}h_{\Delta} -i\sigma O_{\Delta}
+    }
+\end{align}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation for Bosonic correlation matrix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For the Bosonic correlation matrix, the equation of motion is given by \eqref{eq:bosonic_corerlation_matrix_eqn_of_motion} 
+\begin{align}
+    \left[: R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}}+O_{b})S_b) S_{b}R:\right]\ket{0} &= -(:R^{T}S^{T}_{b}h_{b}S_{b}R:) \ket{0}. 
+\end{align}
+As done before, dues to the normal ordering, only the Creation operators survive. Hence, 
+\begin{align}
+    \begin{bmatrix}
+        b^{\dagger} & ib^{\dagger}
+    \end{bmatrix}S^{T}_{b} (i\sigma\pardv{\tau}{S_{b}}+O_bS_{b}) \begin{bmatrix}
+        b^{\dagger} \\ ib^{\dagger}
+    \end{bmatrix} \ket{0} 
+    = -\begin{bmatrix}
+        b^{\dagger} & ib^{\dagger}
+    \end{bmatrix}S^{T}_{b}h_b S_{b} \begin{bmatrix}
+        b^{\dagger} \\ ib^{\dagger}
+    \end{bmatrix} \ket{0}
+\end{align}
+The normal ordering can be removed as $b^{\dagger}_{i}b^{\dagger}_{j} = b^{\dagger}_{j}b^{\dagger}_{i}$. Now, let us look at the RHS of the above equation i.e.\ 
+\begin{align}
+    -\begin{bmatrix}
+        b^{\dagger} & ib^{\dagger}
+    \end{bmatrix}S^{T}_{b}h_b S_{b} \begin{bmatrix}
+        b^{\dagger} \\ ib^{\dagger}
+    \end{bmatrix} \ket{0} &= -\sum^{N_f}_{i,j=1} b^{\dagger}_i \left(S^{T}_{b}h_b S_{b} \right)_{i,j} b^{\dagger}_{j} + ib^{\dagger}_i \left(S^{T}_{b}h_b S_{b} \right)_{i+N_f,j} b^{\dagger}_{j} 
+    \nonumber\\
+    &+ b^{\dagger}_i \left(S^{T}_{b}h_b S_{b} \right)_{i,j+N_F} ib^{\dagger}_{j}
+    + (ib^{\dagger}_i) \left(S^{T}_{b}h_b S_{b} \right)_{i+N_f,j+N_f} (ib^{\dagger}_{j})\\
+    &=-\sum^{N_f}_{i,j=1} \left\{ \left(S^T_{b}h_bS_b\right)_{i,j} - \left(S^T_{b}h_bS_b\right)_{i+N_f,j+N_f} +i\left(S^T_{b}h_bS_b\right)_{i,j+N_f} \right. \nonumber \\
+    &\left. +i\left(S^T_{b}h_bS_b\right)_{i+N_f,j}  \right\} b^{\dagger}_{i}b^{\dagger}_{j}\ket{0}.
+\end{align}
+Similarly,
+\begin{align}
+    \begin{bmatrix}
+        b^{\dagger} & ib^{\dagger}
+    \end{bmatrix}S^{T}_{b} (i\sigma\pardv{\tau}{S_{b}}+O_bS_{b}) \begin{bmatrix}
+        b^{\dagger} \\ ib^{\dagger}
+    \end{bmatrix} \ket{0} &=\left[\sum^{N_f}_{i,j=1} b^{\dagger}_{i} \left\{S^{T}_{b}\left( i\sigma\pardv{\tau}{S_{b}}+O_{b}S_{b}\right) \right\}_{i,j}b^{\dagger}_{j} \right. \nonumber \\
+    &\left. +(ib^{\dagger}_{i}) \left\{S^{T}_{b}\left( i\sigma\pardv{\tau}{S_{b}}+O_{b}S_{b}\right) \right\}_{i+N_f,j}b^{\dagger}_{j} \right.\nonumber\\
+    &\left.+b^{\dagger}_{i} \left\{S^{T}_{b}\left( i\sigma\pardv{\tau}{S_{b}}+O_{b}S_{b}\right) \right\}_{i,j+N_f}(ib^{\dagger}_{j}) \right.\nonumber\\
+    &\left.+(ib^{\dagger}_{i}) \left\{S^{T}_{b}\left( i\sigma\pardv{\tau}{S_{b}}+O_{b}S_{b}\right) \right\}_{i+N_f,j+N_f}(ib^{\dagger}_{j}) \right]\ket{0}
+\end{align}
+As before, equating the Real and Imaginary parts, we now get that 
+\begin{align}
+    &\{S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}} +O_bS_b )\}_{i,j} - \{S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}} +O_bS_b )\}_{i+N_f,j+N_f} \nonumber\\
+    &= -i\{ (S^{T}_{b}h_b S_{b})_{i,j+N_f}+(S^{T}_{b}h_b S_{b})_{i+N_f,j} \} \\
+    \implies &\{S^{T}_{b} (\sigma \pardv{\tau}{S_{b}} -iO_bS_b )\}_{i,j} - \{S^{T}_{b} (\sigma \pardv{\tau}{S_{b}} -iO_bS_b )\}_{i+N_f,j+N_f} \nonumber\\
+    &=-\{ (S^{T}_{b}h_b S_{b})_{i,j+N_f}+(S^{T}_{b}h_b S_{b})_{i+N_f,j} \} 
+\end{align}
+and 
+\begin{align}
+    &\left[\{S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}} +O_bS_b )\}_{i+N_F,j} + \{S^{T}_{b} (i\sigma \pardv{\tau}{S_{b}} +O_bS_b )\}_{i,j+N_f}\right] i \nonumber\\
+    &= -\{ (S^{T}_{b}h_b S_{b})_{i,j}-(S^{T}_{b}h_b S_{b})_{i+N_f,j+N_f} \}\nonumber \\
+    \implies &\left[\{S^{T}_{b} (\sigma \pardv{\tau}{S_{b}} - iO_bS_b )\}_{i+N_f,j} + \{S^{T}_{b} (\sigma \pardv{\tau}{S_{b}} - iO_bS_b )\}_{i,j+N_f}\right] \nonumber\\
+    &= -\{ (S^{T}_{b}h_b S_{b})_{i,j}-(S^{T}_{b}h_b S_{b})_{i+N_f,j+N_f} \}
+\end{align}
+To be able to solve this more easily, we consider the following:\newline
+Let,
+\begin{align}
+    S^{T}_{b}h_bS_{b} &= \begin{bmatrix}
+        & A &\vline & B &\\
+        \hline  
+        & C &\vline & D &
+    \end{bmatrix} \\
+    S^{T}_{b}h_bS_{b}\sigma &= \begin{bmatrix}
+        & A &\vline & B &\\
+        \hline  
+        & C &\vline & D &
+    \end{bmatrix} \begin{bmatrix}
+        0 & \mathds{1} \\
+        -\mathds{1} & 0
+    \end{bmatrix} = \begin{bmatrix}
+        & -B &\vline & A &\\
+        \hline  
+        & -D &\vline & C &
+    \end{bmatrix} \\
+    \sigma S^{T}_{b}h_bS_{b} &= \begin{bmatrix}
+        0 & \mathds{1} \\
+        -\mathds{1} & 0
+    \end{bmatrix}\begin{bmatrix}
+        & A &\vline & B &\\
+        \hline  
+        & C &\vline & D &
+    \end{bmatrix}  = \begin{bmatrix}
+        & C &\vline & D &\\
+        \hline  
+        & -A &\vline & -B &
+    \end{bmatrix} \\
+    \sigma S^{T}_{b}h_bS_{b}-S^{T}_{b}h_bS_{b}\sigma  &= \begin{bmatrix}
+        & C+B &\vline & D-A &\\
+        \hline  
+        & D-A &\vline & -(C+B) &
+    \end{bmatrix}  \\
+    \frac{1}{2}\left(S^{T}_{b}h_bS_{b}\sigma-\sigma S^{T}_{b}h_bS_{b} \right) &= \frac{1}{2}\begin{bmatrix}
+        & -(C+B) &\vline & A-D &\\
+        \hline  
+        & A-D &\vline & (C+B) &
+    \end{bmatrix}
+\end{align}
+Clearly, a unique equation for $\pardv{\tau}{S_{b}}$ CANNOT be found due to Gauge freedom that we discussed before. However for every equivalent class of $S_b$s, there exists one unique $\Gamma_b$. Hence, the equation of motion for $\Gamma_f$ is unique. So, we can choose on $S_b$ and use that to find the equation of motion for $\Gamma_b$. This can be done by noting that if we choose
+\begin{align}
+    \left[ S^{T}_{b}(\sigma\pardv{\tau}{S_{b}}-iO_bS_b) \right]_{i,j} = -\frac{1}{2}\{(S^{T}_bh_bS_b)_{i,j+N_f}+(S^{T}_{b}h_bS_{b})_{i+N_F,j})\}
+\end{align}
+\begin{align}
+    \left[ S^{T}_{b}(\sigma\pardv{\tau}{S_{b}}-iO_bS_b) \right]_{i+N_F,j+N_F} = \frac{1}{2}\{(S^{T}_bh_bS_b)_{i,j+N_f}+(S^{T}_{b}h_bS_{b})_{i+N_F,j})\}
+\end{align}
+\begin{align}
+    \left[ S^{T}_{b}(\sigma\pardv{\tau}{S_{b}}-iO_bS_b) \right]_{i+N_F,j} = \frac{1}{2}\{(S^{T}_bh_bS_b)_{i,j}-(S^{T}_{b}h_bS_{b})_{i+N_F,j+N_f})\}
+\end{align}
+\begin{align}
+    \left[ S^{T}_{b}(\sigma\pardv{\tau}{S_{b}}-iO_bS_b) \right]_{i,j+N_F} = \frac{1}{2}\{(S^{T}_bh_bS_b)_{i,j}+(S^{T}_{b}h_bS_{b})_{i+N_F,j+N_f})\}
+\end{align}
+then we get that desired equation of motions. Clearly, we can see that the above equations satisfy the matrix equation
+\begin{align}
+    S^{T}_{b}(\sigma\pardv{\tau}{S_b}-iO_bS_b) &= \frac{1}{2} \left(S^{T}_b h_b S_b\sigma-\sigma S^{T}_b h_b S_b \right) \\
+    (\sigma\pardv{\tau}{S_b}-iO_bS_b) &= \frac{1}{2} \left\{h_bS_b\sigma -(S^{T}_{b})^{-1}\sigma S^{T}_{b}h_bS_b \right\} \\
+    \pardv{\tau}{S_b} &= -\left\{ i\sigma O_bS_b +\frac{1}{2} \left(\sigma h_bS_b\sigma - \sigma (S^{T}_{b})^{-1}\sigma S^{T}_{b} h_b S_b \right)\right\}  \\
+    \pardv{\tau}{S_b} &= -i\sigma O_bS_b -\frac{1}{2} \sigma h_bS_b\sigma - \Gamma_b h_bS_b
+\end{align}
+Noting the fact that 
+\begin{align}
+    \pardv{\tau}{\Gamma_b} &= \pardv{\tau}{S_{b}S^{T}_{b}} \\
+    &= \pardv{\tau}{S_b} S^{T}_{b} + S_{b}\pardv{\tau}{S^{T}_b}
+\end{align}
+and using the condition that $S_b$ is Symplectic, 
+\begin{align}
+    &S_{b}\sigma S^{T}_{b} = \sigma \\
+    &\pardv{\tau}{S_{b}}\sigma S^{T}_{b} + S_{b}\sigma \pardv{\tau}{S^{T}_{b}} = 0 \\
+    & \pardv{\tau}{S^{T}_{b}} = \sigma S^{-1}_{b} \pardv{\tau}{S_{b}} \sigma S^{T}_{b}
+\end{align}
+Hence, we get that 
+\begin{align}
+    &\pardv{\tau}{\Gamma_b} = \pardv{\tau}{S_{b}}S^{T}_{b} + S_{b}\sigma S^{-1}_{b} \pardv{\tau}{S_b}\sigma S^{T}_{b} \\
+    \implies &\pardv{\tau}{\Gamma_b} = \left\{-i\sigma O_bS_b -\frac{1}{2} \sigma h_bS_b\sigma - \Gamma_b h_bS_b \right\}S^{T}_{b} \nonumber \\
+    &+ S_{b}\sigma S^{-1}_{b} \left\{-i\sigma O_bS_b -\frac{1}{2} \sigma h_bS_b\sigma - \Gamma_b h_bS_b\right\}\sigma S^{T}_{b} \\
+    \implies &\pardv{\tau}{\Gamma_b} = -i\sigma O_b\Gamma_b-\sigma h_b\sigma-\Gamma_bh_b\Gamma_b+i\Gamma_b O_b\sigma
+\end{align}
+Hence, the second equation of motion is given by 
+{\color{blue}
+\begin{align}
+\boxed{
+    \pardv{\tau}{\Gamma_b} = -i\sigma O_b\Gamma_b-\sigma h_b\sigma-\Gamma_bh_b\Gamma_b+i\Gamma_b O_b\sigma
+}
+\end{align}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation for Fermionic correlation matrix}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+From before, the equation of motion for the Fermionic part of the Gaussian state, we get that 
+\begin{align}
+    :A^{T}U^{T}_m\left(\pardv{\tau}{U_m}+iO_mU_m\right)A :\ket{0} = -i :A^{T}U^{T}_mh_mU_m A:\ket{0}
+\end{align}
+Similarly as before, we get that 
+\begin{align}
+    \begin{bmatrix}
+        c^{\dagger} & ic^{\dagger}
+    \end{bmatrix} U^{T}_m \left\{\pardv{\tau}{U_m}+iO_mU_m\right\} 
+    \begin{bmatrix}
+        c^{\dagger} \\
+        ic^{\dagger}
+    \end{bmatrix} \ket{0} =
+    -i\begin{bmatrix}
+        c^{\dagger} & ic^{\dagger}
+    \end{bmatrix} U^{T}_m h_m U_m 
+    \begin{bmatrix}
+        c^{\dagger} \\
+        ic^{\dagger}
+    \end{bmatrix} \ket{0}
+\end{align}
+where $c^{\dagger} = (c^{\dagger}_1,c^{\dagger}_2,\ldots,c^{\dagger}_{N_f})$. AS done before, we get the following equations of motions to be 
+\begin{align}
+    &\sum_{i,j} \left[ \left\{U^{T}_m \left( \pardv{\tau}{U_m} + i O_m U_m\right)\right\}_{i,j}- \left\{U^{T}_m \left( \pardv{\tau}{U_m} + i O_m U_m\right)\right\}_{i+N_f,j+N_f} \right] \\
+    &= \sum_{i,j} \left\{(U^{T}_mh_m U_m)_{i+N_f,j} + (U^{T}_mh_m U_m)_{i,j+N_f}\right\}
+\end{align}
+and 
+\begin{align}
+    &\sum_{i,j} \left[ \left\{U^{T}_m \left( \pardv{\tau}{U_m} + i O_m U_m\right)\right\}_{i+N_f,j} + \left\{U^{T}_m \left( \pardv{\tau}{U_m} + i O_m U_m\right)\right\}_{i,j+N_f} \right] \nonumber \\
+    &= \sum_{i,j} \left\{(U^{T}_mh_m U_m)_{i,j} - (U^{T}_mh_m U_m)_{i+N_f,j+N_f}\right\}
+\end{align}
+As before, setting 
+\begin{align}
+    U^{T} \left( \pardv{\tau}{U_m}+i O_m U_m \right) = \frac{1}{2} \left( \sigma U^{T}_m h_m U_m- U^{T}_m h_m U_m \sigma\right),
+\end{align}
+satisfies the above two equations. As before this is only for a Specific $U_m$, but as argued before, we can still consider a specific $U_m$ since we are interested in the equation for $\Gamma_f$, which is unique for equivalent $U_m$s. 
+\begin{align}
+    \pardv{\tau}{U_m} = -i O_m U_m \frac{1}{2} (U^{T}_m)^{-1} (\sigma U^{T}_m h_m U_m- U^{T}_m h_m U_m \sigma) 
+\end{align}
+Since $\xi_m$ is an anti-symmetric Hermitian matrix, $U_m$ is an Orthogonal matrix 
+\begin{align}
+    U^{-1}_m = U^{T}_m.
+\end{align}
+Hence, 
+\begin{align}
+    \pardv{\tau}{U_m} = -i O_m U_m -\frac{1}{2} \Gamma_m h_m U_m -\frac{1}{2} h_m U_m \sigma 
+\end{align}
+As before, using the facts that 
+\begin{align}
+    \Gamma_m &= -U_m \sigma U^{T}_{m} \\
+    U_m U^{T}_m &= \mathds{1}
+\end{align}
+we get that 
+\begin{align}
+    \pardv{\tau}{U^{T}_m} &= -U^{T}_m \pardv{\tau}{U_m} U^{T}_m \\
+    -\pardv{\tau}{\Gamma_m} &= \pardv{\tau}{U_m}\sigma U^{T}_m + U_m\sigma \pardv{\tau}{U^{T}_m} 
+\end{align}
+which after some algebra gives us 
+\begin{align}
+    -\pardv{\tau}{\Gamma_m} = h_m +\Gamma_m h_M \Gamma_m - i \comm{\Gamma_m}{O_m}
+\end{align}
+Hence, the equation of motion for the Fermionic Correlation matrix is given as
+{\color{blue}
+\begin{align}
+\boxed{
+    \pardv{\tau}{\Gamma_m} = -h_m -\Gamma_m h_M \Gamma_m + i \comm{\Gamma_m}{O_m}
+}
+\end{align}
+}
+This ends the derivation of the equations of motion for the Imaginary time evolution.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Real Time evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Now, using the Schrodinger's equation for Real time evolution,
+\begin{align}
+    \partial_{\tau}\ket{\psi_{NGS}} &= \ket{R_{\psi}} \\
+    \sum^2_{n=0} \ket{L_{n}} &= -i\sum^{2}_{n=0} \ket{\tilde{L}_i}
+\end{align}
+and using the orthogonality of the vectors $\ket{L_{i}}$ and $\ket{\tilde{L}_i}$, we get that 
+\begin{align}
+    \ket{L_{1/2}} = -i\ket{\tilde{L}_{1/2}}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion: Bosonic averages}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To get the Real time equation of motion of the Bosonic averages, we use the equation 
+\begin{align}
+    \ket{L_1} &= -i\ket{\tilde{L}_1} \nonumber \\
+    \implies R^{T}S^{T}_{b} (i\sigma \pardv{\tau}{\Delta_R}+O_{\Delta}) \ket{0} &= -i R^{T} S^{T}_{b} h_{\Delta} \ket{0} 
+\end{align}
+Similarly as done for the Imaginary time evolution , we can write 
+\begin{align}
+    \begin{bmatrix}
+        b^{\dagger} & ib^{\dagger} 
+    \end{bmatrix} 
+    S^{T}_{b} \left(i\sigma \pardv{\tau}{\Delta_R} +O_{\Delta} \right) \ket{0} = -i \begin{bmatrix}
+        b^{\dagger} & ib^{\dagger} 
+    \end{bmatrix}S^{T}_{b} h_{\Delta} \ket{0}
+\end{align}
+Equating the Imaginary and real parts, we get that 
+\begin{align}
+    &S^{T}_{b}(i\sigma \pardv{\tau}{\Delta_R}+ O_m) = -i S^{T}_{b} h_{\Delta} \\
+    & \pardv{\tau}{\Delta_R} = \sigma (h_{\Delta}-iO_{\Delta}) 
+\end{align}
+Defining 
+\begin{align}
+    h^{t}_{\Delta} = h_{\Delta}-iO_{\Delta},
+\end{align}
+the equation of motion can be written simply as 
+{\color{blue}
+\begin{equation}
+\boxed{
+    \pardv{\tau}{\Delta_R} = \sigma h^{t}_{\Delta}
+}
+\end{equation} }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion: Bosonic covariances}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+    :R^{T}S^{T}_{b} \left(i\sigma\pardv{\tau}{S_b} + O_b S_b \right) R :\ket{0} = -i :R^{T}S^{T}_{b} h_b S_b R: \ket{0}
+\end{align}
+Exploiting the fact that the operator is normal ordered, we get that 
+\begin{align}
+    \begin{bmatrix}
+        b^{\dagger} & ib^{\dagger}
+    \end{bmatrix}
+    S^{T}_{b} (i\sigma \pardv{\tau}{S_b} +O_b S_b) 
+    \begin{bmatrix}
+        b^{\dagger} \\
+        ib^{\dagger} 
+    \end{bmatrix} \ket{0} =    -i \begin{bmatrix}
+        b^{\dagger} & ib^{\dagger}
+    \end{bmatrix}
+    S^{T}_{b} h_b S_b 
+    \begin{bmatrix}
+        b^{\dagger} \\
+        ib^{\dagger} 
+    \end{bmatrix} \ket{0} .
+\end{align}
+Equating the Imaginary and real parts, 
+\begin{align}
+    &\left[ \{S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b) \}_{i,j} - \{S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b) \}_{i+N_f,j+N_f} \right] \nonumber\\ 
+    &= \sum_{i,j} -i \{ (S^{T}_b h_b S_b)_{i,j} -(S^{T}_b h_b S_b)_{i+N_f,j+N_f} \} \\
+    &\left[ \{S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b) \}_{i+N_f,j} + \{S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b) \}_{i,j+N_f} \right] \nonumber\\ 
+    &= \sum_{i,j} -i \{ (S^{T}_b h_b S_b)_{i+N_f,j} +(S^{T}_b h_b S_b)_{i,j+N_f} \}.
+\end{align}
+Then, one specific solution to the above two equations is obtained by 
+\begin{align}
+    S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b)  = -i(S^{T}_b h_b S_b).
+\end{align}
+From the above, we can easily get that 
+\begin{align}
+    \pardv{\tau}{S_b} = \sigma h^{t}_{b} S_b
+\end{align}
+where $h^{t}_{b} = h_{b}-iO_b$.
+Noting the fact that 
+\begin{align}
+    \pardv{\tau}{\Gamma_b} &= \pardv{\tau}{S_{b}S^{T}_{b}} \\
+    &= \pardv{\tau}{S_b} S^{T}_{b} + S_{b}\pardv{\tau}{S^{T}_b}
+\end{align}
+and using the condition that $S_b$ is Symplectic, 
+\begin{align}
+    &S_{b}\sigma S^{T}_{b} = \sigma \\
+    &\pardv{\tau}{S_{b}}\sigma S^{T}_{b} + S_{b}\sigma \pardv{\tau}{S^{T}_{b}} = 0 \\
+    & \pardv{\tau}{S^{T}_{b}} = \sigma S^{-1}_{b} \pardv{\tau}{S_{b}} \sigma S^{T}_{b},
+\end{align}
+and with some basic algebra, it is easy to show that the equation of motion for the bosonic correlation matrix is given by 
+{\color{blue}
+\begin{align}
+\boxed{
+    \pardv{\tau}{\Gamma_b}  = \sigma h^{t}_{b} \Gamma_b - \Gamma_b h^{t}_b \sigma
+}
+\end{align}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Another Gauge choice}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Notice that like before, we made a choice regarding the equation of motion for $S_b$. However, one could make another choice, for the equation of motion for $S_b$. However, this should not matter in the end since all that would is a gauge choice. We show this explicitly. Now, let us consider the choice 
+\begin{align}
+    &\left[ \{S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b) \}_{i,j}  \right] \nonumber= \sum_{i,j} \frac{-i}{2} \{ (S^{T}_b h_b S_b)_{i,j} -(S^{T}_b h_b S_b)_{i+N_f,j+N_f} \} \\ 
+    &\{S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b) \}_{i+N_f,j+N_f} = \sum_{i,j} \frac{i}{2} \{ (S^{T}_b h_b S_b)_{i,j} -(S^{T}_b h_b S_b)_{i+N_f,j+N_f} \}
+    \\
+    &\left[ \{S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b) \}_{i+N_f,j} \right]  = \sum_{i,j} \frac{-i}{2} \{ (S^{T}_b h_b S_b)_{i+N_f,j} +(S^{T}_b h_b S_b)_{i,j+N_f} \} \\
+    & \{S^{T}_{b}(i\sigma \pardv{\tau}{S_b}+ O_b S_b) \}_{i,j+N_f} = \sum_{i,j} \frac{-i}{2} \{ (S^{T}_b h_b S_b)_{i+N_f,j} +(S^{T}_b h_b S_b)_{i,j+N_f} \}
+\end{align}
+The above can be re-written in matrix format simply  as 
+\begin{align}
+    S^{T}_{b}(i\sigma \partial_{\tau}(S_b)+O_bS_b) = -\frac{i}{2} \left[ S^{T}_{b}h_b S_{b} + \sigma S^{T}_{b}h_b S_{b}\sigma  \right]
+\end{align}
+where we have used the fact that 
+\begin{align}
+    S^{T}_{b}h_b S_{b} &= \begin{bmatrix}
+        A & \vline & B \\
+        \hline
+        C & \vline &D
+    \end{bmatrix}  \\
+    \sigma S^{T}_{b}h_b S_{b} \sigma &= \begin{bmatrix}
+        0 & \vline & \mathds{1} \\
+        \hline
+        -\mathds{1} & \vline & 0
+    \end{bmatrix}
+    \begin{bmatrix}
+        A & \vline & B \\
+        \hline
+        C & \vline &D
+    \end{bmatrix} \begin{bmatrix}
+        0 & \vline & \mathds{1} \\
+        \hline
+        -\mathds{1} & \vline & 0
+    \end{bmatrix} = \begin{bmatrix}
+        0 & \vline & \mathds{1} \\
+        \hline
+        -\mathds{1} & \vline & 0
+    \end{bmatrix}\begin{bmatrix}
+        -B & \vline & A \\
+        \hline
+        -D & \vline & C
+    \end{bmatrix} = \begin{bmatrix}
+        -D & \vline & C \\
+        \hline
+        B & \vline & -A
+    \end{bmatrix} \\
+    &\frac{1}{2} \left[S^{T}_{b}h_b S_{b} + \sigma S^{T}_{b}h_b S_{b} \sigma\right] = \frac{1}{2}\begin{bmatrix}
+        A-D & \vline & B+C \\
+        \hline
+        B+C & \vline & -(A-D)
+    \end{bmatrix}
+\end{align}
+The equation of motion for $S_b$ is then easily written as 
+\begin{align}
+    i\sigma \partial_{\tau} S_{b} &= -\frac{i}{2} \left[h_b S_b + (S^{T}_{b})^{-1}\sigma S^{T}_{b}h_bS_b \sigma \right]-O_bS_b \\
+    \partial_{\tau}S_b &= \frac{1}{2}\left[\sigma h_b S_b - \Gamma_bh_bS_b \sigma\right]-i\sigma O_bS_b \quad \text{where we have used}\quad \sigma S_b \sigma = -S^{T}_{b} \:\text{and}\:\Gamma_b = S_{b}S^{T}_{b}
+\end{align}
+The equation of motion for the Bosonic covariance is $\Gamma_b$ is 
+\begin{align}
+    \partial_{\tau}\Gamma_b &= (\partial_{\tau}S_b)S^{T}_{b} +S_{b}\partial_{\tau}S^{T}_b \\
+    &=\frac{1}{2}\left[\sigma h_b \Gamma_b - \Gamma_bh_b \underbrace{S_b \sigma S^{T}_b}_{\sigma}  \right]-i\sigma O_b\Gamma_b + S_b \left[\frac{1}{2}\left[-S^{T}_{b}h_b\sigma+\sigma S^{T}_{b}h_b\Gamma_b\right]+iS^{T}_bO^{T}_b\sigma \right] \\
+    &= \frac{1}{2}\left[\sigma h_b \Gamma_b - \Gamma_bh_b \sigma \right]-i\sigma O_b\Gamma_b +\frac{1}{2}\left[-\Gamma_b h_b \sigma +\sigma h_b\Gamma_b\right]+i\Gamma_bO_b\sigma \\
+    &= \sigma h_b \Gamma_b - \Gamma_bh_b \sigma + i \Gamma_bO_b \sigma - i \sigma O_b \Gamma_b= \sigma h^{t}_b \Gamma_b - \Gamma_b h^{t}_b \sigma \quad \text{where}\: h^{t}_b = h_b-iO_b
+\end{align}
+As before, we see that the equation of motion for the bosonic covariance matrix is given by 
+\begin{tcolorbox}[enhanced,
+  colframe=white,   % Invisible frame color
+  boxrule=0pt,      % No border thickness
+  colback=gray,    % Background (you can set to 'none' if desired)
+  opacityback=0.4,
+  top=0pt,
+  bottom=0pt,
+  left=0pt,
+  right=0pt,
+  boxsep=0pt,
+  arc=0pt,
+  outer arc=0pt]
+    \begin{align}
+        \partial_{\tau}\Gamma_b =\sigma h^{t}_b \Gamma_b - \Gamma_b h^{t}_b \sigma
+    \end{align}    
+\end{tcolorbox}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion: Fermionic covariances}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Absolutely in analogy to the Bosonic correlation matrix, we derive the equation of motion for the real time evolution of the Majorana correlation matrix. We start with 
+\begin{align}
+    &:A^{T}U_m (\pardv{\tau}{U_m}+iO_m U_m)A :\ket{0} = :A^{T}U^{T}_{m}h_m U_m A:\ket{0} \\
+    &\begin{bmatrix}
+        c^{\dagger} & ic^{\dagger}
+    \end{bmatrix} U^{T}_m \left\{\pardv{\tau}{U_m}+iO_mU_m\right\} 
+    \begin{bmatrix}
+        c^{\dagger} \\
+        ic^{\dagger}
+    \end{bmatrix} \ket{0} =
+    \begin{bmatrix}
+        c^{\dagger} & ic^{\dagger}
+    \end{bmatrix} U^{T}_m h_m U_m 
+    \begin{bmatrix}
+        c^{\dagger} \\
+        ic^{\dagger}
+    \end{bmatrix} \ket{0}
+\end{align}
+Then, it is easy to see now that 
+\begin{align}
+    U^{T}_{m} (\pardv{\tau}{U_m} +i O_m U_m) = U^{T}_m h_m U_m \\
+    \pardv{\tau}{U_m} = (h_{m}-iO_m) U_m
+\end{align}
+As before, using the following
+\begin{align}
+    \pardv{\tau}{U^{T}_m} &= -U^{T}_m \pardv{\tau}{U_m} U^{T}_m \\
+    -\pardv{\tau}{\Gamma_m} &= \pardv{\tau}{U_m}\sigma U^{T}_m + U_m\sigma \pardv{\tau}{U^{T}_m}, 
+\end{align}
+we arrive at the equations
+\begin{align}
+    -\pardv{\tau}{\Gamma_m} =& \pardv{\tau}{U_m} \sigma U^{T}_{m} - U_m \sigma U^{T}_{m} \pardv{\tau}{U_{m}} U^{T}_{m} \\
+    =& h^{t}_{m} U_m\sigma U^{T}_{m} + \Gamma_m h^{t}_m U_m U^{T}_{m} \\
+    &= -\comm{h^{t}_m}{\Gamma_{m}}.
+\end{align}
+So, the equation of motion is given by 
+{\color{blue}
+\begin{align}
+ \boxed{
+   \pardv{\tau}{\Gamma_m} = \comm{h^{t}_m}{\Gamma_{m}}
+}
+\end{align}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Another Gauge choice }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+As seen in the bosonic case, we show explicity that the Gauge choice does not affect the equation of motion for $\Gamma_m$. As before, equation the real and imaginary parts, 
+\begin{align}
+    \left(U^T_m \partial_{\tau}U_m+iU^T_mO_mU_m\right)_{i,j} - \left(U^{T}_m\partial_{\tau}U_m+iU^T_mO_mU_m\right)_{i+N_f,j+N_f} &= \left(U^T_mh_mU_m \right)_{i,j} - \left(U^T_mh_mU_m \right)_{i+N_f,j+N_f} \\
+    \left(U^T_m \partial_{\tau}U_m+iU^T_mO_mU_m\right)_{i+N_f,j} +\left(U^{T}_m\partial_{\tau}U_m+iU^T_mO_mU_m\right)_{i,j+N_f} &= \left(U^T_mh_mU_m \right)_{i+N_f,j} + \left(U^T_mh_mU_m \right)_{i,j+N_f}
+\end{align}
+The above equations can be solved by choosing 
+\begin{align}
+    \left(U^T_m \partial_{\tau}U_m+iU^T_mO_mU_m\right)_{i,j} &= \frac{1}{2}\left[\left(U^T_mh_mU_m \right)_{i,j} - \left(U^T_mh_mU_m \right)_{i+N_f,j+N_f}\right] \\
+    \left(U^T_m \partial_{\tau}U_m+iU^T_mO_mU_m\right)_{i+N_f,j+N_f} &= -\frac{1}{2}\left[\left(U^T_mh_mU_m \right)_{i,j} - \left(U^T_mh_mU_m \right)_{i+N_f,j+N_f}\right] \\
+    \left(U^T_m \partial_{\tau}U_m+iU^T_mO_mU_m\right)_{i+N_f,j} &= \frac{1}{2}\left[\left(U^T_mh_mU_m \right)_{i+N_f,j} + \left(U^T_mh_mU_m \right)_{i,j+N_f} \right] \\
+    \left(U^{T}_m\partial_{\tau}U_m+iU^T_m O_m U_m\right)_{i,j+N_f} &=  \frac{1}{2}\left[\left(U^T_mh_mU_m \right)_{i+N_f,j} + \left(U^T_mh_mU_m \right)_{i,j+N_f}\right],
+\end{align}
+which can be simply rewritten as
+\begin{align}
+    U^{T}_m\partial_{\tau}U_m &= \frac{1}{2} \left[U^{T}_mh_m U_m + \sigma U^{T}_m h_m U_m \sigma\right]-iU^{T}_mO_m U_m \\
+    \partial_{\tau} U_m &= \frac{1}{2}\left[h_m U_m -\Gamma_m h_m U_m \sigma\right] -iO_m U_m
+\end{align}
+The equation of motion for the Majorana covariance matrix is then given by
+\begin{align}
+    -\partial_{\tau} \Gamma_m &= (\partial_{\tau} U_m) \sigma U^{T}_{m} -U_m\sigma U^{T}_{m}(\partial_{\tau}U_m) U^{T}_{m} \\
+    -\partial_{\tau} \Gamma_m &= \left[-h_m\Gamma_m +\Gamma_m h_m\right]+iO_m\Gamma_m -i\Gamma_m O_m \\
+    \partial_{\tau} \Gamma_m &= \left[h^{t}_m\Gamma_m -\Gamma_m h^{t}_m\right] = \comm{h^{t}_m}{\Gamma_m},
+\end{align}
+which is the same as before. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Equation of motion: Phase }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For real time, just the equation of motion for $\Delta_r$,$\Gamma_b$ and $\Gamma_m$ are not enough to describe the system, the phase accumulated during evolution is essential to get superposition effects. We now try to obtain the equation of motion for the phase ($\Theta$). From before, we know that 
+\begin{align}
+    \tilde{\phi}_0 = -\phi_0 +\frac{i}{4}\Tr{S^{T}_b\sigma \partial_\tau S_b} + \frac{1}{4}\Tr{S^{T}_b\sigma (\partial_\tau S_b)\sigma} + \frac{1}{4}\Tr{U^{T}_m \partial_\tau U_m} - \frac{i}{4}\Tr{U^{T}_m (\partial_\tau U_m) \sigma} +\langle O \rangle_{GS}.
+\end{align}
+Using the fact that $S_b$ is symplectic and $U_m$ is orthogonal, we can show that 
+\begin{align}
+    &\Tr{S^T_b \sigma \pardv{\tau}{S_b}\sigma } = 0 \quad     \Tr{U^{T}_m \pardv{\tau}{U_m}} = 0, \text{reducing our expression to } \\
+    &\tilde{\phi}_0 = -\phi_0 +\frac{i}{4}\Tr{S^{T}_b\sigma \partial_\tau S_b} - \frac{i}{4}\Tr{U^{T}_m (\partial_\tau U_m) \sigma} +\langle O \rangle_{GS}
+\end{align}
+Equating the $\ket{L_0}$ terms for the Schrodinger's equation, the equation of motion for the phase is given by 
+\begin{align}
+    i\partial_{\tau} \Theta = -i\langle H\rangle_{GS} - \tilde{\phi}_s \quad \text{where}\quad \tilde{\phi}_s = \tilde{\phi}_0 -\langle O \rangle_{GS}. 
+\end{align}
+Hence, all that we need to do is to compute $\tilde{\phi}_0$ to get the equation of motion.
+The collective real time equations of motion for $\Delta_r$,$S_b$ and $U_m$ are 
+\begin{align}
+    \pardv{\tau}{\Delta_R} &= \sigma h^{t}_{\Delta}\\
+    \pardv{\tau}{S_b} &= \sigma h^{t}_{b} S_B\\
+    \pardv{\tau}{U_m} &= h^{t}_{m} U_m.
+\end{align}
+Using the above, we see that 
+\begin{align}
+    \frac{i}{4}\Tr{S^{T}_b\sigma \partial_\tau S_b } &= \frac{i}{4} \Tr{S^{T}_b \sigma^2h^{t}_b S_{b}} = -\frac{i}{4}\Tr{\Gamma_b h^{t}_b} = -\frac{i}{4}\Tr{ h^{t}_b\Gamma_b} \\
+    \frac{i}{4}\Tr{U^{T}_m \partial_{\tau}U_m \sigma} &= \frac{i}{4}\Tr{-\Gamma_mh^{T}_m} = -\frac{i}{4}\Tr{h^{T}_m\Gamma_m}\\
+    \frac{1}{4} \Delta^{T}_R \sigma \pardv{\tau}{\Delta_R} &= -\frac{1}{4}\Delta_{R}h^{t}_{\Delta} . 
+\end{align}
+The above calculations mean that the equation of motion for the phase is given by 
+{\color{blue}
+\begin{align}
+\boxed{
+    \partial_{\tau}\Theta = -\langle H \rangle_{GS} + \frac{1}{4}\Delta_{R}h^{t}_{\Delta} + \frac{1}{4} \Tr{h^{t}\Gamma_b} -\frac{1}{4}\Tr{h^{t}_m \Gamma_m}
+}
+\end{align}
+}
+Remark - The -ve sign in front of the $\Gamma_m$ term is odd. My guess would have been that all would have similar forms, but they don't??? Maybe it is related to the way all are defined initially.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Alternative equations of motion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+It is important to note that the overall phase is{\color{red} \bf NOT a gauge invariant quantity}. The result of this is that the equation of motion for the overall phase is highly sensitive to the gauge that is chosen. As a simple example, we now consider the alternative equations of motion for $S_b$ and $U_m$ and show that the equation of motion for the Phase indeed changes. The alternative equations of motion are 
+\begin{align}
+    \partial_{\tau}S_b &= \frac{1}{2}\left[\sigma h_b S_b - \Gamma_bh_bS_b \sigma\right]-i\sigma O_bS_b  \\
+    \partial_{\tau} U_m &= \frac{1}{2}\left[h_m U_m -\Gamma_m h_m U_m \sigma\right] -iO_m U_m
+\end{align}
+Then, the terms 
+\begin{align}
+    \Tr{S^{T}_{b} \sigma \pardv{\tau}{S_b}} &= \frac{1}{2}\left[-\Tr{\Gamma_bh_b} +\Tr{\Gamma_bh_b}  \right] + i\Tr{\Gamma_b O_b} = i\Tr{\Gamma_b O_b} \\
+    \Tr{U^{T}_m\pardv{\tau}{U_m}\sigma} &= \frac{1}{2}\left[ -\Tr{h_m \Gamma_m } + \Tr{\Gamma_m h_m} \right]+i\Tr{O_m \Gamma_m} = i\Tr{O_m \Gamma_m}
+\end{align}
+The equation of motion for the phase is the given by 
+{\color{blue}
+    \begin{align}
+        \boxed{
+            \pardv{\tau}{\Theta} = -\langle H \rangle_{GS} + \frac{1}{4} \Delta^{T}_R h^{t}_{\Delta} -\frac{i}{4} \Tr{O_b \Gamma_b} +\frac{i}{4} \Tr{O_m \Gamma_m}
+        }
+    \end{align}
+}
+Remark - Just check the signs once again. 
+\newline
+The above demonstrates how the lack of gauge invariance for the phase affects its equation of motion.\\
+However, this raises a big issue of knowing the initial phase as well. So, we have to be careful during computation of the Spectral function.   
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Equation of motion of Fermionic Correlation matrix }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+By definition, 
+\begin{align}
+    \Gamma_f &= \frac{1}{2} \mathds{1} -\frac{i}{4} W^{\dagger}_{m} \Gamma_m W_m \\
+    \pardv{\tau}{\Gamma_f} &= -\frac{i}{4} W^{\dagger} \pardv{\tau}{\Gamma_m} W_{m}
+\end{align}
+So, for Imaginary time evolution 
+\begin{align}
+    \pardv{\tau}{\Gamma_f} &= -\frac{i}{4}W^{\dagger}_{m} (-h_m -\Gamma_m h_m \Gamma_m + i\comm{\Gamma_m}{O_m}) W_m 
+\end{align}
+Defining 
+\begin{align}
+    h_f &= \frac{i}{2}W^{\dagger}_{m} h_m W_{m} \\
+    O_f &= \frac{i}{2}W^{\dagger}_{m} O_m W_{m} 
+\end{align}
+and noting that 
+\begin{align}
+    W^{\dagger}_{m} \Gamma_m W_m = \frac{4}{i}\left(\frac{\mathds{1}}{2} -\Gamma_f\right)
+\end{align}
+Then, we get that 
+\begin{align}
+    \pardv{\tau}{\Gamma_f} =& -\frac{i}{4} \left[ -\frac{2}{i}h_f - \frac{4}{i}\left(\frac{\mathds{1}}{2} -\Gamma_f\right) \frac{2h_f}{4i} \left(\frac{\mathds{1}}{2} -\Gamma_f\right) \left(\frac{4}{i}\right)^2 \right. \nonumber\\
+    &\left.+ i \{ \left(\frac{\mathds{1}}{2} -\Gamma_f\right) \frac{2}{i} O_f \times \frac{4}{i} -\frac{2}{i} O_f\left(\frac{\mathds{1}}{2} -\Gamma_f\right) \frac{4}{i} \} \right] \\
+    =& \frac{h_f}{2} - 2\left[\frac{h_f}{4}- \frac{\Gamma_f h_f}{2} - \frac{h_f\Gamma_f}{2} + \Gamma_fh_f \Gamma_f \right] + \comm{\Gamma_f}{O_f} \\
+    =& \comm{\Gamma_f}{h_f}-2\Gamma_fh_f\Gamma_f + \comm{\Gamma_f}{O_f}
+\end{align}
+Note - Note the fact that 
+\begin{align}
+    W^{-1}_{m} = \frac{W^{\dagger}_{m}}{2}.
+\end{align}
+Similarly, for the Real time evolution, we get,
+\begin{align}
+    \pardv{t}{\Gamma_f} =& -\frac{i}{4} W^{\dagger}_{m} \pardv{t}{\Gamma_m} W_{m} \\
+    =& -\frac{i}{4} \left[  2\frac{h^{t}_{f}}{2i} \left(\frac{\mathds{1}}{2}-\Gamma_f\right) \frac{4}{i} -\frac{4}{i} 2\left(\frac{\mathds{1}}{2}-\Gamma_f\right) \frac{h^{t}_{f}}{2i}   \right] \\
+    =& i \comm{\Gamma_f}{h^{t}_{f}}
+\end{align}
+where  $h^{t}_{f} = h_f - i O_f$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Derivative of energy for Gaussian state: A simple test }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For a Gaussian state 
+\begin{align}
+    E = E(\Delta_R, \Gamma_b, \Gamma_m,t)
+\end{align}
+Then 
+\begin{align}
+    \dv{E}{t} =& \dv{\langle H \rangle_{GS}}{t} \\
+    =& \left\langle \dv{H}{t} \right\rangle + \sum_{i} \left(\fdv{E}{\Delta_R}\right)_i \pardv{t}{\Delta_R}_{i} + \sum_{i,j} \left(\fdv{E}{\Gamma_b}\right)_i \pardv{t}{\Gamma_b}_{i,j} + \sum_{i,j} \left(\fdv{E}{\Gamma_f}\right)_i \pardv{t}{\Gamma_f}_{i,j} \\
+    =&  \left\langle \dv{H}{t} \right\rangle + \sum_{i} \frac{(h_{\Delta})_{i}}{2} (\sigma h_{\Delta})_i + \sum_{i,j} \frac{(h_{b})_{i,j}}{4} (\sigma h_b \Gamma_b - \Gamma_b h_b \sigma)_{i,j} + \sum_{i,j} \frac{(h_{b})_{i,j}}{4} (h_m \Gamma_m - \Gamma_m h_m )_{i,j}
+\end{align}
+Now, 
+\begin{align}
+    \sum_{i} \frac{(h_{\Delta})_{i}}{2} (\sigma h_{\Delta})_i = \frac{1}{2} h^{T}_{\Delta}\sigma h_{\Delta} \\
+\end{align}
+Clearly, we can see that 
+\begin{align}
+\frac{1}{2} h^{T}_{\Delta}\sigma h_{\Delta} = 0
+\end{align}
+by writing $h_{\Delta} = \begin{bmatrix}
+    A &  B
+\end{bmatrix}^{T}$ and evaluating.
+Similarly,
+\begin{align}
+    \sum_{i,j} \frac{(h_{b})_{i,j}}{4} (\sigma h_b \Gamma_b - \Gamma_b h_b \sigma)_{i,j} = \frac{1}{4}\Tr{h^{T}_b \sigma h_b \Gamma_b -h^{T}_{b}\Gamma_bh_b \sigma} 
+\end{align}
+Clearly, 
+\begin{align}
+    h_b  = h^{T}_b.
+\end{align}
+Hence, 
+\begin{align}
+    \sum_{i,j} \frac{(h_{b})_{i,j}}{4} (\sigma h_b \Gamma_b - \Gamma_b h_b \sigma)_{i,j} = \frac{1}{4}\Tr{h_b \sigma h_b \Gamma_b -h_{b}\Gamma_bh_b \sigma} = 0.
+\end{align}
+Finally, 
+\begin{align}
+    \sum_{i,j} \frac{(h_{b})_{i,j}}{4} (h_m \Gamma_m - \Gamma_m h_m )_{i,j} = \frac{1}{4} \tr{h^{T}_m h_m \Gamma_m -h^{T}_m\Gamma_m h_m}
+\end{align}
+Using the property that $h^T_m=-h_m$, we get that 
+\begin{align}
+    \sum_{i,j} \frac{(h_{b})_{i,j}}{4} (h_m \Gamma_m - \Gamma_m h_m )_{i,j} = \frac{1}{4} \tr{-h_m h_m \Gamma_m +h_m\Gamma_m h_m} = 0.
+\end{align}
+So, we finally get that 
+\begin{align}
+    \dv{E}{t} =& \left\langle \dv{H}{t} \right\rangle 
+\end{align}
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

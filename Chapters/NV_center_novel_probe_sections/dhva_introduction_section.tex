@@ -1,0 +1,90 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Landau level effects: De-Haas-van-Alpen oscillations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\par
+In our discussion of the 2D-semiconducting system in an external field, we have not necessarily touched upon the reorganisation of the band structure into Landau levels \cite{}. One of the key effects of a strong out of plane magnetic field in a 2D system is to reorganise the band structure into Landau levels. This reorganisation leads to oscillations magnetisation as a function of the magnetic strength, generally termed the de-Haas-van-Alpen effect \cite{Shoenberg1984} due to the discovery of this effect in Bismuth by de Haas and van Alpen. In fact, these oscillation are extremely sensitive to the Fermi surface of the system and provide a strong probe into the Fermi surface geometry of a system \cite{Lee1966}. \\
+\par 
+The above makes it essential for us to look at the effect of Landau-level physics in our system and see how it will affect the Pauli susceptibility measurements. For completeness, we first see a basic model that captures the essence of Landau levels and the de-Haas-van-Alpen effect, after which we will look at the effect of the same in our model.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Hamiltonian: EIgenvalues and Eigenvectors}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+{\color{red}Remark - for this section we only set $\hbar=1$ (and all other are not in natural units)} \\
+As before, we look at a 2D system in the XY plane with a perpendicular magnetic field in the Z direction, but with no Spin-orbit coupling. The Hamiltonian for the system  is given by 
+\begin{align}
+    H &= H_{kin}+H_{zee}
+\end{align}
+where $H_{kin}$ is the kinetic energy term and $H_{zee}$ is the Zeeman energy. The kinetic term of the Hamiltonian is given by 
+\begin{align}
+    H_{kin}  &= \frac{1}{2m} \left[\left(\va{p}-\frac{q\va{A}}{c} \right)^2+ q\phi \right] \mathds{1}
+\end{align}
+where the effect of the vector potential $\va{A}$ and the scalar potential $\phi$ have been introduced.
+In the presence of an external magnetic field, $\va{B} = (0,0,B_z)$ and no electric field (i.e.\ $\phi=0$) the kinetic energy can be rewritten as
+\begin{align}
+    H_{kin}  &= \frac{1}{2m} \left[\left(\va{p}-\frac{q\va{A}}{c} \right)^2 \right] \mathds{1}.
+\end{align}
+The complete Hamiltonian is simply given as 
+\begin{align}
+     H  = \frac{1}{2m} \left[\left(\va{p}-\frac{q\va{A}}{c} \right)^2+ q\phi \right] \mathds{1} + \underbrace{\frac{Bg\mu_b}{2}}_{\gamma}\sigma_z.
+\end{align}
+We now define the momentum operator $\va{\Pi} = \va{p}+\frac{e}{c}\va{A}$, and the guiding center position $X = x - \frac{c}{eB}\Pi_{y}$, $Y = y + \frac{c}{eB}\Pi_{x}$. The commutation relations are then given by 
+\begin{align}
+    \comm{\Pi_{x}}{\Pi_{y}} &= \frac{eB_{z}}{ic} \quad;\quad \comm{r_i}{\Pi_{r_{j}}} = i\delta_{i,j} \\
+    \comm{X}{Y} &= il^2 \text{ where the Magnetic length/ Cyclotron radius }l =\sqrt{\frac{c}{eB}}. 
+\end{align}
+In the Landau Gauge $\va{A} =(0,B x, 0)$, the Hamiltonian simplifies to 
+\begin{align}
+    H = \frac{1}{2m}\left[p^2_x + \frac{e^2B^2}{c^2}X^2\right]+ \gamma \sigma_z \text{ where }\gamma = \frac{g_s \mu_b B}{2}.  
+\end{align}
+The above clearly is the Hamiltonian for a Harmonic oscillator in the X direction. So, the eigenvalues are simply given by 
+\begin{align}
+    E_{n,\pm} = \omega_c \left[n+\frac{1}{2}\right] \pm \gamma \text{ where }n\in \mathds{Z} \text{ and } \omega_c = \frac{eB}{cm}. 
+\end{align}
+while the eigenvectors are 
+\begin{align}
+    \Psi_{n,k_y,\pm}(x,y) = \ket{\pm}\psi_{n}\left(x+\frac{ck_y}{eB}\right)e^{-ik_y y} \equiv \ket{n,k_y,\pm},
+\end{align}
+where $\psi_{n}(x)$ are the eigenvector of the 1D harmonic oscillator with eigenvalue $E'_{n} = \omega_c\left[n+\frac{1}{2}\right]$ and $\ket{+} \equiv [1,0]^T$, $\ket{-} \equiv [0,1]^T$. For a system with periodic boundary conditions in the Y-axis, the Y momentum $k_y=\frac{2\pi n_y}{L_y}$ where $n_y in \mathds{Z}$ and $L_y$ is the length of the system in the Y direction. In addition, we need a way to impose boundary conditions on the X directions as well. To be able to do this, let us look at the expectation value of the X direction position operator when an electron is in the state $\ket{\psi} = \ket{i,n,k_y}$,
+\begin{align}
+    \langle x \rangle_{i,n,k_y} = \ev**{X-\frac{c p_y}{e B}}{i,n,k_y} = \frac{ck_y}{eB}.
+\end{align}
+The above provides us with the location of the guiding center. Physically, the guiding center should be restricted to the system, i.e.\ 
+\begin{align}
+    0\leq\langle x \rangle_{i,n,k_y} \leq L_x \implies 0\leq n_y \leq \frac{L_xL_y}{2\pi l^2}.
+\end{align}
+Hence, the degeneracy of each energy level is given by $g_{deg} = \frac{L_xL_y}{2\pi l^2} = \frac{B L_x L_y}{2\Phi_0}$, where $\Phi_0 = \frac{\pi c }{e}$ is the Flux unit. Before we move forward, we rewrite the energy eigenvalues using the fact that $\mu_b = \frac{e}{2m_0 c}$,
+\begin{align}
+    E_{\pm,n} = \omega_c\left(n+\frac{1}{2} \pm \frac{\nu_{s}}{2}  \right)    
+\end{align}
+where $\nu_s = \frac{g_s m }{2m_0}$, and $m_0$ is the bare electron mass. This expression is a small indication that the ratio of the effective to the bare electron mass is what determines the effect of the Landau level physics.\\
+\par
+We can now look at the magnetisation of the system. The magentic moments can be easily computed as 
+\begin{align}
+    \ev**{\Psi}{n,k_y,\pm} = \pm \frac{1}{2}g_s \mu_b.
+\end{align}
+The spin magnetisation can be easily computed by 
+\begin{align}
+    M_z = \sum^{FS}_{i,n,k_y}  \ev**{\Psi}{n,k_y,i}.
+\end{align}
+The plot of the magnetisation vs the magnetic field is shown in figure \ref{fig:dhva_magnetization_compute_direct}, where an oscillation in the spin magnetisation can be seen with respect to increasing external magnetic field. 
+\begin{figure}
+\centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/NV_center_novel_probe/de-haas-van-alpen figures/dhva_fig_1.pdf}
+        \caption{}
+        \label{fig:dhva_fig_1}
+    \end{subfigure}
+    % \hfill
+    % \begin{subfigure}[b]{0.48\textwidth}
+    %     \centering
+    %     \includegraphics[width=\textwidth]{Images/dHvA_images/dhva_1byB_fig1.pdf}
+    %     \caption{}
+    %     \label{fig:dhva_1byB_fig1}
+    % \end{subfigure}
+    \caption{(a) shows the variation of the spin magnetisation of the 2D system with $B$ for fixed number of particles $N$. We can clealry see see the periodic nature of the dHvA effect.}
+    \label{fig:dhva_magnetization_compute_direct}
+\end{figure}
