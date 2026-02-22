@@ -26,10 +26,11 @@ Having finalized the model, we still need to derive the equation of motion for t
 % The task is now to be able to apply the generic technique mentioned before to actually get the equation of motion. 
 Reiterating, The wavefunction ans{\"a}tz is 
 \begin{align}
-    \ket{\psi_{\rm{NGS}}} &= U_{S}U_{\rm{GS}}\ket{0} \text{ where } \\
-    U_{S} &= e^{i \sum_{k,j} \lambda^{p}_{k,j} p_{k} c^{\dagger}_{j}c_{j} } 
+    \ket{\psi_{\rm{NGS}}} &= U_{S}U_{\rm{GS}}\ket{0}
+    \text{ where }
+    U_{S} = e^{i \sum_{k,j} \lambda^{p}_{k,j} p_{k} c^{\dagger}_{j}c_{j} } 
 \end{align}
-and $U_{\rm{GS}}$ is the a gaussian state. We focus on the  derivation of the equations of motion for the Imaginary time evolution (ITE); the real time equations are obtained analogously. The equation is 
+and $U_{\rm{GS}}\ket{0}$ is a gaussian state. We focus on the  derivation of the equations of motion for the Imaginary time evolution (ITE); the real time equations are obtained analogously. The equation is 
 \begin{align}
     \partial_{\tau}\ket{\psi_{\rm{NGS}}} &= -\left(H-\bra{\psi_{\rm{NGS}}} H \ket{\psi_{\rm{NGS}}}  \right) \ket{\psi_{\rm{NGS}}} \\
     U^{-1}_{S}\partial_{\tau}\ket{\psi_{\rm{NGS}}} &= -U^{-1}_{S} H U_{S} \ket{\psi_{\rm{GS}}} + \bra{\psi_{\rm{GS}}} U^{-1}_{S} H U_{S} \ket{\psi_{\rm{GS}}} \ket{\psi_{\rm{GS}}} \\
@@ -43,8 +44,8 @@ So, we notice that the effect of the non-gaussian transformation is to make a un
 \begin{align}
     U^{-1}_S\partial_{\tau}\ket{\psi_{NGS}} &=  U_{\rm{GS}} U_L\ket{0} \text{ where } \\
     U_{L} &= U^{-1}_{GS} u_L U_{GS} + U^{-1}_{GS} O U_{GS}, \\
-    u_L &=\left(\partial_{\tau}{U_{GS}}\right) U^{-1}_{GS} \text{ and } \\
-    O &= U^{-1}_S \partial_{\tau}{U_{S}}
+    u_L &=\left(\partial_{\tau}{U_{GS}}\right) U^{-1}_{GS} \text{ and } \quad 
+    O = U^{-1}_S \partial_{\tau}{U_{S}}
 \end{align}
 Using the result given in paper \cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems},we get that
 \begin{align}
@@ -64,8 +65,8 @@ Using the above result and Wick's theorem, we can simplify the form of $U_L$ as
 We remember that we have defined the terms
 \begin{align}
     U_{\rm{GS}} &= e^{i\theta} \exp{\frac{i}{2}\va{R}^{\text{T}}\sigma \va{\Delta}_{R}}\exp{-\frac{i}{4}\va{R}^{\text{T}}\xi_{b} \va{R}}\exp{\frac{i}{4}\va{A}^{\text{T}} \xi_{m}\va{A}} \\
-    S_b &= e^{\sigma \xi_b} \\
-    U_m &= e^{i\xi_m}.
+    S_b &= e^{\sigma \xi_b}, \quad
+    U_m = e^{i\xi_m}.
 \end{align}
 For any arbitrary operator $\Sigma$, we can write the opearator Taylor expansion
 \begin{align}\label{eq:operator_taylor_expansion}
@@ -470,7 +471,7 @@ Note that $\langle A B\rangle_{c}= \langle A B\rangle_{\rm{GS}} - \langle A\rang
     &\sum_{n'}\partial_{\tau}\left(\lambda_{l,n'}\langle n_{n}n_{n'} \rangle \right) = -\frac{i}{2} \sum_{k}\sum_{m',n'}{(\Gamma_b)}_{l,k} \tilde{t}_{m',n'}{(\alpha_{m',n'})}_{k} \left\langle \acomm{n_{n}}{c^{\dagger}_{m'}c_{n'}}  \right\rangle \nonumber\\
     &+ \sum_{k} \sigma_{l,k} \sum_{m'} {(\alpha_{n,m'})}_{k} \Re{\tilde{t}_{n,m'} \langle c^{\dagger}_{n} c_{m'} \rangle_{\rm{GS}} } + \sum^{2N_b}_{k=1}\sum^{N_f}_{m'=1}{(\Gamma_b)}_{l,k}  \delta \tilde{\gamma}_{k,m'} \langle n_{n} n_{m'}\rangle ; 1\leq n\leq N_f
 \end{align}
-keeping in mind that equality holds true
+keeping in mind that the following constraint holds true
 \begin{align}\label{eq:constraint_eqn_for_GS}
     &-\frac{i}{2} \sum_{k,m',n'}{(\Gamma_b)}_{l,k} \tilde{t}_{m',n'}{(\alpha_{m',n'})}_{k} \left\langle \acomm{n_{n+N_f}}{c^{\dagger}_{m'}c_{n'}}  \right\rangle + \sum_{k,m'} \sigma_{l,k}  {(\alpha_{n,m'})}_{k} \Re{\tilde{t}_{n+N_f,m'} \langle c^{\dagger}_{n} c_{m'} \rangle_{\rm{GS}} }\nonumber\\
     &+ \sum^{2N_b}_{k=1}\sum^{N_f}_{m'=1}{(\Gamma_b)}_{l,k}  \delta \tilde{\gamma}_{k,m'} \langle n_{n+N_f} n_{m'}\rangle = 0 , \text{ where } 1\leq n\leq N_f.
@@ -530,23 +531,169 @@ Having now described the equations of motion for the ITE and the RTE, we can now
 \end{align}
 Note: need to change the above equations which we use for the actual calcualtions in the real space model.}
 The phase diagram for the same is shown in \fref{fig:ITE_Holstein_model_phase_diagram}. The variational parameters in the CDW and SC phases have been shown in \fref{fig:}. We notice the fact that chemical potential about which the whole phase diagram is symmetric is given by $\mu_{\rm{sym}}= -\frac{2g^2}{\omega}$, which is just a mean field shift. A way to compute the same is to consider the complete Lang-Firsov transformation ($\lambda=\frac{\gamma}{\omega}$) and then compute the chemical potential where $n_{\sigma}=0.5$, which gives us the above result. We also note that the ground state automatically satisfies the constraint given by \eref{eq:constraint_eqn_for_GS}. \\
-Having now found a way to obtain the numerical ground state for the Holstein system, one can now try to understand the real time dynamics.
+The variational parameters in the ground state for the superconducting and CDW state have been shown in figures \ref{fig:ITE_Holstein_model_SC_parameters} and \ref{fig:ITE_Holstein_model_CDW_parameters} respectively. Note that for both cases, the Lang-Firsov variational parameter never reaches the complete transformation value $\lambda_{k,j\sigma} = \delta_{k,j}\frac{\gamma_0}{\omega_0}$. In the CDW state, the bosonic averages can be found by demanding that the gradient for the bosonic averages vanish ($h_{\Delta} = 0$). In the ground state, $\lambda_{k,j\sigma}= \delta_{k,j}\lambda_k$. In addition, only $\langle p_i \rangle_{GS}= 0$, since we do not expect the phonons to have any momentum in the ground state at $T=0$K. We can thus focus our attention on $(\Delta_{R})_{k}$ for $k\leq N_f$. The tunneling term does not contribute to the expectation value of the bosonic position, since $(\alpha_{i,j})_k = 0$ for $k\leq N_f$. Thus, the $\langle x_i\rangle $ is simply 
+\begin{align}
+    \Delta^{x}_{k} &= -2\sum_{i} \frac{\delta \gamma_{i,k}}{\omega_0} \langle c^{\dagger}_i c_i \rangle = -2\frac{\gamma_0-\omega_0\lambda_k}{\omega_0} \langle c^{\dagger}_k c_k \rangle.
+\end{align}
+In addition, one can also check that the renormalized phonon frequency vanishes i.e.\ 
+\begin{align}
+    \omega^2_{\rm{ren}} = \omega^2_{0} +2\omega_0g^2\frac{\langle n_i \rangle}{\langle x_i \rangle} = 0, 
+\end{align}
+which indicates that a phase transition has taken place.
+Note the fact that 
+\begin{align}
+    \langle x_k \rangle = -2\lambda_k\langle n_k \rangle +\Delta^{x}_{k}.
+\end{align}
+In contrast, for the superconducting ground state, the phonon displacement vanishes, in line with our expectations. The superconducting order parameter also displays a s type rotational symmetry, indicating an s-wave SC. All other variational parameters match our expectation of a superocnducting state, except the fact that we again see a partial Lang-Firsov transformation, in comparison to a complete one. 
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Superconductor }
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Superconductor }
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Charge density wave}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Charge density wave}
+\section{ITE: Comparison with gradient descent}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Despite the widespread adoption of the ITE within the physics community, gradient descent (GD) has emerged as a powerful alternative, achieving considerable success in the field of machine learning. This makes it essential to compare the two  techniques to find which one is the most optimal. GD is utilized by minimizing the energy functional $E$ as a function of the variational parameters $\Delta_R,\Gamma_b,\Gamma_m,\lambda$. For simplicity, we analyze the case when $\lambda$ is fixed, providing the 
+The gradient of the energy functional w.\ r.\ t.\ the parameters $\Delta_R$ and $\lambda$ is simply $\pdv{E}{(\Delta_{R})_k},\pdv{E}{\lambda_{k,j}}$. The equation of motion is then simply 
+\begin{align}
+    \Delta_R &\rightarrow \Delta_{R} - \alpha \pdv{E}{(\Delta_{R})} \\
+    \lambda^P_{k,j} &\rightarrow \lambda_{k,j} - \alpha \pdv{E}{\lambda^P_{k,j}},
+\end{align}  
+where $\alpha$ is the learning rate. However, the same rule cannot be used for the evolution of $\Gamma_b$, $\Gamma_m$ since their manifolds are no longer flat. The extension, and extraction of the gradient vectors, is something that we will discussed next. 
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Fermions}
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%
+We begin by examining the gradient descent (GD) equations for the fermionic sector. For a pure state, the covariance matrix $\Gamma_m$ is an element of the orthogonal group $O(2N_f)$ \cite{Shi_2018:Variational_study_of_fermionic_and_bosonic_systems}.Given a Hamiltonian $H$, the gradient is $ \frac{h_m}{4} = \frac{\partial E}{\partial \Gamma_m}$.
+A naive update rule is $\Gamma_m \rightarrow \Gamma_m - \alpha h_m$, which would, however, take $\Gamma_m$ outside $O(2N_f)$. To maintain the orthogonality property, we need to project the gradient onto the tangent subspace of the orthogonal group. The group $O(2N_f)$ is a Lie group, and hence a differentiable manifold. To obtain the tangent space, we define a smooth curve
+\begin{align}
+    \phi(t) = \Gamma_m e^{tA}, \qquad A \in \mathfrak{o}(2N_f),
+\end{align}
+where $\mathfrak{o}(2N_f)$ is the associated Lie algebra of real antisymmetric matrices.  
+The tangent vector at $\Gamma_m$ is thus $M = \left. \frac{d\phi(t)}{dt} \right|_{t=0}$. Using $A = \Gamma_m^{-1} M$ and $A^T = -A$, we obtain the defining condition for the tangent space:
+\begin{align}
+    M \Gamma_m^T + \Gamma_m M^T = 0.
+\end{align}
+A projected update satisfying this condition is given by
+\begin{align}
+    \Gamma_m \rightarrow \frac{\alpha}{2}\left[\,h_m - \Gamma_m h_m^T (\Gamma_m^{-1})^T\,\right] = \frac{\alpha}{2}M''=M',
+\end{align}
+with $\alpha \in \mathds{R}$ chosen so that the inner product between $h_m$ and $M'$ is positive i.e.\ $\Tr(h_m^T M') > 0$. This condition is easily fulfilled by choosing
+\begin{align}
+    \alpha 
+    &= \mathrm{sgn}\!\left( \frac{\Tr(h_m^T M')}{\Tr(h_m^T h_m)} \right) = \text{sgn}\left(\Tr(h_m^T M')\right)
+\end{align}
+For a pure state, $\Gamma_m$ is orthogonal and thus diagonalizable.  
+Since $\Gamma_m^2 = -\mathds{1}$, its eigenvalues satisfy $\lambda^2 = -1$, implying $\lambda = \pm i$.  
+We may therefore write $\Gamma_m = U^{\dagger} D U$, where $U$ is unitary and $D = \mathrm{diag}(\pm i)$.  
+Defining $A = U h_m U^{\dagger}$ and $D' = iD \in \mathds{R}$, we find
+\begin{align}
+    \Tr(h_m^{T} M')&=\Tr(h_m^{\dagger} M')= \tfrac{1}{2}\!\left[\Tr(A^{\dagger} A) + \Tr(A^{\dagger} D' A D')\right] \nonumber\\
+    &= \tfrac{1}{2} \sum_{i,j} |A_{ji}|^2 (1 - d'_j d'_i) \ge 0,
+\end{align}
+since $\mathrm{diag}(D') = (d'_1, d'_2, \ldots, d'_{2N_f})$ with $d'_i = \pm 1$, and $h_m$ is a real matrix implying that $h^{\dagger}_m=h^{T}_m$. The above means that we can choose $\alpha = 1$. The gradient descent update rule for $\Gamma_m$ becomes
+\begin{align}
+    \Gamma_m &\rightarrow \Gamma_m - \frac{\kappa}{8}\!\left[\,h_m - \Gamma_m h_m^T (\Gamma_m^{-1})^T\,\right] = \Gamma_m - \frac{\kappa}{8}\!\left[\,h_m + \Gamma_m h_m \Gamma_m\,\right], \label{eq:GD_fermionic_eqn_of_motion}
+\end{align}
+where, in the last step, we used the antisymmetry of $h_m$ and the identities $\Gamma_m^{-1} = \Gamma_m^T = -\Gamma_m$.
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Bosons}
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%
+%%%%
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/Non_gaussian_states/Comparison/comparison_length.pdf}
+    \caption{The variation of the length of the complete path of convergence for $\Delta_{R}$ and $\Gamma_b$, with different initial boson covariance matrices $\Gamma_b(a,b)$ for (a-b) GD and (c-d)ITE, respectively.}
+    \label{fig:placeholder}
+\end{figure}
+%%%%
+%%%%
+
+Analogous to the fermions, we derive the GD equations for bosons. However, unlike the fermions, the bosons have two degrees of freedom in their variational parameters, namely the displacement vector $\Delta_R\in \mathds{R}^{2N_b}$, and the bosonic covariance matrix $\Gamma_b$, which is a real, symmetric, and symplectic matrix. Similarly to the fermions, the gradient $\pdv{E}{\Gamma_b}$ needs to be projected on the appropriate tangent plane. To this end, we define the curve
+\begin{align}
+    \phi(t) = \Gamma_b e^{tA}, \qquad A \in \mathfrak{sp}(n,\mathds{R}),
+\end{align}
+where $\mathfrak{sp}(n,\mathds{R}) = \{A \in M(n,\mathds{R}) \, | \, \sigma A + A^{T}\sigma = 0 \}$ 
+is the Lie algebra associated with the symplectic group $Sp(n,\mathds{R})$ . 
+The corresponding tangent vector is 
+$M = \left.\frac{d\phi(t)}{dt}\right|_{t=0} = \Gamma_b A$, 
+which satisfies the constraint
+\begin{align}
+    M = \sigma (\Gamma_b^{T})^{-1} M^{T} (\Gamma_b^{T})^{-1} \sigma.
+\end{align}
+A valid projection of $h_b$ onto the tangent space is then given by
+\begin{align}
+    M' = \frac{\alpha}{2}\left[h_b + \Gamma_b \sigma h_b^{T} \sigma \Gamma_b \right], \qquad \alpha \in \mathds{R},
+\end{align}
+where $\alpha$ is chosen such that the update direction satisfies $\Tr(h_b^{T} M') > 0$, leading to
+\begin{align}
+    \alpha = \text{sgn}\!\left(\tfrac{1}{2}\Tr[h_b (h_b + \Gamma_b \sigma h_b \sigma \Gamma_b)]\right).
+\end{align}
+The resulting update equations for gradient descent are therefore
+\begin{align}
+    \Gamma_b &\rightarrow \Gamma_b - \frac{\alpha \kappa}{8}
+      \left[h_b + \Gamma_b \sigma h_b \sigma \Gamma_b\right],\label{eq:GD_bosonic_covariance} \\
+    \Delta_R &\rightarrow \Delta_R - \frac{\kappa}{2} h_{\Delta} \label{eq:GD_bosonic_displacement},
+\end{align}
+where $\kappa$ denotes the learning-rate or update parameter.
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Comparing to Imaginary-Time Evolution}
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%
 
 
+%%%%
+%%%%
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/Non_gaussian_states/Comparison/comparison_length_2.pdf}
+    \caption{Difference of the length of convergence path for (a)$\Delta_R$ and (b)$\Gamma_b$ between ITE and GD for various initial boson covariance matrices $\Gamma_b(a,b)$ .}
+    \label{fig:diff_lengths}
+\end{figure}
+%%%%
+%%%%
+Comparing the equations \ref{eq:ITE_fermionic_covariance} and \ref{eq:GD_fermionic_eqn_of_motion}, it is evident that GD and imaginary-time evolution (ITE) yield identical dynamics for fermionic systems. For bosonic systems, we can quantitatively compare the two methods, by restricting our attention to quadratic bosonic Hamiltonians,
+\begin{align}
+    H = \sum_{i,j} b_i^{\dagger} \, \omega_{ij} \, b_j,
+\end{align}
+where $b_i$ ($b_i^{\dagger}$) are the annihilation (creation) operators and $\omega$ is a Hermitian matrix. 
+Since $\omega$ can be diagonalized by a linear transformation, and because the gradients $h_b$ and $h_{\Delta_R}$ transform covariantly under such transformations, it is convenient to perform the analysis in the diagonal basis of $\omega$. 
+In this representation, the normal modes decouple, and hence the single-mode results directly generalize to multimode systems.We therefore consider the single-mode Hamiltonian
+\begin{align}
+    H = \omega \, b^{\dagger} b,
+\end{align}
+and compare GD and ITE by tracking the path lengths of $\Delta_R$ and $\Gamma_b$ during evolution. 
+The bosonic covariance matrix is parameterized as
+\begin{align}
+    \Gamma_b =
+    \begin{bmatrix}
+        a & b\\
+        b & \frac{1+b^2}{a}
+    \end{bmatrix}.
+\end{align}
+We examine the convergence behavior for different initial conditions for $\Gamma_b(a,b)$ at fixed $\Delta_R$. 
+Figures \ref{fig:placeholder} and \ref{fig:diff_lengths} show the lengths of convergence paths for GD and ITE, as well as their difference. The length for the two ae defined by the respective inner products, euclidean for $\Delta_R$ and the trace inner product for $\Gamma_b$.\\
+It is clear from Fig. \ref{fig:diff_lengths} that the convergence path in ITE is always longer than, or equal to, that in GD. 
+Assuming comparable step sizes, this directly implies that ITE converges more slowly than GD. 
+Physically, this slower convergence arises because when $\Gamma_b \neq \mathds{1}$, the ITE update direction deviates from the path of steepest descent in parameter space for $\Delta_R$, causing the dynamics for $\Delta_R$ to follow a longer trajectory toward the energy minimum.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -23,8 +23,8 @@ The first mechanism that I will look at is that of scattering from impurities. A
 %%%%
 \begin{figure}[t]
 	\centering
-	\includegraphics[width=0.5\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons_impurities/feynmandiagrams_2.jpg}
-	\caption{Caption}
+	\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/feynmandiagrams_2.pdf}
+	\caption{Feynman diagrams definitions for the (a) electron propagator, (b) phonon propagator, (c) impurity scattering and (d) the electron-phonon interaction vertex.}
 	\label{fig:feynman_diagram_initial}
 \end{figure}
 %%%%
@@ -54,7 +54,7 @@ the Hamiltonian is
 Finally rewriting the complete Hamiltonian in the Nambu spinor space we have 
 \begin{align}
 	H_F &= \sum_{p}C^{\dagger}(p)[\epsilon_p I_{2\times2} +\Delta \sigma_1] C(p) +\sum^{N}_{q,m=1,i=1,2}\Omega_{m}b^{\dagger}_{m,i}(q) b_{m,i}(q) \nonumber \\
-	&+ \sum^{N}_{p\neq q,m=1,i=1,2} \frac{g_m}{\sqrt{2}}\phi_{m,i}(q)C^{\dagger}(p+q)C(p) \\
+	&+ \sum^{N}_{p\neq q,m=1,i=1,2} \frac{g_m}{\sqrt{2}}\phi_{m,i}(q)C^{\dagger}(p+q)\sigma_i C(p) \\
 	H_i &= \sum_{p,q} C^{\dagger}(p+q) J C(p) u(q) \\
 	\text{ where } J &= \begin{bmatrix}
 							1 && e^{iQR/2} \\ 
@@ -65,6 +65,9 @@ In the final step, we have removed the dependency of $J$ on multiple impurity po
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Phase Mode Green's function}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{$T=0$ computations }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 In our analysis of collective excitations, we have paid a lot of attention to green's function calculations, and will do so for the analysis of the current system as well. So, for the purpose of completeness, we redefine the Phase mode green's functions as 
@@ -80,72 +83,84 @@ Before I move forward, it is important to clarify the notation that will be used
 %\newline
 %%%%%
 %%%%%
-\begin{figure}
-	\centering
-	\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons_impurities/Pi_without_impurity_case.jpg}
-	\caption{Self energy for the scenario where no impurity scattering included in the model}
-	\label{fig:Pi_without_impurity_case}
-\end{figure}
+% \begin{figure}
+% 	\centering
+% 	\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Pi_without_impurity_case.pdf}
+% 	\caption{Self energy for the scenario where no impurity scattering included in the model}
+% 	\label{fig:Pi_without_impurity_case}
+% \end{figure}
 %%%%%
 %%%%%
 	
+
+To connect to the previous chapter, the Dyson equation for the no impurity scattering for the phason mode in the new notation is given by  
+\begin{equation}\label{eq:no_impurity_dressed_phonon_propagator}
+	A^{-1}_{-}(q,i\omega_n)={D^{-1}_{0}(q,i\omega_n)-\Sigma(q,i\omega_n)},
+\end{equation}
+while for the impurity dressed phonon propogator
+\begin{equation}\label{eq:impurity_dressed_phonon_propagator}
+	D^{-1}_{-}(q,i\omega_n)={A^{-1}_{-}(q,i\omega_n)-\Pi(q,i\omega_n)},
+\end{equation}
+with the self energy $\Pi(q,i\omega_n)$ given by the Feynman diagram shown in figure \ref{fig:Pi_without_impurity_case}
 %%%%%
 %%%%%
 \begin{figure}
 	\centering
-	\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons_impurities/effective_vertex_diagram.jpg}
-	\caption{Effective Feynman vertex for the multi phonon theory.}
+	\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/effective_vertex_diagram.pdf}
+	\caption{Dyson equations for the phase mode in the case when we have (a) No impurity dressing and (b) impurity scattering. }
 	\label{fig:effective_vertex_diagram}
 \end{figure}
 %%%%%
 %%%%%
-To connect to the previous chapter, the the Dyson equation in the new notation is given by 
-\begin{equation}
-	D^{-1}_{-}(q,i\omega_n)={D^{-1}_{0}(q,i\omega_n)-\Pi(q,i\omega_n)},
-\end{equation}
-with the self energy $\Pi(q,i\omega_n)$ given by the Feynman diagram shown in figure \ref{fig:Pi_without_impurity_case}
-%%%%%%%%%%%
-%%%%%%%%%%%
-\begin{figure}
-	\centering
-	\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons_impurities/all_possible_feynman_diagrams_for_Pi.jpg}
-	\caption{Possible diagrams that may contribute to the self energy.}
-	\label{fig:all_possible_feynman_diagrams_for_Pi}
-\end{figure}
-%%%%%%%%%%%
-%%%%%%%%%%%	
-%The task on hand is to be able to find the appropriate self energy diagrams for the system with impurity scattering. Some plausible diagrams are shown in \fref{fig:all_possible_feynman_diagrams_for_Pi}. From the start, diagrams of type (i), (ii) and (iii) are small compared to (iv),(v) and (vi) for small impurity concentration ($c$), since they have more than one impurity scatterings. \\
-%I claim that diagram (iv), (v) and (vi) are indeed small compared to the ones shown above them and can be safely ignored. This is simply due to the fact that $D(q+k,i\omega_n)$ is small for $k\gg q$, which causes the contribution of terms proportional to (iv), (v) and (vi) to decrease, since each impurity scattering will take $k_i, i=1,2,3,..,\alpha$ momentum, we will be left with $D(q+\sum^{\alpha}_{=1j}k_j,i\omega_n)$, where $\sum_{j}k_j$ will more likely be very large compared to $q$ (especially when $q=0$), leading to a decrease in the contribution of the diagrams we are discussing about)\cite{Kurihara:microscopic_theory_of_the_pinning_effect_in_Peierls_systems_with_dilute_impurities}. 
-
 The objective is to identify the relevant self-energy diagrams for the system in the presence of impurity scattering. A set of plausible diagrams is presented in figure \ref{fig:all_possible_feynman_diagrams_for_Pi}. Comparing  diagrams of type (i), (ii), and (iii) with (iv), (v), and (vi), it is obvious that the former are negligible compared to the latter set for low impurity concentrations (\(c\)), as they involve multiple impurity scattering events. 
 
 However, diagrams (iv), (v), and (vi) are themselves found to contribute negligibly compared to the diagrams above them. This is simply because the propagator \(D(q + k, i\omega_n)\) becomes small in the limit \(k \gg q\), which suppresses terms proportional to these diagrams. Each impurity scattering event transfers a momentum \(k_i\) (\(i = 1, 2, 3, \ldots, \alpha\)), resulting in an effective propagator of the form \(D(q + \sum_{j=1}^{\alpha} k_j, i\omega_n)\). Since the total momentum transfer \(\sum_j k_j\) is typically much larger than \(q\) (particularly when \(q \approx 0\)), 
 the overall contribution from these diagrams decreases significantly \cite{Kurihara:microscopic_theory_of_the_pinning_effect_in_Peierls_systems_with_dilute_impurities}. Hence, we can safely restrict our analysis to diagrams of the form (a) and (b) in figure \ref{fig:all_possible_feynman_diagrams_for_Pi}.
-%%%%%%%%
-%%%%%%%%
-\begin{figure}
+
+%%%%%%%%%%%
+%%%%%%%%%%%
+\begin{figure}[ht]
 	\centering
-	\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons_impurities/gamma_and_Pi_defn_diagram.jpg}
-	\caption{Diagramatitc  Definition of $\Gamma$ and $\Pi$. }
-	\label{fig:gamma_and_Pi_defn_diagram}
+	\includegraphics[width=0.6\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/all_possible_feynman_diagrams_for_Pi.pdf}
+	\caption{Here we show all possible higher order scattering diagrams which are ignored in our calculations. }
+	\label{fig:all_possible_feynman_diagrams_for_Pi}
 \end{figure}
-%%%%%%%%
-%%%%%%%%	
+%%%%%%%%%%%
+%%%%%%%%%%%
+
 Now, we can combine the two processes into one vertex called $\Gamma$, as shown in figure \ref{fig:gamma_and_Pi_defn_diagram}. These vertices interact by scattering from one impurity. The $\text{n}^{th}$ order such diagram is given by $\Pi_n$, as show again in figure \ref{fig:gamma_and_Pi_defn_diagram}. The complete Self energy term $\Pi$ is then simply a combination of all the orders 
 \begin{equation}
 	\Pi = \sum_{n} \Pi_n.
 \end{equation}
-	
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Computation of $\Gamma$}
+\subsubsection{Computation of $\Gamma$}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-To get an analytical formulae for the self interaction, we need a closed form expression for the impurtity scattering vertex $\Gamma$. The vertex is broken into two diagrams
+%%%%%%%%
+%%%%%%%%
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/gamma_and_Pi_defn_diagram.pdf}
+	\caption{(a) Shows the diagrammatic definition of the Impurity dressed elctronic vertex $\Gamma$ which is used to compute (b) the nth order impurity scattering diagram $\Pi_n$. This is realted to the self energy $\Pi = \sum_{n}\Pi_{n}$.  }
+	\label{fig:gamma_and_Pi_defn_diagram}
+\end{figure}
+%%%%%%%%
+%%%%%%%%
+To get an analytical formula for the self interaction, we need a closed form expression for the impurtity scattering vertex $\Gamma$. The vertex is broken into two diagrams
 \begin{align}
 	\Gamma_1 &= \int \sum_p \Tr{\frac{g}{\sqrt{2}}\sigma_2 G_{0}(p,\epsilon) \frac{g}{\sqrt{2}}\sigma_2 G_0(p-q+k,\epsilon-\omega) J u G_0(p-k,\epsilon-\omega)  }  \times 2 \label{eq:Gamma_1_defn} \text{ and }\\
 	\Gamma_2 &= \int \sum_p \Tr{\frac{g}{\sqrt{2}}\sigma_2 G_{0}(p,\epsilon) J u G_0(p-k,\epsilon)\frac{g}{\sqrt{2}}\sigma_2 G_0(p-q,\epsilon-\omega)  } \times 2 \label{eq:Gamma_2_defn}.
 \end{align}
+where \cite{}
+{\color{red}
+\begin{equation}
+	G^{-1}_0(p,\epsilon) = \epsilon - \xi_p \sigma_3-\Delta\sigma_1.
+\end{equation}
+Note - I still need to motivate the matrix version of the greens function. Need to cite a paper that has this format. Just check the only ones
+}
+
 %
 %with 
 %\begin{equation}
@@ -175,705 +190,250 @@ where $\alpha = e^{iQR/2}$. The complete calculation for the vertex is shown in 
 \end{align}
 The final aim is to compare the results with experiments, namely CDW in Blue Bronze. The CDW in Blue bronze is an incommensurate CDW, which is a fact we use in the derivation of the above result, as shown in appendix \ref{app:}. We an construct the $\rm{n}^{\text{th}}$ order scattering self energy term
 \begin{equation}\label{eq:defn_of_Pi_n}
-	\Pi_n(\omega) = c \overline{ \sum_{q_1,q_2,..,q_n} \Gamma(\omega) D(q_1,\omega) \Gamma(\omega) D(q_2,\omega)....\Gamma(\omega)D(q_{n-1},\omega) \Gamma(\omega)} =   c\overline{\Gamma(\omega)^n}[\sum_{q} D(q,\omega)]^{n-1} 
+	\Pi_n(\omega) = c \overline{ \sum_{q_1,q_2,..,q_n} \Gamma(\omega) D+-(q_1,\omega) \Gamma(\omega) D_-(q_2,\omega)....\Gamma(\omega)D_-(q_{n-1},\omega) \Gamma(\omega)} =   c\overline{\Gamma(\omega)^n}[\sum_{q} D_-(q,\omega)]^{n-1} 
 \end{equation}
 where $c$ represents the Impurity concentration \cite{}.
 %%%%
 %%%%
-\begin{figure}
-		\centering
-		\includegraphics[width=\textwidth]{D:/University of Frankfurt/PhD work/work/PhD thesis/figures/Charge_density_waves/Multiband_phonons_impurities/explaination_figure.jpg}
-		\caption{This is an example Feynman diagram used to explain a certain intricacy in the calculation which is related to the averaging and how the term proportional to $e^{ikR}$ in the Hamiltonian gets handled}
-		\label{fig:explanation_figure}
-	\end{figure}
-	%%%%
-	%%%%
+% \begin{figure}
+% 		\centering
+% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/explaination_figure.pdf}
+% 		\caption{This is an example Feynman diagram used to explain a certain intricacy in the calculation which is related to the averaging and how the term proportional to $e^{ikR}$ in the Hamiltonian gets handled}
+% 		\label{fig:explanation_figure}
+% \end{figure}
+%%%%
+%%%%
 
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\subsection{Computation of $\sum_q D(q,\omega)$}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	To be able to get the recursion relation, we need to be able to compute $\sum_q D(q,\omega)$.Now, 
-	\begin{equation}
-		\sum_{q} D(q,\omega) = \frac{a}{2\pi}\int dq \left[D^{-1}_0(q,\omega)+\frac{N(0)g^2}{2\lambda}+ \frac{ag^2}{\pi v_F}\frac{\omega^2-v^2_Fq^2}{4\Delta^2}-\Pi(\omega)\right]^{-1}
-	\end{equation}
-	where 
-	\begin{equation}
-		D_{0}(q,\omega) = \sum_n \frac{g^2_n}{g^2} \frac{2\Omega^2_n}{\omega^2-\Omega^2_n}.
-	\end{equation}
-	As done before, we use Contour integration to solve the above integral. The poles of the function in the integral are given by the points
-	\begin{equation}
-		\pm\chi(\omega) =\pm \sqrt{\left[D^{-1}_0 (q,\omega)+ \frac{N(0)g^2}{2\lambda}+ \frac{ag^2}{\pi v_F}\frac{\omega^2}{4\Delta^2}-\Pi(\omega) \right]\frac{\pi v_F}{ag^2}}. 
-	\end{equation}
-	{\color{red} \bf Remember that since $\chi(\omega)$ is defined as the $\sqrt{...}$, we take the principal value solution as the correct solution (i.e.\ the one with the $\Re{\chi(\omega)}>0$).This is important as in the numerics, we only choose solutions of the equation that have a positive real part for $\chi(\omega)$}
-	\newline
-	To perform the Contour integration, we shift the poles in the fashion $\pm (\chi(\omega)+i\epsilon)$, where $\epsilon \rightarrow 0$. So, we can now rewrite the above integration as 
-	\begin{align}
-		\sum_q D(q,\omega) &=  \frac{a}{2\pi} \int dq \frac{1}{\chi^2(\omega)-\frac{v^2_F q^2}{4\Delta^2}} =  \frac{a}{2\pi}\frac{\pi v_F}{ag^2}\int dq \frac{1}{\chi^2(\omega)-\frac{v^2_fq^2}{4\Delta^2}} =  \frac{a}{2\pi}\frac{\pi v_F}{ag^2}\times\frac{2\Delta}{v_F}\int dx \frac{1}{\chi^2(\omega)-x^2} \\ &= \frac{a}{2\pi}\frac{2\Delta\pi}{ag^2} \int_{\text{upper semicircle}} \frac{dz}{(\chi+i\epsilon(\omega))^2-z^2} = \frac{\Delta}{g^2} \int_{\text{upper semicircle}} -\frac{dz}{z^2-(\chi+i\epsilon(\omega))^2}  \nonumber
-	\end{align}
-	Using the residue theorem, we find that 
-	\begin{equation}
-		\sum_q D(q,\omega) = 2\pi i\times -\frac{1}{2\chi(\omega)}= \frac{-i\pi\Delta}{g^2\chi(\omega)}.
-	\end{equation}
-	Hence we can now go forward with the computation of $\Pi(\omega)$, which we obatin as 
-	\begin{subequations}
-		\begin{equation}
-			\Pi(\omega) = c\sum_{n=1} \frac{(2n-1)!!}{2n!!}2^{2n} \left[ \frac{uag^2}{2\pi v_F\Delta}\right]^{2n} \left[ \frac{-i\pi\Delta}{g^2\chi(\omega)}\right]^{2n-1}  = \frac{cg^2\chi(\omega)i}{\pi\Delta}\sum_{n=1} (-1)^n \frac{(2n-1)!!}{(2n)!!}\left[\frac{ua}{v_F\chi(\omega)}\right]^{2n}
-		\end{equation} 
-	\end{subequations}
-	Now, remember that
-	\begin{equation}
-		\frac{1}{\sqrt{1+x}}-1 = \sum_{n=1} (-1)^n \frac{(2n-1)!!}{(2n)!!}x^n
-	\end{equation}
-	to obtain the equation 
-	\begin{equation}
-		\Pi(\omega) = \frac{cg^2\chi(\omega)i}{\pi\Delta}\left[\frac{1}{\sqrt{1+\left(\frac{ua}{v_F\chi(\omega)}\right)^2}}-1\right]
-	\end{equation}
-	Squaring on both sides finally gives us the recursion relation for $\chi$ as 
-	\begin{equation}\label{eq:self_consistency_rel_for_chi}
-		\boxed{
-			D^{-1}_0 (q,\omega)+ \frac{N(0)g^2}{2\lambda}+ \frac{ag^2}{\pi v_F}\frac{\omega^2}{4\Delta^2} - \frac{ag^2}{\pi v_F} (\chi(\omega))^2 =  \frac{cg^2\chi(\omega)i}{\pi\Delta}\left[\frac{1}{\sqrt{1+\left(\frac{ua}{v_F\chi(\omega)}\right)^2}}-1\right]
-		}
-	\end{equation}
-	with 
-	\begin{equation}
-		\boxed{
-			D(q,\omega) = \frac{1}{\left((\chi(\omega))^2-\frac{v^2_Fq^2}{4\Delta^2}\right)\frac{ag^2}{\pi v_F}}
-		}
-	\end{equation}
-	For $q=0$, we get that 
-	\begin{equation}
-		D(q,\omega) = \frac{1}{(\chi(\omega))^2\times\frac{ag^2}{\pi v_F}}
-	\end{equation}
-	{\color{red} \bf Hence, to obtain the Spectral function, we solve \eref{eq:self_consistency_rel_for_chi}, choose $\Re{\chi(\omega)}>0$ and then use that value of $\chi$ to calculate $S(\omega)=-2\Im{\frac{1}{\chi^2(\omega)}}$.}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\section{Finite Temperature calculations}
-	\subsection{Assuming $\omega\ll \Delta$}
-	We should note here that the only effect of temperature is seen in the computation of $\Gamma$. Hence, we will consider the calculations done for $\Gamma$. To include temperature, we can no longer write a $\epsilon$ integral for $\Gamma$, and must resort to the Matsubara formalism. In that formalism, we see that \eref{eq:Gamma_2_defn} changes as 
-	\begin{equation}
-		\Gamma_2 = \frac{1}{\beta}\sum_{i\nu_n} \sum_p \frac{g^2u}{2}\Tr{\sigma_2 G_0(p,i\nu_n)JG_{0}(p-k,i\nu_n)\sigma_2G_0(o-q,i\nu_n-i\omega_n)} \times 2
-	\end{equation}
-	where 
-	\begin{subequations}
-		\begin{equation}
-			G^{-1}_0(p,i\nu_n) = i\nu_n - \xi_p \sigma_3-\Delta\sigma_1.
-		\end{equation}
-		The above just implies that
-		\begin{equation}
-			G_0(p,i\nu_n) = \frac{i\nu_n + \xi_p \sigma_3+\Delta\sigma_1}{(i\nu_n)^2-E^2_p+i\delta}
-		\end{equation}
-		where $E_p = \sqrt{\Delta^2+\xi^2_p}$ and $\xi_p=v_Fp$.
-	\end{subequations}
-	Taking the approximation that $v_Fk\ll\Delta$ and $v_Fq\ll\Delta$, we get see that $\Gamma_2$ is now given by 
-	\begin{equation}
-		\Gamma_2 = \frac{1}{\beta}\sum_{i\nu_n} \sum_p \frac{g^2u}{2} \frac{2 i\omega_n  \left(\Delta  i\nu_n  (\alpha +\alpha^*)+E^2_p+(i\nu_n) ^2\right)+(\Delta  (\alpha +\alpha^*)+2 i\nu_n ) \left[(E^2_p-(i\nu_n)^2 \right]}{\left[E^2_p-(i\nu_n) ^2\right] \left[E^2_p-(i\nu_n)^2\right] \left[E^2_p -(i\nu_n -i\omega_n )^2\right]} \times 2
-	\end{equation}
-	Now, as done in the calculation before, we assume that $\omega\ll\Delta$ and hence, upto $\text{0}^{\text{th}}$ order, we see that 
-	\begin{equation}
-		\Gamma_2 =  \frac{1}{\beta}\sum_{i\nu_n} \sum_p \frac{g^2u}{2} \frac{(\Delta  (\alpha +\alpha^*)+2 i\nu_n ) \left[(E^2_p-(i\nu_n)^2 \right]}{\left[E^2_p-(i\nu_n) ^2\right] \left[E^2_p-(i\nu_n)^2\right] \left[E^2_p -(i\nu_n)^2\right]} \times 2 =  \frac{1}{\beta}\sum_{i\nu_n} \sum_p \frac{g^2u}{2} \frac{(\Delta  (\alpha +\alpha^*)+2 i\nu_n ) }{\left[E^2_p-(i\nu_n) ^2\right]^2 } \times 2 
-	\end{equation}
-	Let us define 
-	\begin{equation}
-		F(p;i\nu_n,i\omega_n) = \frac{(\Delta  (\alpha +\alpha^*)+2 i\nu_n ) }{\left[E^2_p-(i\nu_n) ^2\right]^2 }
-	\end{equation}
-	Then, the poles of $F(q;z,i\omega_n)$ lie at the points $z=\pm E_p$ and these are second order poles. Let the residue at $\pm E_p$ be denoted by $E_{\pm}$. We can compute the residues to be 
-	\begin{subequations}
-		\begin{equation}
-			R_+ = \frac{1}{1!}\lim_{z\rightarrow E_p} \dv{z}\left[F(p;z,i\omega_n)\times (z-E_p)^2 \right] = -\frac{(\alpha+\alpha^*)\Delta}{4E^3_p}    
-		\end{equation}
-		and 
-		\begin{equation}
-			R_- = \frac{1}{1!}\lim_{z\rightarrow -E_p} \dv{z}\left[F(p;z,i\omega_n)\times (z+E_p)^2 \right] = \frac{(\alpha+\alpha^*)\Delta}{4E^3_p}    
-		\end{equation}
-		to finally obtain that 
-		\begin{equation}
-			\frac{2}{\beta} \sum_{i\nu_n} F(q;i\nu_n,i\omega_n) =2*( R_+ n_F(E_p) + R_-n_F(-E_p)) = \frac{(\alpha+\alpha^*)\Delta}{2E^3_p} \times [1-2n_F(E_P)] 
-		\end{equation}
-		where $n_F(x) = \frac{1}{e^{\beta x}+1}$ is the Fermi distribution function at temperature $\frac{1}{k_b \beta}$.
-	\end{subequations}
-	So,
-	\begin{equation}
-		\Gamma_2 = \frac{g^2u}{2}\sum_p \frac{(\alpha+\alpha^*)\Delta}{2E^3_p} \times [1-2n_F(E_P)] \rightarrow \frac{g^2ua}{2\times 2\pi}\int dp \frac{(\alpha+\alpha^*)\Delta}{2E^3_p} \times [1-2n_F(E_P)] 
-	\end{equation}
-	Defining 
-	\begin{equation}\label{eq:eta_defn}
-		\boxed{
-			\eta = 1-\Delta^2\int dx \frac{n_F(\sqrt{\Delta^2+x^2})}{(\Delta^2+x^2)^{\frac{3}{2}}}
-		}
-	\end{equation}
-	we can rewrite the equation for $\Gamma_2$ as 
-	\begin{equation}
-		\boxed{
-			\Gamma_2 =\frac{g^2ua}{4\pi} \frac{\eta(\alpha+\alpha^*)}{v_F\Delta}. 
-		}
-	\end{equation}
-	As before, we will find that $\Gamma_1 = =\Gamma_2$ under the abive approximations, to give us that 
-	\begin{equation}
-		\boxed{
-			\Gamma = \frac{g^2ua}{2\pi} \frac{\eta(\alpha+\alpha^*)}{v_F\Delta}. 
-		}
-	\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Computation of $\sum_q D(q,\omega)$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+From the definition of the impurity dressed phonon propagator \eref{eq:impurity_dressed_phonon_propagator} and using the result of the previous chapter \eref{eq:}, we can write the self consistent equation  
+\begin{align}
+	\sum_{q} D_-(q,\omega) &= \frac{a}{2\pi}\int dq \left[D^{-1}_0(q,\omega)+\frac{N(0)g^2}{2\lambda}+ \frac{ag^2}{\pi v_F}\frac{\omega^2-v^2_Fq^2}{4\Delta^2}-\Pi(\omega)\right]^{-1} \\
+	\text{where }D_{0}(q,\omega) &= \sum_n \frac{g^2_n}{g^2} \frac{2\Omega^2_n}{\omega^2-\Omega^2_n}.
+\end{align}
+The poles are given by the points
+\begin{equation}
+	\pm\chi(\omega) =\pm \sqrt{\left[D^{-1}_0 (q,\omega)+ \frac{N(0)g^2}{2\lambda}+ \frac{ag^2}{\pi v_F}\frac{\omega^2}{4\Delta^2}-\Pi(\omega) \right]\frac{\pi v_F}{ag^2}}. 
+\end{equation}
+where we take the principle value of the $\sqrt{\ldots}$ functions. Shifting the poles in the fashion $\pm (\chi(\omega)+i\epsilon)$, we can perform the contour integration over the upper half of the complex plane
+% {\color{red} \bf Remember that since $\chi(\omega)$ is defined as the $\sqrt{...}$, we take the principal value solution as the correct solution (i.e.\ the one with the $\Re{\chi(\omega)}>0$).This is important as in the numerics, we only choose solutions of the equation that have a positive real part for $\chi(\omega)$}
+% \newline
+% To perform the Contour integration, we shift the poles in the fashion $\pm (\chi(\omega)+i\epsilon)$, where $\epsilon \rightarrow 0$. So, we can now rewrite the above integration as 
+\begin{align}
+	\sum_q D(q,\omega) &=  \frac{a}{2\pi}\frac{\pi v_F}{ag^2}\int dq \frac{1}{\chi^2(\omega)-\frac{v^2_fq^2}{4\Delta^2}} = \frac{\Delta}{g^2} \int_{\text{upper semicircle}} -\frac{dz}{z^2-(\chi+i\epsilon(\omega))^2} = \frac{-i\pi\Delta}{g^2\chi(\omega)}
+\end{align}
+% Using the residue theorem, we find that 
+% \begin{equation}
+% 	\sum_q D(q,\omega) = 2\pi i\times -\frac{1}{2\chi(\omega)}= \frac{-i\pi\Delta}{g^2\chi(\omega)}.
+% \end{equation}
+The self consistency equation is obtained by using \eref{eq:defn_of_Pi_n} for the self energy $\Pi(\omega)$, 
+\begin{align}
+	\Pi(\omega) &= \frac{cg^2\chi(\omega)i}{\pi\Delta}\sum_{n=1} (-1)^n \frac{(2n-1)!!}{(2n)!!}\left[\frac{ua}{v_F\chi(\omega)}\right]^{2n} \\
+	&= \frac{cg^2\chi(\omega)i}{\pi\Delta}\left[\frac{1}{\sqrt{1+\left(\frac{ua}{v_F\chi(\omega)}\right)^2}}-1\right]
+\end{align}
+where the Taylor expansion $\frac{1}{\sqrt{1+x}}-1 = \sum_{n=1} (-1)^n \frac{(2n-1)!!}{(2n)!!}x^n$ has been used. Squaring on both sides finally gives us the recursion relation for $\chi$ as 
+\begin{align}
+	D^{-1}_0 (q,\omega)+ \frac{N(0)g^2}{2\lambda}+ \frac{ag^2}{\pi v_F}\frac{\omega^2}{4\Delta^2} - \frac{ag^2}{\pi v_F} (\chi(\omega))^2 &=  \frac{cg^2\chi(\omega)i}{\pi\Delta}\left[\frac{1}{\sqrt{1+\left(\frac{ua}{v_F\chi(\omega)}\right)^2}}-1\right] \label{eq:self_consistency_rel_for_chi}\\
+	\text{with } D_-(q,\omega) &= \frac{1}{\left((\chi(\omega))^2-\frac{v^2_Fq^2}{4\Delta^2}\right)\frac{ag^2}{\pi v_F}}.
+\end{align}
+The spectral function is then  
+\begin{align}
+	S(\omega) = -2 \Im{\frac{1}{\chi^2(\omega)}}.
+\end{align}
+% {\color{red} \bf Hence, to obtain the Spectral function, we solve \eref{eq:self_consistency_rel_for_chi}, choose $\Re{\chi(\omega)}>0$ and then use that value of $\chi$ to calculate $S(\omega)=-2\Im{\frac{1}{\chi^2(\omega)}}$.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Finite Temperature calculations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+As before, the effect of finite temperatures need to be taken into account. Temperature mainly affects the computation of the disorder averaged vertex $\Gamma_i$. In the Matsubara formalism, the disorder averaged vertex 
+\begin{equation}
+	\Gamma_2 = \frac{2}{\beta}\sum_{i\nu_n} \sum_p \frac{g^2u}{2}\Tr{\sigma_2 G_0(p,i\nu_n)JG_{0}(p-k,i\nu_n)\sigma_2G_0(o-q,i\nu_n-i\omega_n)} 
+\end{equation}
+Under the small momenta approximations $v_Fk\ll\Delta$ and $v_Fq\ll\Delta$, the vertex $\Gamma_2$ is  
+\begin{equation}
+	\Gamma_2 = \frac{2}{\beta}\sum_{i\nu_n} \sum_p \frac{g^2u}{2} \frac{2 i\omega_n  \left(\Delta  i\nu_n  (\alpha +\alpha^*)+E^2_p+(i\nu_n) ^2\right)+(\Delta  (\alpha +\alpha^*)+2 i\nu_n ) \left[(E^2_p-(i\nu_n)^2 \right]}{\left[E^2_p-(i\nu_n) ^2\right] \left[E^2_p-(i\nu_n)^2\right] \left[E^2_p -(i\nu_n -i\omega_n )^2\right]}
+\end{equation}
+Furthermore, based on experimental considerations, we assume that $\omega \ll \Delta$. To zeroth order, this yields
+\begin{equation}
+	\Gamma_2 =  \frac{2}{\beta}\sum_{i\nu_n} \sum_p \frac{g^2u}{2} \frac{(\Delta  (\alpha +\alpha^*)+2 i\nu_n ) }{\left[E^2_p-(i\nu_n) ^2\right]^2 }.
+\end{equation}
+Summating the matsubara frequencies using the residue theorem and taking the continuum limit, the vertex can be written as  
+\begin{align} \label{eq:defn_of_eta}
+	\Gamma_2 &=\frac{g^2ua}{4\pi} \frac{\eta(\alpha+\alpha^*)}{v_F\Delta} \text{ where }\eta = 1-\Delta^2\int dx \frac{n_F(\sqrt{\Delta^2+x^2})}{(\Delta^2+x^2)^{\frac{3}{2}}} 
+\end{align}
+and $n_F(x) = \frac{1}{e^{\beta x}+1}$.
+Repeating the previous steps for $\Gamma_1$, under similar approximations, we get the same result. Analogous to the $T=0$ case,
+\begin{align}
+	\sum_{q}D_{-}(q,\omega) &= \frac{a}{2\pi}\int\frac{dq}{\frac{ag^2\sigma(T)}{\pi v_F}\left(\chi^2(\omega)-\frac{v^2_Fq^2}{4\Delta^2}\right)} = \frac{-i\pi\Delta}{g^2\chi(\omega) \sigma(T)} \\
+	\text{where }\chi(\omega) &=\pm \sqrt{\left[D^{-1}_{0}(q,\omega)+\frac{N(0)g^2}{2\lambda}+\frac{ag^2}{\pi v_F}\frac{\omega^2}{4\Delta^2}\sigma(T)-\Pi(\omega)\right]\frac{\pi v_F}{ag^2\sigma(T)}} \\
+	\sigma(T) &\equiv \int^{\infty}_{0} \frac{1-2n_F(\beta \Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{3}{2}}}
+\end{align}
+where the final equality is obtained by performing contour integration. Simple algebra also shows that $\eta(T) = \sigma(T)$, and hence we can just replace one by the other.
+The self energy is thus given by 
+\begin{align}
+	\Pi(\omega) &= c\sum_{n=1} \frac{(2n-1)!!}{(2n)!!} 2^{2n} \left(\frac{u a g^2 \eta}{2\pi v_F \Delta}\right)^{2n}\left(\frac{-i\pi\Delta}{g^2\chi\sigma}\right)^{2n-1}= \frac{cg^2\chi \eta i}{\pi \Delta} \sum_{n=1} \frac{(2n-1)!!}{(2n)!!} \left(\frac{ua}{v_F\chi}\right)^{2n} \\ 
+	&= \left(\frac{1}{\sqrt{1+\left(\frac{ua}{v_F\chi}\right)^2}}-1\right)\frac{cg^2\chi \eta i}{\pi \Delta}
+\end{align}
+leading to the modified self consistency equation
+\begin{align}
+	D^{-1}_{0} +\frac{N(0)g^2}{2\lambda} +\frac{ag^2}{\pi v_F} \frac{\omega^2}{4\Delta^2}\eta-\frac{ag^2}{\pi v_F} \eta \chi^2 = \frac{cg^2\chi \eta i }{\pi \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{ua}{v_F \chi}\right)^2}}-1\right].
+\end{align}
+Making the transformation $\chi = \chi'/\sqrt{\eta}$, we can simplify the self consistency equation as  
+\begin{align}
+	&d^{-1}_0 (q,\omega)+ \frac{1}{\lambda} - v_F\alpha_{-}(0,\omega,T) - (\chi'(\omega))^2 =  \frac{cv_F\chi'(\omega)\sqrt{\eta} i}{a\Delta}\left[\frac{1}{\sqrt{1+\left(\frac{ua\sqrt{\eta}}{v_F\chi'(\omega)}\right)^2}}-1\right] \label{eq:finite_temp_recursion_rel_for_chi}\\
+	\text{ where }& \alpha_{-}(0,\omega,T)=2\int^{\infty}_{0} \left[\frac{1}{2} - \frac{1}{e^{s\beta}+1}\right] \frac{-\omega^2}{\sqrt{\Delta^2+v^2_Fk^2}(4 (\Delta^2+v^2_Fk^2)-\omega^2)}dk
+\end{align}
+and $\beta=\frac{1}{k_B T}$. The Impurity Phonon propagator is given by 
+\begin{equation}
+	D_{-}(q,\omega) = \frac{1}{\left(\chi'^2-\frac{v^2_Fq^2\eta}{4\Delta^2}\right)\frac{ag^2}{\pi v_F}}.
+\end{equation}
+As before, since we are interested in spectroscopic measurements, $q=0$ and hence the spectral function 
+\begin{equation}
+	S(\omega) \propto -2\Im\left(\frac{1}{\chi'^2(\omega)}\right).
+\end{equation}
+where $\frac{ag^2}{\pi v_F}$ is neglected since its just a real scaling factor.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Validity of the approximation $\omega \ll \Delta$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Another essential point to be identified is the regime in which the approximation $\omega \ll \Delta$ is valid. 
+% In the experiment, however, one typically has $\omega \sim 0.1\,\Delta$, and hence the condition $\omega \ll \Delta$ is not strictly satisfied. 
+We therefore revisit the calculations presented above and explicitly take finite $\omega$ effects into account. To do so, we consider the vertex
+\begin{equation}
+	\Gamma = \frac{2}{\beta}\times\frac{ug^2}{2} \sum_{i\nu_n,q} 
+	\frac{2\{(\alpha+\alpha^*)\Delta+2i\nu_n\}}{[(i\nu_n-i\omega_n)^2-E^2_p]^2}
+	-2\frac{[E^2_p-\{2(\alpha+\alpha^*)\Delta+5 (i\nu_n)\}]i\omega_n}
+	{[(i\nu_n-i\omega_n)^2-E^2_p]^2[E^2_p-(i\nu_n)^2]} ,
+\end{equation}
+where, for simplicity, we have retained only terms up to $O(\omega)$ in the numerator. For simpliity, let us define the two terms
+\begin{alignat}{3}
+	T_1(p;i\nu_n,i\omega_n)&= 
+	\frac{2\{(\alpha+\alpha^*)\Delta+2i\nu_n\}}{[(i\nu_n-i\omega_n)^2-E^2_p]^2} \text{ and } &T_2(p;i\nu_n,i\omega_n) &= 
+	-2\frac{[E^2_p-\{2(\alpha+\alpha^*)\Delta+5 (i\nu_n)\}]i\omega_n}
+	{[(i\nu_n-i\omega_n)^2-E^2_p]^2[E^2_p-(i\nu_n)^2]} .
+\end{alignat}
+Again, for simplicity, we just evaluate $\sum_{i\nu_n,p} T_1(p;i\nu_n,i\omega_n)$, while the second one follows in a similar fashion. Using the definition of $\eta$ as in \eref{eq:defn_of_eta}, we find that
+\begin{equation}
+	\frac{g^2u}{2}\times \frac{2}{\beta}
+	\sum_{i\nu_n,p}T_1(p;i\nu_n,i\omega_n)
+	= \frac{g^2au\eta}{4\pi}
+	\frac{(\alpha+\alpha^*)\Delta+\omega}{v_F\Delta^2}.
+\end{equation}
+This indicates that we can no longer directly use the $T=0$ calculations to obtain the self-consistency equation for $\chi(\omega)$. Nevertheless, the expression provides a crude estimate of the parameter range over which the approximation used in the previous section remains valid. In particular, as long as
+\begin{equation}
+	\frac{\omega}{\overline{(\alpha+\alpha^*)}\eta\Delta}
+	= \frac{\omega}{2\Delta\eta}
+\end{equation}
+remains small, \eref{eq:finite_temp_recursion_rel_for_chi} can still be employed. The evaluation of the second term, $T_2$, is considerably more involved due to the proliferation of terms and the fact that the momentum integration is no longer straightforward, even at $T=0$. Despite this complication, we find that the approximation remains valid for the lowest phase modes observed experimentally (typically $\omega \sim 0.2\Delta$--$0.3\Delta$), beyond which the error becomes of order $10\%$ or higher.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Amplitude Mode Green's function with impurities}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Along with the phase mode, we also need to investigate the effect of impurity scattering on the amplitude mode Green's function. For this the momentum dependence of the dressed phonon Green's function is necessary. The same has been evaluated in \aref{app:A_plus_for_no_impurity_case_T_not_0}. The assumptions made for the phase mode interaction vertex hold true for the amplitude mode as well. Hence, we proceed in a similar fashion as the phase mode. 
+	% As we have argued before, all the assumptions that we took before still hold for the amplitude mode at finite temperatures (see \aref{app:A_plus_for_no_impurity_case_T_not_0} and \eref{eq:A_plus_for_no_impurity_case_T_not_0}). 
+	% This tells us that we can indeed proceed with similar calculations as done for the Phase mode and not make a mistake. The diagrams that we consider are the same as the ones considered for the phase mode scenario, Hence, we now try to compute $\Gamma$ as defined before, just now for the amplitude mode
 	
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\subsection{Computation of $\sum_{q} D(q,\omega)$}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	Now, for finite $T$, we get that 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Computation of interaction vertex $\Gamma$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The amplitude vertex 
 	\begin{equation}
-		\sum_{q} D(q,\omega) = \frac{a}{2\pi} \int dq \left[D^{-1}_{0} + \frac{N(0)g^2}{2\lambda}+\frac{ag^2}{\pi} (\omega^2-v^2_Fq^2)\underbrace{\int^{\infty}_{0} \frac{1-2n_F(s)}{4s^3}dk}_{\sigma'(T)} -\Pi(\omega)\right]^{-1}
-	\end{equation}
-	So, the poles of the function are at 
-	\begin{equation}
-		\chi(\omega) =\pm \sqrt{\left[D^{-1}_{0}(q,\omega)+\frac{N(0)g^2}{2\lambda}+\frac{ag^2}{\pi v_F}\frac{\omega^2}{4\Delta^2}\sigma(T)-\Pi(\omega)\right]\frac{\pi v_F}{ag^2\sigma(T)}}
-	\end{equation}
-	where
-	\begin{equation}
-		\sigma'(T) = \int^{\infty}_{0} \frac{1-2n_F(\beta\sqrt{\Delta^2+v^2_Fk^2})}{4(v^2_Fk^2+\Delta^2)^{\frac{3}{2}}}
-	\end{equation}
-	Now, making the substitution $x=\frac{v_Fk}{\Delta}$, we get 
+		\Gamma_2 = \frac{ag^2u}{2}\int\frac{dp}{2\pi} \sum_{i\nu_n} \frac{\Tr{J[i\nu_n \mathcal{I}_{2\times2} +v_Fk\sigma_3 +\Delta\sigma_1]\sigma_1 [(i\nu_n-i\omega_n) \mathcal{I}_{2\times2} +v_F(p-q)\sigma_3 +\Delta\sigma_1]\sigma_1}}{\{(i\nu_n)^2-v^2_Fp^2-\Delta^2\} \{(i\nu_n)^2-v_F(p-k)^2-\Delta^2\}\{(i\nu_n-i\omega_n)^2-v^2_F(p-q)^2-\Delta^2 \}}.
+	\end{equation}	
+	Under the previous assumptions, $i\omega_n\ll \Delta$, $v_Fq\ll \Delta$ and $v_Fk\ll \Delta$, the vertex simplifies as  
 	\begin{align}
-		\sigma'(T) &= \int^{\infty}_{0} \frac{1-2n_F(\beta\Delta\sqrt{1+x^2})}{4\Delta^2v_F(1+x^2)^{\frac{3}{2}}} \\
-		&= \frac{1}{4\Delta^2v_F}\underbrace{\int^{\infty}_{0} \frac{1-2n_F(\beta\Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{3}{2}}}}_{\sigma(T)}
+		\Gamma_2 = \frac{ag^2u}{2}\int \frac{dp}{2\pi} \sum_{i\nu_n}2\underbrace{\frac{\{(\alpha+\alpha^*)\Delta(\Delta^2+3(i\nu_n)^2-3v^2_Fp^2)+2(i\nu_n)(3\Delta^2+(i\nu_n)^2-v^2_Fp^2) \}}{((i\nu_n)^2-E^2_p)^{3}}}_{t''_2},
 	\end{align}
-	So, we get that 
-	\begin{equation}
-		\sigma(T) \equiv \int^{\infty}_{0} \frac{1-2n_F(\beta \Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{3}{2}}}
-	\end{equation}
-	This then gives us that 
-	\begin{equation}
-		\sum_{q}D(q,\omega) = \frac{a}{2\pi}\int\frac{dq}{\frac{ag^2\sigma(T)}{\pi v_F}\left(\chi^2(\omega)-\frac{v^2_Fq^2}{4\Delta^2}\right)}
-	\end{equation}
-	
-	Hence, all the calculations done before follow through and hence we can see that 
+	where $E_p=\sqrt{\Delta^2+v^2_Fp^2}$. 
+	% \end{subequations}
+	% \begin{subequations}
+	% 	So, consider the function 
+	% 	\begin{align}
+	% 		f(z) = \frac{\{(\alpha+\alpha^*)\Delta(\Delta^2+3z^2-3v^2_Fp^2)+2(z)(3\Delta^2+z^2-v^2_Fp^2) \}}{(z^2-E^2_p)^{3}}
+	% 	\end{align}
+	% 	Clearly, the poles of the function are of third order and are at the points $z=\pm E_P$.  Hence, we find the residues $R_{\pm}$ as 
+	% 	\begin{equation}
+	% 		R_{+} = \frac{1}{3!} \lim_{z\rightarrow E_p} \dv[2]{(z-E_p)^3f(z)}{z}
+	% 	\end{equation}
+	% 	which just gives us that 
+	% 	\begin{equation}
+	% 		\frac{1}{3!} \lim_{z\rightarrow E_p} \dv[2]{z} \left[\frac{\{(\alpha+\alpha^*)\Delta(\Delta^2+3z^2-3v^2_Fp^2)+2(z)(3\Delta^2+z^2-v^2_Fp^2) \}}{(z+E_p)^{3}} \right]
+	% 	\end{equation}
+	% 	which on simplification gives us 
+	% 	\begin{equation}
+	% 		R_+ = \frac{-v^2_Fp^2\Delta(\alpha+\alpha^*)\Delta}{4(\Delta^2v^2_Fp^2)^{5/2}}.
+	% 	\end{equation}
+	% 	Similarly,
+	% 	\begin{equation}
+	% 		R_- = \frac{v^2_Fp^2\Delta(\alpha+\alpha^*)\Delta}{4(\Delta^2v^2_Fp^2)^{5/2}}.
+	% 	\end{equation}
+	% 	So, 
+	% 	\begin{equation}
+	% 		R = R_+ n_f(E_p)+ R_-(1- n_f(E_p)) = \frac{v^2_Fp^2\Delta(\alpha+\alpha^*)\Delta}{4(\Delta^2v^2_Fp^2)^{5/2}} (1-2n_F(E_P)).
+	% 	\end{equation}
+	% 	Now, remember that
+	% 	\begin{equation}
+	% 		\int^{\infty}_{\infty} dp \frac{v^2_Fp^2\Delta(\alpha+\alpha^*)\Delta}{4(\Delta^2v^2_Fp^2)^{5/2}} = \frac{\alpha^*+\alpha}{6\Delta v_F}.
+	% 	\end{equation}
+	Simple complex analysis shows us that the complete interaction vertex ($\Gamma$) is 
 	\begin{align}
-		\Pi(\omega) &= \frac{cg^2\chi(\omega)i}{\pi \Delta} \sum_n \frac{(2n-1)!!}{2n!!} 2^{2n} \left[\frac{u\eta}{v_F\chi(\omega)}\right]^{2n} \\
-		&=\frac{\Delta}{g^2\sigma(T)} \int \frac{dx}{\chi^2-x^2}
+		\Gamma &= \frac{g^2ua(\alpha+\alpha^*)\eta_+}{6\pi v_F\Delta} \text{ where } \eta_+ = 1-3\Delta^2\int dx \frac{x^2n_F(\sqrt{\Delta^2+x^2})}{(x^2+\Delta^2)^{5/2}}
 	\end{align}
-	Now, using Contour integration as done for the $T=0$ case, we get that 
-	\begin{equation}
-		\sum_{q} D(q,\omega) = \frac{-i\pi\Delta]}{g^2\chi(\omega) \sigma(T)}
-	\end{equation}
-	Now, 
-	\begin{align}
-		\Pi(\omega) = c\sum_{n=1} \frac{(2n-1)!!}{(2n)!!} 2^{2n} \left(\frac{u a g^2 \eta}{2\pi v_F \Delta}\right)^{2n}\left(\frac{-i\pi\Delta}{g^2\chi\sigma)}\right)^{2n-1}
-	\end{align}
-	
-	Claim: $\eta = \sigma$
-	Proof
-	\begin{align}
-		\eta &= 1- \Delta^2\int^{\infty}_{-\infty} dx\frac{n_F(\beta\sqrt{\Delta^2+x^2})}{(\Delta^2+x^2)^{\frac{3}{2}}} \\
-		&=  1 - \Delta^2\int^{\infty}_{0} \Delta dx\frac{2n_F(\beta\Delta\sqrt{1+x^2})}{\Delta^3(1+x^2)^{\frac{3}{2}}} \\ 
-		&= 1 - \int^{\infty}_{0} \frac{2n_F(\beta \Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{3}{2}}}
-	\end{align}
-	Now, 
-	\begin{align}
-		\sigma(T) = \int^{\infty}_{0} \frac{1-2n_F(\beta \Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{3}{2}}} = 1 - \int^{\infty}_{0} \frac{2n_F(\beta \Delta\sqrt{1+x^2})}{(1+x^2)^{\frac{3}{2}}} = \eta,
-	\end{align}
-	as 
-	\begin{align}
-		\int^{\infty}_{0} = \frac{dx}{(1+x^2)^{3/2}} = 1.
-	\end{align}
-	This now gives us that 
-	\begin{align}
-		\Pi(\omega) &= \frac{cg^2\chi \eta i}{\pi \Delta} \sum_{n=1} \frac{(2n-1)!!}{(2n)!!} \left(\frac{ua}{v_F\chi}\right)^{2n} \\ 
-		&= \left(\frac{1}{\sqrt{1+\left(\frac{ua}{v_F\chi}\right)^2}}-1\right)\frac{cg^2\chi \eta i}{\pi \Delta}
-	\end{align}
-	So, the modified self consistency equation is now given by 
-	\begin{align}
-		\boxed{
-			D^{-1}_{0} +\frac{N(0)g^2}{2\lambda} +\frac{ag^2}{\pi v_F} \frac{\omega^2}{4\Delta^2}\eta-\frac{ag^2}{\pi v_F} \eta \chi^2 = \frac{cg^2\chi \eta i }{\pi \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{ua}{v_F \chi}\right)^2}}-1\right]
-		}
-	\end{align}
-	Now, making the transformation $\chi = \chi'/\sqrt{\eta}$, and relabeling  $\chi'$ as $\chi$, we get that 
-	\begin{equation}\label{eq:finite_temp_self_consistency_eqn}
-		\boxed{
-			D^{-1}_0 (q,\omega)+ \frac{N(0)g^2}{2\lambda} - \frac{ag^2}{\pi}\alpha_{-}(0,\omega,T) - \frac{ag^2}{\pi v_F} (\chi(\omega))^2 =  \frac{cg^2\chi(\omega)\sqrt{\eta} i}{\pi\Delta}\left[\frac{1}{\sqrt{1+\left(\frac{ua\sqrt{\eta}}{v_F\chi(\omega)}\right)^2}}-1\right]
-		}
-	\end{equation}
-	where $\alpha_{-}(0,\omega,T)=2\int^{\infty}_{0} \left[\frac{1}{2} - \frac{1}{e^{s\beta}+1}\right] \frac{-\omega^2}{\sqrt{\Delta^2+v^2_Fk^2}(4 (\Delta^2+v^2_Fk^2)-\omega^2)}dk$ and $\beta=\frac{1}{k_B T}$. Remember that $\alpha$ was derived this way in the No impurity, Multi band scenario and has been used from there. The reason we have $\alpha$ is simply because of the fact that we have temperature dependence now.
-	The above can be rewritten as 
-	\begin{equation}\label{eq:finite_temp_recursion_rel_for_chi}
-		\boxed{
-			d^{-1}_0 (q,\omega)+ \frac{1}{\lambda} - v_F\alpha_{-}(0,\omega,T) - (\chi(\omega))^2 =  \frac{cv_F\chi(\omega)\sqrt{\eta} i}{a\Delta}\left[\frac{1}{\sqrt{1+\left(\frac{ua\sqrt{\eta}}{v_F\chi(\omega)}\right)^2}}-1\right]
-		}
-	\end{equation}
-	In addition, the Impurity Phonon propagator is given by 
-	\begin{equation}
-		D(q,\omega) = \frac{1}{\left(\chi^2-\frac{v^2_Fq^2\eta}{4\Delta^2}\right)\frac{ag^2}{\pi v_F}}
-	\end{equation}
-	which 
-	\begin{equation}
-		D(0,\omega) = \frac{1}{\chi^2\frac{ag^2}{\pi v_F}}
-	\end{equation}
-	We now calculate 
-	\begin{equation}
-		S(\omega) = -2\Im\left(\frac{1}{\chi^2(\omega)}\right)
-	\end{equation}
-	since $\frac{ag^2}{\pi v_F}$ is just a real scaling factor.
-	% As can be seen clearly from the above equation, the inclusion of temperature does not change the values of the phase modes, but {\color{red}it does introduce a change in the broadening of the phase modes}. {\color{red}Hence, this could account for the experimental change in the broadening which was absent in the model which did not include impurities}.
-	% Another remark is with regards to the convergence of the Self energy $\Pi$. In the case when we did not consider impurity interactions, the self energy needed to be renomalized by the use of the Self consistency equation for $\Delta$. This renormalization is in principle not physical as the function should converge without this renormalization. In the impurity scenario, we see that this is not the case and the Self Energy is convergent. So, this implies that the impuritites do play an important role in the stabilization of the CDW and hence need to be included in the model. 
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\subsection{Not assuming $\omega\ll \Delta$}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	Obviously, in the experiment $\omega\sim 0.1\Delta$ and hence, $\omega \ll \Delta$ is not entirely correct of an approximation. So, we now try to take that into account for our calculations done above. For this scenario, we find that 
-	\begin{equation}
-		\Gamma = \frac{2}{\beta}\times\frac{ug^2}{2} \sum_{i\nu_n,q} \frac{2\{(\alpha+\alpha^*)\Delta+2i\nu_n\}}{[(i\nu_n-i\omega_n)^2-E^2_p)]^2}-2\frac{[E^2_p-\{2(\alpha+\alpha^*)\Delta+5 (i\nu_n)\}]i\omega_n}{[(i\nu_n-i\omega_n)^2-E^2_p)]^2[E^2_p-(i\nu_n)^2]}
-	\end{equation}
-	where we have only kept terms till $O(\omega)$ in the numerator for simplicity purposes. Let us now define
-	\begin{subequations}
-		\begin{equation}
-			T_1(p;i\nu_n,i\omega_n)= \frac{2\{(\alpha+\alpha^*)\Delta+2i\nu_n\}}{[(i\nu_n-i\omega_n)^2-E^2_p)]^2}
-		\end{equation}
-		\begin{equation}
-			T_2(p;i\nu_n,i\omega_n) = -2\frac{[E^2_p-\{2(\alpha+\alpha^*)\Delta+5 (i\nu_n)\}]i\omega_n}{[(i\nu_n-i\omega_n)^2-E^2_p)]^2[E^2_p-(i\nu_n)^2]} 
-		\end{equation}
-	\end{subequations}
-	We now evaluate $\sum_{i\nu_n,p}T_1(p;i\nu_n,i\omega_n)$. To do this, we note that the poles are now at the points $z=i\omega_n\pm E_p$ and these are again second order poles. So, we can now compute the residues $R_{\pm}$ at $z_{\pm}=i\omega_n\pm E_p$ as 
-	\begin{subequations}
-		\begin{equation}
-			R_+ = \frac{1}{1!}\lim_{z\rightarrow E_p} \dv{z}\left[F(p;z,i\omega_n)\times (z-z_+)^2 \right] = -\frac{(\alpha+\alpha^*)\Delta+i\omega_n}{4E^3_p}    
-		\end{equation}
-		and 
-		\begin{equation}
-			R_- = \frac{1}{1!}\lim_{z\rightarrow -E_p} \dv{z}\left[F(p;z,i\omega_n)\times (z-z_-)^2 \right] = \frac{(\alpha+\alpha^*)\Delta+i\omega_n}{4E^3_p}.    
-		\end{equation}  
-		Hence, 
-		\begin{equation}
-			R = R_+n_F(z_+) +  R_- n_F(z_-)=  R_+ n_F(E_p) +  R_-(1- n_F(E_p))
-		\end{equation}
-		\begin{equation}
-			%R = \frac{(\alpha+\alpha^*)\Delta-2i\omega_n}{4E^3_p} - n_F(E_p) %\frac{\alpha+\alpha^*}{2E^3_p}
-			R = \frac{(\alpha+\alpha^*)\Delta+i\omega_n}{4E^3_p} (1 -2 n_F(E_p))
-		\end{equation}
-	\end{subequations}
-	Defining $\eta$ as done in \ref{eq:eta_defn}., we see that 
-	\begin{equation}
-		%\frac{g^2u}{2}\sum_{i\nu_n,p}T_1(p;i\nu_n,i\omega_n) = \frac{(\alpha+\alpha^*)a\eta %ug^2}{2\pi v_F\Delta} - \frac{a\omega g^2 u}{2\pi v_F \Delta}
-		\frac{g^2u}{2}\times \frac{2}{\beta}\sum_{i\nu_n,p}T_1(p;i\nu_n,i\omega_n) = \frac{g^2au\eta}{4\pi}\frac{(\alpha+\alpha^*)\Delta+\omega}{v_F\Delta^2} 
-	\end{equation}
-	What the above equation basically tells us is that we can no longer use the same calculations as done for the $T=0K$ case to compute the self consistency equation for $\chi(\omega)$. Though, the above also (crudely) provides us with a range where the approximation done in the previous section is valid. Indeed, we can see that till the time 
-	\begin{equation}
-		\frac{\omega}{\overline{(\alpha+\alpha^*)}\eta\Delta} = \frac{\omega}{2\Delta\eta}  
-	\end{equation}
-	is small, we can still use \eref{eq:finite_temp_self_consistency_eqn}. Obviously, we still need to evaluate the second term. This turns out to be far more complicated (as in too many terms and the integration is non trivial now, even for $T=0$ scenario). Despite the above, we can see that the approximation still holds for the lowest phase modes seen in the experiments (so say $\sim 0.2\Delta-0.3\Delta$, because then we start getting around 10\% error).
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\section{Analytical expression for $\chi(\omega)$}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\subsection{}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	
-	Let $x=\frac{ua\eta}{v_F\chi(\omega)}$. Then, we for small $u$, we can expand the RHs of \eref{eq:finite_temp_recursion_rel_for_chi} as 
-	\begin{equation}
-		\frac{ic}{4\Delta} \times\frac{u^2\eta^2a}{v_F\chi(\omega)},
-	\end{equation}
-	which transforms \eref{eq:finite_temp_recursion_rel_for_chi} to 
-	\begin{equation}
-		d^{-1}_0 +\frac{1}{\lambda} -v_F \alpha_{-}(0,\omega;T) - \chi^2 = \frac{ic}{4\Delta} \times\frac{u^2\eta^2a}{v_F\chi(\omega)}
-	\end{equation}
-	Defining
-	\begin{equation}
-		B \equiv d^{-1}_0 +\frac{1}{\lambda} -v_F \alpha_{-}(0,\omega;T)
-	\end{equation} 
-	and 
-	\begin{equation}
-		C \equiv \frac{c}{4\Delta} \times\frac{u^2\eta^2a}{v_F}
-	\end{equation}
-	we get 
-	\begin{equation}\label{eq:small_u_expansion_of_recursion_eqn}
-		\chi^3-B\chi +iC =0
-	\end{equation}
-	which has solutions
-	\begin{subequations}
-		\begin{equation}
-			\chi = \frac{(2/3)^{1/3}B}{(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{1/3}} + \frac{(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{1/3}}{(18)^{1/3}}
-		\end{equation}
-		or
-		\begin{equation}
-			\chi = \frac{-(1+i\sqrt{3})B}{\sqrt[3]{12}(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{1/3}} - \frac{(1-i\sqrt{3})(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{1/3}}{2\sqrt[3]{18}}
-		\end{equation}
-		\begin{equation}
-			\chi = \frac{-(1-i\sqrt{3})B}{\sqrt[3]{12}(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{1/3}} - \frac{(1+i\sqrt{3})(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{1/3}}{2\sqrt[3]{18}}
-		\end{equation}
-	\end{subequations}
-	Only one of the three solution is the physical one. we find te physical one by taking the limit $u\rightarrow0$. In that limit, $C\rightarrow0$ adn so 
-	\begin{subequations}
-		the first solution becomes
-		\begin{equation}
-			\chi = 0,
-		\end{equation}
-		the second becomes,
-		\begin{equation}
-			\chi = \frac{i\sqrt{B}}{\sqrt{3}}
-		\end{equation}
-		while the third becomes
-		\begin{equation}
-			\chi = \sqrt{B}
-		\end{equation}
-		which is exactly what we want.
-	\end{subequations}
-	So,
-	\begin{equation}\label{eq:physical_root_of_chi}
-		\chi = \frac{-(1-i\sqrt{3}B)}{\sqrt[3]{12}(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{1/3}} - \frac{(1+i\sqrt{3})(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{1/3}}{2\sqrt[3]{18}}
-	\end{equation}
-	and 
-	\begin{equation}
-		\chi^2 = \frac{[(-6-2\sqrt{3}i)B+\sqrt[3]{2}\sqrt[6]{3}(\sqrt{3}-i)\times (-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{2/3}]^2}{24\times\sqrt[3]{2}\times\sqrt[3]{9}(-9iC+\sqrt{3}\sqrt{-4B^3-27C^2})^{2/3}}
-	\end{equation}
-	The Spectral function is then given by 
-	\begin{equation}
-		S(\omega) = -2\Im\left[\frac{1}{\chi^2(\omega)}\right]
-	\end{equation}
-	The above does not look promising for direct computation of the Spectral function, and especially not for computing the the peaks, for which we would need to compute 
-	\begin{equation}
-		\dv{S}{\omega} = 0.
-	\end{equation}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\subsection{Trial 2}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	Now, again consider the \eref{eq:small_u_expansion_of_recursion_eqn}, but we now write $iC$ as $L$. Then, expanding around the point $\omega_0$, we find that 
-	\begin{subequations}
-		\begin{equation}
-			\chi^3(\omega_0+\delta\omega)-B(\omega_0+\delta\omega) \chi(\omega_0+\delta\omega) + L =0
-		\end{equation}
-		\begin{equation}
-			\chi^3(\omega_0)+3\chi^2(\omega_0)\delta\chi-B(\omega_0)\chi(\omega_0)-B(\omega_0)\delta\chi-\chi(\omega_0)\delta B + L =0
-		\end{equation}
-		But we choose $\chi(\omega_0)$ such that $\chi^3(\omega_0)-B(\omega_0)\chi(\omega_0)+ L=0$. Hence, we are now left with
-		\begin{equation}
-			3\chi^2(\omega_0)\delta\chi-B(\omega_0)\delta\chi-\chi(\omega_0)\delta B  =0
-		\end{equation}
-		which just means that 
-		\begin{equation}
-			\delta\chi= \frac{\delta B}{3\chi(\omega_0)-B(\omega_0)}.
-		\end{equation}
-		We choose $\omega_0$ to peak of the spectral function when no impurities existed. So, $B(\omega_0)\approx 0$. We can then write 
-		\begin{equation}
-			\delta\chi= \frac{\delta B}{3\chi(\omega_0)}.
-		\end{equation}
-	\end{subequations}
-	Using the above, we can now compute the variation in the spectral function close to $\chi(\omega_0)$ by using the fact that 
-	\begin{equation}
-		S(\omega) = -2\Im{\frac{1}{\chi^2(\omega)}}
-	\end{equation}
-	Expanding the above around $\omega=\omega_0$, we obtain that 
-	\begin{equation}
-		S(\omega_0+\delta\omega) = -2\Im{\frac{1}{\chi^2(\omega_0)}}+ 4\Im{\frac{\delta\chi}{\chi^3(\omega_0)}}
-	\end{equation}\
-	Using the fact that $\chi^3(\omega_0)=-L=-iC$, we find that 
-	\begin{equation}
-		\delta S = -4\Im{\frac{\delta\chi}{iC}}=4\Re{\frac{\delta\chi}{C}} = \frac{4\delta B}{3C}\Re{\frac{1}{\chi(\omega_0)}}.
-	\end{equation}
-	Let $\chi(\omega_0)=a+ib$, where $a\geq 0$ (since we take the Principal value root) then
-	\begin{equation}
-		\delta S = \frac{4\delta B}{3C}\times\frac{a}{\sqrt{a^2+b^2}}.
-	\end{equation}
-	Remember that 
-	\begin{equation}
-		\delta B = \left[\frac{\gamma_0}{d^2_0(0,\omega_0)} + \frac{\omega_0(4\Delta^2-\omega^2_0)+4\Delta^2\sqrt{4\Delta^2-\omega^2_0}}{(4\Delta^2-\omega^2_0)^2}+\frac{8\Delta^2e^{-\beta\Delta\sqrt{2\pi/(\beta\Delta)}}}{(4\Delta^2-\omega^2)^2} \right]\delta\omega 
-	\end{equation}
-	for low temperatures. Hence, $\delta B>0$ for $\delta\omega>0$. So, we see that $\delta S>0$ for $\delta \omega>0$ and $\delta S<0$ for $\delta \omega<0$. Hence, $\omega_0$ is no longer a peak. In fact, from the previous scenario, we can say that the peak has shifted to the right of $\omega_0$. This is exactly what we actually see in the numerics.
-	
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\subsection{Trial 3}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	We now diverge from Trial 2 by considering the following
-	\begin{align}
-		S(\omega) &= -2\Im{\frac{1}{\chi^2(\omega)}} \\
-		&= -2\Im{\frac{1}{\chi^2(\omega_0)+2\chi(\omega_0)\delta\chi}} 
-		&= -2\Im{\frac{1}{\chi^2(\omega_0)+(2/3)\delta B}} 
-	\end{align}
-	Hence  we need to compute $\chi(\omega_0)$. From before, we know that 
-	\begin{equation}
-		\chi(\omega_0) = \sqrt[3]{C} \sqrt[3]{-i} 
-	\end{equation}
-	Obviously, we need to choose the correct (i.e\ physical root of $-i$). It turns out that the physical root is $e^{-i\pi/6}$. This is simply because we know the physical one to be given by \eref{eq:physical_root_of_chi}, and that basically gives us 
-	\begin{equation}
-		\frac{-(1+i\sqrt{3})(-9iC-9iC)^{1/3}}{2\sqrt[3]{18}}
-	\end{equation}
-	{\bf Note - We have taken the -ve square root simply because that's how Mathematica gives the result.}
-	\newline
-	\newline
-	\begin{equation}
-		\chi(\omega_0) = \frac{-i((1+i\sqrt{3})}{2} C^{1/3} = e^{-i\pi/6}C^{1/3}.
-	\end{equation}
-	The above implies that 
-	\begin{equation}
-		\chi^2(\omega_0) = (\frac{1}{2}-\frac{i\sqrt{3}}{2})C^{2/3}.
-	\end{equation}
-	So,
-	\begin{align}
-		S(\omega)  &= -2\Im{\left[\left(\frac{C^{2/3}}{2}+\delta B\right) +C^{2/3}\frac{\sqrt{3}}{2}\right]^{-1}}
-		=\frac{\sqrt{3}C^{2/3}}{\left(\frac{C^{2/3}}{2}+\delta B\right)^2+\frac{3}{2}C^{2/3}}
-	\end{align}
-	where $\omega_0$ is the point where we have a peak of the spectral function {\color{red}\bf for the NO IMPURITY CASE}.
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\section{Variation of broadening with temperature}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	Here we now try to see the variation of the broadening of the spectral function of a certain phase mode with temperature when impurities are included.
-	
-	\begin{figure}
-		\centering
-		\includegraphics[width=\textwidth]{spectral_function_variation_with_temp_for_impurity.jpg}
-		\caption{The figure shows the variation of the Spectral function with increasing temperature. We can notice that the peaks shift backwards with an increase in temperature. Another important observation is the fact that the peak structure of the lowest phase mode is lost for higher temperatures. Here $T_C=1.5$ where $\Delta=1$, $k_b=1$}
-		\label{fig:spectral_function_varitaion_with_temperature}
-	\end{figure}
-	
-	in \fref{fig:spectral_function_varitaion_with_temperature} we can see how the spectral function varies with temperature. The peaks of the spectral function shift backwards. This is simply because the RHS of\eref{eq:finite_temp_recursion_rel_for_chi} goes to $0$, which means that we get back our Impurity less scenario equation for the Phase mode propogator. Another important observation is the fact that the lowest phase mode peak is now massive (as in it is no longer $0$). Also, the peak structure of the phase mode peak is lost after a certain temperature. This loss of a peak structure in the spectral function might be the source increased broadening that is observed in the experiments.
-	\begin{figure}
-		\centering
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{variation_of_phase_modes_type_1.jpg}
-			\caption{}
-			\label{fig:variation_of_phase_modes_type_1}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{variation_of_phase_modes_type_2.jpg}
-			\caption{}
-			\label{fig:variation_of_phase_modes_type_2}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{variation_of_omega_by_eta_Delta.jpg}
-			\caption{}
-			\label{fig:variation_of_omega_by_eta_Delta}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{Variation_of_broadening_phase_mode_with_impurities.jpg}
-			\caption{}
-			\label{fig:Variation_of_broadening_phase_mode_with_impurities}
-		\end{subfigure}
-		\caption{(a) depicts the variation of all the peaks in the spectral function (as depicted in \fref{fig:spectral_function_varitaion_with_temperature}) for the phase modes with temperature where the $T_C= 1.5$ (in units of $k_b$ amd $\Delta$). (b) also shows the variation of the phase mode peaks, but it is the highest two modes. (c) is plotted to depict the variation of $\omega/(\Delta\eta)$ with temperature. This parameter indicates when our theory fails (when $\omega/(\Delta\eta)$ is large, our assumptions do not hold). (d) shows the variation of the broadening of the second lowest phase mode.}
-		\label{fig:phase_mode_properties_plot_T_C_1p5}
-	\end{figure}
-	
-	
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\section{Phase mode numerics discussion}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\begin{figure}
-		\centering
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_imp_phase_mode/phase_mode_omega_2_c_0.1.jpg}
-			\caption{}
-			\label{fig:phase_mode_omega_2_c_0p1}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_imp_phase_mode/phase_mode_omega_2_c_0.2.jpg}
-			\caption{}
-			\label{fig:phase_mode_omega_2_c_0p2}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_imp_phase_mode/phase_mode_omega_2_c_0.3.jpg}
-			\caption{}
-			\label{fig:phase_mode_omega_2_c_0p3}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_imp_phase_mode/phase_mode_omega_2_c_1.jpg}
-			\caption{}
-			\label{fig:phase_mode_omega_2_c_1}
-		\end{subfigure}
-		\caption{This figure depicts the variation of the second peak of the phase mode with temperature for varying values of impurity concentration $c$ and disorder strength $u$. Every plot has the impurity concentration fixed while the disorder strength varies. In this scenario, $T_C=0.25$, $\Delta=1$ and $k_b=1$. }
-		\label{fig:phase_mode_omega_2_c_const}
-	\end{figure}
-	
-	\begin{figure}
-		\centering
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_imp_phase_mode/phase_mode_omega_3_c_0.1.jpg}
-			\caption{}
-			\label{fig:phase_mode_omega_3_c_0p1}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_imp_phase_mode/phase_mode_omega_3_c_0.2.jpg}
-			\caption{}
-			\label{fig:phase_mode_omega_3_c_0p2}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_imp_phase_mode/phase_mode_omega_3_c_1.jpg}
-			\caption{}
-			\label{fig:phase_mode_omega_3_c_1}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_imp_phase_mode/Variation_of_fwhm_for_u_3_c_0p1.jpg}
-			\caption{}
-			\label{fig:Variation_of_fwhm_for_u_3_c_0p1}
-		\end{subfigure}
-		\caption{(a)-(c) of this figure depict the variation of the third peak of the phase mode with temperature for varying values of impurity concentration $c$ and disorder strength $u$. Every plot has the impurity concentration fixed while the disorder strength varies. In this scenario, $T_C=0.25$, $\Delta=1$ and $k_b=1$. These parameters are more near to experiment (the exact experimental parameters were not taken, rather scaled ones are used here) and hence are the figures that we should be interested in. (d) shows the variation of the broadening of the peaks with temperature. }
-		\label{fig:phase_mode_omega_3_c_const}
-	\end{figure}
-	Here we discuss about \fref{fig:phase_mode_omega_2_c_const} and \fref{fig:phase_mode_omega_3_c_const}. These plots are generated for the scenario when the $T_C=0.25$, which is what the experiments have (the experiments have $\Delta_0\geq 4k_bT_C$, and $\Delta_0=1$, $k_b=1$ in our convention). Hence, we have a different dependence when compared \fref{fig:variation_of_phase_modes_type_2}.
-	\newline
-	We note that the phase modes show an increasing as well as a decreasing trend for certain values of disorder strength and impurity concentrations as can be seen in \fref{fig:phase_mode_omega_2_c_const} and \fref{fig:phase_mode_omega_3_c_const}. Let us first focus in the second peak. As we can see for $c=0.1$ in \fref{fig:phase_mode_omega_2_c_0p1}, we have both an increasing as well as decreasing trend. The increasing or decreasing trend depends on the strength of the $u$ for this case. In fact, an increase in $u$ pushes the trend from a decreasing one to an increasing one. An increase in the impurity concentration to $c=0.2$ has an effect of increasing the change in the variation of $\omega_2$. 
-	\newline
-	The interesting point is when $c=1$. This case has been shown in \fref{fig:phase_mode_omega_2_c_1}. Here, we can see that for any disorder strength, the trend of the variation is decreasing. This indicates that there is a certain range of values of $c$ which favour the increasing trend, which are generally low ones. In addition, as can be seen from \fref{fig:phase_mode_omega_3_c_0p2}, the third peak has a decreased rate decrease, which shifts to an increasing trend when we increase $u$. So, we have a regime of $c$ and $u$ where the second mode is increasing while the third one id increasing (here $c=0.2$,$u=1$). This is exactly as we observe in the experiments (with the lowest and second lowest phase modes).
-	\newline
-	Another point that we must note here is that eventhough we have an increasing trend, the increase in the values of the phase mode DO NOT match the experimental increase (we have $\sim 1\%$ increase for $c=0.2$ while the experiments observe a $\sim 5-8\%$ increase).
-	\newline
-	From the above plots, we can indeed conclude that the disorder potential chnages the temperature dependence of the phase modes in the direction that the impurity concentration does (so, if the impurity concentration gives an increasing trend, the disorder potential will cause an increasing trend and if the impurity concentration gives a decreasing trend, so will the impurity potential).
-	\newline
-	{\color{red}\bf The question now is why does this kind of a behavior happen? One way to possibly answer this question would be understand the variation of the spectral function with $\omega$ for different values of $c$ and $u$}.
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\section{Amplitude Mode Green's function with impurities}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	As we have argued before, all the assumptions that we took before still hold for the amplitude mode at finite temperatures (see \aref{app:A_plus_for_no_impurity_case_T_not_0} and \eref{eq:A_plus_for_no_impurity_case_T_not_0}). 
-	This tells us that we can indeed proceed with similar calculations as done for the Phase mode and not make a mistake. The diagrams that we consider are the same as the ones considered for the phase mode scenario, Hence, we now try to compute $\Gamma$ as defined before, just now for the amplitude mode
-	
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\subsection{Computation of $\Gamma$}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	This time, we find that 
-	\begin{subequations} 
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% \subsection{Computation of $\sum_{q}D_{+}(q,\omega)$}
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The complete impurity dressed amplitude mode green's function $D_{+}(q,\omega)$ can thus be computed by considering
+	% \begin{subequations}
+		% We now compute $\sum_q D(q,\omega)$.Now remember that 
+\begin{equation}
+	\sum_{q} D(q,\omega) = \frac{a}{2\pi}\int dq \left[D^{-1}_0(q,\omega) +\frac{N(0)g^2}{2\lambda} -\frac{ag^2}{\pi v_F}I_{tot}-\Pi(\omega)\right]^{-1}
+\end{equation}
+where $I_{tot}$ is given by \eref{eq:I_tot_full_equation}.
 		
-		\begin{equation}
-			\Gamma_2 = \frac{ag^2u}{2}\int\frac{dp}{2\pi} \sum_{i\nu_n} \frac{t'_2}{\{(i\nu_n)^2-v^2_Fp^2-\Delta^2\} \{(i\nu_n)^2-v_F(p-k)^2-\Delta^2\}\{(i\nu_n-i\omega_n)^2-v^2_F(p-q)^2-\Delta^2 \}}
-		\end{equation}
-		
-		\begin{equation}
-			\text{where} \:\: t'_2 = \Tr{J[i\nu_n \mathcal{I}_{2\times2} +v_Fk\sigma_3 +\Delta\sigma_1]\sigma_1 [(i\nu_n-i\omega_n) \mathcal{I}_{2\times2} +v_F(p-q)\sigma_3 +\Delta\sigma_1]\sigma_1}     
-		\end{equation}
-		which, taking the assumption that $i\omega_n\ll \Delta$, $v_Fq\ll \Delta$ and $v_Fk\ll \Delta$, gives us 
-		\begin{align}
-			\Gamma_2 = \frac{ag^2u}{2}\int \frac{dp}{2\pi} \sum_{i\nu_n}2\underbrace{\frac{\{(\alpha+\alpha^*)\Delta(\Delta^2+3(i\nu_n)^2-3v^2_Fp^2)+2(i\nu_n)(3\Delta^2+(i\nu_n)^2-v^2_Fp^2) \}}{((i\nu_n)^2-E^2_p)^{3}}}_{t''_2}
-		\end{align}
-		where $E_p=\sqrt{\Delta^2+v^2_Fp^2}$.
-		
-	\end{subequations}
-	\begin{subequations}
-		So, consider the function 
-		\begin{align}
-			f(z) = \frac{\{(\alpha+\alpha^*)\Delta(\Delta^2+3z^2-3v^2_Fp^2)+2(z)(3\Delta^2+z^2-v^2_Fp^2) \}}{(z^2-E^2_p)^{3}}
-		\end{align}
-		Clearly, the poles of the function are of third order and are at the points $z=\pm E_P$.  Hence, we find the residues $R_{\pm}$ as 
-		\begin{equation}
-			R_{+} = \frac{1}{3!} \lim_{z\rightarrow E_p} \dv[2]{(z-E_p)^3f(z)}{z}
-		\end{equation}
-		which just gives us that 
-		\begin{equation}
-			\frac{1}{3!} \lim_{z\rightarrow E_p} \dv[2]{z} \left[\frac{\{(\alpha+\alpha^*)\Delta(\Delta^2+3z^2-3v^2_Fp^2)+2(z)(3\Delta^2+z^2-v^2_Fp^2) \}}{(z+E_p)^{3}} \right]
-		\end{equation}
-		which on simplification gives us 
-		\begin{equation}
-			R_+ = \frac{-v^2_Fp^2\Delta(\alpha+\alpha^*)\Delta}{4(\Delta^2v^2_Fp^2)^{5/2}}.
-		\end{equation}
-		Similarly,
-		\begin{equation}
-			R_- = \frac{v^2_Fp^2\Delta(\alpha+\alpha^*)\Delta}{4(\Delta^2v^2_Fp^2)^{5/2}}.
-		\end{equation}
-		So, 
-		\begin{equation}
-			R = R_+ n_f(E_p)+ R_-(1- n_f(E_p)) = \frac{v^2_Fp^2\Delta(\alpha+\alpha^*)\Delta}{4(\Delta^2v^2_Fp^2)^{5/2}} (1-2n_F(E_P)).
-		\end{equation}
-		Now, remember that
-		\begin{equation}
-			\int^{\infty}_{\infty} dp \frac{v^2_Fp^2\Delta(\alpha+\alpha^*)\Delta}{4(\Delta^2v^2_Fp^2)^{5/2}} = \frac{\alpha^*+\alpha}{6\Delta v_F}.
-		\end{equation}
-		The above tells us that 
-		\begin{equation}
-			\Gamma = \frac{g^2ua(\alpha+\alpha^*)\eta}{6\pi v_F\Delta} 
-		\end{equation}
-		where
-		\begin{equation}
-			\boxed{
-				\eta = 1-3\Delta^2\int dx \frac{x^2n_F(\sqrt{\Delta^2+x^2})}{(x^2+\Delta^2)^{5/2}}
-			}
-		\end{equation}
-	\end{subequations}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\subsection{Computation of $\sum_{q}D(q,\omega)$}
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\begin{subequations}
-		We now compute $\sum_q D(q,\omega)$.Now remember that 
-		\begin{equation}
-			\sum_{q} D(q,\omega) = \frac{a}{2\pi}\int dq \left[D^{-1}_0(q,\omega) +\frac{N(0)g^2}{2\lambda} -\frac{ag^2}{\pi v_F}I_{tot}-\Pi(\omega)\right]^{-1}
-		\end{equation}
-		where $I_{tot}$ is given by \eref{eq:I_tot_full_equation}.
-		
-		\begin{equation}
-			\frac{a}{2\pi} \int dq \left[D^{-1}_0(q,\omega) +\frac{N(0)g^2}{2\lambda} -\frac{ag^2}{\pi v_F}(t_1-t_2+\widetilde{V}^2(T)q^2)-\Pi(\omega)\right]^{-1}
-		\end{equation}    
-		As done before, we define 
-		\begin{equation}
-			\chi(\omega) = \sqrt{\frac{\pi v_F}{ag^2} \left[D^{-1}_0+\frac{N(0)g^2}{2\lambda}+\frac{ag^2}{\pi v_F}(t_2-t_1)-\Pi(\omega)\right]}
-		\end{equation}
-		then the poles of the above function lie at the points $\pm \chi(\omega)$.
-		Hence, we find that 
-		\begin{align}
-			\sum_{q}D(q,\omega) &= \frac{a}{2\pi}\int\frac{dq}{\frac{ag^2}{2\pi}[\chi^2-\widetilde{V}^2(T)q^2]} \\
-			& =\frac{v_F}{2g^2\widetilde{V}(\omega,T)}\int^{\infty}_{-\infty} \frac{dx}{\chi^2-x^2} \\
-			&= \frac{v_F}{2g^2\widetilde{V}(\omega,T)}\int_{\text{upper semicircle}} \frac{dz}{\chi^2-z^2} \\
-			&= \frac{-i\pi v_F}{2g^2\widetilde{V}^2(\omega,T)\chi([\omega)}
-		\end{align}
-		
-	\end{subequations}
-	To compute $\Pi$, we now use the \eref{eq:method_to_compute_Pi}, \eref{eq:defn_of_Pi_n}, \eref{eq:2n_average_of_alpha_lus_alpha_conj}, to finally get that 
-	\begin{align}
-		\Pi(\omega) &= c\sum_n \frac{(2n-1)!!}{2n!!}2^{2n} \left[\frac{g^2ua\eta}{6\pi v_F\Delta}\right]^{2n} \left[\frac{-i\pi v_F}{2g^2\widetilde{V}\chi}\right]^{2n-1}
-	\end{align}
-	as 
-	\begin{equation}
-		\overline{\Gamma^{2n}} = \left(\frac{g^2ua \eta}{6\pi v_F\Delta} \right)^{2n} \overline{(\alpha+\alpha^*)^{2n}} = \left(\frac{g^2ua \eta}{6\pi v_F\Delta}\right)^{2n} \frac{(2n-1)!!}{2n!!}2^{2n}  
-	\end{equation}
-	This now gives us that 
-	\begin{align}
-		\Pi(\omega) &= \frac{2icg^2\widetilde{V}\chi}{\pi v_F}\sum_n (-1)^{n}\frac{(2n-1)!!}{2n!!}2^{2n} \left[\frac{ua\eta}{6\Delta\widetilde{V}\chi}\right]^{2n} \\
-		&= \frac{2icg^2\widetilde{V}\chi}{\pi v_F}\left[\frac{1}{\sqrt{1+\left(\frac{ua\eta}{6\Delta \widetilde{V}\chi}\right)^2}}-1\right]
-	\end{align}
-	The equation which determines the $\chi(\omega)$ is hence given by 
-	\begin{align}
-		\boxed{
-			D^{-1}_0+\frac{N(0)g^2}{2\lambda}+\frac{ag^2}{\pi v_F}(t_2-t_1)- \frac{ag^2}{\pi v_F}\chi^2(\omega) = \frac{2icg^2\widetilde{V}\chi}{\pi v_F}\left[\frac{1}{\sqrt{1+\left(\frac{ua\eta}{6\Delta \widetilde{V}\chi}\right)^2}}-1\right]
-		}
-	\end{align}
-	where 
-	\begin{equation}
-		\boxed{
-			D(q,\omega) = \frac{1}{\frac{ag^2}{2\pi}[\chi^2-\widetilde{V}^2(\omega,T)q^2]}
-		}
-	\end{equation}
-	{\bf Remark - Due to the way $\widetilde{V}$ is defined, the dimension of $\widetilde{V}$ is not that of velocity. In fact, it can be made to velocity by multiplying a factor of $2\Delta$ to it. So, basically, $\widetilde{v}_F = 2\Delta\widetilde{V}$ where $\widetilde{v}_F$ has the dimesionality of velocity.}
-	
+		% \begin{equation}
+		% 	\frac{a}{2\pi} \int dq \left[D^{-1}_0(q,\omega) +\frac{N(0)g^2}{2\lambda} -\frac{ag^2}{\pi v_F}(t_1-t_2+\widetilde{V}^2(T)q^2)-\Pi(\omega)\right]^{-1}
+		% \end{equation}    
+The poles are thus given by 
+\begin{equation}
+	\pm\chi_{+}(\omega) = \pm\sqrt{\frac{\pi v_F}{ag^2} \left[D^{-1}_0+\frac{N(0)g^2}{2\lambda}+\frac{ag^2}{\pi v_F}(t_2-t_1)-\Pi(\omega)\right]}
+\end{equation}
+Using the residue theorem
+\begin{align}
+	\sum_{q}D_{+}(q,\omega) &= \frac{-i\pi v_F}{2g^2\widetilde{V}^2(\omega,T)\chi_{+}(\omega)}
+\end{align}
+The self energy $\Pi$ can be computed as done for the phase mode. We thus get that 
+\begin{align}
+	\Pi(\omega) &= c\sum_n \frac{(2n-1)!!}{2n!!}2^{2n} \left[\frac{g^2ua\eta}{6\pi v_F\Delta}\right]^{2n} \left[\frac{-i\pi v_F}{2g^2\widetilde{V}\chi}\right]^{2n-1} \\
+	&= \frac{2icg^2\widetilde{V}\chi}{\pi v_F}\left[\frac{1}{\sqrt{1+\left(\frac{ua\eta}{6\Delta \widetilde{V}\chi}\right)^2}}-1\right]
+\end{align}
+	% as 
+	% \begin{equation}
+	% 	\overline{\Gamma^{2n}} = \left(\frac{g^2ua \eta}{6\pi v_F\Delta} \right)^{2n} \overline{(\alpha+\alpha^*)^{2n}} = \left(\frac{g^2ua \eta}{6\pi v_F\Delta}\right)^{2n} \frac{(2n-1)!!}{2n!!}2^{2n}  
+	% % \end{equation}
+	% This now gives us that 
+	% \begin{align}
+	% 	\Pi(\omega) &= \frac{2icg^2\widetilde{V}\chi}{\pi v_F}\sum_n (-1)^{n}\frac{(2n-1)!!}{2n!!}2^{2n} \left[\frac{ua\eta}{6\Delta\widetilde{V}\chi}\right]^{2n}
+	% \end{align}
+The self consistency equation for $\chi_{+}(\omega)$ is thus 
+\begin{align}
+	D^{-1}_0+\frac{N(0)g^2}{2\lambda}+\frac{ag^2}{\pi v_F}(t_2-t_1)- \frac{ag^2}{\pi v_F}\chi_{+}^2(\omega) = \frac{2icg^2\widetilde{V}\chi_{+}}{\pi v_F}\left[\frac{1}{\sqrt{1+\left(\frac{ua\eta}{6\Delta \widetilde{V}\chi_{+}}\right)^2}}-1\right].
+\end{align}
+The impurity dressed amplitude mode propagator is thus
+\begin{equation}
+	D_{+}(q,\omega) = \frac{1}{\frac{ag^2}{2\pi}\left[\chi_{+}^2-\widetilde{V}^2(\omega,T)q^2\right]}
+\end{equation}
+where $\widetilde{V}$ is given by \eref{eq:v_tilde_trial_2}. Notice that the dimension of $\widetilde{V}$ is not that of velocity. In fact, $\widetilde{v}_F = 2\Delta\widetilde{V}$ has the dimesionality of velocity.
 	
 	% \begin{figure}
 		%     \centering
@@ -905,31 +465,162 @@ where $c$ represents the Impurity concentration \cite{}.
 	\begin{figure}
 		\centering
 		\centering
-		\begin{subfigure}[b]{0.60\textwidth}
+		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Variation_of_spectral_function_with_temp_for_amplitude_mode_without_impurities.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Variation_of_spectral_function_with_temp_for_amplitude_mode_without_impurities.jpg}
 			\caption{}
 			\label{fig:Variation_of_spectral_function_with_temp_for_amplitude_mode_without_impurities}
 		\end{subfigure}
 		\hfill
-		\begin{subfigure}[b]{0.60\textwidth}
+		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{with_impurity_amplitude_mode/Variation_of_spectral_function_with_temp_for_amplitude_mode_v2.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_impurity_amplitude_mode/Variation_of_spectral_function_with_temp_for_amplitude_mode_v2.jpg}
 			\caption{}
 			\label{fig:variation_of_spectral_function_with_temp_for_amplitude_mode_with_imp}
 		\end{subfigure}
 		\hfill
-		\begin{subfigure}[b]{0.80\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{with_impurity_amplitude_mode/variation_of_amplitude_mode_peaks_comparison_2.jpg}
-			\caption{}
-			\label{fig:comparison_of_amplitude_mode_peaks}
-		\end{subfigure}
-		\hfill
+		% \begin{subfigure}[b]{0.80\textwidth}
+		% 	\centering
+		% 	\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_impurity_amplitude_mode/variation_of_amplitude_mode_peaks_comparison_2.jpg}
+		% 	\caption{}
+		% 	\label{fig:comparison_of_amplitude_mode_peaks}
+		% \end{subfigure}
+		% \hfill
 		\caption{(a) Shows the variation of the spectral function for the Amplitude modes for varying temperature for the case when there are No impurities. (b) depicts the variation of the Amplitude mode for the case when we have Impurities. (c) Depicts the variation of the last peak in the spectral function of the Amplitude mode with temperature and compared the case with and without impurities. Note that here we have used $T_C =0.25$, which is in contrast with the previous scenarios where $T_C=1.5$ (in units of $k_b=1$ and $\Delta = 1$) }
 		\label{fig:amplitude_mode_peaks_graphs}
 	\end{figure}
 	
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% \section{Variation of broadening with temperature}
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% Here we now try to see the variation of the broadening of the spectral function of a certain phase mode with temperature when impurities are included.
+	
+	% \begin{figure}
+	% 	\centering
+	% 	\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/spectral_function_variation_with_temp_for_impurity.jpg}
+	% 	\caption{The figure shows the variation of the Spectral function with increasing temperature. We can notice that the peaks shift backwards with an increase in temperature. Another important observation is the fact that the peak structure of the lowest phase mode is lost for higher temperatures. Here $T_C=1.5$ where $\Delta=1$, $k_b=1$}
+	% 	\label{fig:spectral_function_varitaion_with_temperature}
+	% \end{figure}
+	
+	% in \fref{fig:spectral_function_varitaion_with_temperature} we can see how the spectral function varies with temperature. The peaks of the spectral function shift backwards. This is simply because the RHS of\eref{eq:finite_temp_recursion_rel_for_chi} goes to $0$, which means that we get back our Impurity less scenario equation for the Phase mode propogator. Another important observation is the fact that the lowest phase mode peak is now massive (as in it is no longer $0$). Also, the peak structure of the phase mode peak is lost after a certain temperature. This loss of a peak structure in the spectral function might be the source increased broadening that is observed in the experiments.
+	% \begin{figure}
+	% 	\centering
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/variation_of_phase_modes_type_1.jpg}
+	% 		\caption{}
+	% 		\label{fig:variation_of_phase_modes_type_1}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/variation_of_phase_modes_type_2.jpg}
+	% 		\caption{}
+	% 		\label{fig:variation_of_phase_modes_type_2}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/variation_of_omega_by_eta_Delta.jpg}
+	% 		\caption{}
+	% 		\label{fig:variation_of_omega_by_eta_Delta}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Variation_of_broadening_phase_mode_with_impurities.jpg}
+	% 		\caption{}
+	% 		\label{fig:Variation_of_broadening_phase_mode_with_impurities}
+	% 	\end{subfigure}
+	% 	\caption{(a) depicts the variation of all the peaks in the spectral function (as depicted in \fref{fig:spectral_function_varitaion_with_temperature}) for the phase modes with temperature where the $T_C= 1.5$ (in units of $k_b$ amd $\Delta$). (b) also shows the variation of the phase mode peaks, but it is the highest two modes. (c) is plotted to depict the variation of $\omega/(\Delta\eta)$ with temperature. This parameter indicates when our theory fails (when $\omega/(\Delta\eta)$ is large, our assumptions do not hold). (d) shows the variation of the broadening of the second lowest phase mode.}
+	% 	\label{fig:phase_mode_properties_plot_T_C_1p5}
+	% \end{figure}
+	
+	
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% \section{Phase mode numerics discussion}
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% \begin{figure}
+	% 	\centering
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_imp_phase_mode/phase_mode_omega_2_c_0.1.jpg}
+	% 		\caption{}
+	% 		\label{fig:phase_mode_omega_2_c_0p1}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_imp_phase_mode/phase_mode_omega_2_c_0.2.jpg}
+	% 		\caption{}
+	% 		\label{fig:phase_mode_omega_2_c_0p2}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_imp_phase_mode/phase_mode_omega_2_c_0.3.jpg}
+	% 		\caption{}
+	% 		\label{fig:phase_mode_omega_2_c_0p3}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_imp_phase_mode/phase_mode_omega_2_c_1.jpg}
+	% 		\caption{}
+	% 		\label{fig:phase_mode_omega_2_c_1}
+	% 	\end{subfigure}
+	% 	\caption{This figure depicts the variation of the second peak of the phase mode with temperature for varying values of impurity concentration $c$ and disorder strength $u$. Every plot has the impurity concentration fixed while the disorder strength varies. In this scenario, $T_C=0.25$, $\Delta=1$ and $k_b=1$. }
+	% 	\label{fig:phase_mode_omega_2_c_const}
+	% \end{figure}
+	
+	% \begin{figure}
+	% 	\centering
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_imp_phase_mode/phase_mode_omega_3_c_0.1.jpg}
+	% 		\caption{}
+	% 		\label{fig:phase_mode_omega_3_c_0p1}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_imp_phase_mode/phase_mode_omega_3_c_0.2.jpg}
+	% 		\caption{}
+	% 		\label{fig:phase_mode_omega_3_c_0p2}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_imp_phase_mode/phase_mode_omega_3_c_1.jpg}
+	% 		\caption{}
+	% 		\label{fig:phase_mode_omega_3_c_1}
+	% 	\end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}[b]{0.49\textwidth}
+	% 		\centering
+	% 		\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/with_imp_phase_mode/Variation_of_fwhm_for_u_3_c_0p1.jpg}
+	% 		\caption{}
+	% 		\label{fig:Variation_of_fwhm_for_u_3_c_0p1}
+	% 	\end{subfigure}
+	% 	\caption{(a)-(c) of this figure depict the variation of the third peak of the phase mode with temperature for varying values of impurity concentration $c$ and disorder strength $u$. Every plot has the impurity concentration fixed while the disorder strength varies. In this scenario, $T_C=0.25$, $\Delta=1$ and $k_b=1$. These parameters are more near to experiment (the exact experimental parameters were not taken, rather scaled ones are used here) and hence are the figures that we should be interested in. (d) shows the variation of the broadening of the peaks with temperature. }
+	% 	\label{fig:phase_mode_omega_3_c_const}
+	% \end{figure}
+	% Here we discuss about \fref{fig:phase_mode_omega_2_c_const} and \fref{fig:phase_mode_omega_3_c_const}. These plots are generated for the scenario when the $T_C=0.25$, which is what the experiments have (the experiments have $\Delta_0\geq 4k_bT_C$, and $\Delta_0=1$, $k_b=1$ in our convention). Hence, we have a different dependence when compared \fref{fig:variation_of_phase_modes_type_2}.
+	% \newline
+	% We note that the phase modes show an increasing as well as a decreasing trend for certain values of disorder strength and impurity concentrations as can be seen in \fref{fig:phase_mode_omega_2_c_const} and \fref{fig:phase_mode_omega_3_c_const}. Let us first focus in the second peak. As we can see for $c=0.1$ in \fref{fig:phase_mode_omega_2_c_0p1}, we have both an increasing as well as decreasing trend. The increasing or decreasing trend depends on the strength of the $u$ for this case. In fact, an increase in $u$ pushes the trend from a decreasing one to an increasing one. An increase in the impurity concentration to $c=0.2$ has an effect of increasing the change in the variation of $\omega_2$. 
+	% \newline
+	% The interesting point is when $c=1$. This case has been shown in \fref{fig:phase_mode_omega_2_c_1}. Here, we can see that for any disorder strength, the trend of the variation is decreasing. This indicates that there is a certain range of values of $c$ which favour the increasing trend, which are generally low ones. In addition, as can be seen from \fref{fig:phase_mode_omega_3_c_0p2}, the third peak has a decreased rate decrease, which shifts to an increasing trend when we increase $u$. So, we have a regime of $c$ and $u$ where the second mode is increasing while the third one id increasing (here $c=0.2$,$u=1$). This is exactly as we observe in the experiments (with the lowest and second lowest phase modes).
+	% \newline
+	% Another point that we must note here is that eventhough we have an increasing trend, the increase in the values of the phase mode DO NOT match the experimental increase (we have $\sim 1\%$ increase for $c=0.2$ while the experiments observe a $\sim 5-8\%$ increase).
+	% \newline
+	% From the above plots, we can indeed conclude that the disorder potential chnages the temperature dependence of the phase modes in the direction that the impurity concentration does (so, if the impurity concentration gives an increasing trend, the disorder potential will cause an increasing trend and if the impurity concentration gives a decreasing trend, so will the impurity potential).
+	% \newline
+	% {\color{red}\bf The question now is why does this kind of a behavior happen? One way to possibly answer this question would be understand the variation of the spectral function with $\omega$ for different values of $c$ and $u$}.
+
 	
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -964,18 +655,18 @@ where $c$ represents the Impurity concentration \cite{}.
 		\centering
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Amplitude mode/omega_1_amplitude_mode_more_points.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Amplitude mode/omega_1_amplitude_mode_more_points.jpg}
 			\caption{}
 			\label{fig:omega_1_amp_mode_peak_vary_diff_para}
 		\end{subfigure}
 		\hfill
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Amplitude mode/omega_2_amplitude_mode_more_points.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Amplitude mode/omega_2_amplitude_mode_more_points.jpg}
 			\caption{}
 			\label{fig:omega_2_amplitude_mode_more_points}
 		\end{subfigure}
-		\caption{Variation of resonance of the spectral function for the amplitude  for the case when we take the bare phonon frequencies as $\Omega = [ 1.675,2.2,2.42]$ and coupling constants as $\lambda= [0.04,0.16,0.64]$.}
+		\caption{Amplitude mode: Variation of resonance of the spectral function for the amplitude  for the case when we take the bare phonon frequencies as $\Omega = [ 1.675,2.2,2.42]$ and coupling constants as $\lambda= [0.04,0.16,0.64]$.}
 		\label{fig:exp_peaks_amp_modes}
 	\end{figure}
 	%%
@@ -985,18 +676,18 @@ where $c$ represents the Impurity concentration \cite{}.
 		\centering
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Amplitude mode/omega_1_amplitude_mode_broadening.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Amplitude mode/omega_1_amplitude_mode_broadening.jpg}
 			\caption{}
 			\label{fig:omega_1_brod_amp_mode_diff_para}
 		\end{subfigure}
 		\hfill
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Amplitude mode/omega_2_amplitude_mode_broadening.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Amplitude mode/omega_2_amplitude_mode_broadening.jpg}
 			\caption{}
 			\label{fig:omega_2_brod_amp_mode_diff_para}
 		\end{subfigure}
-		\caption{Variation of broadening for Amplitude mode for the case when we take the bare phonon frequencies as $\Omega = [ 1.675,2.2,2.42]$ and coupling constants as $\lambda= [0.04,0.16,0.64]$.}
+		\caption{Amplitude mode: Variation of broadening for Amplitude mode for the case when we take the bare phonon frequencies as $\Omega = [ 1.675,2.2,2.42]$ and coupling constants as $\lambda= [0.04,0.16,0.64]$.}
 		\label{fig:exp_brodening_amp_modes}
 	\end{figure}
 	%%
@@ -1023,18 +714,18 @@ where $c$ represents the Impurity concentration \cite{}.
 		\centering
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Phase mode/omega_1_variation_for_u_100.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Phase mode/omega_1_variation_for_u_100.jpg}
 			\caption{}
 			\label{fig:omega_1_variation_for_u_100}
 		\end{subfigure}
 		\hfill
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Phase mode/omega_2_variation_for_u_100.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Phase mode/omega_2_variation_for_u_100.jpg}
 			\caption{}
 			\label{fig:omega_2_variation_for_u_100}
 		\end{subfigure}
-		\caption{Variation of resonance of the spectral function for the Phase mode for the case when we take the bare phonon frequencies as $\Omega = [ 1.675,2.2,2.42]$ and coupling constants as $\lambda= [0.04,0.16,0.64]$.}
+		\caption{Phase mode: Variation of resonance of the spectral function for the Phase mode for the case when we take the bare phonon frequencies as $\Omega = [ 1.675,2.2,2.42]$ and coupling constants as $\lambda= [0.04,0.16,0.64]$.}
 		\label{fig:exp_peaks_ph_modes}
 	\end{figure}
 	%%
@@ -1047,18 +738,18 @@ where $c$ represents the Impurity concentration \cite{}.
 		\centering
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Phase mode/omega_1_Ph_brod_vary_with_T_for_u_100.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Phase mode/omega_1_Ph_brod_vary_with_T_for_u_100.jpg}
 			\caption{}
 			\label{fig:omega_1_Ph_brod_vary_with_T_for_u_100}
 		\end{subfigure}
 		\hfill
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Phase mode/omega_2_Ph_brod_vary_with_T_for_u_100.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Phase mode/omega_2_Ph_brod_vary_with_T_for_u_100.jpg}
 			\caption{}
 			\label{fig:omega_2_Ph_brod_vary_with_T_for_u_100}
 		\end{subfigure}
-		\caption{Variation of broadening for the Phase mode for the case when we take the bare phonon frequencies as $\Omega = [ 1.675,2.2,2.42]$ and coupling constants as $\lambda= [0.04,0.16,0.64]$.}
+		\caption{Phase mode: Variation of broadening for the Phase mode for the case when we take the bare phonon frequencies as $\Omega = [ 1.675,2.2,2.42]$ and coupling constants as $\lambda= [0.04,0.16,0.64]$.}
 		\label{fig:exp_broadening_ph_modes}
 	\end{figure}
 	%%
@@ -1090,18 +781,18 @@ where $c$ represents the Impurity concentration \cite{}.
 		\centering
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Amplitude mode/diff parameter/omega_1_amp_mode_peak_vary_diff_para.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Amplitude mode/diff parameter/omega_1_amp_mode_peak_vary_diff_para.jpg}
 			\caption{}
 			\label{fig:omega_1_amp_mode_peak_vary_diff_para}
 		\end{subfigure}
 		\hfill
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Amplitude mode/diff parameter/omega_2_amp_mode_peak_vary_diff_para.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Amplitude mode/diff parameter/omega_2_amp_mode_peak_vary_diff_para.jpg}
 			\caption{}
 			\label{fig:omega_2_amp_mode_peak_vary_diff_para}
 		\end{subfigure}
-		\caption{Variation of resonance of the spectral function for the amplitude  for the case when we take the bare phonon frequencies as $\Omega = [1.37,2.18,2.49]$ and coupling constants as $\lambda= [2,0.2,0.1]$.}
+		\caption{Amplitude mode: Variation of resonance of the spectral function for the amplitude  for the case when we take the bare phonon frequencies as $\Omega = [1.37,2.18,2.49]$ and coupling constants as $\lambda= [2,0.2,0.1]$.}
 		\label{fig:exp_peaks_amp_modes}
 	\end{figure}
 	%%
@@ -1111,18 +802,18 @@ where $c$ represents the Impurity concentration \cite{}.
 		\centering
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Amplitude mode/diff parameter/omega_1_brod_amp_mode_diff_para.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Amplitude mode/diff parameter/omega_1_brod_amp_mode_diff_para.jpg}
 			\caption{}
 			\label{fig:omega_1_brod_amp_mode_diff_para}
 		\end{subfigure}
 		\hfill
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Amplitude mode/diff parameter/omega_2_brod_amp_mode_diff_para.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Amplitude mode/diff parameter/omega_2_brod_amp_mode_diff_para.jpg}
 			\caption{}
 			\label{fig:omega_2_brod_amp_mode_diff_para}
 		\end{subfigure}
-		\caption{Variation of broadening for Amplitude mode for the case when we take the bare phonon frequencies as $\Omega = [1.37,2.18,2.49]$ and coupling constants as $\lambda= [2,0.2,0.1]$.}
+		\caption{Amplitude mode:Variation of broadening for Amplitude mode for the case when we take the bare phonon frequencies as $\Omega = [1.37,2.18,2.49]$ and coupling constants as $\lambda= [2,0.2,0.1]$.}
 		\label{fig:exp_brodening_amp_modes}
 	\end{figure}
 	%%
@@ -1134,14 +825,14 @@ where $c$ represents the Impurity concentration \cite{}.
 		\centering
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Phase mode/diff parameter/omega_1_phase_mode_peaks_diff_para.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Phase mode/diff parameter/omega_1_phase_mode_peaks_diff_para.jpg}
 			\caption{}
 			\label{fig:omega_1_phase_mode_peaks_diff_para}
 		\end{subfigure}
 		\hfill
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Phase mode/diff parameter/omega_2_phase_mode_peaks_diff_para.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Phase mode/diff parameter/omega_2_phase_mode_peaks_diff_para.jpg}
 			\caption{}
 			\label{fig:omega_2_phase_mode_peaks_diff_para}
 		\end{subfigure}
@@ -1158,14 +849,14 @@ where $c$ represents the Impurity concentration \cite{}.
 		\centering
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Phase mode/diff parameter/omega_1_brod_ph_mode_diff_para.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Phase mode/diff parameter/omega_1_brod_ph_mode_diff_para.jpg}
 			\caption{}
 			\label{fig:omega_1_brod_ph_mode_diff_para}
 		\end{subfigure}
 		\hfill
 		\begin{subfigure}[b]{0.49\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{Images/Experimental values/Phase mode/diff parameter/omega_2_brod_ph_mode_diff_para.jpg}
+			\includegraphics[width=\textwidth]{figures/Charge_density_waves/Multiband_phonons_impurities/Experimental values/Phase mode/diff parameter/omega_2_brod_ph_mode_diff_para.jpg}
 			\caption{}
 			\label{fig:omega_2_brod_ph_mode_diff_para}
 		\end{subfigure}
@@ -1175,8 +866,566 @@ where $c$ represents the Impurity concentration \cite{}.
 	%%
 	%%
 	
-	
-	
-	
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Long range coulomb interactions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In all of our analysis, we have explicitly ignored the effect of the long ranged coulomb interaction between the electrons and ions. Hence, a natural continuation of the previous analysis would be to question the effect of the long ranged coulomb interaction on the collective low energy excitations of the CDW system. Old publications addressing the same have contradictory conclusiosn \cite{}. In particular, it was shown in \cite{} that the phase mode no longer remians gapless due to the breakdown of the lowest mode in to an acoustic and optical branch, out of which the optical one survives at $T=0$K. This leads to the goldstone mode becomming massive. However, in the analysis presented, the authors do not take into consideration the effect of the interaction from the ionic background. Here, we take the same into consideration and re-analyze the same \cite{}.      
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Hamiltonian}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+To be able to do the same we first need to be able to describe the Hamiltonian of the system. The complete Hamiltonian is thus given by 
+\begin{align}
+    H &= H_F+H_{C} \text{ where }\\
+	H_F &= \sum_{\va{k},\sigma} \epsilon_{\va{k}}c^{\dagger}_{\va{k},\sigma} c_{\va{k},\sigma}  + \sum_{\va{q},\lambda} \omega_{\va{q},\lambda} b^{\dagger}_{\va{q},\lambda} b_{\va{q},\lambda} +  \frac{1}{\sqrt{NV}}\sum_{\va{k},\va{q},\lambda,\sigma} \gamma_{\va{q},\lambda}c^{\dagger}_{\va{k}+\va{q},\sigma}c_{\va{k},\sigma}X_{\va{q},\lambda} \\
+	\text{ and } H_C &= \frac{1}{2V} \sum_{\va{q}\neq 0 } f_{\va{q}} \rho_{-\va{q}}\rho_{\va{q}} .
+\end{align}
+Notice that the effective Coulomb interaction in 1D is given by $f_q = \frac{4\pi e^2}{q^2} = V_q$ \cite{}. The phonon operator has been redefined so that 
+\begin{align}
+    \text{ while }X_{\va{q},\lambda} &= \frac{b_{\va{q},\lambda}+b^{\dagger}_{-\va{q},\lambda}}{\sqrt{2\omega_{q}}}.
+\end{align}
+The total charge density $\rho_{\va{q}} = \rho_{e}(\va{q}) - \rho_{i}(\va{q})$, where $\rho_{e}$ is the electron density operator and $\rho_{i}$ the Ionic density operator. One can rewrite the two contributions as \cite{}
+% Notice the fact that the position operator is defined by a division by $\sqrt{\omega_{\va{q}}}$, which is not how we define it (Just to be sure as this will change the Bare propagator). 
+% \newline
+\begin{align}
+    \rho_{e}(\va{q}) &= \sum_{\va{k},\sigma} c^{\dagger}_{\va{k},\sigma}c_{\va{k}+\va{q},\sigma}  \\
+	\rho_{i}(\va{q}) &= -\sum_{\lambda}\sqrt{V} \alpha_{\va{q},\sigma}X_{\va{q},\lambda}.
+\end{align}
+Thus the Coulomb Hamiltonian is thus simply 
+% \begin{equation}
+%     H_C = \frac{1}{2V} \sum_{\va{q}\neq 0} f_{q} [\rho_{e}(-\va{q}) \rho_{e}(\va{q}) - 2 \rho_{e}(-\va{q}) \rho_{i}(\va{q})+ \rho_{i}(-\va{q}) \rho_{i}(\va{q})]
+% \end{equation}
+% Ignoring the last term, we get that 
+\begin{equation}
+    H_C = \frac{1}{2V} \sum_{\va{q}\neq 0} f_{q} [\rho_{e}(-\va{q}) \rho_{e}(\va{q}) - 2 \rho_{e}(-\va{q}) \rho_{i}(\va{q})]
+\end{equation}
+where the ion-ion interaction has been ignored. The coulomb interaction with the ions thus renormalization the electron-phonon interactionc changing the complete Hamiltonian as  
+\begin{align}
+    H = \sum_{\va{k},\sigma} \epsilon_{\va{k}}c^{\dagger}_{\va{k},\sigma} c_{\va{k},\sigma}  + \sum_{\va{q},\lambda} \omega_{\va{q},\lambda} b^{\dagger}_{\va{q},\lambda} b_{\va{q},\lambda} +  \frac{1}{\sqrt{NV}}\sum_{\va{k},\va{q},\lambda,\sigma} (\gamma_{\va{q},\lambda}+f_q\alpha_{q,\lambda})c^{\dagger}_{\va{k}+\va{q},\sigma}c_{\va{k},\sigma}X_{\va{q},\lambda} + \frac{1}{2V} \sum_{\va{q}\neq 0} f_{q} \rho_{e}(-\va{q})\rho_{e}(\va{q}).
+\end{align}
+% Expanding the Hamiltonian around $q=2k_F\equiv Q$ and $k=k_F$, linearising the dispersion around $k_F$, and adding the bare phonon Hamiltonian and the Coulomb interaction, we get that the Hamiltonian now becomes,
+In the Nambu space, the Hamiltonian can now just be rewritten as 
+\begin{align}
+     H &= \sum_{\va{k}}C^{\dagger}_{\va{k}} [\xi_{\va{k}}\sigma_3+\Delta \sigma_1] C_{\va{k},\sigma}  + \sum_{\va{q},\lambda} \Omega_{\lambda} b^{\dagger}_{i,\lambda}(\va{q}) b_{i,\lambda}(\va{q}) +  \frac{1}{\sqrt{NV}}\sum_{\va{k},\va{q},\lambda}\sum^{2}_{j=0} \gamma'_{j,\lambda}(\va{q})X_{j;\lambda}(\va{q})\rho_{j}(-\va{q}) \nonumber
+     \\&+ \frac{1}{2V} \sum_{\va{q}\neq 0}\sum^{2}_{j=0} V_{j}(\va{q}) \rho_{j}(-\va{q})\rho_{j}(\va{q})
+\end{align}
+where 
+\begin{alignat}{2}
+    \gamma'_{0,\lambda}(\va{q}) &= \gamma_{\va{q},\lambda}+ f_q \alpha_{\va{q},\lambda}  &\gamma'_{1,\lambda}(\va{q}) &= \frac{\gamma_{\va{Q},\lambda}}{\sqrt{2}} =\gamma'_{2,\lambda}(\va{q}) \\
+    V_{0}(\va{q}) &= f_{\va{q}}  &V_{1}(\va{q}) &= \frac{f_{\va{Q}}}{\sqrt{2}} =V_{2,\lambda}(\va{q}) \\ 
+    \begin{bmatrix}
+    b_{1,\lambda}(\va{q}) \\ b_{2,\lambda}(\va{q}) 
+    \end{bmatrix} 
+    &= 
+    \frac{1}{\sqrt{2}} \begin{bmatrix}
+        1 && 1 \\ i && -i 
+    \end{bmatrix}
+    \begin{bmatrix}
+        b_{\va{q}+\va{Q},\lambda} \\ b_{\va{q}-\va{Q},\lambda}
+    \end{bmatrix}   &C_{\va{k}} &= \begin{bmatrix}
+        c_{\va{k}+\va{Q}/2} \\ c_{\va{k}-\va{Q}/2}
+    \end{bmatrix}\\
+    \Omega_{\lambda} &= \omega_{\va{q},\lambda} \text{ and }
+\end{alignat}
+$\sigma_i$ are the Pauli Matrices. For simplicity the spin index have been dropped. The effect of the inclusion of the ionic interaction is thus to renormalize the electron phonon couplnig strength giving rise to another type of bare propagator which is only present at $\va{q}=0$ and not around $\va{q}=2\va{k}_F$. Physically, this represents the change in the lattice degree of freedom due to the electron-electron coulomb interaction.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Equation for Phase mode including Coulomb interactions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%
+%%%%
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Feynman diagrams/coulomb_feynman_diagrams.pdf}
+    \caption{(a) Dyson equation for the coulomb dressed phase mode $D_{\phi}(q,\omega)$ computation. 
+	(b) Self energy contribution of the coulomb interaction to the ferynman diagrams.
+	(c) Dyson equation of the dressed coulomb interaction.}
+    \label{fig:feynman_diagram_for_coulomb_interaction}
+\end{figure}
+%%%%
+%%%%
+Having looked at the changed Hamiltonian, we can now focus our attention on the effect of the same on the phase mode green's function $A_{-}(q,\omega)$. The self contained Dyson equations are given in \fref{fig:feynman_diagram_for_coulomb_interaction}. For simplicity, we define the electronic self energy
+\begin{align}
+	\overline{\Pi}_{ij}(q,i\omega_n) &= -\int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\rho_i(q,t)\rho_j^{\dagger}(-q,0)]\rangle \label{eq:defn_pi_coulomb}\\
+	\text{where }\rho_i(q) &= \sum_k C^{\dagger}_i(k+q)\sigma_i C_i(k).
+\end{align}
+Notice that the presence of the interaction $\frac{1}{\sqrt{NV}}\sum_{\va{k},\va{q},\lambda,\sigma} f_q\alpha_{q,\lambda}c^{\dagger}_{\va{k}+\va{q},\sigma}c_{\va{k},\sigma}X_{\va{q},\lambda}$ allows for the last diagram in \fref{fig:feynman_diagram_for_coulomb_interaction} c to exist. 
+Using the diagram \ref{fig:feynman_diagram_for_coulomb_interaction}(c), the renormalized Coulomb interaction $\tilde{V}(\va{q})$ is simply 
+\begin{align}
+    \tilde{V}(\va{q},\omega) &= V(\va{q}) + V_{0}(\va{q}) \Pi_{00}(\va{q},\omega)\tilde{V}(\va{q},\omega) + f^2_q \alpha^2_{q,\lambda} D_{0}(\va{q},\omega) \Pi_{00}(\va{q},\omega)\tilde{V}(\va{q}) \\
+	\text{ where } D_{0} &= \sum_{\lambda}f^2_{q}\alpha^2 \frac{2\Omega^2_{\lambda}}{\Omega_{\lambda}-\omega^2}
+\end{align}
+is the bare phonon's propagator. The Dyson equation can be rewritten simply as 
+\begin{equation}
+    \tilde{V}(q,\omega) = \frac{V(q)}{\epsilon(q,\omega)}  
+\end{equation}
+where the dielectric function ($\epsilon(q,\omega)$) is defined as
+\begin{equation}
+    \epsilon(q,\omega) = 1 - f_q\Pi_{00}(q,\omega)  - f^2_{q}\alpha^2_q D_{0}(q,\omega)\Pi_{00}(q,\omega).
+\end{equation}
+The complete coulomb dressed phonon propagator is thus given by \fref{fig:feynman_diagram_for_coulomb_interaction}a, where solving the Dyson equation gives us that 
+\begin{align}
+	D^{-1}_{\phi}(q,\omega) &= A^{-1}_{-}(q,\omega) - \Pi_{22}\\ 
+	\text{where } \Pi_{22}(q,\omega) &= \Pi_{20}\tilde{V}^e \Pi_{02}= \frac{\Pi_{20}(q,\omega){V}^e(q)\Pi_{02}(q,\omega)}{\epsilon(q,\omega)}. 
+\end{align}
+% \begin{equation}
+%     \epsilon(q,\omega) = 1 - f_q\Pi_{00}(q,\omega)  + f_{q} 4\pi e^2 C \sum_{\lambda}\alpha^2_{\lambda} \frac{2\Omega_{\lambda}}{\Omega^2_{\lambda}-\omega^2}
+% \end{equation}
+The self energies, upto lowest order in $\omega/\Delta$ are given by the approximations
+\begin{align}
+	\Pi_{20} = -\Pi_{02} &= \frac{iaq}{2\pi\Delta} \left[\int^{\infty}_0 \frac{1-2n_F(\beta\Delta\sqrt{1+x^2})}{\sqrt{1+x^2}(1+x^2-\omega^2/4\Delta^2)}dx\right] \\
+	\Pi_{00}(q,\omega) &= \frac{1}{N}\sum_{k} -\frac{\Delta ^2 q^2 v_F^2}{4 \left(\Delta ^2+k^2 v_F^2\right)^{5/2}}\left[1-2n_F(\sqrt{\Delta^2+v_F^2k^2})\right]  = -C \times q^2
+\end{align}
+where 
+\begin{equation}
+    C = \frac{a}{2\pi} \int dk \Delta ^2 v_F^2 \frac{1-2n_F(\sqrt{\Delta^2+v^2_Fk^2})}{4 \left(\Delta ^2+k^2 v^2\right)^{5/2}}.
+\end{equation}
+Thus we notice that $V(q)\Pi_{20}\Pi_{02}$ is independent of $q$. The same is true for the term $f_q \Pi_{00}$, since the $q^2$ dependence in the self energy cancels the $1/q^2$ from the Coulomb interaction. Combining all of the above provides us with an analytic form for the coulomb dressed phase mode green's function. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Physical ramifactions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For the simple case, let us assume that the term proportional to $f^2_q\alpha^2_q$ is not considered in the dielectric function $\epsilon(q,\omega)$. In such a case, the self energy $\Pi_{22}$ does not depend on $q$ and is thus a constant as function of q $\Pi_{22}(q,\omega) = B(\omega) $. One can verify that in the limit $q\rightarrow 0 $ and $\omega\rightarrow 0$, $\Pi_{22}\neq 0$. Thus the dressed phase mode is now given by 
+\begin{align}
+	\lim_{\omega\rightarrow 0 }D_{\phi}(0,\omega) = \lim_{\omega\rightarrow 0 } \frac{1}{A^{-1}_{0,\omega} + \Pi_{22}(q,\omega)} = B(\omega) \neq 0,
+\end{align} 
+effectively making the Goldstone mode massive. However, with the inclusion of all the terms, we recover the fact that there exits a Goldstone mode in the limit $q\rightarrow 0$ and $\omega \rightarrow 0$, since $f^2_q \Pi_{00} \sim \frac{1}{q^2}$, which in the limit $q\rightarrow 0 $ blows up, and hence recovers the proper Goldstone mode \cite{}.
 
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Now, remember from the Coulomb interaction calculations, we get that 
+% % \begin{equation}
+
+% % \end{equation}
+
+
+% (Note - We have dropped the vector $\va{q}$ as we work in 1D systems).
+% We also need to be careful that the above result has been obtained by a certain definition of $X_{q,\omega}$ which would then affect the definition of $\alpha$ (basically, I would guess that $\alpha_{\lambda} \rightarrow \frac{\alpha_{\lambda}}{\sqrt{2\Omega_{\lambda}}} $). Hence, upto certain renormalization factors, we obtain the result that Dr. Peter has in his summary.
+% \newline
+% \newline
+% So, notice the fact that our introduction of damping inside the bubbles is still not affected 
+
+% % \begin{align}
+% % 	&\overline{D}_{ij}(q,i\omega_n) = -\int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\phi_i(q,t)\phi_j^{\dagger}(-q,0)]\rangle \\  
+% % 	&\overline{H}_{ij}(q,i\omega_n) = \int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\rho_i(q,t)\phi_j^{\dagger}(-q,0)]\rangle \\
+% % 	&\overline{\Pi}_{ij}(q,i\omega_n) = -\int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\rho_i(q,t)\rho_j^{\dagger}(-q,0)]\rangle \\
+% % 	&\overline{\alpha}= \begin{bmatrix}
+% % 							\alpha_0 && 0 \\
+% % 							0 && \alpha_2
+% % 						\end{bmatrix} \\
+% % 	&\overline{V} = \begin{bmatrix}
+% % 						V_0 && 0 \\
+% % 						0 && V_2
+% % 					\end{bmatrix}
+% % \end{align}
+% % with 
+% % \begin{equation}
+% %     \rho_i(q) = \sum_k C^{\dagger}_i(k+q)\sigma_i C_i(k)
+% % \end{equation}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Equation for Phase mode including Coulomb interactions}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % \subsection{General expression}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Here, we try to compute the generic expression from the given equations in the paper by Maki and Viroztek. To start off, we notice that 
+% \begin{subequations}
+%     \begin{equation}
+%         D_{\phi}(q,\omega) = \frac{D_0}{1-g^2D_0\langle[\Delta_2,\Delta_2]\rangle}
+%     \end{equation}
+%     which can be rewritten as 
+%     \begin{equation}\label{eq:general_eqn_for_phase_mode_coulomb_interactions}
+%         D_{\phi}(q,\omega) = \frac{1}{D^{-1}_0-g^2\langle[\Delta_2,\Delta_2]\rangle}
+%     \end{equation}
+%     with
+%     \begin{equation}
+%         \langle[\Delta_2,\Delta_2]\rangle = N_0 \left(\frac{1}{\lambda} +\frac{f}{(2\Delta)^2}\left[\omega^2-v^2_Fq^2-\frac{\omega^2_p f}{1-\frac{\omega^2_p(1-f)}{\omega^2-v^2_Fq^2}}\right]\right)  
+%     \end{equation}
+%     with $\lambda = g^2N_0$ where $N_0$ is the density of states per spin. 
+%     Hence, we get that 
+%     \begin{equation}
+%         D_{\phi}(q,\omega) = \left[D^{-1}_0-g^2N_0 \left(\frac{1}{\lambda} +\frac{f}{(2\Delta)^2}\left[\omega^2-v^2_Fq^2-\frac{\omega^2_p f}{1-\frac{\omega^2_p(1-f)}{\omega^2-v^2_Fq^2}}\right]\right)  \right]^{-1}
+%     \end{equation}
+%     In the limit that $\omega_p\rightarrow \infty$, we get that 
+%     \begin{equation}
+%         D_{\phi}(q,\omega) = \left[D^{-1}_0-\frac{g^2 N_0}{\lambda} -\frac{g^2N_0f}{(2\Delta)^2}\left[\omega^2-v^2_Fq^2-\frac{\omega^2-v^2_Fq^2 f}{\omega^2_p(1-f)}\right]  \right]^{-1}
+%     \end{equation}
+%     \begin{equation}
+%         D_{\phi}(q,\omega) = \left[D^{-1}_0-1  -\frac{g^2N_0(\omega^2-v^2_Fq^2)}{(2\Delta)^2}\frac{f}{1-f}  \right]^{-1}
+%     \end{equation}
+%     For the case when $q=0$,
+%     \begin{equation}
+%         D_{\phi}(q,\omega) = \left[D^{-1}_0-1  -\frac{g^2N_0\omega^2}{(2\Delta)^2}\frac{f}{1-f}  \right]^{-1}
+%     \end{equation}
+%     with 
+%     \begin{equation}
+%         f = \int^{\infty}_{-\infty}\frac{0.5\tanh{\left(\frac{1}{2}\beta \Delta\cosh{(\phi)}\right)} d\phi}{\left[\cosh^2{(\phi)}-\frac{\omega^2}{(2\Delta)^2}\right]}
+%     \end{equation}
+% \end{subequations}
+% The first thing that we notice is that the dimensionality of the term
+% \begin{equation}
+%     \frac{g^2N_0\omega^2}{(2\Delta)^2}\frac{f}{1-f} 
+% \end{equation}
+% is incorrect as it is NOT dimensionless (Since, $g^2N_0$ has dimensions of $\omega_Q$ which is basically dimensions of energy $E$). This is the first inconsistency of the equations given by Maki in the paper. 
+% \newline
+
+% Seceondly note that the above equation look extremely similar to the Multi phonon case when we expand for small $\omega$ (the finite temperature case, where we can show that $f=\int^{\infty}_{0}\frac{dk(1-2n_F(s))}{s(4s^2-\omega^2)}$ )
+% We can see this by simply noticing that 
+% \begin{subequations}
+%     \begin{align}
+%         \int^{\infty}_{0}\frac{dk(1-2n_F(s))}{s(4s^2-\omega^2)} &= 0.5 \int^{\infty}_{-\infty}dk\frac{e^{\beta s}-1}{e^{\beta s}+1}\frac{1}{s(4s^2-\omega^2)}
+%     \end{align}
+%     Now making the substitution $x= \sqrt{\Delta^2+v^2_Fk^2}=s$, we get that 
+%     \begin{equation}
+%         \int^{\infty}_{0}\frac{dk(1-2n_F(s))}{s(4s^2-\omega^2)} = 0.5 \int^{\infty}_{-\infty}dx\frac{\tanh{(\beta x)}}{\sqrt{x^2-\Delta^2}}\frac{1}{(4x^2-\omega^2)}
+%     \end{equation}
+%     Now, making the substitution, $x=\Delta\cosh(\phi)$. we get that 
+%     \begin{equation}
+%             \int^{\infty}_{0}\frac{dk(1-2n_F(s))}{s(4s^2-\omega^2)} = 0.5 \int^{\infty}_{-\infty}d\phi\tanh{(\beta x)}\frac{1}{(4\Delta^2\cosh{(\phi)}^2-\omega^2)} = \frac{0.5}{4\Delta^2} \int^{\infty}_{-\infty}d\phi\tanh{(\beta \cosh(\phi))}\frac{1}{(\cosh{(\phi)}^2-\omega^2/4\Delta^2)} \sim f
+%     \end{equation}
+% \end{subequations}
+% which is exactly the form that we have for $f$ (apart from the $\frac{1}{2}$ factor inside the $\tanh$ function).
+% Hence, we also have to keep in mind that we cannot have  a $-\frac{1}{\Lambda}$ term. In fact, this should be $+\frac{1}{\lambda}$. This can most likely be attributed to a typo in the paper.
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Single Phonon band case}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Now consider the case when we have just a single phonon band. Then, we notice that 
+% \begin{equation}
+%     D_0 = \frac{\omega^2_Q}{\omega^2-\omega^2_Q}
+% \end{equation}
+% But remembering our dimensionalty arguement before, we notice that $D^{-1}_0$ must have the dimensionality of energy. This can only happen if 
+% \begin{equation}
+%     D_0 = \frac{\omega_Q}{\omega^2-\omega^2_Q}
+% \end{equation}
+% Notice the fact that there is no factor of $2$. This is because of the way $N(0)$ is defined, you do NOT have any factor of $2$ in it (basically it has already been factored out).  
+% In this case, we have been told that $\lambda = g^2N_0$. So, making thec necessary changes we get that 
+% \begin{equation}
+%      D_{\phi}(q,\omega) = \left[D^{-1}_0+\omega_Q  +\frac{g^2N_0\omega^2}{(2\Delta)^2}\frac{f}{1-f}  \right]^{-1}= g^2N_0 d
+% \end{equation}
+% where 
+% \begin{equation}\label{eq:Single_phonon_coulomb_eqn}
+%     d^{-1} = \left[d^{-1}_0+\frac{1}{\Lambda} +\frac{g^2N_0\omega^2}{(2\Delta)^2}\frac{f}{1-f}\right]^{-1}
+% \end{equation}
+% with 
+% \begin{equation}
+%     d_0 = \frac{\Lambda\omega^2_Q}{\omega^2-\omega^2_Q}
+% \end{equation}
+% with $\Lambda = \frac{g^2N_0}{\omega_Q}$ being the correct dimensionless coupling constant. The spectral functions corresponding to the multi phonon case has been shown in figures \ref{fig:Spectral_function_variation_single_band_coulomb} and \ref{fig:Spectral_function_variation_single_band_coulomb_log_plot}.
+% % The equation for the phase mode for the case when we have a single phonon band is given by 
+% % \begin{equation}
+% %     D_{\phi}(q,\omega) = -\frac{(2\Delta)^2(1-f)}{\lambda f}\left[\left(\frac{m^*}{m}(1-f)+f\right)\omega^2-v^2_Fq^2\right]  
+% % \end{equation}
+% % where
+% % \begin{subequations}
+% % \begin{equation}
+% %     f = \frac{1}{2}\int d\phi \tanh{(\frac{1}{2}\beta \Delta \cosh{\phi})}\left[\cosh{(\phi-\phi_0)}+\frac{(v^2_Fq^2-\omega^2)}{2\Delta}^2\right]^{-1}, \:\: \frac{\omega}{v_Fq}\geq1    
+% % \end{equation}
+% % which is the scenario that we are interested in as we want to take the limit $q\xrightarrow 0$.
+% % \begin{equation}
+% %     \frac{m^*}{m} = 1+\frac{(2\Delta)^2}{\lambda \Omega^2 f}
+% % \end{equation}
+% % $\lambda$ the dimensionless coupling constant and 
+% % \end{subequations}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Multi phonon band case}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% We now try to extend the single phonon case to the multi phonon scenario. 
+% Equation \ref{eq:Single_phonon_coulomb_eqn} can be clearly extended to the Multi phonon case by just rewriting
+% \begin{equation}
+%     d^{-1}_0 = \sum^{N}_{n=1} \frac{\lambda_n\omega^2_n}{\omega^2-\omega^2_n}
+% \end{equation}
+% where $\lambda_n = \frac{N_0g^2_n}{\omega_n}$ being the dimensionless coupling constant for each phonon mode and $\omega_n$ represents the bare phonon frequencies.
+% The spectral functions corresponding to the multi phonon case has been shown in figures \ref{fig:Spectral_function_variation_multi_band_coulomb} and \ref{fig:Spectral_function_variation_multi_band_coulomb_log_plot}.
+%  % The most straightforward/ "naive" way to do it is to notice that
+% % \begin{subequations}
+% % \begin{equation}
+% %     D_{\phi} = \frac{1}{D^{-1}_0 -g^2\langle[\Delta_2,\Delta_2]\rangle}
+% % \end{equation}
+% % which just gives us that 
+% % \begin{equation}
+% %      D_{\phi} = \left[D^{-1}_0 - g^2 [-\frac{1}{\lambda} +\frac{f}{(2\Delta)^2}\left\{\omega^2-v^2_Fq^2-\omega^2_p f \left(1-\frac{\omega^2_P(1-f)}{\omega^2-v^2_Fq^2}\right)^{-1}\right\}\right]^{-1}
+% % \end{equation}
+% % where $\omega_P=\left(\frac{4\pi e^2n}{m}\right)^{1/2}$ is the Plasma frequency. In the limit$\omega_P\xrightarrow \infty$ adn $q\xrightarrow0$, we get that 
+% % \begin{equation}
+% %     d_{\phi} = \left[d^{-1}_0+\frac{1}{\lambda}-\frac{f}{1-f}\times\frac{\omega^2}{(2\Delta)^2}\right]^{-1} = D_{\phi}/(g^2N(0))
+% % \end{equation}
+% % where 
+% % \begin{equation}
+% %     f = \frac{1}{2}\int^{\infty}_{-\infty} d\phi \tanh{\left(\frac{1}{2}\cosh{\phi}\right)} \left[\cosh^2(\phi)-\frac{\omega^2}{4\Delta^2}\right]^{-1}
+% % \end{equation}
+% % \begin{equation}
+% %     d_{0} = \sum_{n} \lambda_n \frac{\Omega_n}{\omega^2-\Omega_n}
+% % \end{equation}
+% % \end{subequations}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Comments regarding figure \ref{fig:Spectral_function_for_coulomb_interactions}}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% We notice that the log plot for the Single phonon case (fig \ref{fig:Spectral_function_variation_single_band_coulomb_log_plot}) is exactly like the one that Dr. Mark Thomson has in his PPT for the Coulomb case. Hence, we can say that we have the correct equation.
+% \newline
+% Having said that, we now look at figures \ref{fig:Spectral_function_variation_multi_band_coulomb} and  \ref{fig:Spectral_function_variation_multi_band_coulomb_log_plot}.
+% We firstly notice the fact that as in the Single band case, the phason breaks up into two parts, namely the phason itself as well as a finite mode. 
+% \newline
+% \newline
+% The reasoning for the same is as follows. The $\omega =0 $ mode is basically a deformation of the metallic lattice. Now, obviously we here neglect the effect of on the electronic density due to the change in lattice structure (especially the fact that the electrons have been displaced from their equilibrium position, which will lead to an energy cost). Including long range Coulomb interaction now makes us consider the effect on the electronic density. Effectively, the electronic condensate tries to restructure itself so as to counter this overall displacement. This restructuring of the density now leads to a the translational symmetry to be broken, which causes the Goldstone mode (i.e.\ the phason) to become massive. (Note that this is how i understand things are happening physically from the equations, and need NOT BE REALITY)
+% \newline
+% \newline
+% At higher temperatures, the response of the condensate is not complete (because of the presence of thermal electrons, which no longer participate in the above process), leading to a partial reaction, which leads to the Goldstone mode surviving at higher temperatures. To some degree, the above does not get affected if we have a non Goldstone mode. Hence, we can see in the multi phonon case that only the phason and the corresponding broken phase mode are the ones which are getting affected (like increasing peak value or decreasing broadeing), while the other phase modes do not get affected as strongly at all (almost negligible increase in broadening despite a good shift in the peaks, which is a result of the level repulsion (figure \ref{})(PS:Again speculation)).  
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Understanding equation \ref{eq:general_eqn_for_phase_mode_coulomb_interactions}}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % \begin{figure}
+% %     \centering
+% %     \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Feynman diagrams/feynman_diagram_for_coulomb_interaction.jpg}
+% %     \caption{Feynman diagrams for the diagrammatic understanding of equation \ref{eq:general_eqn_for_phase_mode_coulomb_interactions}.}
+% %     \label{fig:feynman_diagram_for_coulomb_interaction}
+% % \end{figure}
+
+% We now try to give a Feynman diagrammatic understanding of equation \ref{eq:general_eqn_for_phase_mode_coulomb_interactions}. For the same consider the diagrams shown in figure \ref{fig:feynman_diagram_for_coulomb_interaction} (for the case when we take the Random Phase Approximation (RPA)). Note that $A_{-}(q,\omega)$ denotes the phonon propogator for the Phase mode (without COulomb interactions). For the time being, ignore the $\sigma_0$ in the diagrams. The diagrams can be rewritten as 
+% \begin{subequations}
+%     \begin{equation}
+%         \overline{V}_q = \frac{V_q}{1-V_q\Pi_{00}(q,\omega)}
+%     \end{equation}
+%     where $V_q =\frac{4\pi e^2}{q^2}$ and $\Pi(q,\omega)$ is the Self energy in the RPA. 
+%     \begin{equation}
+%         D(q,\omega) = A_{-}(q,\omega) +\frac{V_q D_{0}(q,\omega) \Pi_{20}(q,\omega) \Pi_{02}(q,\omega) D_{0}(q,\omega)}{1-V_q\Pi_{00}(q,\omega)} 
+%     \end{equation}
+% \end{subequations}
+% (the above has been taken from Takada and Wong).
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % \begin{figure}
+% %     \begin{subfigure}[b]{0.49\textwidth}
+% %          \centering
+% %          \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Spectral_function_variation_single_band_coulomb.jpg}
+% %          \caption{}
+% %          \label{fig:Spectral_function_variation_single_band_coulomb}
+% %      \end{subfigure}
+% %      \hfill
+% %      \begin{subfigure}[b]{0.49\textwidth}
+% %          \centering
+% %          \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Spectral_function_variation_single_band_coulomb_log_plot.jpg}
+% %          \caption{}
+% %          \label{fig:Spectral_function_variation_single_band_coulomb_log_plot}
+% %      \end{subfigure}
+% %      \hfill
+% %      \begin{subfigure}[b]{0.49\textwidth}
+% %          \centering
+% %          \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Spectral_function_variation_multi_band_coulomb.jpg}
+% %          \caption{}
+% %          \label{fig:Spectral_function_variation_multi_band_coulomb}
+% %      \end{subfigure}
+% %      \hfill
+% %     \begin{subfigure}[b]{0.49\textwidth}
+% %          \centering
+% %          \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Spectral_function_variation_multi_band_coulomb_log_plot.jpg}
+% %          \caption{}
+% %          \label{fig:Spectral_function_variation_multi_band_coulomb_log_plot}
+% %      \end{subfigure}
+% %      \begin{subfigure}[b]{0.49\textwidth}
+% %          \centering
+% %          \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Level repulsion check graph.jpg}
+% %          \caption{}
+% %          \label{fig:Level_repulsion_check_graph}
+% %      \end{subfigure}
+% %     \caption{Spectral function for the phase mode for the case when we have (1) single phonon band (fig (a) and (b)) (2)Multiple phonon bands (fig (c) and (d)) (3 phonon bands with bare phonon frequencies $\Omega_1 = 0.1$, $\Omega_2 = 0.2$ and $\Omega_3 = 0.3$ where $\Delta_0 = 1$ ). (e)Shows the comparison of the spectral function for the case when we have 3 phonon bands (yellow) vs when we have 4 (blue). We can see that the addition of the phonon mode shifts the Broken goldstone mode to the right while it does not affect one of the phase modes at all. This does show that level repulsion is at play in the motion of the phase modes here.}
+% %     \label{fig:Spectral_function_for_coulomb_interactions}
+% % \end{figure}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Link between paper by Nakane, Takada, Wong and Maki }
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % \begin{figure}
+% %     \centering
+% %     \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Feynman diagrams/feynman_diagram_dyson_eqn.jpg}
+% %     \caption{Caption}
+% %     \label{fig:feynman_diagram_dyson_eqn}
+% % \end{figure}
+% % \begin{figure}
+% %     \centering
+% %     \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Feynman diagrams/feynman_diagram_RPA.jpg}
+% %     \caption{Caption}
+% %     \label{fig:feynman_diagram_RPA}
+% % \end{figure}
+% % \begin{figure}
+% %     \centering
+% %     \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Feynman diagrams/Feynman_diagram_equivalence.jpg}
+% %     \caption{Caption}
+% %     \label{fig:Feynman_diagram_equivalence}
+% % \end{figure}
+
+% In this section we establish the connection bet ween the papers by \cite{nakane_takada} , \cite{Wong_takada} and \cite{maki_virosztek}. For this, first consider the Feynman diagrams shown in \fref{fig:feynman_diagram_dyson_eqn} \cite{nakane_takada}. The diagrams written in Matrix form can be rewritten as
+% \begin{align}
+%     &\overline{D} = \overline{D}_0 - \overline{D}_0 \overline{\alpha}\overline{H}\\
+%     &\overline{H} = \overline{\Pi} \overline{\alpha}\overline{D} - \overline{\Pi} \overline{V}\overline{H}
+% \end{align}
+% where 
+% \begin{align}
+%         &\overline{D}_{ij}(q,i\omega_n) = -\int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\phi_i(q,t)\phi_j^{\dagger}(-q,0)]\rangle \\  
+%         &\overline{H}_{ij}(q,i\omega_n) = \int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\rho_i(q,t)\phi_j^{\dagger}(-q,0)]\rangle \\
+%         &\overline{\Pi}_{ij}(q,i\omega_n) = -\int^{\beta}_{0} d\tau e^{i\omega_n\tau} \langle T[\rho_i(q,t)\rho_j^{\dagger}(-q,0)]\rangle \\
+%         &\overline{\alpha}= \begin{bmatrix}
+%                                 \alpha_0 && 0 \\
+%                                 0 && \alpha_2
+%                             \end{bmatrix} \\
+%         &\overline{V} = \begin{bmatrix}
+%                             V_0 && 0 \\
+%                             0 && V_2
+%                         \end{bmatrix}
+% \end{align}
+% with 
+% \begin{equation}
+%     \rho_i(q) = \sum_k C^{\dagger}_i(k+q)\sigma_i C_i(k)
+% \end{equation}
+% and $\alpha_2$,$V_2$ being the phase mode (frohlich) interaction strength and long range coulomb interaction while $\alpha_0$,$V_0$ is the phonon interaction strength and the normal Coulomb interaction. In the end, $\alpha_0$ is set to $0$ to look at only the effect due to Long range Coulomb interactions. 
+% Notice the fact that we DO NOT have a -ve sign in front of $\overline{H}$, which results in the -ve sign in the above equations. 
+% \newline
+% \newline
+% In the RPA we notice that we can replace the Self energy as shown in \fref{fig:feynman_diagram_RPA} and hence we also obtain the Dyson equation as shown in \fref{fig:Feynman_diagram_equivalence}.
+
+% Hence, following the arguments given in figure \ref{fig:Feynman_diagram_equivalence}, we notice the fact that upto first order, the calculations done by Maki and Viroztek (mean Field calculations) are in line with the ones done by Wong and Takada. The above connects \cite{nakane_takada},\cite{Wong_takada},\cite{maki_virosztek}, and hence we can safely go forward with the extension that we have done for the SPM to the MPM case. 
+% \newline
+% \newline
+% One argument for stopping at only first order diagrams is that we notice the fact that 
+% \begin{equation}
+%     V'_q = \frac{V_q}{1+V_q\overline{\Pi}_{00} }
+% \end{equation}
+% so that 
+% \begin{equation}
+%     \Pi_{02}V'_q = \frac{\Pi_{02}V_q}{1+V_q\overline{\Pi}_{00} } <1 
+% \end{equation}
+% (where we have assumed that $\Pi_{02}<\Pi_{00}$ which is a safe assumption based on the structure that we see when do the traces.)
+% \newline
+% \newline
+% Having now extended the above for the Multi Phonon case, we notice that Only the broadening of the phason get affected while the other (non-zero) phase modes are themselves unaffected. This clearly states now that Long Range Coulomb interactions DO NOT have a significant effect on the temperature dependence of the resonance frequencies of the Phase modes in a CDW (the Amplitude modes are effectively unaffected).
+% \newline
+% \newline
+% Remark :  Based on what Maki says in the paper though, it seems to be a good explanation for the velocity of the phase mode. This is a little surprising. the resolution to the above might be in the experiments that they consider (Neutron scattering experiments ), since in the neutron scattering they most likely use the Dynamic limit ($v_F q \gg \omega$) while in the Infrared Spectroscopy experiments we use the Static limit ($$v_F q \ll \omega$$). So, we need to be careful since based on the limit the reaction of the CDW changes drastically and one of the other effect starts to dominate. Though, atleast for the static case, Long range Coulomb interaction DO NOT play a significant role. 
+
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % \section{Inclusion of screening due to Free charge carriers}
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % \begin{figure}
+% %     \centering
+% %     \includegraphics[width=\textwidth]{figures/Charge_density_waves/Coulomb/Feynman diagrams/Feynman_diagram_free_charge_carriers_vertex.jpg}
+% %     \caption{Caption}
+% %     \label{fig:Feynman_diagram_free_charge_carriers_vertex}
+% % \end{figure}
+
+% % Here we now try to take into account the effect of Free charge carriers in the CDW state. BY free charge carriers we refer to the electrons that are not Condensed (i.e.\ part of the thermal cloud since these are the only ones who can be considered as free carriers). For this we consider the Yukawa potential as a starting point given by  
+% % \begin{equation}
+% %     V^{TF}(\va{r}) = \frac{e^2}{4\pi\epsilon_0 r}e^{-k_s r}
+% % \end{equation}
+% % where $k_s$ is the Screening length of the  
+
+% % We now try to relate this to an effective impurity ansatz. So, we basically write the ansatz
+% % \begin{equation}
+% %     V_{ansatz}= u_{ansatz}\delta(\va{r}-\va{r}_i)
+% % \end{equation}
+% % where $\va{r}_i$ denotes the location of the free charge carriers. Now, to obtain $u_{ansatz}$ by integrating the Yukawa Potential in all space
+% % \begin{subequations}
+% %     \begin{align}
+% %         u_{ansatz} &= \int V^{TF}(\va{r})d\va{r}\\
+% %                     &= \int r^2dr  4\pi \frac{e^2}{4\pi\epsilon_0 r}e^{-k_s r} \\
+% %                     &= \int^{\infty}_{0} dr  \frac{re^2}{\epsilon_0}e^{-k_s r} \\
+% %                     &= \frac{e^2}{\epsilon_0k^2_s} \Gamma(2) \\
+% %                     &= \frac{2e^2}{\epsilon_0k^2_s}
+% %     \end{align}
+% % \end{subequations}
+% % For low enough $T$, we have the density of free carriers to be small enough (since by free carriers we mean the charges that are NOT part of the condensate). Hence, we can now reuse the whole calculation that we did for the impurity scenario. So, we get that 
+% % \begin{equation}
+% %     \Pi^{free} = \sum_{n} \Pi^{free}_{2n}
+% % \end{equation}
+% % where $\Pi^{free}_n$ is given by the diagram shown in figure \ref{fig:Feynman_diagram_free_charge_carriers_vertex}, and the vertex is defined in figure \ref{fig:Feynman_diagram_free_charge_carriers_vertex}. When we also have actual impurities, we get that 
+% % \begin{equation}
+% %     \Pi = \Pi^{imp}+\Pi^{free}
+% % \end{equation}
+% % where now 
+% % \begin{equation}
+% %     \Pi^{imp} = \frac{cg^2\chi(\omega)i}{\pi \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{u_{imp}a\eta}{v_F\chi(\omega)}\right)^2}}\right]
+% % \end{equation}
+
+% % \begin{equation}
+% %     \Pi^{free} = \frac{n_{free}g^2\chi(\omega)i}{\pi \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{u_{free}a\eta}{v_F\chi(\omega)}\right)^2}}\right]
+% % \end{equation}
+% % Hence, the recursion equation for $\chi(\omega)$ gets modified to 
+% % \begin{align}
+% %     d^{-1}_0(q,\omega) +\frac{1}{\lambda} -v_F\alpha_{-}(0,\omega;T)-\chi(\omega)^2 &= \frac{cv_F\chi(\omega)i}{a \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{u_{imp}a\eta}{v_F\chi(\omega)}\right)^2}}\right] \\
+% %     &+ \frac{n_{free}v_F\chi(\omega)i}{a \Delta} \left[\frac{1}{\sqrt{1+\left(\frac{u_{free}a\eta}{v_F\chi(\omega)}\right)^2}}\right]
+% % \end{align}
+
+% % Remark: Remember that for free charge carriers, we have that 
+% % \begin{itemize}
+% %     \item $n_{free}=n_{free}(T)$ 
+% %     \item $u_{free}=u_{free}(T)= \frac{2e^2}{\epsilon_0(k_s(T))^2}$ 
+% % \end{itemize}
+% % We now need to be able to find the relative strengths of the impurity potential as well as the free charge carrier density to be able to determine which one is indeed stronger. 
+
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \subsection{Effect on the Calculation for the Coulomb interaction }
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=\textwidth]{figures/Charge_density_waves/Feynman diagrams.jpg}
+%     \caption{Feynman diagrams when ionic density is included in Hamiltonian. The cuts means that we don't take into account the propogators.}
+%     \label{fig:feynman_diagram}
+% \end{figure}
+
+
+% We now notice the fact that we have extra propagator which has just a different coupling constant. Now, for  the Coulomb interaction, we just consider the diagrams shown in figure \ref{fig:}. Notice that the last diagram just gives us an extra bare propagator. So, using diagram 3, we get that the renormalized Coulomb interaction $\tilde{V}(\va{q})$
+% \begin{align}
+%     \tilde{V}(\va{q},\omega) = V(\va{q}) + V_{0}(\va{q}) \Pi_{00}(\va{q},\omega)\tilde{V}(\va{q}) + D^{'}_{0}(\va{q},\omega) \Pi_{00}(\va{q},\omega)\Pi_{00}(\va{q},\omega)\tilde{V}(\va{q}) 
+% \end{align}
+% where 
+% \begin{align}
+%     D^{'}_{0} = \sum_{\lambda}f^2_{q}\alpha^2 \frac{2\Omega^2_{\lambda}}{\Omega_{\lambda}-\omega^2}
+% \end{align}
+% Now, remember from the Coulomb interaction calculations, we get that 
+% \begin{equation}
+%     \Pi_{00}(q,\omega) = \frac{1}{N}\sum_{k} -\frac{\Delta ^2 q^2 v_F^2}{4 \left(\Delta ^2+k^2 v_F^2\right)^{5/2}}(1-2n_F(\sqrt{\Delta^2+v_F^2k^2}))  = -C \times\frac{1}{q^2}
+% \end{equation}
+% where 
+% \begin{equation}
+%     C = \frac{a}{2\pi} \int dk \Delta ^2 v_F^2 \frac{1-2n_F(\sqrt{\Delta^2+v^2_Fk^2})}{4 \left(\Delta ^2+k^2 v^2\right)^{5/2}}.
+% \end{equation}
+% Hence, we get that 
+% \begin{equation}
+%     \tilde{V}(q,\omega) = \frac{V(q)}{\epsilon(q,\omega)}  
+% \end{equation}
+% where 
+% \begin{equation}
+%     \epsilon(q,\omega) = 1 - f_q\Pi_{00}(q,\omega)  + f_{q} 4\pi e^2 C \sum_{\lambda}\alpha^2_{\lambda} \frac{2\Omega_{\lambda}}{\Omega^2_{\lambda}-\omega^2}
+% \end{equation}
+% (Note - We have dropped the vector $\va{q}$ as we work in 1D systems).
+% We also need to be careful that the above result has been obtained by a certain definition of $X_{q,\omega}$ which would then affect the definition of $\alpha$ (basically, I would guess that $\alpha_{\lambda} \rightarrow \frac{\alpha_{\lambda}}{\sqrt{2\Omega_{\lambda}}} $). Hence, upto certain renormalization factors, we obtain the result that Dr. Peter has in his summary.
+% \newline
+% \newline
+% So, notice the fact that our introduction of damping inside the bubbles is still not affected 
+	
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

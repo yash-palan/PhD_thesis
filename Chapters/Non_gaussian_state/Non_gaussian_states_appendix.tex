@@ -494,35 +494,168 @@ where the expressions for $\delta O$ and $\delta H$ do not change. As before, ta
 \begin{align}
     \bra{D_{l,n}}\delta O \ket{0} &= -i\bra{D_{l,n}}\delta \tilde {H}^{\rm{cubic}}_{\rm{rot}} \ket{0}.
 \end{align}  
-Just to re
+From before, we rememeber that 
 \begin{align}
-    \bra{D_{l,m}}\delta O \ket{0} &= \sum_{l',n'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (i\pardv{\tau}{\lambda_{l',m'}}) \langle n_{m} n_{m'} \rangle_{c} \\
-    &= \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (i\overline{\lambda}^{n}_{l'}) 
+    \bra{D_{l,m}}\delta O \ket{0} 
+    % &= \sum_{l',n'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (i\pardv{\tau}{\lambda_{l',m'}}) \langle n_{m} n_{m'} \rangle_{c} \\
+    &= \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (i\overline{\lambda}^{n}_{l'}) \\
+    -i\bra{D_{l,m}} \delta {H}^{cubic}_{\rm{rot}}  \ket{0} &= -\left\{ \frac{1}{2}\sum_{l'} W^{n}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] + \sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] \right\} \nonumber \\
+    &-i\sum_{l'} \overline{\gamma}^{m}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right].
+\end{align}
+The equation of motion is thus given by 
+\begin{align}
+    \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] i\overline{\eta}^{m}_{l} &=  \sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right]  \\ 
+    \text{ where }\overline{\eta}^{m}_{l} &= \overline{\lambda}^{m}_{l'}+\overline{\gamma}^{m}_{l'}+\frac{1}{2} \xi^{m}_{l}.
 \end{align}
 % \begin{align}
-%     \bra{D_{l,m}} \delta {H}^{cubic,1}_{\rm{rot}}  \ket{0} &= \sum_{l'} \overline{\gamma}^{m}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] \\
-%    \bra{D_{l,m}} \tilde{H}_{cubic,2} \ket{0} &= -i\left\{ \frac{1}{2}\sum_{l'} W^{n}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] + \sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] \right\}
+%     \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (\overline{\lambda}^{m}_{l'}+\overline{\gamma}^{m}_{l'}+\frac{1}{2} \xi^{m}_{l}) =  i\sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] 
 % \end{align}
-\begin{align}
-    -i\bra{D_{l,m}} \delta {H}^{cubic}_{\rm{rot}}  \ket{0} &= -\left\{ \frac{1}{2}\sum_{l'} W^{n}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] + \sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] \right\} \\
-    &-i\sum_{l'} \overline{\gamma}^{m}_{l'} \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right]
-\end{align}
-\begin{align}
-    \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] (\overline{\lambda}^{m}_{l'}+\overline{\gamma}^{m}_{l'}+\frac{1}{2} \xi^{m}_{l}) =  i\sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] 
-\end{align}
-Redefining 
-\begin{align}
-    \overline{\eta}^{m}_{l} = \overline{\lambda}^{m}_{l'}+\overline{\gamma}^{m}_{l'}+\frac{1}{2} \xi^{m}_{l}
-\end{align}
-we get that 
-\begin{align}
-    \sum_{l'}[{(S_{b})}_{l'+N_f,l} + i {(S_{b})}_{l'+N_f,l+N_f}] i\overline{\eta}^{m}_{l} =  \sum_{l'} \overline{w}^{m}_{l'}  \left[ (S_b R)_{l',l}+i(S_b R)_{l',l+N_f}\right] 
-\end{align}
 The above equation is similar to \eref{eq:non_gaussian_intermediate_eqn_1}, with the following transformations $\overline{\lambda} \rightarrow \overline{\eta}$, $\overline{g}\rightarrow \overline{w}$, and $\overline{w},\overline{W}\rightarrow 0$. This then gives us that the equation of motion is 
 \begin{align}
     \sigma \overline{\eta}^{n} &= \Gamma_b \overline{w}^{n} \\
     \sigma \overline{\lambda}^{n} &= -\sigma \overline{\gamma}^{n} +\frac{i}{2} \sigma W^{l} +\Gamma_b \overline{w}^{n} 
 \end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Extended Holstein model}\label{app:extended_holstein_model}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Transformation for $b_k$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Here we look at the effect of the Non-gaussian transformation on the annihilation operator $b_k$, i.e. we need to compute 
+\begin{align}
+    \tilde{b}_k = e^{-S}b_k e^{S}.
+\end{align}
+As usual, we use the Baker-Campbell-Hausdorff (BCH) theorem \cite{}
+\begin{align}
+    e^{A} B e^{-A} = B +\comm{A}{B} + \frac{1}{2!} \comm{A}{\comm{A}{B}} + \frac{1}{3!} \comm{A}{\comm{A}{\comm{A}{B}}} +\ldots, 
+\end{align} 
+to get $\tilde{b}_k$. The first order commutator is then given by 
+\begin{align}
+    \comm{-S}{b_{\alpha}}
+    &= i\sum_{j} \left(\lambda^x_{\alpha,j} +i \lambda^{p}_{\alpha,j}   \right)n_j
+\end{align}
+The higher order commutators are vanish since $\comm{n_i}{n_j}=0$. Hence, we get that
+\begin{align}\label{eq:transformation_for_b}
+    \tilde{b}_{\alpha} = b_{\alpha} + i\sum_{j} \left( \lambda^{x}_{\alpha,j}+i\lambda^{p}_{\alpha,k}\right)n_j
+\end{align}where we used the fact that $\lambda^{x}_{k,j}, \lambda^{p}_{k,j} \in \mathds{R}$.
+
+% The above clearly implies that 
+% \begin{align}\label{eq:transformation_for_b_dagger}
+%     \tilde{b}^{\dagger}_{\alpha} = b^{\dagger}_{\alpha} - i\sum_{j} \left( \lambda^{x}_{\alpha,j}-i\lambda^{p}_{\alpha,k}\right)n_j .
+% \end{align}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Transformation for $c_k$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Unlike the bosonic case, the transformation for the fermionic operators is not straightforward simply because of $\comm{x}{p}\neq 0$. Hence, to compute the effect of the non-Guassian unitary transformation $U_S$ on $c_i$, we break the calculation into multiple steps. 
+% We now look at the transformation for $c_k$ 
+% \begin{align}
+%     \tilde{c}_{\alpha} = e^{-S}c_{\alpha}e^{S}.
+% \end{align}
+In the first step, the exponential operator is broken into its constituents by using the BCH identity
+\begin{align}
+    e^{A}e^{B} = e^{A+B+\frac{1}{2}\comm{A}{B}+\frac{1}{12}\comm{A}{\comm{A}{B}}+\frac{1}{12}\comm{B}{\comm{A}{B}}+\ldots}.
+\end{align}
+Defining the following operators, 
+\begin{alignat}{3}
+        X &= \sum_{k,j}\lambda^{x}_{k,j}x_kn_j , 
+    & P&= \sum_{k,j}\lambda^{p}_{k,j}x_kn_j,    & N &= \sum_{k,i,j}\lambda^{p}_{k,i} \lambda^{x}_{k,j} n_{i}n_{j},\\
+    \mathcal{X}_{\alpha} &= \sum_{k}\lambda^{x}_{k,\alpha} x_{k}, 
+    & \mathcal{P}_{\alpha} &= \sum_{k}\lambda^{p}_{k,\alpha}p_k ,&&
+\end{alignat}
+one can rewrite the Non-Gaussian transformation as 
+\begin{align}
+    U_S = e^{S} = e^{iX+iP}.
+\end{align}
+Simple operator algebra shows us that $\comm{iX}{iP} = iN$. Using the previous result in conjunction with the BCH, leads us to the result that $e^{iX+iP} = e^{iP}e^{iX}e^{-iN/2}$.The transformation for the femrionic annihilation operator is thus 
+\begin{align}
+    \tilde{c}_{\alpha} &= e^{iN/2} e^{-iX}e^{-iP} c_{\alpha} e^{iP}e^{iX}e^{-iN/2}.
+\end{align}
+Using the result 
+\begin{align}
+    e^{-iP} c_{\alpha}e^{iP} = e^{i\sum_{k}\lambda^{p}_{k,\alpha}p_k}c_{\alpha} = e^{i\mathcal{P}_{\alpha}}c_{\alpha},
+\end{align}
+the fermionic annihilator operator can be rewritten as 
+\begin{align}
+    \tilde{c}_{\alpha} &= e^{iN/2}e^{-iX} e^{i\mathcal{P}_{\alpha}}c_{\alpha} e^{iX}e^{-iN/2}.
+\end{align}
+It can be easily proved that 
+\begin{align}
+    e^{i\mathcal{N}_{2,\alpha}}e^{i\mathcal{P}_{\alpha}}  e^{-iX}  &=e^{-iX}e^{i\mathcal{P}_{\alpha}},  
+\end{align}
+where the commutator $ \comm{-iX}{i\mathcal{P}_{\alpha}} = i \sum_{j,k} \lambda^{x}_{k,j}\lambda^{p}_{k,\alpha} n_j = i\mathcal{N}_{2,\alpha}$ has been used along with the BCH theorem. Using the following commutator identities
+\begin{align}
+    e^{-iX}c_{\alpha} e^{iX} &= e^{i\mathcal{X}_{\alpha}}c_{\alpha}\\
+    e^{iN/2}c_{\alpha}e^{-iN/2} &= e^{-iK_{\alpha}}c_{\alpha} \\
+    \text{ where }K_{\alpha} &= \frac{1}{2}\left[\sum_{k,j} (\lambda^{p}_{k,\alpha}\lambda^{x}_{k,j}+\lambda^{p}_{k,j}\lambda^{x}_{k,\alpha})n_{j} +\sum_{k}\lambda^{p}_{k,\alpha}\lambda^{x}_{k,\alpha} \right],
+\end{align}
+the transformation for $\tilde{c}_{\alpha}$ can be rewritten as 
+\begin{align}
+    \tilde{c}_{\alpha} &= e^{i\mathcal{N}_{2,\alpha}} e^{i\mathcal{P}_{\alpha}} e^{i\mathcal{X}_{\alpha}} e^{-i\mathcal{K}_{\alpha}} c_{\alpha}. 
+\end{align}
+Performing some simple, albeit lengthy algebra, one can combine all the exponential operators to simplify the $\tilde{c}_{\alpha}$ as   
+\begin{align}
+    \tilde{c}_{\alpha} 
+    &=e^{i\mathcal{P}_{\alpha}+i\mathcal{X}_{\alpha}  +\frac{i}{2} \sum_{j} \left[\lambda \sigma \lambda\right]_{j,\alpha} n_j } c_{\alpha}
+\end{align}
+where $\left[\lambda \sigma \lambda \right]_{j,\alpha} = \lambda^{x}_j \lambda^{p}_{\alpha} -\lambda^{x}_{\alpha} \lambda^{p}_{j}$ and $\lambda^{i}_{j}= \left[ \lambda^{i}_{1,j} \quad \lambda^{i}_{2,j}  \ldots \lambda^{i}_{N,j}  \right]^{T}$, with $i=x,p$.
+
+% \begin{tcolorbox}[title = Commutator of $X$ and $P$,breakable]
+%     {\bf{Claim:}}\begin{align} \label{eq:iX_iP_commutator}
+%         \comm{iP}{iX} = i\sum_{k,i,j}\lambda^{p}_{k,i}\lambda^{x}_{k,j} n_i n_j
+%     \end{align} 
+%     {\bf{Proof:}}
+%     \begin{align}
+%         \comm{iP}{iX} &= -\sum_{k,k',i,j}\lambda^{p}_{k,i}\lambda^{x}_{k',j} n_in_j\comm{p_k}{x_{k'}} \text{ where we use the fact that } \comm{n_i}{n_j} = 0  \\
+%         &= i\sum_{k,k',i,j} \lambda^{p}_{k,i}\lambda^{x}_{k',j}\delta_{k,k'}n_in_j
+%         \text{ where we used the property } \comm{p_k}{x_{k'}} = -i\delta_{k,k'} \\
+%         &=i\sum_{k,i,j} \lambda^{p}_{k,i} \lambda^{x}_{k,j} n_i n_j
+%     \end{align}
+% \end{tcolorbox}
+
+% \begin{tcolorbox}[title = Position operator effect on fermionic annihilation operator,breakable]
+%     {\bf Claim: }
+%     \begin{align}
+%         e^{-iP}c_{\alpha}e^{iP} = e^{i\sum_{k}\lambda^{p}_{k,\alpha}p_{k}}c_{\alpha}
+%     \end{align}
+%     {\bf Proof:}
+%     This is simply proven by using the BCH formula as done in the previous scenarios. To use the BCH, we just need to compute 
+%     \begin{align}
+%         \comm{iP}{c_{\alpha}} &= i\sum_{k,j} \lambda^{p}_{k,j} \comm{n_j}{c_{\alpha}}
+%     \end{align}
+%     Using the fact that 
+%     \begin{align}
+%         c_{\alpha}n_{j} &= \delta_{j,\alpha}c_{j} - c^{\dagger}_{j} c_{\alpha}c_{j} \\ 
+%         &= \delta_{j,\alpha}c_{j} + n_j c_{\alpha}\\
+%         \comm{n_j}{c_{\alpha}} &= -\delta_{j,\alpha}c_{j}= -\delta_{j,\alpha} c_{\alpha}
+%     \end{align}
+%     we get 
+%     \begin{align}
+%         \comm{-iP}{c_{\alpha}} &= -i\sum_{k,j} \lambda^{p}_{k,j} p_k(-\delta_{j,\alpha}) c_{\alpha} \\
+%         &= i\sum_{k}\lambda^{p}_{k,\alpha} p_k c_{\alpha}
+%     \end{align}
+%     Similarly 
+%     \begin{align}
+%         \comm{-iP}{\comm{-iP}{c_{\alpha}}} &=  \left(i\sum_{k}\lambda^{p}_{k,\alpha}p_k\right)
+%         \left(-i\sum_{k',j'}\lambda^{p}_{k',j'} p_{k'} \comm{n_{j'}}{c_{\alpha}} \right)\\
+%         &= \left(\sum_{k}i\lambda^{p}_{k,\alpha}p_{k} \right)^2c_{\alpha}
+%     \end{align}
+%     Hence, by induction, we see that 
+%     \begin{align}
+%         \underbrace{[-iP,[\ldots,[-iP}_{n \text{ times}},{c_{\alpha}}] = \left(i\sum_{k}\lambda^{p}_{k,\alpha}p_{k} \right)^nc_{\alpha}
+%     \end{align}
+%     Then we get that 
+%     \begin{align}
+%         e^{-iP} c_{\alpha} e^{iP} &= \sum^{\infty}_{n=0} \left(i\lambda^{p}_{k,\alpha}p_k\right)^{n} c_{\alpha} \\
+%         &= e^{i\sum_{k}\lambda^{p}_{k,\alpha}p_k}c_{\alpha}
+%     \end{align}
+% \end{tcolorbox}
 
 %%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%
